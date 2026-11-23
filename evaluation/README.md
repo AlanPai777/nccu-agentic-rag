@@ -27,6 +27,7 @@
 
 - 每次 `run_system.py` 都建新資料夾 `runs/<run_id>/`，**不覆蓋舊的**；目前 `run_id` 是流水號 `run01`、`run02`…（`new_run_id()` 一個函式，之後要改隨機碼只改它）。
 - 路徑不帶資訊。時間、模型、`system_version`、標籤都在 `prediction.json` 裡；看有哪幾次用 `python evaluation/list_runs.py evaluation/<題>`。
+- **對照系統（計畫 13.22）的 run 放在同一題資料夾的另一個子資料夾**：B1 `bm25_only` → `runs_bm25_only/`、B2 `agent_tools` → `runs_agent_tools/`，`runs/` 一直是現有系統 B3（`full`）。各自的編號都從 `run01` 起算；`prediction.json` 的 `system` 欄位寫系統（B3 的舊檔沒有這個欄位，視為 `full`）。對照系統的 live 快取放在該 run 的 `live_cache/`（`.gitignore` 已排除，不進 git）。看對照組用 `python evaluation/list_runs.py evaluation/<題> --system bm25_only`。
 - 不要的 run 自己刪資料夾（像 Langfuse 自己決定刪不刪 trace）。已 commit 的，git 歷史還在；沒 commit 就刪掉就沒了。
 - 刪掉最後一個之後，下一個 run 會重用那個編號，所以不要在文件或 commit 訊息裡永久引用某個編號；要引用就靠標籤。
 - `cashier_contact/runs/` 裡 `run01` 是原 `20261109-234225`（改名時一併改了檔案裡的 `run_id`）；另外三個以時間命名的是更早的試跑，尚未整理。
@@ -51,7 +52,7 @@
 | 階段 | 指令 | 做什麼 | 需要核准 |
 |---|---|---|---|
 | 0 建 gold | `python evaluation/cashier_contact/build_gold.py` | 從來源原文建 `gold.json`，每條引句逐字驗證，找不到就中止、不寫檔 | 上網查證官網前要使用者批准 |
-| 1 跑系統 | `python evaluation/run_system.py evaluation/cashier_contact/gold.json --label "…"` | 跑一次 `agentic_rag`，存 `runs/<run_id>/prediction.json`（答案與系統讀到的內容）；`--label` 選填；預設 `live=False`，`--live on` 才查現場（會連 nccu.edu.tw，`--browser off` 關瀏覽器），`--run-id` 指定資料夾名 | **會呼叫 ollama-cloud，要使用者指示才跑；`--live on` 另外要使用者批准連 nccu.edu.tw** |
+| 1 跑系統 | `python evaluation/run_system.py evaluation/cashier_contact/gold.json --label "…"` | 跑一次 `agentic_rag`，存 `runs/<run_id>/prediction.json`（答案與系統讀到的內容）；`--label` 選填；`--system bm25_only|agent_tools` 改跑對照系統（存 `runs_<system>/<run_id>/`，見下面「對照實驗」一節）；預設 `live=False`，`--live on` 才查現場（會連 nccu.edu.tw，`--browser off` 關瀏覽器），`--run-id` 指定資料夾名 | **會呼叫 ollama-cloud，要使用者指示才跑；`--live on` 另外要使用者批准連 nccu.edu.tw** |
 | 2 程式計算 | `python evaluation/score_programmatic.py <gold> <run_dir>/prediction.json` | ROUGE-L、規則版 Accuracy、Context 的 Sentence Precision 與 Words P／R／F1（字串比對，只供比較；**Sentence Recall 不在這裡算**） | 無，離線 |
 | 3 準備 | `python evaluation/stage3.py prepare <gold> <run_dir>` | 產生 `trace_input.json`（答案正文＋答案模型實際看到的證據，**不含 gold**）與 `judge_input.json` | 無，離線 |
 | 3 回推（隔離） | 只把 `trace_input.json` 複製到全新的空資料夾，交給新的子代理，寫出 `trace.json` | 答案拆成原子主張，為每個主張找證據；做法見 `cashier_contact/tests/README.md` | 開子代理要使用者同意 |
@@ -72,6 +73,31 @@
 - 每題的完整分數：`evaluation/<題>/runs/<run>/scores.json`。
 
 單次樣本，不代表穩定度；規則版 Accuracy 有已知的比對缺陷（分機黏上下一個條列編號 F34、樓層要和單位名稱同一行 F38）。
+
+## 對照實驗：B1／B2／B3（計畫 13.22，2026-11-23）
+
+用同樣的 11 題、同樣的 gold 與指標，比較三個系統，看現有系統（B3）的設計有沒有帶來差別：
+
+| 系統 | 是什麼 | 程式 |
+|---|---|---|
+| B1 `bm25_only` | 原問題查一次 BM25，整頁讀前 5 頁，一次 synthesis；沒有改寫、subdomain 提示、judge、工具、聯絡人節點、自我檢查 | `evaluation/baselines/bm25_only.py` |
+| B2 `agent_tools` | agent 加五個工具；prompt 是 B3 的 `_AGENT_SYSTEM` 切掉「自動化機制說明」整段、什麼都不補；`search_texts` 回 BM25 前 5 頁列表（沒有 judge）、`get_page_tool` 不含辦公室偵測；沒有 plan、改寫、domain_router、resource／contact 節點與 self_eval；不設輪數上限 | `evaluation/baselines/agent_tools.py` |
+| B3 `full` | 現有系統（`agentic_rag.py`），**不重跑**，引用 batch06 | 不在這裡 |
+
+三者共用同一個模型、`synthesis_node`、live 層（`apply_page`）、頁面索引與整條評測管線。`rag/` 不匯入 `evaluation/baselines/`。
+
+```bash
+# 預演（不送任何請求）
+python evaluation/batch.py run --systems bm25_only,agent_tools --references batch06
+# 真的跑（呼叫 ollama；live 開時連 nccu.edu.tw 並啟動 Chromium；要使用者這一輪明說）
+python evaluation/batch.py run --systems bm25_only,agent_tools --references batch06 --live on --run [--only 1] [--resume batchNN]
+python evaluation/batch.py rerun batchNN --only 7 --systems agent_tools --reason "…" [--run]   # 多個系統的批次，重跑一定要 --systems
+python evaluation/batch.py export batchNN     # B3 的列由 --references 指的批次引用，匯出時重組 cases_all.json，不複製 run
+```
+
+- manifest 的每筆有 `system`（`full` 不寫）；`cases_all.json` 的每筆有 `system` 與 `from_batch`；`dashboard_all.jsonl` 的列沒有 `system` 欄位就是 B3。儀表板有 Compare 檢視。
+- 第一輪（2026-11-23，`batch07`）：22 個 run 全部評測。**結果、值得看的現象與要如實說的限制在 `evaluation/batches/batch07/findings.md`，判斷時的取捨在同資料夾的 `judging_notes.md`**。11 題平均 Completeness：B1 0.363、B2 0.603、B3 0.776。單次樣本，B3 與 B1、B2 不是同時判的，不是盲的。
+- 測試：`test_live_cache_dir.py`、`test_baselines_bm25_only.py`、`test_baselines_agent_tools.py`、`test_systems_in_batch.py`（含 batch06 的 11 列重新匯出與現有檔逐位元組相同）。
 
 ## 指標版本：gold 可以標 `excluded`，先不計分（2026-11-15，`metrics_version` = `2026-11-15.excluded-keypoints`，議題 F39）
 
@@ -104,7 +130,7 @@
 ## 測試
 
 ```bash
-python -m unittest discover -s evaluation/tests -v     # 287 個測試，約 280 秒，離線，不呼叫任何 LLM（2026-11-15 驗證）
+python -m unittest discover -s evaluation/tests -v     # 離線，不呼叫任何 LLM（約 5 分鐘）
 python evaluation/compare_tests.py evaluation/cashier_contact/tests/tampered_v1    # 隔離回推記錄與鑰匙的比對
 ```
 
@@ -117,6 +143,10 @@ python evaluation/compare_tests.py evaluation/cashier_contact/tests/tampered_v1 
 | `test_stage3_score.py` | **定義凍結檢查**：乾淨、改壞、沒列承辦人三個案例的所有分數；不一致與缺漏的判斷 |
 | `test_compare_tests.py` | 比對腳本：記錄的 run1 抓到 6/6、對照 3/3；漏抓、誤判對照、ambiguous、未涵蓋、結束碼 |
 | `test_gold_files.py` | 通用：掃 `evaluation/*/gold.json`，引文都在來源原文、編號不重複、允許集合一致 |
+| `test_live_cache_dir.py` | `LIVE_CACHE_DIR`：設定時整個 live 快取（sqlite 與 pdf 資料夾）一起搬走，不設或空白維持原路徑；子程序測試，不碰真實快取 |
+| `test_baselines_bm25_only.py` | B1：查詢用原問題、不給 subdomain、去重取前 5 頁、頁面標頭與 `get_page_tool` 逐字相同、失敗頁的訊息、一次 synthesis；離線（索引、頁面讀取、synthesis 都是替身） |
+| `test_baselines_agent_tools.py` | B2：prompt 衍生（切掉自動化機制段落、什麼都不補、標題變了就報錯）、工具清單、`search_texts` 格式、`get_page` 包裝與 B3 輸出一致且不做辦公室偵測、圖的結束條件（連續 3 次相同呼叫）、錯誤向外傳；離線（agent 是腳本） |
+| `test_systems_in_batch.py` | 對照系統在 `run_system.py`／`batch.py`／匯出：`runs_<system>` 資料夾與 live 快取位置、manifest 的 `system` 與 `references`、重跑要 `--systems`、失敗樁、匯出重組 `cases_all.json`、批次 06 的列重新匯出與現有檔逐位元組相同
 
 `test_stage3_score.py` 的數字是與使用者確認過的指標定義。這個測試失敗，代表有人改了指標的算法：那是定義變更，要註明版本，舊分數不能與新分數直接比較。
 
