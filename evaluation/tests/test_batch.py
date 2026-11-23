@@ -318,7 +318,7 @@ class RerunTest(unittest.TestCase):
         self.said = []
         self.scored = []
         from unittest import mock
-        p = mock.patch.object(batch, "preflight", lambda qs, live, root=None, env=None: ([], []))      # the fake golds have no sources to check
+        p = mock.patch.object(batch, "preflight", lambda qs, live, root=None, env=None, systems=None: ([], []))      # the fake golds have no sources to check
         p.start()
         self.addCleanup(p.stop)
         for n in ("qa", "qb", "qc"):

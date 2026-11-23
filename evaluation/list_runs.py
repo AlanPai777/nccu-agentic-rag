@@ -78,6 +78,7 @@ SAMPLE = [{"folder": "run01", "run_id": "run01", "label": "修正前，試做", 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("path", nargs="?", help="題目資料夾（裡面有 runs/）或 runs/ 本身")
+    ap.add_argument("--system", default="full", help="看哪個系統的 run：full（預設，runs/）、bm25_only、agent_tools（runs_<system>/）")
     ap.add_argument("--json", dest="json_out", action="store_true")
     ap.add_argument("--sample", action="store_true", help="印一筆範例輸出後結束")
     args = ap.parse_args()
@@ -87,7 +88,8 @@ def main() -> int:
     if not args.path:
         ap.error("path is required")
     p = Path(args.path)
-    runs_dir = p if p.name == "runs" else p / "runs"
+    from baselines import runs_name
+    runs_dir = p if p.name.startswith("runs") else p / runs_name(args.system)
     if not runs_dir.is_dir():
         print(f"找不到 runs 資料夾：{runs_dir}", file=sys.stderr)
         return 2

@@ -9,7 +9,10 @@ evaluation/batch.py
 子命令（在專案根目錄）：
   python evaluation/batch.py plan   [--only 1,2]                       預檢並印出這批會做什麼（離線，不送任何請求）
   python evaluation/batch.py run    [--run] [--resume batchNN] ...      跑階段 A；沒有 --run 只是預演（同 plan）
-  python evaluation/batch.py rerun  batchNN --only 7,8 --reason "…" [--run]   把這批裡某幾題再跑一次（新的 run，舊的保留）；沒有 --run 只是預演
+  python evaluation/batch.py run --systems bm25_only,agent_tools --references batch06 [--run]
+                                                                       對照組 B1、B2（計畫 13.22）：每題各跑一次，結果放 runs_bm25_only/、runs_agent_tools/；
+                                                                       B3（現有系統）不重跑，匯出時從 batch06 的 cases_all.json 引用它的 run
+  python evaluation/batch.py rerun  batchNN --only 7,8 --reason "…" [--systems agent_tools] [--run]   把這批裡某幾題再跑一次（新的 run，舊的保留）；沒有 --run 只是預演
   python evaluation/batch.py status batchNN                             每題做到哪一步（只看檔案，離線）
   python evaluation/batch.py export batchNN                             dashboard.jsonl 與 report.md（離線）
 
@@ -47,6 +50,38 @@ _KV_RE = re.compile(r"(\w+)=(\S*)")
 
 if str(EVAL) not in sys.path:
     sys.path.insert(0, str(EVAL))
+from baselines import BASELINES, FULL, check_system, runs_name  # noqa: E402  (names only)
+
+
+def esys(e: dict) -> str:
+    """manifest／cases 的一筆屬於哪個系統；沒有 system 欄位 = full（現有的系統，也是 batch06 以前所有資料的樣子）。"""
+    return e.get("system") or FULL
+
+
+def ekey(e: dict) -> tuple[str, str]:
+    return (e["question"], esys(e))
+
+
+def manifest_systems(manifest: dict) -> list[str]:
+    return list(manifest.get("systems") or [FULL])
+
+
+def _sysfield(system: str) -> dict:
+    """只有對照組才寫 system 欄位，full 的紀錄維持原本的樣子。"""
+    return {} if system == FULL else {"system": system}
+
+
+def _tag(system: str) -> str:
+    return "" if system == FULL else f"（{system}）"
+
+
+def _log_name(q: dict, system: str, suffix: str = "") -> str:
+    return f"Q{q['id']:02d}{'' if system == FULL else '_' + system}{suffix}.log"
+
+
+def _ordered(entries: dict, systems: list[str], root: Path) -> list[dict]:
+    qs = load_questions(root=root)
+    return [entries[(x["question"], sy)] for sy in systems for x in qs if (x["question"], sy) in entries]
 
 
 # ---------- 小工具 ----------
@@ -86,11 +121,12 @@ def new_batch_id(batches_dir: Path) -> str:
     return f"batch{max(nums, default=0) + 1:02d}"
 
 
-def git_state() -> dict:
-    """系統版本與評測資料夾是否有未提交的修改（有就寫進 manifest 並警告）。"""
+def git_state(systems=(FULL,)) -> dict:
+    """系統版本與評測資料夾是否有未提交的修改（有就寫進 manifest 並警告）。跑對照組時，它們的程式（evaluation/baselines）也算系統。"""
+    paths = ["rag", "agentic_rag.py", "server.py"] + (["evaluation/baselines"] if any(x != FULL for x in systems) else [])
     try:
         rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
-        dirty_sys = subprocess.run(["git", "status", "--porcelain", "--", "rag", "agentic_rag.py", "server.py"],
+        dirty_sys = subprocess.run(["git", "status", "--porcelain", "--", *paths],
                                    cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
         dirty_eval = subprocess.run(["git", "status", "--porcelain", "--", "evaluation"],
                                     cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
@@ -100,7 +136,7 @@ def git_state() -> dict:
 
 
 # ---------- 預檢（離線） ----------
-def preflight(questions: list[dict], live: bool, root: Path = EVAL, env: dict | None = None) -> tuple[list[str], list[str]]:
+def preflight(questions: list[dict], live: bool, root: Path = EVAL, env: dict | None = None, systems=(FULL,)) -> tuple[list[str], list[str]]:
     """回傳 (errors, warnings)。errors 非空就不該開跑。完全離線：不呼叫 LLM、不上網，也不探測 ollama。"""
     env = os.environ if env is None else env
     errors, warnings = [], []
@@ -117,9 +153,9 @@ def preflight(questions: list[dict], live: bool, root: Path = EVAL, env: dict | 
         raw = env.get("LIVE_FETCH", "").strip().lower()
         if raw not in ("", "on"):
             errors.append(f"LIVE_FETCH={env.get('LIVE_FETCH')!r} 是總開關（off 或無法辨識），系統不會查現場；清空或設成 on")
-    g = git_state()
+    g = git_state(systems)
     if g["system_uncommitted"]:
-        warnings.append("系統程式（rag/、agentic_rag.py、server.py）有未提交的修改：這批結果的版本會標 +uncommitted")
+        warnings.append("系統程式（rag/、agentic_rag.py、server.py" + ("、evaluation/baselines" if any(x != FULL for x in systems) else "") + "）有未提交的修改：這批結果的版本會標 +uncommitted")
     if g["evaluation_uncommitted"]:
         warnings.append("evaluation/ 有未提交的修改（gold、登記表或評測程式）")
     return errors, warnings
@@ -159,11 +195,15 @@ def classify(res: dict, run_dir: Path) -> str:
     return "error"
 
 
-def write_failure_stub(run_dir: Path, q: dict, status: str, res: dict, label: str, version: str, live: bool, browser: bool, timeout: int):
-    """逾時或出錯的題目也留一個 run：沒有答案，儀表板上看得到那題失敗了。"""
-    run_dir.mkdir(parents=True, exist_ok=False)
+def write_failure_stub(run_dir: Path, q: dict, status: str, res: dict, label: str, version: str, live: bool, browser: bool, timeout: int,
+                       system: str = FULL):
+    """逾時或出錯的題目也留一個 run：沒有答案，儀表板上看得到那題失敗了。
+    對照組的 run 資料夾可能已經在了（子程序先建好放 live 快取的 live_cache/），所以資料夾已存在沒關係，已經有 prediction.json 才是錯。"""
+    run_dir.mkdir(parents=True, exist_ok=(system != FULL))
+    if (run_dir / "prediction.json").exists():
+        raise FileExistsError(f"{run_dir / 'prediction.json'} 已存在，不覆蓋")
     _write(run_dir / "prediction.json", {
-        "status": status, "elapsed_seconds": res["elapsed"], "query_id": q["question"], "run_id": run_dir.name, "label": label,
+        **_sysfield(system), "status": status, "elapsed_seconds": res["elapsed"], "query_id": q["question"], "run_id": run_dir.name, "label": label,
         "finished_at": _now(), "system_version": version, "live": live, "browser": browser,
         "answer_raw": "", "answer_body": "", "stripped": {}, "context": [], "checks": {}, "trace": {},
         "failure": {"timeout_seconds": timeout if status == "timeout" else None, "returncode": res["returncode"],
@@ -173,50 +213,67 @@ def write_failure_stub(run_dir: Path, q: dict, status: str, res: dict, label: st
 
 # ---------- 階段 A ----------
 def run_batch(batch_dir: Path, questions: list[dict], live: bool, browser: bool, timeout: int,
-              runner=run_child, root: Path = EVAL, label: str = "", say=print, retry_failed: bool = False) -> dict:
+              runner=run_child, root: Path = EVAL, label: str = "", say=print, retry_failed: bool = False,
+              systems=(FULL,), references: str | None = None) -> dict:
     import run_system
+    systems = [check_system(x) for x in systems]
     manifest_path = batch_dir / "manifest.json"
-    manifest = _read(manifest_path) or {
-        "batch_id": batch_dir.name, "created_at": _now(), "git": git_state(), "live": live, "browser": browser,
-        "timeout_seconds": timeout, "model": None, "questions": [],
-    }
-    done = {e["question"]: e for e in manifest["questions"]}
-    for q in questions:
-        entry = done.get(q["question"])
-        qdir = root / q["question"]
-        # 已有結果的題目接續時跳過：成功的，以及逾時／出錯的（那也是一個結果，不自動重跑；要補跑用 --retry-failed）。
-        # 只有「額度用完所以根本沒跑」的題目會被補上。
-        if entry and entry.get("run_id") and (qdir / "runs" / entry["run_id"] / "prediction.json").exists() \
-                and (entry["status"] == "ok" or (entry["status"] in ("timeout", "error") and not retry_failed)):
-            say(f"Q{q['id']} {q['question']}：已有 {entry['run_id']}（{entry['status']}），跳過")
-            continue
-        run_id = run_system.new_run_id(qdir / "runs")
-        cmd = [sys.executable, str(EVAL / "run_system.py"), str(qdir / "gold.json"), "--run-id", run_id,
-               "--live", "on" if live else "off", "--browser", "on" if browser else "off",
-               "--label", f"{batch_dir.name} {label}".strip()]
-        env = dict(os.environ, LIVE_LOG="info", LANGFUSE_TRACING_ENABLED="false")
-        say(f"Q{q['id']} {q['question']}：開始（{run_id}，上限 {timeout} 秒）")
-        res = runner(cmd, timeout, batch_dir / "logs" / f"Q{q['id']:02d}.log", env)
-        run_dir = qdir / "runs" / run_id
-        status = classify(res, run_dir)
-        rec = {"id": q["id"], "question": q["question"], "run_id": run_id, "status": status, "elapsed_seconds": res["elapsed"], "at": _now()}
-        if status == "quota":
-            rec["run_id"] = None
-            rec["note"] = "ollama 額度用完（402），這題沒有跑；整批停下，補額度後用 --resume 接著跑"
-        elif status in ("timeout", "error"):
-            write_failure_stub(run_dir, q, status, res, f"{batch_dir.name} {label}".strip(), git_state()["commit"], live, browser, timeout)
-            rec["note"] = f"逾時（{timeout} 秒）" if status == "timeout" else f"出錯，結束碼 {res['returncode']}；見 logs/Q{q['id']:02d}.log"
-        else:
-            pred = _read(run_dir / "prediction.json") or {}
-            manifest["model"] = manifest["model"] or pred.get("model")
-            manifest["git"]["run_system_version"] = pred.get("system_version")
-        done[q["question"]] = rec
-        manifest["questions"] = [done[x["question"]] for x in load_questions(root=root) if x["question"] in done]
-        _write(manifest_path, manifest)
-        say(f"Q{q['id']} {q['question']}：{status}（{res['elapsed']} 秒）")
-        if status == "quota":
-            say("碰到 402，整批停下。")
+    manifest = _read(manifest_path)
+    if manifest is None:
+        manifest = {"batch_id": batch_dir.name, "created_at": _now(), "git": git_state(systems), "live": live, "browser": browser,
+                    "timeout_seconds": timeout, "model": None, "questions": []}
+        if systems != [FULL]:
+            manifest["systems"] = systems
+        if references:
+            manifest["references"] = {"batch": references}
+    elif manifest_systems(manifest) != systems:
+        raise SystemExit(f"這批的系統是 {manifest_systems(manifest)}，這次給的是 {systems}；接續時要一樣（要換系統請開新的批次）")
+    done = {ekey(e): e for e in manifest["questions"]}
+    stop = False
+    for system in systems:
+        if stop:
             break
+        for q in questions:
+            entry = done.get((q["question"], system))
+            qdir = root / q["question"]
+            rdir = qdir / runs_name(system)
+            # 已有結果的題目接續時跳過：成功的，以及逾時／出錯的（那也是一個結果，不自動重跑；要補跑用 --retry-failed）。
+            # 只有「額度用完所以根本沒跑」的題目會被補上。
+            if entry and entry.get("run_id") and (rdir / entry["run_id"] / "prediction.json").exists() \
+                    and (entry["status"] == "ok" or (entry["status"] in ("timeout", "error") and not retry_failed)):
+                say(f"Q{q['id']} {q['question']}{_tag(system)}：已有 {entry['run_id']}（{entry['status']}），跳過")
+                continue
+            run_id = run_system.new_run_id(rdir)
+            cmd = [sys.executable, str(EVAL / "run_system.py"), str(qdir / "gold.json"), "--run-id", run_id,
+                   "--live", "on" if live else "off", "--browser", "on" if browser else "off",
+                   "--label", f"{batch_dir.name} {label}".strip()]
+            if system != FULL:
+                cmd += ["--system", system]
+            env = dict(os.environ, LIVE_LOG="info", LANGFUSE_TRACING_ENABLED="false")
+            say(f"Q{q['id']} {q['question']}{_tag(system)}：開始（{run_id}，上限 {timeout} 秒）")
+            res = runner(cmd, timeout, batch_dir / "logs" / _log_name(q, system), env)
+            run_dir = rdir / run_id
+            status = classify(res, run_dir)
+            rec = {"id": q["id"], "question": q["question"], **_sysfield(system), "run_id": run_id, "status": status,
+                   "elapsed_seconds": res["elapsed"], "at": _now()}
+            if status == "quota":
+                rec["run_id"] = None
+                rec["note"] = "ollama 額度用完（402），這題沒有跑；整批停下，補額度後用 --resume 接著跑"
+            elif status in ("timeout", "error"):
+                write_failure_stub(run_dir, q, status, res, f"{batch_dir.name} {label}".strip(), git_state(systems)["commit"], live, browser, timeout, system)
+                rec["note"] = f"逾時（{timeout} 秒）" if status == "timeout" else f"出錯，結束碼 {res['returncode']}；見 logs/{_log_name(q, system)}"
+            else:
+                pred = _read(run_dir / "prediction.json") or {}
+                manifest["model"] = manifest["model"] or pred.get("model")
+                manifest["git"]["run_system_version"] = pred.get("system_version")
+            done[(q["question"], system)] = rec
+            manifest["questions"] = _ordered(done, systems, root)
+            _write(manifest_path, manifest)
+            say(f"Q{q['id']} {q['question']}{_tag(system)}：{status}（{res['elapsed']} 秒）")
+            if status == "quota":
+                say("碰到 402，整批停下。")
+                stop = True
+                break
     return manifest
 
 
@@ -234,11 +291,12 @@ def normalise_reruns(manifest: dict) -> list[dict]:
 
 
 def rerun_batch(batch_dir: Path, questions: list[dict], timeout: int, reason: str, runner=run_child, root: Path = EVAL,
-                label: str = "", say=print, scorer=None) -> dict:
+                label: str = "", say=print, scorer=None, systems=None) -> dict:
     """把這批裡的某幾題再跑一次，存成新的 run（不覆蓋舊的），更新 manifest 與 cases_all.json。只做階段 A 與帳務；
     回推、判斷由人與 Claude 另外做。live 與 Chromium 開關沿用這批的 manifest，不能在重跑時改。
     manifest 的規則：每題的 `run_id` 指向最新的成功 run；重跑失敗而舊的是成功的，就保留舊的，失敗的記在 `attempts`。
-    `attempts` 是這題在這之前的每一次（run_id、狀態、耗時、時間）。"""
+    `attempts` 是這題在這之前的每一次（run_id、狀態、耗時、時間）。
+    這批有幾個系統（對照組）時，要用 `systems` 指定重跑哪幾個；只有一個系統就用那一個。"""
     import run_system
     if not reason or not reason.strip():
         raise SystemExit("重跑一定要寫理由（--reason），它會記進 manifest 與報告")
@@ -247,60 +305,80 @@ def rerun_batch(batch_dir: Path, questions: list[dict], timeout: int, reason: st
     if not manifest:
         raise SystemExit(f"找不到 {manifest_path}")
     live, browser = bool(manifest["live"]), bool(manifest["browser"])
-    by = {e["question"]: e for e in manifest["questions"]}
-    missing = [q for q in questions if q["question"] not in by]
+    have = manifest_systems(manifest)
+    if systems is None:
+        if len(have) != 1:
+            raise SystemExit(f"這批有 {len(have)} 個系統（{'、'.join(have)}），重跑要用 --systems 指定哪幾個")
+        systems = have
+    systems = [check_system(x) for x in systems]
+    not_in = [x for x in systems if x not in have]
+    if not_in:
+        raise SystemExit(f"這批沒有這些系統：{'、'.join(not_in)}（這批的系統：{'、'.join(have)}）")
+    by = {ekey(e): e for e in manifest["questions"]}
+    missing = [(q, sy) for sy in systems for q in questions if (q["question"], sy) not in by]
     if missing:
-        raise SystemExit("這批的 manifest 裡沒有這些題：" + "、".join(f"Q{q['id']}" for q in missing) + "（別批補進來的題目，例如 Q1，請到它自己的批次重跑）")
-    done_ids, rerun_new = [], []
-    for q in questions:
-        entry, qdir = by[q["question"]], root / q["question"]
-        run_id = run_system.new_run_id(qdir / "runs")
-        tag = f"{batch_dir.name} rerun {reason}".strip()
-        cmd = [sys.executable, str(EVAL / "run_system.py"), str(qdir / "gold.json"), "--run-id", run_id,
-               "--live", "on" if live else "off", "--browser", "on" if browser else "off", "--label", f"{tag} {label}".strip()]
-        env = dict(os.environ, LIVE_LOG="info", LANGFUSE_TRACING_ENABLED="false")
-        say(f"Q{q['id']} {q['question']}：重跑開始（{run_id}，上限 {timeout} 秒；上一次是 {entry.get('run_id')} {entry['status']}）")
-        res = runner(cmd, timeout, batch_dir / "logs" / f"Q{q['id']:02d}_rerun_{run_id}.log", env)
-        run_dir = qdir / "runs" / run_id
-        status = classify(res, run_dir)
-        say(f"Q{q['id']} {q['question']}：{status}（{res['elapsed']} 秒）")
-        if status == "quota":
-            say("碰到 402，重跑停下；這題沒有跑，manifest 沒有改。")
+        raise SystemExit("這批的 manifest 裡沒有這些題：" + "、".join(f"Q{q['id']}{_tag(sy)}" for q, sy in missing)
+                         + "（別批補進來的題目，例如 Q1，請到它自己的批次重跑）")
+    done_labels, rerun_new, done_keys = [], [], set()
+    stop = False
+    for system in systems:
+        if stop:
             break
-        if status in ("timeout", "error"):
-            write_failure_stub(run_dir, q, status, res, tag, git_state()["commit"], live, browser, timeout)
-        now = _now()
-        new_rec = {"run_id": run_id, "status": status, "elapsed_seconds": res["elapsed"], "at": now}
-        prev = {k: entry[k] for k in ("run_id", "status", "elapsed_seconds", "at") if k in entry}
-        attempts = list(entry.get("attempts") or ([entry["first_attempt"]] if entry.get("first_attempt") else []))
-        version = (_read(run_dir / "prediction.json") or {}).get("system_version") or git_state()["commit"]
-        if status == "ok" or entry["status"] != "ok":
-            attempts.append(prev)
-            new = {"id": q["id"], "question": q["question"], **new_rec, "attempts": attempts, "first_attempt": attempts[0],
-                   "note": f"重跑（{now[:10]}，git {version}）：{reason}；舊的 run 都保留"}
-            rerun_new.append(q)
-        else:
-            attempts.append({**new_rec, "note": f"重跑失敗（{status}），沿用較早成功的 {entry['run_id']}"})
-            new = dict(entry, attempts=attempts, first_attempt=attempts[0])
-        by[q["question"]] = new
-        done_ids.append(q["id"])
-        manifest["questions"] = [by[x["question"]] for x in load_questions(root=root) if x["question"] in by]
-        _write(manifest_path, manifest)         # 每題做完就存，中途停下也不會丟
-    if done_ids:
+        for q in questions:
+            key = (q["question"], system)
+            entry, qdir = by[key], root / q["question"]
+            rdir = qdir / runs_name(system)
+            run_id = run_system.new_run_id(rdir)
+            tag = f"{batch_dir.name} rerun {reason}".strip()
+            cmd = [sys.executable, str(EVAL / "run_system.py"), str(qdir / "gold.json"), "--run-id", run_id,
+                   "--live", "on" if live else "off", "--browser", "on" if browser else "off", "--label", f"{tag} {label}".strip()]
+            if system != FULL:
+                cmd += ["--system", system]
+            env = dict(os.environ, LIVE_LOG="info", LANGFUSE_TRACING_ENABLED="false")
+            say(f"Q{q['id']} {q['question']}{_tag(system)}：重跑開始（{run_id}，上限 {timeout} 秒；上一次是 {entry.get('run_id')} {entry['status']}）")
+            res = runner(cmd, timeout, batch_dir / "logs" / _log_name(q, system, f"_rerun_{run_id}"), env)
+            run_dir = rdir / run_id
+            status = classify(res, run_dir)
+            say(f"Q{q['id']} {q['question']}{_tag(system)}：{status}（{res['elapsed']} 秒）")
+            if status == "quota":
+                say("碰到 402，重跑停下；這題沒有跑，manifest 沒有改。")
+                stop = True
+                break
+            if status in ("timeout", "error"):
+                write_failure_stub(run_dir, q, status, res, tag, git_state(have)["commit"], live, browser, timeout, system)
+            now = _now()
+            new_rec = {"run_id": run_id, "status": status, "elapsed_seconds": res["elapsed"], "at": now}
+            prev = {k: entry[k] for k in ("run_id", "status", "elapsed_seconds", "at") if k in entry}
+            attempts = list(entry.get("attempts") or ([entry["first_attempt"]] if entry.get("first_attempt") else []))
+            version = (_read(run_dir / "prediction.json") or {}).get("system_version") or git_state(have)["commit"]
+            if status == "ok" or entry["status"] != "ok":
+                attempts.append(prev)
+                new = {"id": q["id"], "question": q["question"], **_sysfield(system), **new_rec, "attempts": attempts, "first_attempt": attempts[0],
+                       "note": f"重跑（{now[:10]}，git {version}）：{reason}；舊的 run 都保留"}
+                rerun_new.append(new)
+            else:
+                attempts.append({**new_rec, "note": f"重跑失敗（{status}），沿用較早成功的 {entry['run_id']}"})
+                new = dict(entry, attempts=attempts, first_attempt=attempts[0])
+            by[key] = new
+            done_labels.append(f"Q{q['id']}{_tag(system)}")
+            done_keys.add(key)
+            manifest["questions"] = _ordered(by, have, root)
+            _write(manifest_path, manifest)         # 每題做完就存，中途停下也不會丟
+    if done_labels:
         rr = normalise_reruns(manifest)
-        rr.append({"at": _now()[:10], "git": git_state()["commit"], "questions": [f"Q{i}" for i in done_ids], "reason": reason.strip(),
+        rr.append({"at": _now()[:10], "git": git_state(have)["commit"], "questions": done_labels, "reason": reason.strip(),
                    "note": "這些題用重跑的新 run（失敗的重跑除外，見每題的 attempts）；舊的 run 都保留"})
         manifest["reruns"] = rr
         _write(manifest_path, manifest)
         cases_path = batch_dir / "cases_all.json"
         cases = _read(cases_path)
-        if cases:
+        if cases and not manifest.get("references"):          # 有引用別批的批次，cases_all.json 是匯出時重組的，不在這裡改
             for c in cases["cases"]:
-                if c["question"] in by and c["question"] in {x["question"] for x in questions if x["id"] in done_ids}:
-                    c["dir"] = f"runs/{by[c['question']]['run_id']}"
+                if ekey(c) in done_keys:
+                    c["dir"] = f"{runs_name(esys(c))}/{by[ekey(c)]['run_id']}"
             _write(cases_path, cases)
         if rerun_new:
-            (scorer or score_offline)({"questions": [by[q["question"]] for q in rerun_new]}, root=root, say=say)
+            (scorer or score_offline)({"questions": rerun_new}, root=root, say=say)
     return manifest
 
 
@@ -309,10 +387,11 @@ def score_offline(manifest: dict, root: Path = EVAL, say=print) -> list[dict]:
     """對每個成功的 run 做階段 2 計分與階段 3 的 prepare（都離線）。回傳每題一行的摘要。"""
     rows = []
     for e in manifest["questions"]:
-        row = {"id": e["id"], "question": e["question"], "status": e["status"], "run_id": e.get("run_id"), "elapsed": e.get("elapsed_seconds")}
+        row = {"id": e["id"], "question": e["question"], **_sysfield(esys(e)), "status": e["status"], "run_id": e.get("run_id"),
+               "elapsed": e.get("elapsed_seconds")}
         if e["status"] == "ok":
             qdir = root / e["question"]
-            run_dir = qdir / "runs" / e["run_id"]
+            run_dir = qdir / runs_name(esys(e)) / e["run_id"]
             for step, cmd in (("score_programmatic", [sys.executable, str(EVAL / "score_programmatic.py"), str(qdir / "gold.json"), str(run_dir / "prediction.json")]),
                               ("stage3 prepare", [sys.executable, str(EVAL / "stage3.py"), "prepare", str(qdir / "gold.json"), str(run_dir)])):
                 r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=dict(os.environ, LIVE_BROWSER="off"))
@@ -346,7 +425,7 @@ def write_summary(batch_dir: Path, manifest: dict, rows: list[dict]) -> Path:
     def f(v):
         return "-" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
     for r in rows:
-        L.append(f"| Q{r['id']} | {r['question']} | {r['status']} | {f(r.get('run_id'))} | {f(r.get('elapsed'))} | {f(r.get('answer_chars'))} | "
+        L.append(f"| Q{r['id']} | {r['question']} | {r['status']} | {(r['system'] + '/') if r.get('system') and r.get('run_id') else ''}{f(r.get('run_id'))} | {f(r.get('elapsed'))} | {f(r.get('answer_chars'))} | "
                  f"{f(r.get('accuracy'))} | {f(r.get('rouge_f'))} | {f(r.get('context_sentence_p'))} |")
     L += ["", f"指標版本 {_metrics_version()}：Context 句子 Recall 要等階段 3 由 Claude 判斷「有沒有讀到」才算（階段 A 之後只有字串比對的 Precision）；此版本之前的 Context 數字不能與之後的直接比較。"]
     bad = [r for r in rows if r["status"] != "ok" or r.get("error")]
@@ -354,9 +433,11 @@ def write_summary(batch_dir: Path, manifest: dict, rows: list[dict]) -> Path:
         L += ["", "## 需要你看的", ""]
         for r in bad:
             L.append(f"- Q{r['id']} {r['question']}：{r['status']}" + (f"；{r['error']}" if r.get("error") else ""))
-    pending = [e for e in load_questions() if e["id"] not in {r["id"] for r in rows}]
+    have = manifest_systems(manifest)
+    got = {(r["id"], r.get("system") or FULL) for r in rows}
+    pending = [(e, sy) for sy in have for e in load_questions() if (e["id"], sy) not in got]
     if pending:
-        L += ["", "還沒跑：" + "、".join(f"Q{p['id']}" for p in pending)]
+        L += ["", "還沒跑：" + "、".join(f"Q{p['id']}{_tag(sy)}" for p, sy in pending)]
     L += ["", "下一步：停在這裡等使用者說「開始評測」並同意開子代理（階段 B，一題一題）。", ""]
     out = batch_dir / "summary.md"
     out.write_text("\n".join(L), encoding="utf-8")
@@ -369,7 +450,7 @@ def question_stage(qdir: Path, entry: dict | None) -> str:
         return "未跑"
     if entry["status"] != "ok":
         return entry["status"]
-    d = qdir / "runs" / entry["run_id"]
+    d = qdir / runs_name(esys(entry)) / entry["run_id"]
     for name, label in (("scores.json", "已算分（階段 3）"), ("judge.json", "已判斷，待驗證與算分"), ("trace.json", "已回推，待判斷"),
                         ("trace_input.json", "待回推（階段 B 還沒開始）"), ("scores.stage2.json", "已程式計分，待 prepare")):
         if (d / name).exists():
@@ -382,23 +463,26 @@ def cmd_status(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=pr
     if not m:
         say(f"找不到 {batches / batch_id / 'manifest.json'}")
         return 2
-    by = {e["question"]: e for e in m["questions"]}
-    for q in load_questions(root=root):
-        e = by.get(q["question"])
-        say(f"Q{q['id']:<2d} {q['short']:<10s} {question_stage(root / q['question'], e)}"
-            + (f"（{e['run_id']}，{e['elapsed_seconds']} 秒）" if e and e.get("run_id") else ""))
+    by = {ekey(e): e for e in m["questions"]}
+    for sy in manifest_systems(m):
+        for q in load_questions(root=root):
+            e = by.get((q["question"], sy))
+            say(f"Q{q['id']:<2d} {q['short']:<10s} {question_stage(root / q['question'], e)}"
+                + (f"（{e['run_id']}，{e['elapsed_seconds']} 秒）" if e and e.get("run_id") else "") + _tag(sy))
     return 0
 
 
 # ---------- export ----------
 def cases_from_manifest(manifest: dict, root: Path = EVAL) -> dict:
-    by = {e["question"]: e for e in manifest["questions"] if e.get("run_id")}
+    by = {ekey(e): e for e in manifest["questions"] if e.get("run_id")}
     cases = []
-    for q in load_questions(root=root):
-        e = by.get(q["question"])
-        if not e:
-            continue
-        cases.append({"id": q["id"], "question": q["question"], "short": q["short"], "group": q["group"], "dir": f"runs/{e['run_id']}"})
+    for sy in manifest_systems(manifest):
+        for q in load_questions(root=root):
+            e = by.get((q["question"], sy))
+            if not e:
+                continue
+            cases.append({"id": q["id"], "question": q["question"], "short": q["short"], "group": q["group"], **_sysfield(sy),
+                          "dir": f"{runs_name(sy)}/{e['run_id']}"})
     return {"note": f"{manifest['batch_id']}：真實 run（由 manifest 產生）", "cases": cases}
 
 
@@ -416,11 +500,11 @@ def live_observations(pred: dict) -> dict:
     return {"states": states, "moved": moved}
 
 
-def attempts_of(qdir: Path, run_name: str) -> dict:
+def attempts_of(qdir: Path, run_name: str, runs_folder: str = "runs") -> dict:
     """這題用的 run 是第幾次 live 真實 run。只算 live 開的 run（prediction.json 的 live 為 True）；live 關的早期 run 另計，不算在內。
     回傳 {n, total, offline, history}；history 是每個 run 的 (run_id, 狀態, 是不是用的這個)。"""
     live, offline = [], 0
-    for d in sorted((qdir / "runs").glob("run*")):
+    for d in sorted((qdir / runs_folder).glob("run*")):
         pred = _read(d / "prediction.json")
         if pred is None:
             continue
@@ -448,17 +532,18 @@ def summary_table(batch_dir: Path, manifest: dict, root: Path = EVAL) -> list[st
     import dashboard.export_scores as ex
     spec = _read(batch_dir / "cases_all.json") or cases_from_manifest(manifest, root)
     f = lambda x: "—" if x is None else f"{x:.2f}"
+    multi = any(esys(c) != FULL for c in spec["cases"])          # 有對照組時加一欄系統
     L = ["## 總表", "",
-         "| Q | 題目 | run | 第幾次 | 狀態 | Completeness | Hallucination | Irrelevance | Sentence R | 有依據比例 | 規則 Accuracy | 不計分 |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         ("| 系統 " if multi else "") + "| Q | 題目 | run | 第幾次 | 狀態 | Completeness | Hallucination | Irrelevance | Sentence R | 有依據比例 | 規則 Accuracy | 不計分 |",
+         ("|---" if multi else "") + "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     versions = set()
     for c in spec["cases"]:
         r = ex.build_row(c, root)
         acc, ev = r.get("accuracy"), r.get("evidence") or {}
         excl = "、".join(x["id"] for x in (r.get("responses") or {}).get("excluded") or []) or ""
         versions.add(r.get("metrics_version"))
-        att = attempts_of(root / c["question"], r["run_id"])
-        L.append(f"| {r['query']['query_id']} | {r['query']['short']} | {r['run_id'] or '—'} | {attempt_text(att)} | {r['status']} | {f(r['completeness'])} | {f(r['hallucination'])} | "
+        att = attempts_of(root / c["question"], r["run_id"], c["dir"].split("/")[0])
+        L.append((f"| {esys(c)} " if multi else "") + f"| {r['query']['query_id']} | {r['query']['short']} | {r['run_id'] or '—'} | {attempt_text(att)} | {r['status']} | {f(r['completeness'])} | {f(r['hallucination'])} | "
                  f"{f(r['irrelevance'])} | {f(r['Sentences_Recall'])} | {f(ev.get('rate'))} | {(str(acc['hit']) + '/' + str(acc['total'])) if acc else '—'} | {excl} |")
     L += ["", "- **第幾次**：這題用的 run 是第幾次 live 真實 run（只算 live 開的 run；每個 run 保留在 `evaluation/<題>/runs/`）。同一題多次跑的原因見下面「每題」。"
           "每題報告用的是該題最新的**成功**的 live run（最新的重跑失敗時沿用較早成功的那次），之前的 run 都保留。第 1 次以外是重跑：Q1 共 5 次 live run（run02–run06，batch01–batch05）是修聯絡人索引與頁尾問題的過程中逐次跑的（run01 是 live 關的早期 run，不算）；"
@@ -485,13 +570,14 @@ def write_report(batch_dir: Path, manifest: dict, root: Path = EVAL) -> Path:
     moved_all, state_all = [], {}
     for e in manifest["questions"]:
         qdir = root / e["question"]
-        L.append(f"### Q{e['id']} {e['question']} — {e['status']}" + (f"（{e['run_id']}，{e['elapsed_seconds']} 秒）" if e.get("run_id") else ""))
+        rname = runs_name(esys(e))
+        L.append(f"### Q{e['id']} {e['question']}{_tag(esys(e))} — {e['status']}" + (f"（{e['run_id']}，{e['elapsed_seconds']} 秒）" if e.get("run_id") else ""))
         if e.get("run_id"):
-            L.append(f"- 第幾次：{attempt_text(attempts_of(qdir, e['run_id']), short=False)}")
+            L.append(f"- 第幾次：{attempt_text(attempts_of(qdir, e['run_id'], rname), short=False)}")
         if e.get("note"):
             L.append(f"- {e['note']}")
         if e["status"] == "ok":
-            d = qdir / "runs" / e["run_id"]
+            d = qdir / rname / e["run_id"]
             pred = _read(d / "prediction.json") or {}
             sc = _read(d / "scores.json")
             s2 = _read(d / "scores.stage2.json")
@@ -526,6 +612,21 @@ def write_report(batch_dir: Path, manifest: dict, root: Path = EVAL) -> Path:
     return out
 
 
+def referenced_cases(manifest: dict, batches: Path = BATCHES, root: Path = EVAL) -> list[dict]:
+    """這批引用別批的案例（對照組那批用來放 B3 的 run）：取被引用那批的 cases_all.json（沒有就用它 manifest 產生的清單），
+    每筆標上 system（沒寫 = full）與 from_batch。run 本身不複製，仍在 evaluation/<題>/runs/，所以被引用的批次不會被動到。"""
+    ref = (manifest.get("references") or {}).get("batch")
+    if not ref:
+        return []
+    src = _read(batches / ref / "cases_all.json")
+    if src is None:
+        rm = _read(batches / ref / "manifest.json")
+        if rm is None:
+            raise SystemExit(f"引用的批次 {ref} 不存在（找不到 cases_all.json 或 manifest.json）")
+        src = cases_from_manifest(rm, root)
+    return [{**c, "system": esys(c), "from_batch": ref} for c in src["cases"]]
+
+
 def cmd_export(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=print) -> int:
     from dashboard import export_scores
     bdir = batches / batch_id
@@ -534,6 +635,11 @@ def cmd_export(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=pr
         say(f"找不到 {bdir / 'manifest.json'}")
         return 2
     cases = cases_from_manifest(m, root)
+    refs = referenced_cases(m, batches, root)
+    if refs:
+        ref = m["references"]["batch"]
+        _write(bdir / "cases_all.json", {"note": f"{batch_id} 這批跑的系統（{'、'.join(manifest_systems(m))}），加上 {ref} 的案例（現有系統 B3 的 run，不重跑，也不複製；run 仍在各題的 runs/）；匯出時重組",
+                                          "cases": refs + cases["cases"]})
     cpath = bdir / "cases.json"
     _write(cpath, cases)
     rows = export_scores.export(cpath, bdir / "dashboard.jsonl", root)
@@ -541,16 +647,21 @@ def cmd_export(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=pr
     say(f"→ {bdir / 'dashboard.jsonl'}（{len(rows)} 題）\n→ {rep}")
     if (bdir / "cases_all.json").exists():
         all_rows = export_scores.export(bdir / "cases_all.json", bdir / "dashboard_all.jsonl", root)
-        say(f"→ {bdir / 'dashboard_all.jsonl'}（{len(all_rows)} 題，含別批補進來的 run）")
-    missing = [q for q in load_questions(root=root) if q["question"] not in {c['question'] for c in cases['cases']}]
+        say(f"→ {bdir / 'dashboard_all.jsonl'}（{len(all_rows)} 列，含別批補進來的 run）")
+    have = {ekey(c) for c in cases["cases"]}
+    missing = [(q, sy) for sy in manifest_systems(m) for q in load_questions(root=root) if (q["question"], sy) not in have]
     if missing:
-        say("沒有 run 的題目（不在 jsonl 裡）：" + "、".join(f"Q{q['id']}" for q in missing))
+        say("沒有 run 的題目（不在 jsonl 裡）：" + "、".join(f"Q{q['id']}{_tag(sy)}" for q, sy in missing))
     return 0
 
 
 # ---------- CLI ----------
-def _print_plan(qs, live, browser, timeout, errors, warnings, say=print):
+def _print_plan(qs, live, browser, timeout, errors, warnings, say=print, systems=(FULL,), references=None):
     say(f"這批會依序跑 {len(qs)} 題：" + "、".join(f"Q{q['id']}" for q in qs))
+    if list(systems) != [FULL]:
+        say(f"  系統：{'、'.join(systems)}（每個系統各跑這些題一次，結果放各題資料夾的 " + "、".join(f"{runs_name(x)}/" for x in systems) + "）")
+        if references:
+            say(f"  B3（現有系統）不重跑：匯出時引用 {references} 的 run")
     say(f"  live={'開（會對 nccu.edu.tw 送請求）' if live else '關（固定快照）'}；Chromium 渲染={'開' if browser else '關'}；單題上限 {timeout} 秒；每題只跑一次")
     say("  會呼叫 ollama（Gemma）；不呼叫 Claude、不開子代理")
     for w in warnings:
@@ -570,18 +681,29 @@ def cmd_rerun(a, batches: Path = BATCHES, root: Path = EVAL, runner=run_child, s
         return 2
     qs = load_questions({int(x) for x in a.only.split(",")}, root=root)
     live, browser = bool(m["live"]), bool(m["browser"])
-    errors, warnings = preflight(qs, live, root=root)
-    by = {e["question"]: e for e in m["questions"]}
-    absent = [q for q in qs if q["question"] not in by]
+    have = manifest_systems(m)
+    wanted = [x.strip() for x in a.systems.split(",")] if getattr(a, "systems", None) else None
+    if wanted is None and len(have) != 1:
+        say(f"這批有 {len(have)} 個系統（{'、'.join(have)}），重跑要用 --systems 指定哪幾個")
+        return 2
+    systems = wanted or have
+    bad = [x for x in systems if x not in have]
+    if bad:
+        say(f"這批沒有這些系統：{'、'.join(bad)}（這批的系統：{'、'.join(have)}）")
+        return 2
+    errors, warnings = preflight(qs, live, root=root, systems=have)
+    by = {ekey(e): e for e in m["questions"]}
+    absent = [(q, sy) for sy in systems for q in qs if (q["question"], sy) not in by]
     if absent:
-        errors.append("這批的 manifest 裡沒有這些題：" + "、".join(f"Q{q['id']}" for q in absent))
-    say(f"批次 {a.batch} 重跑 {len(qs)} 題：" + "、".join(f"Q{q['id']}" for q in qs))
+        errors.append("這批的 manifest 裡沒有這些題：" + "、".join(f"Q{q['id']}{_tag(sy)}" for q, sy in absent))
+    say(f"批次 {a.batch} 重跑 {len(qs)} 題" + (f"（系統：{'、'.join(systems)}）" if have != [FULL] else "") + "：" + "、".join(f"Q{q['id']}" for q in qs))
     say(f"  理由：{a.reason.strip()}")
     say(f"  live={'開（會對 nccu.edu.tw 送請求）' if live else '關（固定快照）'}；Chromium 渲染={'開' if browser else '關'}（沿用這批的設定）；單題上限 {a.timeout} 秒")
-    for q in qs:
-        e = by.get(q["question"])
-        if e:
-            say(f"  Q{q['id']} {q['question']}：目前用 {e.get('run_id')}（{e['status']}），重跑會存成新的 run，舊的保留")
+    for sy in systems:
+        for q in qs:
+            e = by.get((q["question"], sy))
+            if e:
+                say(f"  Q{q['id']} {q['question']}{_tag(sy)}：目前用 {e.get('run_id')}（{e['status']}），重跑會存成新的 run，舊的保留")
     say("  會呼叫 ollama（Gemma）；不呼叫 Claude、不開子代理；回推與判斷要另外做")
     for w in warnings:
         say(f"[警告] {w}")
@@ -592,7 +714,7 @@ def cmd_rerun(a, batches: Path = BATCHES, root: Path = EVAL, runner=run_child, s
     if not a.run:
         say("\n預演結束，沒有送出任何請求。要真的跑，請使用者明說後加 --run。")
         return 0
-    m = rerun_batch(batch_dir, qs, a.timeout, a.reason, runner=runner, root=root, label=a.label, say=say, scorer=scorer)
+    m = rerun_batch(batch_dir, qs, a.timeout, a.reason, runner=runner, root=root, label=a.label, say=say, scorer=scorer, systems=systems)
     say("重跑結束。接著要做回推與判斷，再用 `batch.py export` 重新匯出（summary.md 是第一次批次的摘要，不會更新）。")
     return 1 if any(e["status"] == "quota" for e in m["questions"]) else 0
 
@@ -606,6 +728,9 @@ def main(argv=None) -> int:
         s.add_argument("--live", choices=["on", "off"], default="on")
         s.add_argument("--browser", choices=["on", "off"], default=None, help="預設：live on 時開")
         s.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+        s.add_argument("--systems", default=FULL, help="跑哪些系統，逗號隔開：full（現有系統，預設）、bm25_only（B1）、agent_tools（B2）")
+        s.add_argument("--references", default=None, metavar="BATCHNN",
+                       help="引用這批的 cases_all.json 當 B3 的結果（對照組那批用；不能和 full 一起跑）")
         if name == "run":
             s.add_argument("--run", action="store_true", help="真的跑（呼叫 ollama；live on 時也會連 nccu.edu.tw）。沒有這個旗標只是預演")
             s.add_argument("--resume", default=None, metavar="BATCHNN", help="接續這個批次，跳過已成功的題目")
@@ -616,6 +741,7 @@ def main(argv=None) -> int:
     rr.add_argument("--only", required=True, help="要重跑的題號，例如 7,8,9,11")
     rr.add_argument("--reason", required=True, help="為什麼重跑（寫進 manifest 與報告）")
     rr.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
+    rr.add_argument("--systems", default=None, help="重跑哪些系統（這批有多個系統時一定要寫），逗號隔開")
     rr.add_argument("--label", default="")
     rr.add_argument("--run", action="store_true", help="真的跑（呼叫 ollama；這批 live 開時也會連 nccu.edu.tw）。沒有這個旗標只是預演")
     sub.add_parser("status").add_argument("batch")
@@ -633,8 +759,19 @@ def main(argv=None) -> int:
     qs = load_questions(only)
     live = a.live == "on"
     browser = (a.browser == "on") if a.browser else live
-    errors, warnings = preflight(qs, live)
-    _print_plan(qs, live, browser, a.timeout, errors, warnings)
+    systems = [x.strip() for x in a.systems.split(",") if x.strip()]
+    bad = [x for x in systems if x not in (FULL,) + BASELINES]
+    if bad or not systems or len(set(systems)) != len(systems):
+        print(f"--systems 不對：{a.systems!r}（可用：{', '.join((FULL,) + BASELINES)}，不能重複）")
+        return 2
+    if a.references and FULL in systems:
+        print("--references 是拿別批的 run 當 B3，不能同時重跑 full")
+        return 2
+    if a.references and not ((BATCHES / a.references / "cases_all.json").exists() or (BATCHES / a.references / "manifest.json").exists()):
+        print(f"找不到被引用的批次 {a.references}")
+        return 2
+    errors, warnings = preflight(qs, live, systems=systems)
+    _print_plan(qs, live, browser, a.timeout, errors, warnings, systems=systems, references=a.references)
     if errors:
         return 2
     if a.cmd == "plan" or not a.run:
@@ -648,7 +785,8 @@ def main(argv=None) -> int:
         return 2
     batch_dir.mkdir(parents=True, exist_ok=True)
     print(f"\n批次 {batch_id} 開始")
-    manifest = run_batch(batch_dir, qs, live, browser, a.timeout, label=a.label, retry_failed=a.retry_failed)
+    manifest = run_batch(batch_dir, qs, live, browser, a.timeout, label=a.label, retry_failed=a.retry_failed,
+                         systems=systems, references=a.references)
     rows = score_offline(manifest)
     print(f"摘要：{write_summary(batch_dir, manifest, rows)}")
     return 1 if any(e["status"] == "quota" for e in manifest["questions"]) else 0

@@ -17,8 +17,11 @@ main() 才拿掉它。LANGFUSE_TRACING_ENABLED=false 在 import 系統之前設�
   python evaluation/run_system.py evaluation/cashier_contact/gold.json
   python evaluation/run_system.py evaluation/cashier_contact/gold.json --label "修正前，試做"
   python evaluation/run_system.py evaluation/cashier_contact/gold.json --live on          # 查現場（會連 nccu.edu.tw）
+  python evaluation/run_system.py evaluation/cashier_contact/gold.json --system bm25_only # 對照組 B1（agent_tools 是 B2）
 輸出：
-  <gold 所在資料夾>/runs/<run_id>/prediction.json
+  <gold 所在資料夾>/runs/<run_id>/prediction.json                 （預設的系統 full，也就是現有的 agentic_rag）
+  <gold 所在資料夾>/runs_<system>/<run_id>/prediction.json        （--system bm25_only 或 agent_tools，計畫 13.22 的對照組）
+對照組的 live 快取放在自己的 run 資料夾裡（<run_id>/live_cache/，git 不收），不和別的 run 或正式系統共用。
 run_id 是資料夾名，同時寫在 prediction.json 裡；時間、模型、版本、標籤也都在檔案裡，不放進路徑。
 每次跑都是新資料夾，不覆蓋舊的；不要的 run 自己刪資料夾；用 evaluation/list_runs.py 看有哪幾次。
 """
@@ -38,6 +41,8 @@ os.environ.setdefault("LANGFUSE_TRACING_ENABLED", "false")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from baselines import FULL, SYSTEMS, check_system, runs_name  # noqa: E402  (names only; no retrieval code is loaded)
 
 
 def _shown(p) -> str:
@@ -186,10 +191,24 @@ def new_run_id(runs_dir: Path) -> str:
     return f"run{max(nums, default=0) + 1:02d}"
 
 
-def git_rev() -> str:
+def runs_dir(question_dir: Path, system: str = FULL) -> Path:
+    """題目資料夾裡放這個系統的 run 的地方：full 是 runs/，其他是 runs_<system>/。"""
+    return Path(question_dir) / runs_name(system)
+
+
+def system_paths(system: str = FULL) -> list[str]:
+    """判斷「系統有沒有未提交的修改」要看的路徑。對照組的程式在 evaluation/baselines，不在 rag/，所以要另外加；
+    full 維持原樣，免得它的版本字串因為對照組還沒提交而變。"""
+    paths = ["rag", "agentic_rag.py", "server.py"]
+    if check_system(system) != FULL:
+        paths.append("evaluation/baselines")
+    return paths
+
+
+def git_rev(system: str = FULL) -> str:
     try:
         out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, timeout=10)
-        dirty = subprocess.run(["git", "status", "--porcelain", "--", "rag", "agentic_rag.py", "server.py"],
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", *system_paths(system)],
                                cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
         return out.stdout.strip() + ("+uncommitted" if dirty else "")
     except Exception:
@@ -224,6 +243,8 @@ def main():
     ap.add_argument("--browser", choices=["on", "off"], default=None,
                     help="現場讀取時要不要允許 Chromium 渲染；預設：live on 時開、live off 時關")
     ap.add_argument("--run-id", default=None, help="指定 run 資料夾名（批次腳本先取號用）；預設自動取下一個流水號")
+    ap.add_argument("--system", choices=SYSTEMS, default=FULL,
+                    help="跑哪個系統：full = 現有的 agentic_rag（預設）；bm25_only = B1；agent_tools = B2。結果放 runs/ 或 runs_<system>/")
     ap.add_argument("--reprocess", default=None, metavar="PREDICTION_JSON",
                     help="不重跑系統：把既有的 prediction.json 的 context 重新整理（不呼叫 LLM、不上網），結果另存 prediction.reprocessed.json")
     args = ap.parse_args()
@@ -241,6 +262,16 @@ def main():
     gold_path = Path(args.gold).resolve()
     gold = json.loads(gold_path.read_text(encoding="utf-8"))
     query = args.query or gold["query"]
+    system = args.system
+
+    # 對照組：run 資料夾先建好，live 快取放在裡面。LIVE_CACHE_DIR 在 import rag.live.config 時只讀一次，所以要在任何 import 之前設。
+    # full 不動（維持原本共用的 rag/live/_cache，結果與之前的 run 可比）。
+    runs_root = runs_dir(gold_path.parent, system)
+    run_id = args.run_id or new_run_id(runs_root)
+    out_dir = runs_root / run_id
+    if system != FULL:
+        out_dir.mkdir(parents=True, exist_ok=False)          # 已存在就報錯，不覆蓋舊 run
+        os.environ["LIVE_CACHE_DIR"] = str(out_dir / "live_cache")
 
     live_on = args.live == "on"
     browser_on = (args.browser == "on") if args.browser else live_on
@@ -258,11 +289,16 @@ def main():
     else:
         print(f"[run_system] LIVE_FETCH={live_env!r}, 這題用 live=False（不查現場）", file=sys.stderr)
 
-    import agentic_rag  # noqa: E402  (env 必須先設好)
     from rag.llm_client import get_active_model
+    if system == FULL:
+        import agentic_rag  # noqa: E402  (env 必須先設好)
+        run_one = agentic_rag.run
+    else:
+        import importlib
+        run_one = importlib.import_module(f"baselines.{system}").run
 
     started = dt.datetime.now().astimezone()
-    final_state = agentic_rag.run(query, live=live_on)
+    final_state = run_one(query, live=live_on)
     finished = dt.datetime.now().astimezone()
 
     answer_raw = final_state.get("answer") or ""
@@ -270,8 +306,6 @@ def main():
     context, tool_calls = serialize_context(final_state.get("messages", []))
     context, checks = enrich_contact_context(context)
 
-    runs_dir = gold_path.parent / "runs"
-    run_id = args.run_id or new_run_id(runs_dir)
     prediction = {
         "status": "ok",
         "elapsed_seconds": round((finished - started).total_seconds(), 1),
@@ -281,7 +315,8 @@ def main():
         "label": args.label,
         "started_at": started.isoformat(timespec="seconds"),
         "finished_at": finished.isoformat(timespec="seconds"),
-        "system_version": git_rev(),
+        "system": system,
+        "system_version": git_rev(system),
         "model": get_active_model(),
         "live": live_on,
         "browser": browser_on,
@@ -299,8 +334,11 @@ def main():
             "tool_calls": tool_calls,
         },
     }
-    out_dir = runs_dir / run_id
-    out_dir.mkdir(parents=True, exist_ok=False)          # 已存在就報錯，不覆蓋舊 run
+    if system != FULL:
+        prediction["trace"]["baseline"] = final_state.get("baseline")       # 對照組自己的紀錄：搜了什麼、讀了哪幾頁／跑了幾輪、為什麼停
+    out_dir.mkdir(parents=True, exist_ok=(system != FULL))          # full：已存在就報錯，不覆蓋舊 run（對照組上面已經建過了）
+    if (out_dir / "prediction.json").exists():
+        raise FileExistsError(f"{out_dir / 'prediction.json'} 已存在，不覆蓋")
     out = out_dir / "prediction.json"
     out.write_text(json.dumps(prediction, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

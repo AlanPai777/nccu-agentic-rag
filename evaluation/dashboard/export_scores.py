@@ -23,6 +23,7 @@ evaluation/dashboard/export_scores.py
   ground_truth     {content, answer: 片段清單 [{t: text|fixed|rep|opt, v, kp, forms, rule}]（沒有 reference_answer 時 null）, keypoints: [...], references}
   prediction       {content}
   responses        {keypoints: [{id, text, verdict, reason, claims}], claims: [{id, answer_span, status, why}], funnel, warnings, disagreements, ungrounded}
+  system           bm25_only｜agent_tools（對照組 B1、B2）；沒有這個欄位 = full，也就是現有的系統
   routing          {expected: gold 的 query_type, router: 系統當次判斷的類型（prediction 的 trace.query_type）}
 """
 import argparse
@@ -34,6 +35,7 @@ HERE = Path(__file__).resolve().parent
 EVAL = HERE.parent
 sys.path.insert(0, str(EVAL))
 sys.path.insert(0, str(EVAL / "registry"))
+from baselines import FULL, check_system, system_of_dir  # noqa: E402
 import registry_lib  # noqa: E402
 import reference_answer  # noqa: E402
 import score_programmatic  # noqa: E402   與規則版、階段 3 用同一個比對（norm）
@@ -46,8 +48,8 @@ def _read(path: Path):
 
 
 def _source(case_dir: str) -> str:
-    """runs/ 底下是真實 run，tests/pipeline_setup/ 底下是假設答案。"""
-    return "real" if case_dir.replace("\\", "/").startswith("runs/") else "hypothetical"
+    """runs/ 與 runs_<system>/ 底下是真實 run，tests/pipeline_setup/ 底下是假設答案。"""
+    return "real" if system_of_dir(case_dir) else "hypothetical"
 
 
 def _num(d, *keys):
@@ -195,6 +197,9 @@ def build_row(entry: dict, root: Path = EVAL) -> dict:
 
     hard = acc.get("hard_keypoints")
     hit = acc.get("hit")
+    system = check_system(entry.get("system") or FULL)
+    if system_of_dir(entry["dir"]) not in ("", system):
+        raise ValueError(f"{entry['question']}：系統 {system} 的案例卻指向 {entry['dir']}")
     row = {
         "language": "zh",
         "query": {"query_id": entry["id"], "short": entry["short"], "content": gold.get("query"), "query_type": gold.get("query_type")},
@@ -202,6 +207,7 @@ def build_row(entry: dict, root: Path = EVAL) -> dict:
         "source": _source(entry["dir"]),
         "case": case.name,
         "question": entry["question"],
+        **({} if system == FULL else {"system": system}),             # 沒有 system 欄位 = full（跟舊的 jsonl 一樣）
         "run_id": scores.get("run_id") or pred.get("run_id"),
         "system_version": scores.get("system_version") or pred.get("system_version"),
         "label": pred.get("label"),
@@ -259,9 +265,9 @@ def build_row(entry: dict, root: Path = EVAL) -> dict:
 def export(cases_path: Path, out_path: Path, root: Path = EVAL) -> list[dict]:
     spec = json.loads(cases_path.read_text(encoding="utf-8"))
     rows = [build_row(e, root) for e in spec["cases"]]
-    ids = [r["query"]["query_id"] for r in rows]
+    ids = [(r["query"]["query_id"], r.get("system", FULL)) for r in rows]
     if len(set(ids)) != len(ids):
-        raise ValueError(f"query_id 重複：{ids}")
+        raise ValueError(f"（題號, 系統）重複：{ids}")
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
     return rows
