@@ -10,33 +10,8 @@ and that is reported as a failure, not repaired here.
 """
 from __future__ import annotations
 
-from pathlib import Path
-
-from .base import ROOT, Baseline, page_message, read_page
-from rag.agentic.tools import search as _search_tool
+from .base import SEARCH_TOP_K, TOP_PAGES, Baseline, distinct_pages, fts_path, page_message, read_page  # noqa: F401  (re-exported)
 from rag.keyword_store import KeywordStore
-
-TOP_PAGES = 5               # pages given to the model
-SEARCH_TOP_K = 15           # rows asked from the index; a page can appear on more than one row, so ask for more than TOP_PAGES
-
-
-def fts_path() -> Path:
-    """The index search_texts uses (its path is relative to the repo root)."""
-    p = Path(_search_tool.FTS_DB)
-    return p if p.is_absolute() else ROOT / p
-
-
-def distinct_pages(hits: list[dict], n: int = TOP_PAGES) -> list[dict]:
-    """The first n hits with different urls, in ranking order."""
-    out, seen = [], set()
-    for h in hits:
-        if h["url"] in seen:
-            continue
-        seen.add(h["url"])
-        out.append(h)
-        if len(out) == n:
-            break
-    return out
 
 
 class Bm25Only(Baseline):

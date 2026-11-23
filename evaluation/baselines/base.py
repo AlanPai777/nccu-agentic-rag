@@ -26,8 +26,32 @@ from langchain_core.messages import ToolMessage
 
 from rag.agent_tools import get_page as _get_page_raw
 from rag.agentic.nodes import synthesis as _synthesis
+from rag.agentic.tools import search as _search_tool
 from rag.live.clock import today_taipei
 from rag.live.hook import apply_page
+
+
+TOP_PAGES = 5               # pages a baseline shows or reads
+SEARCH_TOP_K = 15           # rows asked from the index; a page can appear on more than one row, so ask for more than TOP_PAGES
+
+
+def fts_path() -> Path:
+    """The index search_texts uses (its path is relative to the repo root): the same page index for every system."""
+    p = Path(_search_tool.FTS_DB)
+    return p if p.is_absolute() else ROOT / p
+
+
+def distinct_pages(hits: list[dict], n: int = TOP_PAGES) -> list[dict]:
+    """The first n hits with different urls, in ranking order."""
+    out, seen = [], set()
+    for h in hits:
+        if h["url"] in seen:
+            continue
+        seen.add(h["url"])
+        out.append(h)
+        if len(out) == n:
+            break
+    return out
 
 
 def read_page(url: str, subdomain: str | None, live: bool | None) -> dict:
