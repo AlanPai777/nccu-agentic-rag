@@ -20,6 +20,7 @@
   --row-hover: #2d3748;
   --details-bg: #1a202c;
   --text-box: #2d3748;
+  --sys1: #f59e0b; --sys2: #a78bfa; --sys3: #38bdf8;
   --hl: rgba(96, 165, 250, .16);
   --banner-bg: rgba(59, 130, 246, .14);
   --on-primary: #ffffff;
@@ -32,14 +33,14 @@
   :root:not([data-theme="dark"]) {
     --bg-color: #f1f5f9; --text-color: #0f172a; --primary-color: #2563eb; --secondary-color: #ffffff; --accent-color: #1d4ed8;
     --success-color: #15803d; --warning-color: #b45309; --danger-color: #b91c1c; --border-color: #cbd5e1; --muted: #475569;
-    --th-bg: #e8eef6; --row-hover: #eef3fa; --details-bg: #f8fafc; --text-box: #eef2f7; --hl: rgba(37, 99, 235, .10);
+    --th-bg: #e8eef6; --row-hover: #eef3fa; --details-bg: #f8fafc; --text-box: #eef2f7; --hl: rgba(37, 99, 235, .10); --sys1: #b45309; --sys2: #6d28d9; --sys3: #0369a1;
     --banner-bg: rgba(37, 99, 235, .08); --shadow: 0 10px 30px rgba(15, 23, 42, .18); color-scheme: light;
   }
 }
 :root[data-theme="light"] {
   --bg-color: #f1f5f9; --text-color: #0f172a; --primary-color: #2563eb; --secondary-color: #ffffff; --accent-color: #1d4ed8;
   --success-color: #15803d; --warning-color: #b45309; --danger-color: #b91c1c; --border-color: #cbd5e1; --muted: #475569;
-  --th-bg: #e8eef6; --row-hover: #eef3fa; --details-bg: #f8fafc; --text-box: #eef2f7; --hl: rgba(37, 99, 235, .10);
+  --th-bg: #e8eef6; --row-hover: #eef3fa; --details-bg: #f8fafc; --text-box: #eef2f7; --hl: rgba(37, 99, 235, .10); --sys1: #b45309; --sys2: #6d28d9; --sys3: #0369a1;
   --banner-bg: rgba(37, 99, 235, .08); --shadow: 0 10px 30px rgba(15, 23, 42, .18); color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -188,6 +189,33 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
 .trap { border-left: 3px solid var(--warning-color); padding: 0.1rem 0 0.1rem 0.75rem; }
 .note { color: var(--muted); }
 
+
+/* systems: selector, compare view */
+.seg button .smp { font-size: 0.65rem; margin-left: 0.35rem; padding: 0 0.35rem; border: 1px solid currentColor; border-radius: 999px; opacity: .85; }
+.foot { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8rem; }
+.cmp-wrap { display: grid; gap: 1.5rem; }
+.cmp-table td, .cmp-table th { padding: 0.75rem 1rem; }
+.cmp-table th { cursor: default; }
+.cmp-table .range { color: var(--muted); font-size: 0.75rem; display: block; font-weight: 400; }
+.sysname { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; white-space: nowrap; }
+.dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; background: var(--c); }
+.smp-chip { font-size: 0.65rem; color: var(--warning-color); border: 1px solid var(--warning-color); border-radius: 999px; padding: 0 0.4rem; font-weight: 600; }
+.bars { display: grid; gap: 0.25rem; min-width: 14rem; }
+.barrow { display: grid; grid-template-columns: 1fr 3rem; align-items: center; gap: 0.5rem; }
+.track { height: 0.55rem; background: var(--text-box); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--c); border-radius: 999px; }
+.fill.smp { opacity: .55; }
+.val { font-family: var(--font-mono); font-size: 0.8rem; text-align: right; }
+.delta { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+
+.metric-link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent-color); font-weight: 600; text-align: left; }
+.metric-link:hover { text-decoration: underline; }
+.pri-chip { font-size: 0.65rem; font-weight: 700; color: var(--on-primary); background: var(--primary-color); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.35rem; }
+tr.adv-row { display: none; }
+body.show-adv tr.adv-row { display: table-row; }
+.sel { color: var(--muted); font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+.sel select { background: var(--secondary-color); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.35rem 0.6rem; font: inherit; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
 @media (max-width: 640px) { h1 { font-size: 1.8rem; } th, td { padding: 0.7rem; } .details-content { padding: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
 </style>
@@ -201,6 +229,8 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
         <button type="button" data-theme-choice="light">Light</button>
         <button type="button" data-theme-choice="system">System</button>
       </div>
+      <div class="seg" id="sysseg" role="group" aria-label="System" hidden></div>
+      <div class="seg" id="viewseg" role="group" aria-label="View" hidden></div>
       <button class="btn help-btn" id="help-open" type="button" aria-controls="drawer"><span class="q" aria-hidden="true">?</span> Metric guide</button>
     </div>
   </header>
@@ -210,7 +240,7 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
     <input id="file-upload" type="file" accept=".jsonl,.json,.txt">
     <p id="file-name">Load a .jsonl score file written by export_scores.py</p>
   </div>
-  <div class="banner" id="banner" hidden>Preview build &mdash; sample data</div>
+  <div class="banner" id="banner" hidden></div>
 
   <div id="app"></div>
 </div>
@@ -302,15 +332,46 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
   }
 
   /* ---------- state ---------- */
-  var rows = [], sort = { id: 'q', dir: 1 }, openRows = {}, activePage = null;
+  var allRows = [], rows = [], sort = { id: 'q', dir: 1 }, openRows = {}, activePage = null, system = 'full', view = 'system';
+  var SYS = [
+    { id: 'bm25_only',   short: 'B1', label: 'BM25 only',        color: 'var(--sys1)' },
+    { id: 'agent_tools', short: 'B2', label: 'Agent + tools',    color: 'var(--sys2)' },
+    { id: 'full',        short: 'B3', label: 'Full system',      color: 'var(--sys3)' }
+  ];
+  function sysOf(r) { return r.system || 'full'; }
+  function sysInfo(id) { return SYS.filter(function (x) { return x.id === id; })[0] || { id: id, short: id, label: id, color: 'var(--accent-color)' }; }
+  function presentSystems() { return SYS.filter(function (x) { return allRows.some(function (r) { return sysOf(r) === x.id; }); }); }
+  function isSample(id) { return allRows.some(function (r) { return sysOf(r) === id && r.source === 'hypothetical'; }); }
+  /* n questions x k runs: k counts the rows of one question, one system and one system version in the loaded file */
+  function runsPerQuestion(list) {
+    var m = {}, k = 1;
+    list.forEach(function (r) { var key = r.query.query_id + '|' + sysOf(r) + '|' + (r.system_version || ''); m[key] = (m[key] || 0) + 1; if (m[key] > k) k = m[key]; });
+    return k;
+  }
+  function latestPerQuestion(list) {
+    var m = {}; list.forEach(function (r) { m[r.query.query_id] = r; });
+    return Object.keys(m).map(function (k) { return m[k]; });
+  }
+  function applySystem() {
+    var list = allRows.filter(function (r) { return sysOf(r) === system; });
+    rows = latestPerQuestion(list);
+  }
 
   function parseJsonl(text) {
     return String(text || '').split('\n').map(function (l) { l = l.trim(); if (!l) return null; try { return JSON.parse(l); } catch (e) { return null; } }).filter(function (x) { return x && x.query; });
   }
   function setRows(list, name) {
-    rows = list; openRows = {};
+    allRows = list; openRows = {};
+    var ps = presentSystems(); view = 'system';
+    system = ps.some(function (x) { return x.id === 'full'; }) ? 'full' : (ps[0] ? ps[0].id : 'full');
+    applySystem();
     document.getElementById('file-name').textContent = name;
-    document.getElementById('banner').hidden = !rows.some(function (r) { return r.source === 'hypothetical'; });
+    var samples = ps.filter(function (x) { return isSample(x.id); });
+    var bn = document.getElementById('banner');
+    bn.hidden = !allRows.some(function (r) { return r.source === 'hypothetical'; });
+    bn.textContent = samples.length && samples.length < ps.length
+      ? 'Sample numbers, not measurements: ' + samples.map(function (x) { return x.short + ' ' + x.label; }).join(', ') + '. The other systems are real runs.'
+      : 'Preview build \u2014 sample data';
     render();
   }
   document.getElementById('file-upload').addEventListener('change', function (e) {
@@ -330,8 +391,81 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
   function sortValue(r, id) { if (id === 'q') return r.query.query_id; var c = colById(id); var v = c ? c.get(r) : null; return v == null ? -1 : v; }
   function arrow(id) { return sort.id === id ? (sort.dir === 1 ? ' ▲' : ' ▼') : ' ↕'; }
 
+  function renderControls() {
+    var ps = presentSystems(), many = ps.length > 1;
+    var ss = document.getElementById('sysseg'), vs = document.getElementById('viewseg');
+    ss.hidden = !many; vs.hidden = !many;
+    if (!many) return;
+    ss.innerHTML = ps.map(function (x) {
+      return '<button type="button" data-system="' + x.id + '" aria-pressed="' + String(view === 'system' && system === x.id) + '">' + esc(x.short + ' ' + x.label) + (isSample(x.id) ? '<span class="smp">sample</span>' : '') + '</button>';
+    }).join('');
+    vs.innerHTML = '<button type="button" data-view="system" aria-pressed="' + String(view === 'system') + '">Per question</button><button type="button" data-view="compare" aria-pressed="' + String(view === 'compare') + '">Compare</button>';
+  }
+  function runsNote(list) {
+    var qs = latestPerQuestion(list).length, k = runsPerQuestion(list);
+    return qs + ' questions &times; ' + (k === 1 ? '1 run each' : 'up to ' + k + ' runs each (the table shows the latest run of each question)');
+  }
+  function stats(list, col) {
+    var v = list.map(col.get).filter(function (x) { return x != null && !isNaN(x); });
+    if (!v.length) return null;
+    return { mean: v.reduce(function (a, b) { return a + b; }, 0) / v.length, min: Math.min.apply(null, v), max: Math.max.apply(null, v), n: v.length };
+  }
+  /* names come from the metric cards, so Compare and the per-question view can never name a metric differently */
+  var PRIMARY = ['kp_r', 'hall', 's_r', 'evid'];      // declared before the comparison runs, not picked afterwards
+  var cmpMetric = 'kp_r';
+  function metricName(id) {
+    var all = CARD_ROWS.concat(ADV_CARD_ROWS), name = id;
+    all.forEach(function (row) { row.forEach(function (c) { if (c[0] === id) name = c[1]; }); });
+    return name;
+  }
+  function compareHtml() {
+    var ps = presentSystems(), full = 'full', base = ps.filter(function (x) { return x.id !== full; });
+    var per = {}; ps.forEach(function (x) { per[x.id] = latestPerQuestion(allRows.filter(function (r) { return sysOf(r) === x.id; })); });
+    var adv = document.body.classList.contains('show-adv');
+    function sysHead(x) { return '<th><span class="sysname" style="--c:' + x.color + '"><span class="dot"></span>' + esc(x.short + ' ' + x.label) + '</span>' + (isSample(x.id) ? ' <span class="smp-chip">sample</span>' : '') + '</th>'; }
+    var h = '<div class="cmp-wrap"><div><div class="toolbar" style="margin-top:0"><div class="section-note" style="margin:0">All metrics &middot; mean over questions, lowest&ndash;highest question underneath</div>' +
+      '<button class="btn" id="adv-toggle" type="button" aria-pressed="' + adv + '">' + (adv ? 'Hide advanced metrics' : 'Show advanced metrics') + '</button></div>';
+    h += '<div class="table-scroll"><table class="cmp-table"><thead><tr><th>Metric</th>' + ps.map(sysHead).join('') + '</tr></thead><tbody>';
+    COLS.forEach(function (col) {
+      h += '<tr' + (col.adv ? ' class="adv-row"' : '') + '><td class="qcell"><button type="button" class="metric-link" data-card-page="' + col.page + '">' + esc(metricName(col.id)) + '</button>' +
+        (PRIMARY.indexOf(col.id) >= 0 ? ' <span class="pri-chip" title="Declared as a primary metric before the comparison">primary</span>' : '') + (col.low ? ' <span class="tag">lower is better</span>' : '') + '</td>';
+      ps.forEach(function (x) {
+        var st = stats(per[x.id], col);
+        h += st ? '<td class="score-cell ' + colorClass(st.mean, col.low) + '">' + f3(st.mean) + '<span class="range">' + f3(st.min) + ' &ndash; ' + f3(st.max) + (st.n < per[x.id].length ? ' &middot; ' + st.n + ' / ' + per[x.id].length + ' questions' : '') + '</span></td>' : '<td class="score-cell na">&mdash;</td>';
+      });
+      h += '</tr>';
+    });
+    h += '</tbody></table></div></div>';
+    var qs = {}; allRows.forEach(function (r) { qs[r.query.query_id] = r.query.short; });
+    var qids = Object.keys(qs).map(Number).sort(function (a, b) { return a - b; });
+    var col = colById(cmpMetric) || colById('kp_r');
+    h += '<div><div class="toolbar" style="margin-top:0"><div class="section-note" style="margin:0">By question</div>' +
+      '<label class="sel">Metric <select id="cmp-metric">' + COLS.map(function (c) { return '<option value="' + c.id + '"' + (c.id === col.id ? ' selected' : '') + '>' + esc(metricName(c.id)) + (PRIMARY.indexOf(c.id) >= 0 ? ' (primary)' : '') + '</option>'; }).join('') + '</select></label></div>';
+    h += '<div class="table-scroll"><table class="cmp-table"><thead><tr><th>Question</th><th>' + esc(metricName(col.id)) + '</th>' + (base.length ? '<th>' + esc(sysInfo(full).short) + ' vs best of the others</th>' : '') + '</tr></thead><tbody>';
+    qids.forEach(function (q) {
+      var vals = {}; ps.forEach(function (x) { var r = per[x.id].filter(function (rr) { return rr.query.query_id === q; })[0]; vals[x.id] = r ? col.get(r) : null; });
+      h += '<tr><td class="qcell"><span class="qid">Q' + q + '</span>' + esc(qs[q]) + '</td><td><div class="bars">';
+      ps.forEach(function (x) {
+        var v = vals[x.id];
+        h += '<div class="barrow" style="--c:' + x.color + '"><div class="track" title="' + esc(x.short + ' ' + x.label) + '"><div class="fill' + (isSample(x.id) ? ' smp' : '') + '" style="width:' + (v == null ? 0 : Math.max(0, Math.min(100, Math.round(v * 100)))) + '%"></div></div><span class="val">' + f3(v) + '</span></div>';
+      });
+      h += '</div></td>';
+      if (base.length) {
+        var best = null; base.forEach(function (x) { var v = vals[x.id]; if (v != null && (best == null || (col.low ? v < best : v > best))) best = v; });
+        var d = (vals[full] != null && best != null) ? vals[full] - best : null, good = d == null ? null : (col.low ? -d : d);
+        h += '<td class="delta ' + (d == null ? 'na' : good > 0.005 ? 'score-high' : good < -0.005 ? 'score-low' : 'score-med') + '">' + (d == null ? '&mdash;' : (d > 0 ? '+' : '') + d.toFixed(2)) + '</td>';
+      }
+      h += '</tr>';
+    });
+    h += '</tbody></table></div></div>';
+    h += '<p class="foot">' + runsNote(allRows.filter(function (r) { return sysOf(r) === full; })) + ' &middot; the same questions, gold and judge for every system &middot; no significance test, so read the differences question by question. ' +
+      'Text-match metrics (Sentences P, Words, ROUGE-L) depend on how much text a system reads and writes, so across systems they are diagnostic, not a verdict.</p></div>';
+    return h;
+  }
   function render() {
+    renderControls();
     var app = document.getElementById('app');
+    if (view === 'compare' && allRows.length) { app.innerHTML = compareHtml(); return; }
     var wrap = app.querySelector('.table-scroll'), keepLeft = wrap ? wrap.scrollLeft : 0, keepY = window.scrollY;
     if (!rows.length) { app.innerHTML = '<div class="empty">No scores loaded.<br>Choose a <code>.jsonl</code> file written by <code>python evaluation/dashboard/export_scores.py</code>.</div>'; return; }
     var adv = document.body.classList.contains('show-adv');
@@ -342,7 +476,7 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
     h += '<div class="adv-block"><div class="section-note">Advanced metrics</div>';
     ADV_CARD_ROWS.forEach(function (row) { h += '<div class="metrics-summary">' + row.map(cardHtml).join('') + '</div>'; });
     h += '</div>';
-    h += '<div class="toolbar"><div class="note">' + rows.length + ' questions &middot; click a row to expand it, click a card to open its metric guide</div>' +
+    h += '<div class="toolbar"><div class="note">' + runsNote(allRows.filter(function (r) { return sysOf(r) === system; })) + ' &middot; click a row to expand it, click a card to open its metric guide</div>' +
       '<button class="btn" id="adv-toggle" type="button" aria-pressed="' + adv + '">' + (adv ? 'Hide advanced metrics' : 'Show advanced metrics') + '</button></div>';
     h += '<div class="table-scroll"><table id="results-table"><thead><tr class="groups"><th width="50"></th><th></th>';
     var i = 0;
@@ -390,6 +524,7 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
     return '<div class="detail-section"><div class="detail-title">Ground Truth Content &mdash; reference answer</div><div class="gt-legend"><span class="gt-tag fixed" style="margin-left:0">不可替換</span> must match exactly &nbsp; <span class="gt-tag rep legend" style="margin-left:0">可替換</span> any registered staff or extension, the name must match the extension (click the tag to see them all) &nbsp; plain text: wording may differ</div><div class="detail-text">' + body + '</div></div>';
   }
   function detailHtml(r) {
+    if (r.source === 'hypothetical' && !r.responses) return '<div class="details-content"><p class="note">Sample numbers for this system: there are no keypoints, answers or contexts behind them. A real run fills this panel.</p></div>';
     var rt = r.routing || {}, diff = rt.router != null && rt.expected != null && rt.router !== rt.expected;
     var h = '<div class="details-content">';
     h += '<div class="routing"><span>Expected type: <b>' + esc(rt.expected || '—') + '</b></span><span>Router classified as: <b class="' + (diff ? 'diff' : '') + '">' + esc(rt.router || '—') + '</b></span></div>';
@@ -475,6 +610,13 @@ details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-b
   }
   function rowById(id) { return rows.filter(function (r) { return String(r.query.query_id) === String(id); })[0]; }
 
+  document.querySelector('.header-tools').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-system]'); if (b) { system = b.getAttribute('data-system'); view = 'system'; openRows = {}; applySystem(); render(); return; }
+    var v = e.target.closest('[data-view]'); if (v) { view = v.getAttribute('data-view'); render(); }
+  });
+  document.getElementById('app').addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'cmp-metric') { cmpMetric = e.target.value; render(); }
+  });
   document.getElementById('app').addEventListener('click', function (e) {
     var card = e.target.closest('[data-card-page]'); if (card) { openHelp(card.getAttribute('data-card-page')); return; }
     if (e.target.closest('#adv-toggle')) { document.body.classList.toggle('show-adv'); render(); return; }

@@ -31,13 +31,16 @@ def build(src: str, data: str) -> str:
     return head.strip() + "\n" + body.strip() + "\n"
 
 
-def main() -> int:
-    if not DATA.exists():
-        print(f"找不到 {DATA}，請先跑 python evaluation/dashboard/export_scores.py")
+def main(argv=None) -> int:
+    # 不給參數 = 原本的行為；給兩個參數 = build_preview.py <資料.jsonl> <輸出.html>（例如比較分頁的示意版）
+    argv = sys.argv[1:] if argv is None else argv
+    data, outp = (Path(argv[0]), Path(argv[1])) if len(argv) == 2 else (DATA, OUT)
+    if not data.exists():
+        print(f"找不到 {data}，請先跑 python evaluation/dashboard/export_scores.py")
         return 1
-    out = build(SRC.read_text(encoding="utf-8"), DATA.read_text(encoding="utf-8"))
-    OUT.write_text(out, encoding="utf-8")
-    print(f"→ {OUT}（{len(out):,} 字元，{len(DATA.read_text(encoding='utf-8').splitlines())} 題）")
+    out = build(SRC.read_text(encoding="utf-8"), data.read_text(encoding="utf-8"))
+    outp.write_text(out, encoding="utf-8")
+    print(f"→ {outp}（{len(out):,} 字元，{len(data.read_text(encoding='utf-8').splitlines())} 筆）")
     return 0
 
 
