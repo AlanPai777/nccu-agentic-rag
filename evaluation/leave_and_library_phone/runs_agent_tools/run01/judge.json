@@ -1,0 +1,517 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c2",
+    "c3"
+   ],
+   "reason": "答案寫已註冊者須於休學截止日前提出、申請當學期休學須於期末考試以前辦理，逾期不予受理"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫學校一次核准一學期至二學年"
+  },
+  {
+   "id": "K3",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫累計以二學年為原則"
+  },
+  {
+   "id": "K4",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫期滿可專案報請校長核准延長休學：",
+   "in_context": true,
+   "context_quote": "得專案報請校長核准，申請延長休學以一次為"
+  },
+  {
+   "id": "K5",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫延長休學以一次為原則：",
+   "in_context": true,
+   "context_quote": "申請延長休學以一次為原則。"
+  },
+  {
+   "id": "K6",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫休學期間修課紀錄予以刪除：",
+   "in_context": true,
+   "context_quote": "其休學期間之修課紀錄予以刪除。"
+  },
+  {
+   "id": "K7",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：未成年學生須經法定代理人簽章同意",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K8",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：轉系（所）經核准公告後，於申辦當學期休學者，取消其轉系（所）核准資格",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K9",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案用流程文件的說法「休學申請單」，沒有寫標準名稱與編號：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K10",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有給休學申請書的下載連結：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K11",
+   "verdict": "relevant",
+   "claims": [
+    "c7"
+   ],
+   "reason": "答案寫攜帶休學申請單與學生證（查驗後當場發還）"
+  },
+  {
+   "id": "K12",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：非本人親辦，需附委託書及被委託人的身分證件正本",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K13",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K14",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫會簽程序要依序前往各單位：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K15",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫系所簽章：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K16",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：要到圖書館（總圖或分館借還書櫃檯）辦理",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K17",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：要到出納組辦理，確認學生帳戶",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K18",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：住宿組只有住宿生需要辦理，非住宿生免辦",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K19",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：僑生、港澳生、陸生到生僑組辦理",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K20",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：原住民族籍學生到原住民族學生資源中心（原資中心）辦理",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K21",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：國際合作事務處只有國際學生需要辦理",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K22",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：教務處註冊組擬准予休學（或保留學籍）及學年學期",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K23",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：註冊組組長簽章",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K24",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：教務長批示",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K25",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案寫將申請單送至教務處註冊組辦理"
+  },
+  {
+   "id": "K26",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K27",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K28",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K29",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K30",
+   "verdict": "relevant",
+   "claims": [
+    "c11"
+   ],
+   "reason": "答案寫申請三天後可至註冊組領取休學證明書"
+  },
+  {
+   "id": "K31",
+   "verdict": "relevant",
+   "claims": [
+    "c12"
+   ],
+   "reason": "答案寫若需郵寄請於申請時檢附貼足郵資的回郵信封"
+  },
+  {
+   "id": "K32",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：不需要證明書的人，可自行上 iNCCU 的學籍狀態查詢",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K33",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：繳費截止日（含）前完成休學程序，學雜費全額退費（不含學生平安保險費）",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K34",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：繳費截止日次日起至學期 1/3 退費基準日完成休學程序，退 2/3 學雜費",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K35",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：學期 1/3 退費基準日次日起至學期 2/3 退費基準日（含）完成休學程序，退 1/3 學",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K36",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：逾學期 2/3 退費基準日申請休學，學雜費全數不予退還",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K37",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：學生平安保險費不退費",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K38",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：休學退費事宜由學務處生僑組承辦",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K39",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：完成休學程序後，生僑組依註冊組與出納組資料主動退費，款項直接匯入學生登錄的帳戶，學生不需親",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K40",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K41",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：未在本校登錄入帳帳戶的學生，要攜帶第一銀行或郵局帳戶到出納組登錄，才能辦理退費",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K42",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：因經濟因素申請休學的學生，申請前可洽學務處生僑組申請濟助措施",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K43",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：因懷孕或終止懷孕等因素申請休學的學生，可與學務處身心健康中心討論相關醫療資源",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K44",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：身心健康中心的電話是 8237-7419",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K45",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：休學、保留學籍期間，可在每學期註冊截止日前到出納組臨櫃繳交平安保險費，投保學生團體平安保險",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K46",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫繳費註冊截止日前申請免繳註冊相關費用：",
+   "in_context": true,
+   "context_quote": "繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止\n3. [aca] 繳費註冊 (score=12.8651)\n   URL: https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊\n   繳費註冊\t\t\t\n\n \n\n註冊訊息\n\n請詳閱\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用"
+  },
+  {
+   "id": "K47",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：新生及轉學生在入學第一學期繳費註冊截止日後申請休學，須繳費後始得辦理",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K48",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案寫「令休學」（當學期未註冊且未逾年限者），沒有寫新生即令註銷學籍：",
+   "in_context": true,
+   "context_quote": "當學年度入學新生即令註銷學籍"
+  },
+  {
+   "id": "K49",
+   "verdict": "relevant",
+   "claims": [
+    "c9",
+    "c10"
+   ],
+   "reason": "答案寫承辦人員註冊組各系所服務櫃台、電話 02-29393091 轉 63279（代表線）；依本批慣例登記表登記的代表線算對"
+  },
+  {
+   "id": "K50",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：要寫出註冊組的樓層",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K51",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K52",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K53",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K54",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K55",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K56",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K57",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K58",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K59",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K60",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K61",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫總圖借還書的校內分機 63222：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K62",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案給的是校史與檔案組的聯絡方式，不是典藏閱覽組的直撥電話：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K63",
+   "verdict": "relevant",
+   "claims": [
+    "c14"
+   ],
+   "reason": "答案把 (02) 2939-3091 寫成圖書館總機電話；號碼與政大總機一致（B3 同樣寫法判 relevant）。回推判 c14 沒有依據，因為證據裡該號碼是以學校總機出現，所以只影響 Evidence Support",
+   "in_context": true,
+   "context_quote": "總機電話：02-29393091 緊急事件通聯窗口（24小時）"
+  },
+  {
+   "id": "K64",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫綜圖的校內分機：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K65",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫商圖的校內分機：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K66",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫傳圖的校內分機：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K67",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫達賢圖的電話：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 17 項內容，沒有這件事（或只在無關的情境出現）"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

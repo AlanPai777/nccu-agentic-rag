@@ -1,0 +1,224 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c5",
+    "c6"
+   ],
+   "reason": "答案列「國內/出國交換選課學分抵免申請書」並寫「表單編號：QP-T01-04-05」"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案的下載連結與標準的連結一致"
+  },
+  {
+   "id": "K3",
+   "verdict": "relevant",
+   "claims": [
+    "c10"
+   ],
+   "reason": "答案寫學生填妥資料後送交就讀系所"
+  },
+  {
+   "id": "K4",
+   "verdict": "relevant",
+   "claims": [
+    "c7"
+   ],
+   "reason": "答案寫準備國外大學的正式成績單或成績證明書（沒寫「正本」二字，主要內容一致）"
+  },
+  {
+   "id": "K5",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫要附課程大綱等相關文件：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K6",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案寫次學期三分之一基準日前向就讀系辦理"
+  },
+  {
+   "id": "K7",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c11"
+   ],
+   "reason": "答案寫體育、通識、外文通識的科目要送請對應的審定單位審查"
+  },
+  {
+   "id": "K8",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫體育科目送請體育室審定"
+  },
+  {
+   "id": "K9",
+   "verdict": "relevant",
+   "claims": [
+    "c3"
+   ],
+   "reason": "答案寫一般通識課程送請通識教育中心審定"
+  },
+  {
+   "id": "K10",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫外文通識送請外文中心審定"
+  },
+  {
+   "id": "K11",
+   "verdict": "relevant",
+   "claims": [
+    "c10"
+   ],
+   "reason": "答案寫送交就讀系所審查（系所審查是否同意抵免）"
+  },
+  {
+   "id": "K12",
+   "verdict": "relevant",
+   "claims": [
+    "c12"
+   ],
+   "reason": "答案寫審查同意的科目最後送至教務處註冊組核定"
+  },
+  {
+   "id": "K13",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組複查後簽請教務長核定：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K14",
+   "verdict": "relevant",
+   "claims": [
+    "c12"
+   ],
+   "reason": "答案寫核定後登錄於本校成績總表"
+  },
+  {
+   "id": "K15",
+   "verdict": "wrong",
+   "claims": [
+    "c10",
+    "c11",
+    "c12"
+   ],
+   "reason": "順序題：答案的流程是就讀系所→體育室等審定→教務處註冊組核定→登錄成績總表，少了教務長核定這一站（依判斷慣例，順序 keypoint 少一站判 wrong；B3 同題同判）",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容（註冊組複查、教務長核定）：沒有完整的流程順序"
+  },
+  {
+   "id": "K16",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c11"
+   ],
+   "reason": "答案寫由就讀系所送請（轉送）體育室、通識教育中心、外文中心審定"
+  },
+  {
+   "id": "K17",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫體育必修課程抵免以四門為限：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K18",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫國外成績證明要先蓋「與正本相符」戳記：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K19",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫通識抵免是一般通識、核心通識不得抵免：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K20",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組的聯絡人或代表線：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K21",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組在行政大樓四樓：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K22",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案提到通識教育中心，但沒有寫它的聯絡人：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K23",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案提到通識教育中心，但沒有寫它在行政大樓四樓：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K24",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案提到體育室，但沒有寫體育室的聯絡人：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K25",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案提到外文中心，但沒有寫外文中心的聯絡人：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K26",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案提到外文中心，但沒有寫它在國際大樓：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

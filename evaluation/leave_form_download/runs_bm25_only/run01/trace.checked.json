@@ -1,0 +1,246 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前提供的頁面內容中未直接提供通用版的「休學申請表」下載連結。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只是沒有出現這種連結，沒有任何文字陳述這件事，無法引用原文支持。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        42,
+        73
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "請至本校[表單服務系統](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "請連結本校表單服務系統",
+          "verified": true,
+          "start": 5086,
+          "end": 5097
+        },
+        {
+          "item": "E2",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/query.jsp",
+          "verified": true,
+          "start": 5106,
+          "end": 5158
+        }
+      ],
+      "why": "E2 內文提到本校表單服務系統及此查詢網址可下載表單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        102,
+        168
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "輸入關鍵字「休學」進行查詢與下載",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E2 只說輸入「雙聯」可下載雙聯表單，沒有說輸入「休學」能找到休學申請表。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        168,
+        184
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "您可以聯繫教務處註冊組以獲取正確的申請表單。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中註冊組只出現在選課、轉校等諮詢，沒有說可向註冊組取得休學申請表單。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        199,
+        221
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "必須先完成「學歷驗證」後方得辦理休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新生務必完成學歷驗證後方得辦理休學",
+          "verified": true,
+          "start": 1097,
+          "end": 1114
+        }
+      ],
+      "why": "E5 明載新生須先完成學歷驗證才能辦理休學。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        248,
+        267
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "若於入學第一學期繳費註冊截止日前辦理，可免繳註冊相關費用；",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "於入學第一學期本校行事曆所訂繳費註冊截止日(115年9月11日)前辦理休學或保留學籍者，免繳註冊相關費用",
+          "verified": true,
+          "start": 1115,
+          "end": 1167
+        }
+      ],
+      "why": "E5 有相同規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        267,
+        296
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "截止日後申請者則須先繳費後始得辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理",
+          "verified": true,
+          "start": 1168,
+          "end": 1195
+        }
+      ],
+      "why": "E5 有相同規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        296,
+        314
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "若因故無法完成學業回國，且未修完畢業學分者，需至註冊組辦理撤銷出國選課，並同時辦理休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "出國交換如因故無法完成學業即回國，則回國後需至註冊組辦理撤銷出國選課，如未修完畢業學分則需同時辦理休學",
+          "verified": true,
+          "start": 670,
+          "end": 721
+        }
+      ],
+      "why": "E4 國貿系出國選課辦法第六條有相同內容。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        327,
+        371
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "企管系企業家經營管理研究班（企家班）錄取學員，第一學期除重病（需附公立醫院證明）外，不得辦理休學或延期進修。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "經錄取學員第一學期除重病外（附公立醫院證明）不得辦理休學或延期進修",
+          "verified": true,
+          "start": 786,
+          "end": 819
+        }
+      ],
+      "why": "E1 企家班頁面有相同規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        382,
+        436
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "行政大樓四樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "116011台北市文山區指南路二段64號 行政大樓四樓",
+          "verified": true,
+          "start": 16316,
+          "end": 16343
+        }
+      ],
+      "why": "E2 頁尾為教務處地址行政大樓四樓，且同頁列有註冊組分機；註冊組本身所在樓層未另行明說。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        482,
+        488
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "(02) 2939-3091 分機 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "電話 886-2-29393091 傳真 886-2-29394044 教務長室分機 62162 註冊組分機 63279",
+          "verified": true,
+          "start": 16365,
+          "end": 16425
+        }
+      ],
+      "why": "E2 頁尾列出教務處電話與註冊組分機 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        499,
+        522
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

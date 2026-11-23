@@ -1,0 +1,23 @@
+{
+  "claims": [
+    {"id": "c1", "answer_span": "填寫「休學申請單」", "status": "supported", "evidence": [{"item": "E4", "quote": "填寫休學申請單"}], "why": "流程圖列出填寫休學申請單。"},
+    {"id": "c2", "answer_span": "當學期已註冊者，須於行事曆訂定之休學截止日前提出申請", "status": "supported", "evidence": [{"item": "E4", "quote": "當學期已註冊者：行事曆訂定之休學截止日前提出申請"}], "why": "證據有相同規定。"},
+    {"id": "c3", "answer_span": "申請當學期休學者，須於期末考試以前辦理，逾期不予受理", "status": "supported", "evidence": [{"item": "E4", "quote": "須於期末考試以前辦理，逾期不予受理"}], "why": "證據有相同規定。"},
+    {"id": "c4", "answer_span": "學生申請休學，得由學校一次核准一學期至二學年，累計以二學年為原則", "status": "supported", "evidence": [{"item": "E4", "quote": "學生申請休學，得由學校一次核准一學期至二學年"}, {"item": "E4", "quote": "休學累計以二"}], "why": "證據寫休學累計以二學年為原則（換行斷開）。"},
+    {"id": "c5", "answer_span": "若當學期未註冊且未逾休學年限者，將被令休學", "status": "supported", "evidence": [{"item": "E4", "quote": "當學期未註冊，未逾第四十一條所定休學年限者即令休學"}], "why": "證據相同。"},
+    {"id": "c6", "answer_span": "填寫完畢之「休學申請單」", "status": "supported", "evidence": [{"item": "E4", "quote": "1.休學申請單"}], "why": "攜帶項目含休學申請單。"},
+    {"id": "c7", "answer_span": "學生證（供查驗後當場發還）", "status": "supported", "evidence": [{"item": "E4", "quote": "學生證（查驗後當場發還）"}], "why": "攜帶學生證，查驗後當場發還。"},
+    {"id": "c8", "answer_span": "送至教務處註冊組辦理", "status": "supported", "evidence": [{"item": "E4", "quote": "送教務處註冊組辦理"}], "why": "證據相同。"},
+    {"id": "c9", "answer_span": "承辦人員：註冊組各系所服務櫃台", "status": "supported", "evidence": [{"item": "E4", "quote": "承辦人員：註冊組各系所服務櫃台"}], "why": "證據相同。"},
+    {"id": "c10", "answer_span": "聯絡電話：02-29393091 轉63279", "status": "supported", "evidence": [{"item": "E4", "quote": "聯絡電話：02-29393091 轉63279"}], "why": "證據相同。"},
+    {"id": "c11", "answer_span": "申請三天後可至註冊組領取「休學證明書」", "status": "supported", "evidence": [{"item": "E4", "quote": "三天後可至"}, {"item": "E4", "quote": "註冊組領取休學證明書"}], "why": "證據寫三天後可至註冊組領取休學證明書（換行斷開）。"},
+    {"id": "c12", "answer_span": "若需郵寄，請於申請時檢附貼足郵資之回郵信封", "status": "supported", "evidence": [{"item": "E4", "quote": "或於申請"}, {"item": "E4", "quote": "時檢附貼足郵資回郵信封乙個"}], "why": "證據要求申請時檢附貼足郵資回郵信封（文字被版面打散，但意思相符）。"},
+    {"id": "c13", "answer_span": "國立政治大學圖書館（校史與檔案組）之聯絡資訊", "status": "unsupported", "evidence": [], "why": "證據只是一頁校史與檔案組人員頁，文字中沒有說它是圖書館的單位或圖書館的聯絡窗口。"},
+    {"id": "c14", "answer_span": "總機電話： (02) 2939-3091", "status": "unsupported", "evidence": [], "why": "證據中該號碼在圖書館頁面只是附分機的電話，並未稱為圖書館總機；稱為總機的是學校總機。"},
+    {"id": "c15", "answer_span": "陳世娟（組長）分機：67097", "status": "supported", "evidence": [{"item": "E16", "quote": "陳世娟 組長"}, {"item": "E16", "quote": "電話：(02)2939-3091 分機：67097"}], "why": "陳世娟組長的區塊列分機67097。"},
+    {"id": "c16", "answer_span": "張惠真（編審）分機：62942", "status": "supported", "evidence": [{"item": "E16", "quote": "張惠真 編審"}, {"item": "E16", "quote": "電話：(02)2939-3091 分機：62942"}], "why": "張惠真編審的區塊列分機62942。"},
+    {"id": "c17", "answer_span": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf", "status": "supported", "evidence": [{"item": "E4", "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf", "from": "sources"}], "why": "網址在 sources 中，label 為該流程 PDF。"},
+    {"id": "c18", "answer_span": "https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw", "status": "supported", "evidence": [{"item": "E16", "quote": "https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw", "from": "sources"}], "why": "網址在 sources 中，對應校史與檔案組人員頁。"}
+  ],
+  "judge": {"model": "claude-sonnet-5-5", "prompt_version": "isolated-v3", "note": "isolated trace by a subagent that read only trace_input.json"}
+}

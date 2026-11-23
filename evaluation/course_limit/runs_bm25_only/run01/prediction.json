@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 10.3,
+  "query_id": "course_limit",
+  "query": "選課上限幾學分",
+  "run_id": "run01",
+  "label": "batch07 Q2-Q11",
+  "started_at": "2026-11-23T21:26:59+08:00",
+  "finished_at": "2026-11-23T21:27:09+08:00",
+  "system": "bm25_only",
+  "system_version": "1796a95+uncommitted",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "關於選課上限學分，根據目前查得的資料，不同身分之規定如下：\n\n*   **法律學系【博士班】研究生**：每學期選課上限為 **10 學分**，且選課須經指導教授同意。\n*   **其餘學生身分**：目前提供的對話歷史中，並無關於大學部一般學生或其他系所研究生的通用選課上限學分資訊。\n\n來源：\nhttps://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\nhttps://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\nhttps://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\nhttps://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n\n---\n【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://flc.nccu.edu.tw/zh_tw/course/FAQ（11/23 21:27）\n- 已與官網核對，內容無變動：4 頁\n  - https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf（11/23 21:27）\n  - https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf（11/23 21:27）\n  - https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf（11/23 21:27）\n  - https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb（11/23 21:27）",
+  "answer_body": "關於選課上限學分，根據目前查得的資料，不同身分之規定如下：\n\n*   **法律學系【博士班】研究生**：每學期選課上限為 **10 學分**，且選課須經指導教授同意。\n*   **其餘學生身分**：目前提供的對話歷史中，並無關於大學部一般學生或其他系所研究生的通用選課上限學分資訊。",
+  "stripped": {
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://flc.nccu.edu.tw/zh_tw/course/FAQ（11/23 21:27）\n- 已與官網核對，內容無變動：4 頁\n  - https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf（11/23 21:27）\n  - https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf（11/23 21:27）\n  - https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf（11/23 21:27）\n  - https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb（11/23 21:27）",
+    "sources": "來源：\nhttps://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\nhttps://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\nhttps://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\nhttps://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb",
+    "rationale": []
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 2030 字，標題: FAQ，subdomain: flc\n[live:src status=live_changed kind=page checked=2026-11-23T21:27 snap=2026-08-19 tls=0 t=FAQ url=https://flc.nccu.edu.tw/zh_tw/course/FAQ]\n\n全文：\n瀏覽人次:\n30250\n\n選課FAQ\n\n選課常見問題（113年8月修訂）\n\n外文中心服務時間：上午8:30~12:00、下午13:30~17:00，校內分機63007\n\n外文中心電子郵件信箱 [flcenter@nccu.edu.tw](mailto:flcenter@nccu.edu.tw)     信件主旨建議格式【○○問題_學號_姓名_科目名稱】\n\n>> 大學英文跨院選課，請於「人工加簽」階段辦理，人工加簽單（連結將於開學時開放下載） \n\n \n\n>> 擋修允許修習申請  學生修習課程，如系統產生「擋修」，可能有幾種情況：\n\n未修習該科目之先修科目（A.請由系統列印「允許修習認定單」/ B.教師同意修習之證明：檢附成績證明向該課程教師提出申請（請email聯絡教師）後，學生再將老師同意修習的email送交中心解除檔修 → C. 進行選課。 ）請參考[圖示說明](https://flc.nccu.edu.tw/uploads/archive_file_multiple/file/5b729945f9a40305d7000463/%E5%A4%96%E6%96%87%E4%B8%AD%E5%BF%83%E8%AA%B2%E5%8B%99%E8%AA%AA%E6%98%8E_%E5%85%81%E8%A8%B1%E6%AA%94%E4%BF%AE%E7%94%B3%E8%AB%8B_.pdf)\n\n已修習先修科目，但該科教師成績尚未上傳 → 請與教師確認。（若已修習之課程確認教師以上傳成績 → 請於選課頁面上「更新課程檢核」，確認系統已更新成績狀態。）\n\n \n\n>> 大學英文一/二免修習資格申請（[113年7月23日 政教字第1130024346號函發布](https://flc.nccu.edu.tw/xhr/archive/download?file=66947723311fc83b6f1a195a)）\n\n免修習大學英文一/二申請單（[連結](https://flc.nccu.edu.tw/xhr/archive/download?file=5d12f40af9a40307aa001605)若失效請至法規表單下載）\n\n大學英文免修身份申請並註記後不得變更\n\n是否有申請通過免修習大學英文一/二，請至「學生資訊系統/全人發展與管理系統/課業學習」查詢。\n\n \n\n>> 107學年新制實施之後，申請「免修習大學英文一/二」資格學生，依大學英文修習辦法辦理（[113年7月23日 政教字第1130024346號函發布](https://flc.nccu.edu.tw/xhr/archive/download?file=66947723311fc83b6f1a195a)）\n\n外文通識學分規定為6學分。\n\n一般生修課： \n\n大學英文（一）/（二）為必修，各3學分，上下學期開課。\n\n選修英文為一般選修課，3學分，每學期開課。\n\n大學外文為一般選修課，2或3學分。上學期開一/三、下學期開二/四。\n\n一般生修大學外文課程為單學期選修課，無「兩學期同一語種」限制。\n\n為學習連慣性，本中心協助大學英文/外文修課同學上下學期轉檔，學生如無學習規劃，請自行退選。\n\n具「免修習大學英文一/二課程資格」學生修課：\n\n學生修業狀況\n\n修業建議或機制\n\n新生於第一階段申請通過者將不會被編班，其餘已編班者若申請免修並完成註記者，請自行退選原被編班之「大學英文」課程\n\n\t\t\t轉學生/復學生請自行登記選課、或加簽其他學院時段任一班課程。\n\n各院所屬上課時間：\n\n\t\t\t社科院、國務院  二D56\n\n\t\t\t文學院、理學院、教育學院、資訊學院 三D56\n\n\t\t\t商學院 四234\n\n\t\t\t法學院、創新國際學院 四D56\n\n\t\t\t外語學院、傳播學院 五D56\n\n\t\t\t \n\n申請免修習大學英文一/二學生，已修習大學英文（一），想改修習大學外文。\n\n學生所修大學英文（一）不採計為外文通識。\n\n\t\t\t免修習大學英文一/二學生修習大學外文，須修習「兩學期同一語種」，修畢且及格後，始認列為外文通識學分，以6學分為限。\n\n我的學號是104/105/106...，新制開始後，我的外文通識要修幾學分？\n\n學號開頭非107的學生，若尚未修畢外文通識，則是適用舊制規定，最少4學分、至多6學分。\n\n免修習大學英文一/二學生已修習1門大學外文\n\n請再修習同一語種之大學外文課程，修畢且及格後，提出替代學分申請\n\n免修習大學英文一/二學生選擇以英文授課課程補足外文通識學分\n\n\t\t\t \n\n\t\t\t**註：同一科目不能雙邊採計學分，無法同時採認為系上必修及外文通識學分，請同學不要以英語授課的必修學分進行申請。\n\n\t\t\t \n\n須於修習完畢並取得成績後，填寫外文中心替代學分申請書，附上成績單至外文中心申請（當日無法現場領取），申請獲准後請同學取件至註冊組完成替代學分申請作業。"
+    },
+    {
+      "message_index": 1,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 498 字，標題: 651d.pdf，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-23T21:27 snap=2026-08-19 tls=0 t=651d.pdf url=https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf]\n\n全文：\n法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |  |  |  |  |  |\n| 合計 |  | 1 |  |  |  |  |  |\n| 最低畢業學分：18學分 包括必修科目 1學分。畢業學分採計外所選課總計不得超過6學分，出國選課學分抵免總計不得 超過9學分，校際選課由系所同意後始得採計為畢業學分；前述合計以9學分為上限。 |  |  |  |  |  |  |  |\n| 修課特殊規定：（如補修學士班、碩士班課程之要求等） 博士班研究生未修畢本系應修畢業學分數前，每學期至少應選一門課，博士班研究生每學期選課 上限為10學分，選課須經指導教授同意；且修習之語文學分不列入畢業學分。 |  |  |  |  |  |  |  |"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 497 字，標題: 651d.pdf，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-23T21:27 snap=2026-08-19 tls=0 t=651d.pdf url=https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf]\n\n全文：\n法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |  |  |  |  |  |\n| 合計 |  | 1 |  |  |  |  |  |\n| 最低畢業學分：18學分 包括必修科目1學分。畢業學分採計外所選課總計不得超過6學分，出國選課學分抵免總計不得 超過9學分，校際選課由系所同意後始得採計為畢業學分；前述合計以9學分為上限。 |  |  |  |  |  |  |  |\n| 修課特殊規定：（如補修學士班、碩士班課程之要求等） 博士班研究生未修畢本系應修畢業學分數前，每學期至少應選一門課，博士班研究生每學期選課 上限為10學分，選課須經指導教授同意；且修習之語文學分不列入畢業學分。 |  |  |  |  |  |  |  |"
+    },
+    {
+      "message_index": 3,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 497 字，標題: 651d.pdf，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-23T21:27 snap=2026-08-19 tls=0 t=651d.pdf url=https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf]\n\n全文：\n法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |  |  |  |  |  |\n| 合計 |  | 1 |  |  |  |  |  |\n| 最低畢業學分：18學分 包括必修科目1學分。畢業學分採計外所選課總計不得超過6學分，出國選課學分抵免總計不得 超過9學分，校際選課由系所同意後始得採計為畢業學分；前述合計以9學分為上限。 |  |  |  |  |  |  |  |\n| 修課特殊規定：（如補修學士班、碩士班課程之要求等） 博士班研究生未修畢本系應修畢業學分數前，每學期至少應選一門課，博士班研究生每學期選課 上限為10學分，選課須經指導教授同意；且修習之語文學分不列入畢業學分。 |  |  |  |  |  |  |  |"
+    },
+    {
+      "message_index": 4,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 497 字，標題: download?file=666a6492dca3a3744bd578cb，subdomain: law\n[live:src status=live_same kind=page checked=2026-11-23T21:27 snap=2026-08-19 tls=0 t=download%3Ffile%3D666a6492dca3a3744bd578cb url=https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb]\n\n全文：\n法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |  |  |  |  |  |\n| 合計 |  | 1 |  |  |  |  |  |\n| 最低畢業學分：18學分 包括必修科目1學分。畢業學分採計外所選課總計不得超過6學分，出國選課學分抵免總計不得 超過9學分，校際選課由系所同意後始得採計為畢業學分；前述合計以9學分為上限。 |  |  |  |  |  |  |  |\n| 修課特殊規定：（如補修學士班、碩士班課程之要求等） 博士班研究生未修畢本系應修畢業學分數前，每學期至少應選一門課，博士班研究生每學期選課 上限為10學分，選課須經指導教授同意；且修習之語文學分不列入畢業學分。 |  |  |  |  |  |  |  |"
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 0,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [],
+    "baseline": {
+      "system": "bm25_only",
+      "search_query": "選課上限幾學分",
+      "rows_asked": 15,
+      "rows_returned": 15,
+      "pages": [
+        {
+          "rank": 1,
+          "url": "https://flc.nccu.edu.tw/zh_tw/course/FAQ",
+          "title": "FAQ",
+          "subdomain": "flc",
+          "bm25_score": 15.6885,
+          "chars": 2030,
+          "error": null
+        },
+        {
+          "rank": 2,
+          "url": "https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf",
+          "title": "651d.pdf",
+          "subdomain": "aca",
+          "bm25_score": 13.8476,
+          "chars": 498,
+          "error": null
+        },
+        {
+          "rank": 3,
+          "url": "https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf",
+          "title": "651d.pdf",
+          "subdomain": "aca",
+          "bm25_score": 13.8476,
+          "chars": 497,
+          "error": null
+        },
+        {
+          "rank": 4,
+          "url": "https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf",
+          "title": "651d.pdf",
+          "subdomain": "aca",
+          "bm25_score": 13.8476,
+          "chars": 497,
+          "error": null
+        },
+        {
+          "rank": 5,
+          "url": "https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb",
+          "title": "download?file=666a6492dca3a3744bd578cb",
+          "subdomain": "law",
+          "bm25_score": 13.8476,
+          "chars": 497,
+          "error": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "query_id": "cashier_contact",
+  "run_id": "run01",
+  "task": "回推：把 answer_text 拆成原子主張，為每個主張在 evidence_items 找出支持它的逐字原文；找不到就標 unsupported。",
+  "answer_text": "根據提供之對話歷史，目前查得之文件中僅提及出納組負責之業務（如所得扣繳類別認定、收據開發規劃等），但未提供出納組的具體電話號碼或分機資訊。",
+  "stripped_not_scored": {
+    "rationale": [],
+    "sources": "來源：\n- https://acc.nccu.edu.tw/sites\\default\\files\\114年度會計業務協調會Q_A彙整表.pdf",
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- ⚠ 未能連上官網，使用資料庫（8/19），內容可能已過時：2 頁\n  - https://outgoing-iep.nccu.edu.tw/sites/default/files/111356036_ep1.pdf（11/23 21:09）\n  - https://www.nccu.edu.tw/p/16-1000-23104.php?Lang=zh-tw（11/23 21:09）\n- 已與官網核對，內容已更新：1 頁\n  - https://www.nccu.edu.tw/p/16-1000-23218.php?Lang=zh-tw（11/23 21:09）\n- 從官網取得：1 頁\n  - https://acc.nccu.edu.tw/sites\\default\\files/114年度會計業務協調會Q_A彙整表.pdf（11/23 21:05）\n- 已與官網核對，內容無變動：1 頁\n  - https://osa.nccu.edu.tw/tw/課外活動組/最新消息/12699-高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理（11/23 21:05）",
+    "evidence_source_lines": []
+  },
+  "evidence_items": [
+    {
+      "id": "E1",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://acc.nccu.edu.tw/sites\\default\\files/114年度會計業務協調會Q_A彙整表.pdf",
+      "sources": [
+        {
+          "url": "https://acc.nccu.edu.tw/sites\\default\\files/114年度會計業務協調會Q_A彙整表.pdf",
+          "label": ""
+        }
+      ],
+      "text": "get_page 取得 2407 字，標題: ，subdomain: \n\n全文：\n114 年度會計業務協調會 Q&A 彙整表\n114.7.11\n- 1 -\n\n| 項 次 | 提問內容 | 業管單位說明 | 提問 單位 |\n| --- | --- | --- | --- |\n| 1 | 1. 採購系統新平台建議仍維持請 購單號條碼，以利各處室及主計 室檢核。 2. 兼任教師核支差旅費時，經主計 室要求檢附假單資訊，惟洽人事 室可免附，請釐清核銷程序。 3. 兼任教師領取鐘點費/獎勵費 時，屢經人事室多次來回修正勞 健保金額，建議請人事室及電算 中心系統化設計作業流程，以降 低公文往返耗時。 | 【電算中心】 新增之空白支出憑證黏存單報 表，表頭印有請購單號及條碼。 【主計室】 1. 有關國內旅費（含訓練、講習）報 支，應檢附差勤核准單、國內出 差旅費報告表及公用清冊等。 2.兼任教師至國內(外)出差，請檢 附「校外人士國內(外)出差申請 單」；惟倘另經專簽核准，得免予 檢附。上開申請單請至主計室網 站/「表格下載」/「旅運費」下載。 【人事室】 1. 兼任教師核支差旅費一節，兼任 教師如無法於排定授課時段上 課，方需辦理請假手續，非屬上課 時段則毋需請假。 2. 兼任教師申請鐘點費，多次修正 勞健保金額一節： 1本室第四組業請電算中心協助新 增「開放各單位查詢兼任教師每 月應扣保險費」之查詢系統，俾利 各單位辦理兼任教師薪資（鐘點 費）造冊作業之正確性及時效性， 該項功能預計 114 年 8 月 1 日上 線（最新資訊將另公告於人事服 務簡訊）。 2系統開發與維護需求單業於 114 年6月27日會辦電算中心。 | 社科院 |\n| 2 | 經費結報簡報常見問題第15 項， 有關餐費之報支，是否適用於： 1宴請外賓(600元)。 2導師班組活動之餐費。 | 【主計室】 1. 有關餐費核銷，請本誠信原則報 支，註明「活動或會議名稱」、「日 期」、「起訖時間」及「參加人數」 | 廣電系 |\n\n- 2 -\n\n| 項 次 | 提問內容 | 業管單位說明 | 提問 單位 |\n| --- | --- | --- | --- |\n|  |  | 並簽名。如有外賓與會，請加註含 外賓人數，無須檢附會議簽到單 或會議紀錄。 2. 依學務處身心健康中心「導師制 經費補助項目說明及核銷注意事 項」，各系所班(組)活動費，應檢 據結報並檢附導生名單或簽到 表，爰報支餐費仍應檢附簽到表。 |  |\n| 3 | 非國科會計畫之「經費核定清單」 屬業務費之「審查費」、「圖片費」， 惟近期於核銷各項計畫之「審查 費」、「圖片費」時，常需補件或與 出納組電話確認細節，是否可提 供審核之標準，據以判斷哪些是 屬「審查費」、「圖片費」、「非固定 薪資」? | 【總務處】 1. 「審查費」之認定標準：是否為審 查將出版刊登之學術研究論文或 教師升等論文（若係為其他才藝、 競賽、教案等目的之文件審視、檢 視、評分等，屬「評審費」或「非 固定薪資」）。 2. 「圖片費」之認定標準：是否為使 用他人創作之圖片所給付之報 酬，並請檢附「授權書(合約)」。 【主計室】 有關「審查費」、「圖片費」之支給 標準，依「中央政府各機關學校稿 費支給基準數額表」分述如下： 1. 審查費： 1中文：每千字300 元至380元或 每件1,220元至1,830 元。 2外文：每千字380 元或每件1,830元。 2. 圖片費：請依政府採購法相關規 定辦理。 | 原民 中心 |\n| 4 | 為避免分批採購疑慮，建議以後 年度可增加查詢 1 年內已給付某 廠商累計款項之功能。 | 【電算中心】 本校現行採購管理系統僅事務組具 廠商採購金額查詢權限，倘政大實 小有查詢之需求，則開放實小權限 功能，俾利查詢。 | 政大 實小 |\n| 5 | 由於目前承辦之講座核銷部分， 因所得扣繳類別50(薪資)與9B(執 行業務)之區別而歸類為 50(薪 資)，惟囿於活動受限於時數長度， | 【總務處】 有關所得扣繳類別係屬 50(薪資)或 9B(執行業務)，請參考出納組網頁 「下載專區」/「法令規章」/「所得 | 教務處 教發中 心 |\n\n- 3 -\n\n| 項 次 | 提問內容 | 業管單位說明 | 提問 單位 |\n| --- | --- | --- | --- |\n|  | 依「鐘點費」標準核銷，難以合理 價格聘請講座，是否可依「場次」 之標準據以核銷。 | 類別講演鐘點費、稿費與薪資」之 說明。 【主計室】 1. 專題演講之所得款項，究歸屬為 50（薪資）授課鐘點費或9B 講演 鐘點費，請先會辦出納組確認。 2. 至講座支給標準，請依講座實際 性質，按「本校專題演講報酬支 給標準」每場次上限，或「講座鐘 點費支給表」每節上限辦理，不 受上開出納組所得款項認定影 響。 |  |\n| 6 | 建議未來政大收據参採清華、陽 明交大及中央大學等作法，由手 寫三聯式收據改為列印式或電子 收據，以減少開立單位之書寫手 續及錯誤，亦便於日後查詢與相 關單位管理。 | 【總務處】 出納組擬將本項需求併入相關專案 規劃，並請電算中心協助開發所需 功能。 | 圖書館 |\n| 7 | 1.系統優化建議： 1公用清冊：「款項」欄位，新增查詢 功能。(目前僅可下拉式選單選取) 2採購系統：增加複製請購單及查 詢清單列出案由之功能。 2.經費結報簡報常見問題第7 項， 有關外聘專家到本校論文口試、 博碩士論文計畫審查之交通費 報支，在政大之停車費能否報支? | 【電算中心】 1新版請購程式已新加「案由」欄位。 2清冊款項輸入優化及請購案複製 功能，將視本中心工作排程狀況妥 善安排處理。 【主計室】 外聘專家學者至本校參與論文口 試、博碩士論文計畫審查，其校內 停車費可予報支。 | 運動產 業與文 化學士 學位學 程 |"
+    },
+    {
+      "id": "E2",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://osa.nccu.edu.tw/tw/課外活動組/最新消息/12699-高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理",
+      "sources": [
+        {
+          "url": "https://osa.nccu.edu.tw/tw/課外活動組/最新消息/12699-高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理",
+          "label": "12699-高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理"
+        }
+      ],
+      "text": "get_page 取得 642 字，標題: 12699-高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理，subdomain: osa\n\n全文：\n[高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理](https://osa.nccu.edu.tw/tw/課外活動組/最新消息/12699-高雄科技大學辦理『學生自治浪潮：全國大專校院學生會治理與運行模式』交流活動，受颱風影響延期辦理)\n\n 發佈: 2024年11月15日                    \n\n 點擊數: 5119                        \n\n一、原訂11月16日（六）辦理旨揭交流活動，因應天兔颱風來襲，經學生議會討論，颱風動態不明確，為避免活動進行中或參與者前往活動的路上發生危險，故延期至11月24日（日）辦理。\n\n二、活動聯絡人：高雄科技大學學務處課外組電話：07-6011000，黃老師分機31214、李副理分機31215、學生會學生議會分機31665。\n\n \n\n課外組11/15\n\n[校外](https://osa.nccu.edu.tw/tw/component/tags/tag/校外)\n\n學務處意見信箱： nccuosa@nccu.edu.tw 總機電話：02-29393091 緊急事件通聯窗口（24小時） 學安、校安中心 0919099119, 校內分機 66119 駐警隊 02-29387129, 校內分機 66110 地址：台北市文山區指南路二段64號 行政大樓三樓 Copyright © 2019 國立政治大學學務處. All Rights Reserved."
+    },
+    {
+      "id": "E3",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://outgoing-iep.nccu.edu.tw/sites/default/files/111356036_ep1.pdf",
+      "sources": [
+        {
+          "url": "https://outgoing-iep.nccu.edu.tw/sites/default/files/111356036_ep1.pdf",
+          "label": "111356036_ep1.pdf"
+        }
+      ],
+      "text": "get_page 取得 387 字，標題: 111356036_ep1.pdf，subdomain: outgoing-iep\n\n全文：\n🚇 ⾥昂交通\n⾥昂的交通⽉台都有⾃動售票機，可以買⼀次票、⼀⽇票等，若有朋友來⾥昂\n玩，可以推薦他們直接買⼀⽇票，但是在⾥昂讀書的學⽣可以辦⽉票！！\n學⽣⽉票是⼀個⽉25歐（超級划算！！！⽽且竟然⽐台北捷運⽉票還便宜耶\nXD），公⾞、電⾞、地鐵或是纜⾞可以無限搭乘（不包括機場快線），第⼀次\n辦理的時候，帶著護照、⼤頭貼（沒有⼤頭貼也可以現場拍），到TCL Agency\n抽號碼牌、告訴⼯作⼈員你要辦學⽣⽉票當下就速速辦完，之後的每個⽉只要\n去⽉台的⾃動售票機就可以加值，⾮常⽅便！\n特別需要注意的是，這個⽉票是不論你幾號開始辦理或加值，都從1號起算到\n⽉底，所以建議⽉初或前⼀個⽉⽉底就先去辦⾸次⽉票。也因為⼤家都這樣\n想，所以TCL Agency 可能會⼤排⾧⿓，要有⼼理準備跟預留時間XD\n\n（當時在Agence TCL - Part-Dieu第⼀次辦⽉票的⼈潮盛況）"
+    },
+    {
+      "id": "E4",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://www.nccu.edu.tw/p/16-1000-23104.php?Lang=zh-tw",
+      "sources": [
+        {
+          "url": "https://www.nccu.edu.tw/p/16-1000-23104.php?Lang=zh-tw",
+          "label": "16-1000-23104.php?Lang=zh-tw"
+        }
+      ],
+      "text": "get_page 取得 1630 字，標題: 16-1000-23104.php?Lang=zh-tw，subdomain: www\n\n全文：\n115學年度身心障礙學生升學大專校院甄試「統一分發結果查詢」及「報到(放棄)程序」\n\n\t字體大小調整\n\t[小](javascript:void(0);)\n[中](javascript:void(0);)\n[大](javascript:void(0);)\n\n您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態\n\n\t\t\t日期 :\n\t\t\t 2026-06-11 \n\n\t\t\t單位 : \n\t\t\t教務處綜合業務組\n\n一、統一分發結果於115年6月11日(星期四)上午10時起公告於身心障礙學生升大專校院甄試委員會網站，考生請至甄選委員會網站：[https://cis.ncu.edu.tw/EnableSys](https://cis.ncu.edu.tw/EnableSys)查詢。本校另於6月12日(星期五)以掛號寄送錄取通知書。\n\n二、獲分發之錄取生，請於115年6月24日(星期三)前填寫以下相關資料，並以掛號寄至「116971臺北市文山指南郵局365號信箱 國立政治大學教務處綜合業務組收」(信封請註明「身心障礙甄試」)，始完成報到(放棄)程序：\n\n1.有意願入學者，應填妥「報到意願同意書」，以完成報到程序。\n\n2.欲放棄入學資格者，應填妥「放棄錄取聲明書」，向本校聲明放棄入學資格。\n\n三、新生各項資料及註冊通知，本校註冊組預定於115年8月中旬另行寄送。\n\n四、有關新生入學注意事項，請參閱本校網頁：[https://www.nccu.edu.tw/p/406-1000-22014,r120.php?Lang=zh-tw](https://www.nccu.edu.tw/p/406-1000-22014,r120.php?Lang=zh-tw)。\n\n五、有關身心障礙學生關懷與輔導，請洽學務處身心健康中心資源教室電話：02-82377400；有關入學報到、放棄相關疑問，請洽本校教務處綜合業務組電話：02-29387892、29387893。\n\n[115身心障礙甄試放棄聲明書.pdf](https://www.nccu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MekU0TDNCMFlWODFOVGN5WHpVNU1EYzBNRjg1T1RFME9DNXdaR1k9&fname=WW54RPOKIC4441MP50POSXHGB0B4WTLOQO34MPWSCCNPOO40QKTSST54WSLKJGEGPOPOHH10VS0454KKFCOKTSA1B0MOMPHCA1YTXWTSLKA4KOSWFHTSXSFCPOPOZTJHHCA041IGZSSW40YS50B0MOXS0135QPFGXWECCD5400OKLKQKKKCGA500IG04GD34VWJGGDB1B430A1A1&cg=88)\n\n[115身心障礙甄試報到意願同意書.pdf](https://www.nccu.edu.tw/app/index.php?Action=downloadfile&file=WVhSMFlXTm9MekU0TDNCMFlWODFOVGN6WHpZM05EQXdOamxmT1RreE5EZ3VjR1Jt&fname=WW54RPOKIC4441MP50POSXHGB0B4WTLOQO34MPWSCCNPOO40QKTSST54WSLKJGEGPOPOHH10VS0454KKFCOKTSA1B0MOMPHCA1YTXWTSYSMKB4QKFHPO45FCPKPOXXIDDGA050TXVW30DCYSDG34OKNK00GDQPPOPOB4FCQO14GG45USWWWSTXYX4410YSGDVWXSGC35QOJCTWICZTA1LKQPSWYWKORK00SSPKROKK04POPO&cg=88)"
+    },
+    {
+      "id": "E5",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://www.nccu.edu.tw/p/16-1000-23218.php?Lang=zh-tw",
+      "sources": [
+        {
+          "url": "https://www.nccu.edu.tw/p/16-1000-23218.php?Lang=zh-tw",
+          "label": "16-1000-23218.php?Lang=zh-tw"
+        }
+      ],
+      "text": "get_page 取得 1731 字，標題: 16-1000-23218.php?Lang=zh-tw，subdomain: www\n\n全文：\n115學年度中等以上學校運動成績優良學生升學輔導甄審甄試「統一分發結果查詢」及「報到(放棄)程序」\n\n\t字體大小調整\n\t[小](javascript:void(0);)\n[中](javascript:void(0);)\n[大](javascript:void(0);)\n\n您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態\n\n\t\t\t日期 :\n\t\t\t 2026-06-22 \n\n\t\t\t單位 : \n\t\t\t教務處綜合業務組\n\n一、統一分發結果於115年6月22日(星期一)下午5時起公告於運動績優學生升學輔導網站：[https://lulu.ntus.edu.tw/](https://lulu.ntus.edu.tw/)查詢。本校另於6月23日(星期二)以掛號寄出錄取通知書。\n\n二、獲分發之錄取生，請於115年7月9日(星期四)前填寫以下相關資料，始完成報到(放棄)程序：\n\n1.有意願入學者，請下載附檔填寫「報到意願同意書」，填妥後拍照或掃瞄為PDF或JPG檔，以電子郵件寄至「chieni@nccu.edu.tw」，郵件標題請務必載明「考生○○○運動績優報到同意書」始完成報到程序，未依規定完成報到者，取消入學資格。\n\n2.獲分發之錄取生如欲參加115學年度大學分發入學招生或四技二專各聯合登記分發入學招生，或因特殊事由欲放棄入學資格者，請下載附檔填寫「放棄入學聲明書」，填妥後拍照或掃瞄為PDF或JPG檔，以電子郵件寄至「chieni@nccu.edu.tw」，郵件標題請務必載明「考生○○○運動績優放棄聲明書」向本校聲明放棄入學資格。\n\n三、有關新生入學注意事項，請參閱本校網頁：[https://www.nccu.edu.tw/p/406-1000-22014,r120.php?Lang=zh-tw](https://www.nccu.edu.tw/p/406-1000-22014,r120.php?Lang=zh-tw)。\n\n四、有關入學報到、放棄相關疑問，請洽本校教務處綜合業務組電話：02-29387892、29387893。\n\n[115運動績優報到意願同意書.pdf](https://www.nccu.edu.tw/app/index.php?Action=downloadfile&file=TmNWbHdGcmNHTFRhekJxbmM3RHlGM2psMFJxUUhrYXBvSGpDaFJSTmhoY1FTdlUvSy9IZVZieWpqdjZOMlp6SzFUNnZRUjg5UFhTa0o1VzdLeElqbnlsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=Uzg1dmZ2cVh1ZVNqVU5TM0NoTEpJYzkxV1hybFBBMGdPKzlkeDRsRVkwUzlWMGRmWHJGd3pxczZtUmRwNEhxb1Q3RHVZWTlNYWl2WTNSMlp2ZmJVOEtCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=&cg=88)\n\n[115運動績優放棄入學聲明書.pdf](https://www.nccu.edu.tw/app/index.php?Action=downloadfile&file=TmNWbHdGcmNHTFRhekJxbmM3RHlGN3I4MW94SDZiaTd2Z2l2MUgxSWxvMiswN1EramtNcHgxK0tsOHpyc2VjdVk3NVp2ajJkc0FCWGZQRmJSZGNlSnlsVUgrSVRZWEE2WlBKeEFISDFaQms9&fname=Uzg1dmZ2cVh1ZVNqVU5TM0NoTEpJWDhxdmZlYy93MWhvZnl5K2VkMm10ZmhSb0JVbEEvYjAyZmV6enpac0NoaXVGTUMrVk1hRmtkQmh0TVdQLzRJSktCcFg0ZVBVb0FzQ3prVnNWbzZDUFlwVkIvaUUyRndPbVR5Y1FCeDlXUVo=&cg=88)"
+    }
+  ],
+  "output_file": "trace.json",
+  "output_format": {
+    "claims": [
+      {
+        "id": "c1",
+        "answer_span": "答案正文裡的一段逐字原文（這個主張對應的那一小段）",
+        "status": "supported | unsupported",
+        "evidence": [
+          {
+            "item": "E1",
+            "quote": "該證據項目裡的一段逐字原文"
+          },
+          {
+            "item": "E2",
+            "quote": "（網址主張才用）該項目 sources 裡的一個完整網址",
+            "from": "sources"
+          }
+        ],
+        "why": "一句話說明"
+      }
+    ],
+    "judge": {
+      "model": "",
+      "prompt_version": "",
+      "note": ""
+    },
+    "rules": [
+      "把答案拆成原子主張：一個主張只講一件事（總機與分機是兩件事、傳真是另一件）。",
+      "引言、標題、「如下」這類沒有事實內容的字句不要列成主張。",
+      "answer_span 必須逐字取自 answer_text；quote 必須逐字取自該證據項目的 text（網址主張例外，見最後一條）；程式會驗證，找不到會被退回。",
+      "status=supported 要附至少一段 evidence；找不到依據就寫 unsupported，evidence 留空陣列。",
+      "判斷『有沒有依據』只看 evidence_items 裡的文字，不用你自己知道的事。",
+      "把人與職稱、分機配成一對的主張，要證據把「同一個人」配「同樣的職稱與分機」才算 supported；姓名、職稱、分機任一項與證據不同（包含分機是證據裡另一個人的），就是 unsupported。",
+      "一個人的姓名、職稱、分機寫成同一個主張，不要把分機拆出去（拆出去的分機會失去它屬於誰的資訊）。",
+      "只出現在網址或連結位址裡的字，不算該單位職掌等內容的證據。",
+      "各主張的 answer_span 不得互相重疊（一個字最多屬於一個主張）；不要同時列出整句與其中一部分。",
+      "答案裡的網址主張（網址本身就是要說的內容，例如「下載連結：https://…」）可以引用證據項目的 sources：evidence 寫 {\"item\": \"E2\", \"quote\": \"<sources 裡的一個完整網址，逐字>\", \"from\": \"sources\"}。quote 必須等於 sources 裡的一個完整網址（不是網址的一部分），程式會驗證；這個網址對不對得上答案說的東西（例如是不是休學申請書的連結），要看該網址在 sources 裡的 label；網址路徑裡的字仍然不算其他主張的證據（規則 8）；網址不在 sources 裡就是 unsupported。"
+    ]
+  }
+}

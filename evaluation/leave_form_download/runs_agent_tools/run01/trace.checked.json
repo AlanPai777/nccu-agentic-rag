@@ -1,0 +1,273 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "[休學/保留學籍申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "[休學/保留學籍申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02)",
+          "verified": true,
+          "start": 2579,
+          "end": 2668
+        }
+      ],
+      "why": "The page text lists this exact link under the label 休學/保留學籍申請書 (it is not in the sources list, which holds only the aca page).",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        38,
+        127
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "若非本人親自辦理，需附上「[各項證明文件申辦委託書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-02-05)」及被委託人的身分證件正本",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "非本人親辦，需附委託書及被委託人身分證件正本",
+          "verified": true,
+          "start": 1629,
+          "end": 1651
+        },
+        {
+          "item": "E4",
+          "quote": "[各項證明文件申辦委託書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-02-05)",
+          "verified": true,
+          "start": 2758,
+          "end": 2848
+        }
+      ],
+      "why": "The page says a non-personal application needs the authorization form and the agent's ID, and lists the form link.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        206,
+        322
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "填妥上述之「休學/保留學籍申請書」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "填妥「休學/保留學籍申請書」",
+          "verified": true,
+          "start": 1653,
+          "end": 1667
+        }
+      ],
+      "why": "The page says to fill in the application form.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        179,
+        196
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "持填妥的申請書，依說明先至所屬系所及相關處室完成蓋章程序",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "並依說明至系所及各處室蓋章後，送至教務處註冊組",
+          "verified": true,
+          "start": 1667,
+          "end": 1690
+        }
+      ],
+      "why": "The page says to get the departments' and offices' stamps per the instructions before submitting.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        341,
+        369
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "本人攜帶學生證或身分證件正本（代辦者需附委託書及證件正本），將核章完成的申請書送至教務處註冊組辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "本人攜帶學生證或身分證件正本（非本人親辦，需附委託書及被委託人身分證件正本），填妥「休學/保留學籍申請書」並依說明至系所及各處室蓋章後，送至教務處註冊組",
+          "verified": true,
+          "start": 1614,
+          "end": 1690
+        }
+      ],
+      "why": "The page describes bringing the student ID or ID original and sending the stamped form to the Registrar's Division.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        390,
+        439
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "地點： 行政大樓四樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "行政大樓四樓",
+          "verified": true,
+          "start": 10208,
+          "end": 10214
+        }
+      ],
+      "why": "The aca page footer gives 行政大樓四樓 as the location; that it is specifically the 註冊組 location is only implied by the footer.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        445,
+        455
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "註冊組分機 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 10279,
+          "end": 10290
+        }
+      ],
+      "why": "The page footer lists 註冊組分機 63279.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        467,
+        478
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "申請當學期休學者，須於期末考試以前辦理，逾期不受理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學生申請當學期休學者，須於期末考試以前辦理，逾期不予受理",
+          "verified": true
+        }
+      ],
+      "why": "Same rule; 不予受理 means the same as 不受理.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        498,
+        523
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "在當學期繳費註冊截止日前申請，免繳註冊相關費用",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期繳費註冊截止日前：申請休學或保留學籍，免繳註冊相關費用",
+          "verified": true,
+          "start": 1502,
+          "end": 1532
+        }
+      ],
+      "why": "The page states this for enrolled students.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        544,
+        567
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "已完成繳費後申請，將依學校行事曆基準比例退費至您在總務處出納組登記的帳戶",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "已完成當學期繳費註冊後：申請休學或保留學籍",
+          "verified": true,
+          "start": 1538,
+          "end": 1559
+        },
+        {
+          "item": "E4",
+          "quote": "將依本校學年行事曆中之繳交學雜費截止日、學期三分之一、學期三分之二為基準，按照比例退費至學生於總務處出納組登記之帳戶",
+          "verified": true,
+          "start": 1986,
+          "end": 2044
+        }
+      ],
+      "why": "The page gives the refund rule based on the school calendar, paid to the account registered at the Cashier's Section.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        577,
+        613
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "休學可一次核准一學期至二學年，累計以二學年為原則",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "申請休學，得由學校一次核准一學期至二學年。休學累計以二學年為原則",
+          "verified": true
+        }
+      ],
+      "why": "The page states the approval period and the cumulative limit.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        625,
+        649
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,65 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案說沒有一般學生的通用選課上限資訊，沒有給出 25 學分",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  },
+  {
+   "id": "K2",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到雙主修 31 學分",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  },
+  {
+   "id": "K3",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到輔系 28 學分",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  },
+  {
+   "id": "K4",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到經系主任核可的超修或減修",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  },
+  {
+   "id": "K5",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只給法律系博士班上限 10 學分、須指導教授同意，是單一系所的規定，沒有說明碩博士班學分由各系所自定；不矛盾，所以不判 wrong",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  },
+  {
+   "id": "K6",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到下限 12 學分",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  },
+  {
+   "id": "K7",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到第四學年下限 10 學分（context 裡的 10 學分是博士班上限，不是學士班下限）",
+   "in_context": false,
+   "context_reason": "系統讀到的 5 項是法律系博士班選課頁等；全文搜尋 25 學分、31、28、超減修、各系自定、12 學分，都沒有學士班學則的內容"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

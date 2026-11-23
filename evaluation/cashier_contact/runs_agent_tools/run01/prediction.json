@@ -1,0 +1,69 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 12.4,
+  "query_id": "cashier_contact",
+  "query": "出納組電話幾號",
+  "run_id": "run01",
+  "label": "batch07 trial Q1",
+  "started_at": "2026-11-23T21:09:13+08:00",
+  "finished_at": "2026-11-23T21:09:26+08:00",
+  "system": "agent_tools",
+  "system_version": "1796a95",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "總務處出納組的聯絡資訊如下：\n\n*   **電話：** (02) 2939-3091 分機 62120\n*   **傳真：** (02) 2939-4784\n*   **電子郵件：** nccuga@nccu.edu.tw\n*   **地點：** 行政大樓五樓 160512 室\n\n來源：https://cashier.nccu.edu.tw/PageDoc?fid=8527",
+  "answer_body": "總務處出納組的聯絡資訊如下：\n\n*   **電話：** (02) 2939-3091 分機 62120\n*   **傳真：** (02) 2939-4784\n*   **電子郵件：** nccuga@nccu.edu.tw\n*   **地點：** 行政大樓五樓 160512 室",
+  "stripped": {
+    "disclosure": "",
+    "sources": "來源：https://cashier.nccu.edu.tw/PageDoc?fid=8527",
+    "rationale": []
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "HumanMessage",
+      "tool": null,
+      "text": "原始問題：出納組電話幾號\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('出納組 電話') 找到5筆候選:\n1. [cashier] PageDoc?fid=8526 (score=12.3307)\n   URL: https://cashier.nccu.edu.tw/PageDoc?fid=8526\n   \n\n\n\n日期：2023-04-12\n\n出納組轉帳作業事項\n\n本校核銷經費奉核案（含業務費、主持人費、獎學金、兼任教師薪資、退休金、預借款…等），經主計室開立傳票後進入出納組付款程序，由開立支票同仁，將傳票歸類、彙整、開立支票後，其中公用清冊造冊入帳部份即進入最後階段轉帳撥款。\n\n本校每月轉帳撥款統一委託郵局、一銀辦理付款，故本校在校同學、教職員一律登錄郵局或一銀帳戶。外籍學生如果當初開戶時使用舊的\n2. [cashier] Detail?fid=8527&id=4027 (score=12.2064)\n   URL: https://cashier.nccu.edu.tw/PageDoc/Detail?fid=8527&id=4027\n   \n\n\n\n日期：2023-04-10\n\n零用金借支與結報注意事項\n\n \n\n依出納管理手冊第24條規定：各業務承辦單位因應緊急及各項零星支付，得借支定額零用金備付零用，惟應於3日內辦理 核銷。\n\n借支流程。\n\n各單位零用金結報方式請以請購單送主計室審核，主計室核可後送出納組辦理彙整撥還。\n\n為確保公款安全及強化零用金管理，申借單位應責成 專人管理，並設置零用金備查簿登帳，出納組依規定辦理零用金盤點及查\n3. [cashier] PageDoc?fid=8527 (score=12.1648)\n   URL: https://cashier.nccu.edu.tw/PageDoc?fid=8527\n   \n\n\n\n\n\n1246\n\n\n\n828\n\n上一頁\n\n \n\n1\n\n\t\t\t\t\t\t\t\t\t/;)\n\n;)\n\n下一頁\n\n)\n\n\n116臺北市文山區指南路二段64號 (行政大樓五樓160512室) 電話：總務處出納組 (02)2939-3091分機62120 傳真：(02)2939-4784 EMail：nccuga@nccu.edu.tw 國立政治大學總務處 版權所有│使用規則 瀏覽人次: 346350 人\n4. [cashier] 10信用證明申請.pdf (score=11.797)\n   URL: https://cashier.nccu.edu.tw/upload/56/download_file/4278/10信用證明申請.pdf\n   表單編號：GP-G05-00-10\n保存年限：1年\n國立政治大學信用資料查詢申請單蓋用印鑑章申請\n申請日： 年 月 日\n下表之申請人欄請依序至出納組、主計室、秘書處加蓋出納組組長、主計室主任及校長印鑑\n章，同時檢附已核准之「國立政治大學蓋用校印、校長簽字章或職章申請單」，俾便受理。\n印鑑章用印後請沿線撕下，下表送第一銀行或出納組「第一銀行駐點櫃檯」（10:30-13:00）辦理\n第一類票據信用資料\n5. [rtv] Detail?fid=4835&id=10983 (score=11.743)\n   URL: https://rtv.nccu.edu.tw/PageDocAll/Detail?fid=4835&id=10983\n   \n\n\n\n日期：2021-06-02\n\n因應防疫工作第三級警戒總務處出納組收費櫃檯開放時間調整─修正版\n\n公告事項：出納組櫃檯收費時間自 110 年 5 月 25 日起調整為工作日上午 9 時至 12 時\n\n說明：\n\n依據行政院人事行政總處及教育部通告，因應 COVID-19 防疫需要及減少跨區移動，雙北地區之中央機關，擴大實施居家辦公比例為二分之一。基此，本校自 110 年 5 月 24 日起落實"
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 1,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [
+      {
+        "message_index": 1,
+        "name": "search_texts",
+        "args": {
+          "query": "出納組 電話"
+        }
+      }
+    ],
+    "baseline": {
+      "system": "agent_tools",
+      "tool_rounds": 1,
+      "tool_calls": [
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "出納組 電話"
+          }
+        }
+      ],
+      "stopped_by": "agent"
+    }
+  }
+}

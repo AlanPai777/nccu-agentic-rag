@@ -1,0 +1,195 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c1"
+   ],
+   "reason": "答案寫下載並填寫「退離宿暨退還住宿保證金申請表」"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫持申請表前往宿舍服務台辦理寢室檢查並取得簽章"
+  },
+  {
+   "id": "K3",
+   "verdict": "relevant",
+   "claims": [
+    "c2",
+    "c3"
+   ],
+   "reason": "答案的順序是先寢室檢查簽章，再到住宿組辦理"
+  },
+  {
+   "id": "K4",
+   "verdict": "relevant",
+   "claims": [
+    "c3"
+   ],
+   "reason": "答案寫檢查簽章後三天內持申請表及宿費繳費收據前往住宿組"
+  },
+  {
+   "id": "K5",
+   "verdict": "relevant",
+   "claims": [
+    "c3"
+   ],
+   "reason": "答案寫到住宿組辦理退宿註記及住宿保證金退還"
+  },
+  {
+   "id": "K6",
+   "verdict": "relevant",
+   "claims": [
+    "c9",
+    "c10"
+   ],
+   "reason": "答案寫住宿組造冊匯入學生在個人基本資料登記的帳戶"
+  },
+  {
+   "id": "K7",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫僅申請退還保證金者可不交宿費收據"
+  },
+  {
+   "id": "K8",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案寫收據遺失可至 iNccu 補印"
+  },
+  {
+   "id": "K9",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案寫期末規定離宿日前一週內離宿者，申請表可交由宿舍區服務中心／服務台轉交"
+  },
+  {
+   "id": "K10",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫畢業、休學、退學、轉學的住宿生要在發生日起 7 日內辦理退離宿：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K11",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫沒有依程序辦理退離宿手續者保證金不予退還：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K12",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫住宿保證金是 1,000 元：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K13",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫保證金扣款的項目：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K14",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫扣款超過保證金的部分另行追繳：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K15",
+   "verdict": "relevant",
+   "claims": [
+    "c11",
+    "c12",
+    "c13"
+   ],
+   "reason": "答案寫僑生及外籍生離宿後即出國且帳戶已結清，要填匯入代理人申請表並持表至相關系所辦理"
+  },
+  {
+   "id": "K16",
+   "verdict": "relevant",
+   "claims": [
+    "c15"
+   ],
+   "reason": "答案寫外籍交換生請直接向相關系所辦理"
+  },
+  {
+   "id": "K17",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫宿舍退費洽分機 62222／63251，只給學校總機 02-29393091：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K18",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c6"
+   ],
+   "reason": "答案列「退離宿暨退還住宿保證金申請表」，連結網址帶 QP-M03-01-05（依本批慣例算陳述；名稱比 gold 多一個「退」字，視為同一張表）"
+  },
+  {
+   "id": "K19",
+   "verdict": "relevant",
+   "claims": [
+    "c1"
+   ],
+   "reason": "答案的下載連結與標準的連結一致"
+  },
+  {
+   "id": "K20",
+   "verdict": "relevant",
+   "claims": [
+    "c3",
+    "c16"
+   ],
+   "reason": "答案寫住宿組在行政大樓三樓"
+  },
+  {
+   "id": "K21",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案明說沒有提供具體承辦人與分機，只給學校總機 02-29393091（不是住宿組登記的線 63252）：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K22",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  },
+  {
+   "id": "K23",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到相關單位或情況，條件不成立"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

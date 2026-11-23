@@ -1,0 +1,403 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "請自行至本校「學雜（分）費繳費專區」列印繳費通知單。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳",
+          "verified": true,
+          "start": 221,
+          "end": 248
+        }
+      ],
+      "why": "流程文件寫休學期間屆滿自行至繳費專區列印繳費通知單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        110,
+        136
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "完成繳費後，即視為完成復學註冊手續。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "費通知單，繳費後即完成復學註冊手續。",
+          "verified": true,
+          "start": 249,
+          "end": 267
+        }
+      ],
+      "why": "證據說繳費後即完成復學註冊手續。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        154,
+        172
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "填寫「休學申請單」（註：根據流程文件，正常復學需填寫此單）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "填寫休學申請單",
+          "verified": true,
+          "start": 609,
+          "end": 616
+        }
+      ],
+      "why": "正常復學流程列有填寫休學申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        193,
+        222
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "並送至教務處註冊組辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "送教務處註冊組辦理。",
+          "verified": true,
+          "start": 769,
+          "end": 779
+        }
+      ],
+      "why": "證據寫送教務處註冊組辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        223,
+        234
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "辦理地點： 教務處註冊組各系所服務櫃台。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只列業務單位與承辦人員為註冊組各系所服務櫃台，沒有寫這是辦理地點。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        244,
+        264
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "聯絡資訊： 02-29393091 轉63279（承辦人員：註冊組各系所服務櫃台）。\n\n---",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 93,
+          "end": 108
+        },
+        {
+          "item": "E3",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 123,
+          "end": 146
+        }
+      ],
+      "why": "承辦人員與電話分機和證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        273,
+        320
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "下載並填寫[學生提早復學申請書]",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "國立政治大學學生 提早復學 申請書",
+          "verified": true,
+          "start": 1167,
+          "end": 1184
+        }
+      ],
+      "why": "證據有提早復學申請書這份表單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        393,
+        409
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "(https://law.nccu.edu.tw/xhr/archive/download?file=5df0558f1d41c8022b00045f)",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E2 的 sources 為空，這個網址不在任何證據項目的 sources 裡。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        409,
+        485
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "持申請書至申請單上指定的會簽單位登記核章。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "至會簽單位登記核章（詳申請單）",
+          "verified": true,
+          "start": 667,
+          "end": 682
+        }
+      ],
+      "why": "證據寫至會簽單位登記核章，詳見申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        504,
+        525
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "將核章後的申請書送至教務處註冊組辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "送教務處註冊組辦理。",
+          "verified": true,
+          "start": 769,
+          "end": 779
+        }
+      ],
+      "why": "證據寫送教務處註冊組辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        543,
+        562
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "辦理期限： 必須於欲復學之當學期「加退選結束前」完成申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "2.提早復學：於欲復學之當學期加退選",
+          "verified": true,
+          "start": 636,
+          "end": 654
+        }
+      ],
+      "why": "證據寫提早復學於當學期加退選結束前提出申請。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        571,
+        600
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "聯絡資訊： 02-29393091 轉63279（承辦人員：註冊組各系所服務櫃台）。\n*   第四步",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 93,
+          "end": 108
+        },
+        {
+          "item": "E3",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 123,
+          "end": 146
+        }
+      ],
+      "why": "承辦人員與電話分機和證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        609,
+        659
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "完成復學程序後，仍須依規定在期限內辦妥註冊相關事宜。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "學生復學後仍須依規定完成註冊相關",
+          "verified": true,
+          "start": 800,
+          "end": 816
+        }
+      ],
+      "why": "證據寫復學後仍須依規定完成註冊相關手續。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        669,
+        695
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "復學時應在原肄業系（所）相銜接之學年或學期肄業",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "復學時仍應在原肄業系（所）相銜接之學年或學期肄",
+          "verified": true
+        }
+      ],
+      "why": "證據有相同的復學銜接規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        715,
+        738
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "若為學期中途休學/保留學籍者，復學時應入原肄業之年級或學期。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "學期中途休學或保留學籍者，復學時應入原肄業之年級或學期",
+          "verified": true
+        }
+      ],
+      "why": "證據有相同規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        739,
+        769
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "若因保留原因消失欲提早復學（入學）者，限於第一學期（每年八月）申請，第二學期不得申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "提早復學（入學）者，限於第一學期",
+          "verified": true,
+          "start": 702,
+          "end": 718
+        },
+        {
+          "item": "E3",
+          "quote": "申請（每年八月），第二學期不得申",
+          "verified": true,
+          "start": 719,
+          "end": 735
+        }
+      ],
+      "why": "證據寫保留原因消失者限第一學期每年八月申請，第二學期不得申請。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        782,
+        825
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "辦理學生申請休(復)學作業流程.pdf"
+        }
+      ],
+      "why": "網址在 E3 sources 裡，label 為休(復)學作業流程。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        831,
+        906
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,1040 @@
+{
+  "query_id": "leave_and_library_phone",
+  "run_id": "run01",
+  "system_version": "1796a95+uncommitted",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照）；表單 2026-08（output/ 快照；表單版本 202512版）",
+    "live": "2026-11-13（現場）（教務處頁面、退費標準頁、各處室人員頁；人員、樓層、表單連結的現場依據在 evaluation/registry/）",
+    "library_phone": "圖書館各組聯絡資訊頁：快照 2026-08-25、現場 2026-11-13（動態）"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.1407,
+    "r": 0.1619,
+    "f": 0.1506
+  },
+  "metrics_version": "2026-11-15.excluded-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 12,
+    "hit": 2,
+    "accuracy": 0.1667,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；條件式 keypoint 不適用時不計入"
+  },
+  "context": {
+    "counted_context_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "context_chars": 16164,
+    "sentence": {
+      "p": 0.0078,
+      "r": 0.2745,
+      "f": 0.0152,
+      "read": 14,
+      "applicable": 51,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.1592,
+      "r": 0.5307,
+      "f": 0.2449
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "申請當學期休學者，須於期末考試以前辦理，逾期不予受理"
+      },
+      {
+        "id": "K2",
+        "found": true,
+        "matched_reference": "申請休學，得由學校一次核准一學期至二學年"
+      },
+      {
+        "id": "K3",
+        "found": true,
+        "matched_reference": "休學累計以二學年為原則"
+      },
+      {
+        "id": "K4",
+        "found": true,
+        "matched_reference": "期滿因重病或特殊事故需再申請延長休學一學期或一學年者，得專案報請 校長核准"
+      },
+      {
+        "id": "K5",
+        "found": true,
+        "matched_reference": "申請延長休學以一次為原則"
+      },
+      {
+        "id": "K6",
+        "found": true,
+        "matched_reference": "請准休學學生，其休學期間之修課紀錄予以刪除"
+      },
+      {
+        "id": "K7",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K8",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K9",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K10",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K11",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K12",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K13",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K14",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K15",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K16",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K17",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K18",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K19",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K20",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K21",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K22",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K23",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K24",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K25",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K26",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K27",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K28",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K29",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K30",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K31",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K32",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K33",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K34",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K35",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K36",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K37",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K38",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K39",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K40",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K41",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K42",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K43",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K44",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K45",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K46",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K47",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K48",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K49",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K50",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K51",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K52",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K53",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K54",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K55",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K56",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K57",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K58",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K59",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K60",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K61",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K62",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K63",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K64",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K65",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K66",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K67",
+        "found": null,
+        "matched_reference": null
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-15.excluded-keypoints",
+    "metrics_note": "Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對；分母含引用登記表的 keypoint。Sentence Precision 與 Words 指標是字串比對的機械指標，只供跨 run 比較；Sentence F1 混用兩者。此版本之前的 Context Sentence Recall／F1 不能與之後的直接比較。gold 標了 excluded 的 keypoint 不計入任何分母。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 9,
+    "wrong": 0,
+    "irrelevant": 42,
+    "total": 51,
+    "not_applicable": 16,
+    "excluded": 0,
+    "completeness": 0.1765,
+    "hallucination": 0.0,
+    "irrelevance": 0.8235
+  },
+  "fact_unit": {
+    "precision": 1.0,
+    "recall": 0.1765,
+    "f1": 0.3,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ keypoint 總數"
+  },
+  "claim_unit": {
+    "claims": 18,
+    "correct_claims": 10,
+    "precision": 0.5556,
+    "recall": 0.1765,
+    "f1": 0.2679,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 0.8889,
+    "supported": 16,
+    "claims": 18,
+    "unsupported_claims": [
+      "c13",
+      "c14"
+    ]
+  },
+  "ungrounded_correct_keypoints": [
+    "K63"
+  ],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K3",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K4",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "得專案報請校長核准，申請延長休學以一次為",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K5",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "申請延長休學以一次為原則。",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K6",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "其休學期間之修課紀錄予以刪除。",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K7",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K8",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K9",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K10",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K11",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K12",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K13",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K14",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K15",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K16",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K17",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K18",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K19",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K20",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K21",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K22",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K23",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K24",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K25",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K26",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K27",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K28",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K29",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K30",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K31",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K32",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K33",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K34",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K35",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K36",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K37",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K38",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K39",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K40",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K41",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K42",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K43",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K44",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K45",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K46",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止\n3. [aca] 繳費註冊 (score=12.8651)\n   URL: https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊\n   繳費註冊\t\t\t\n\n \n\n註冊訊息\n\n請詳閱\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K47",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K48",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "當學年度入學新生即令註銷學籍",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K49",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K50",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K51",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K52",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K53",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K54",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K55",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K56",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K57",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K58",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K59",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K60",
+      "verdict": "not_applicable",
+      "in_context": null,
+      "in_context_source": "not_applicable",
+      "stated_correctly": null,
+      "grounded": null
+    },
+    {
+      "id": "K61",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K62",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K63",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "總機電話：02-29393091 緊急事件通聯窗口（24小時）",
+      "stated_correctly": true,
+      "grounded": false,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K64",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K65",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K66",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K67",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": []
+}

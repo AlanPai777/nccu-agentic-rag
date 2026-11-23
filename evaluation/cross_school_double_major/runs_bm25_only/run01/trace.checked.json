@@ -1,0 +1,352 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "政大學生申請跨校修讀台灣聯合大學系統（台聯大）之雙主修或輔系，其審核流程需經過「原就讀學校」與「加修學校」兩端的單位核准。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "只有臺北藝術大學輔系申請表(E3)有原就讀學校與加修學校的簽核流程；台聯大申請表(E1)沒有簽核流程。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        0,
+        61
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "主修學系：首先由學生原就讀之主修學系審核是否同意學生申請跨校修讀。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此簽核順序只出現在北藝大輔系申請表(E3)，證據沒有台聯大申請表的簽核流程。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        146,
+        179
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "教務處註冊組：經主修學系同意後，送至教務處註冊組辦理。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "註冊組簽核只見於北藝大表單(E3)，沒有台聯大表單的簽核依據。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        183,
+        210
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "加修學系：由申請修讀之友校學系審核是否准予修讀，並核定適用之必修科目表。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "加修學系簽核只見於北藝大表單(E3)，不是台聯大表單。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        234,
+        270
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "友校註冊組：經加修學系核准後，由該校註冊組完成最終核定。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "加修學校註冊組只見於北藝大表單(E3)，且證據沒有台聯大表單的此流程。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        274,
+        302
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "下載並填寫",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表",
+          "verified": true,
+          "start": 23,
+          "end": 48
+        },
+        {
+          "item": "E1",
+          "quote": "檔案下載",
+          "verified": true,
+          "start": 678,
+          "end": 682
+        }
+      ],
+      "why": "E1 是該表單頁，列有可下載檔案。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        339,
+        344
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表"
+        }
+      ],
+      "why": "網址在 E1 sources 中，label 就是台聯大跨校修讀輔系雙主修申請表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        400,
+        475
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "繳交文件：通常需檢附「中文歷年成績單」及其他友校規定之資料。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "中文歷年成績單只見於北藝大表單(E3)，台聯大表單頁(E1)沒有此要求。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        481,
+        511
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "第一步：填妥申請表後，持表至原就讀主修學系辦公室申請核章。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有台聯大申請的辦理步驟，也沒有持表至系辦核章的說明。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        525,
+        554
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "第二步：持經系所核章之表單，至教務處註冊組辦理",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有台聯大申請的辦理步驟；只有承辦單位為註冊組，沒有此步驟順序。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        559,
+        582
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "（地點：行政大樓四樓）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "行政大樓四樓教務處註冊組",
+          "verified": true,
+          "start": 200,
+          "end": 212
+        }
+      ],
+      "why": "E2 說註冊組在行政大樓四樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        582,
+        593
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "註冊組 分機 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 3718,
+          "end": 3729
+        }
+      ],
+      "why": "E2 頁尾聯絡資訊列出註冊組分機 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        608,
+        620
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "第三步：由學校端將申請資料送往加修學校（友校）進行審核。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E2 的送友校審查是全時選讀名單，不是跨校輔系雙主修申請。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        650,
+        678
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "第四步：待友校核定結果後，學生可至教務處網頁查詢申請結果。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "查詢結果的說明只見於北藝大表單(E3)，沒有台聯大申請的依據。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        683,
+        712
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "修讀上限：本校學生申請及修讀輔系上限為兩個。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "本校學生申請及修讀輔系上限為兩個輔系",
+          "verified": true,
+          "start": 186,
+          "end": 204
+        }
+      ],
+      "why": "E3 說明本校學生申請及修讀輔系上限為兩個輔系。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        726,
+        748
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "若已修讀兩個輔系且跨校申請通過，需自願放棄其中一個校內輔系資格。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "如已修讀兩個輔系，且申請跨校輔系通過，則自願放棄修習中校內輔系",
+          "verified": true,
+          "start": 893,
+          "end": 924
+        }
+      ],
+      "why": "E3 注意事項有此規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        748,
+        780
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "跨校修讀輔系限申請加修「不同性質」之學系",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "跨校修讀輔系限申請加修不同性質之學系為輔系",
+          "verified": true,
+          "start": 205,
+          "end": 226
+        }
+      ],
+      "why": "E3 有此限制。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        790,
+        810
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "不得申請兩校同一學系（或性質相近）同時作為輔系或雙主修",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "學生不得申請兩校同\n一學系(或性質相近)為輔系及雙主修",
+          "verified": true,
+          "start": 227,
+          "end": 254
+        }
+      ],
+      "why": "E3 有此規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        811,
+        838
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

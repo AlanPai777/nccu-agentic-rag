@@ -1,0 +1,244 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c1"
+   ],
+   "reason": "答案寫原肄業所主管需同意學生轉出"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫擬轉入所主管需同意學生轉入（兩邊都要）"
+  },
+  {
+   "id": "K3",
+   "verdict": "relevant",
+   "claims": [
+    "c11"
+   ],
+   "reason": "答案寫經雙方主管同意後，將申請書送至教務處複核"
+  },
+  {
+   "id": "K4",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只寫教務處負責最終複核，沒有寫註冊組承辦人擬核准：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K5",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組組長：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K6",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫教務長：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K7",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：轉入所不同意時，申請書逕送回原系所並通知學生",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K8",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫於修業第二學年開始前申請"
+  },
+  {
+   "id": "K9",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫以一次為限"
+  },
+  {
+   "id": "K10",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只寫「6月1日至6月30日或12月1日至12月31日」，沒有對應上學期、下學期：",
+   "in_context": true,
+   "context_quote": "110學年度第1學期碩士班轉系所辦理規範與外交系碩士班名額：\n\n  一、申請時間：12月1日至12月31日"
+  },
+  {
+   "id": "K11",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只寫兩段期間，沒有對應上學期、下學期：",
+   "in_context": true,
+   "context_quote": "三、碩士班轉系所，請依以下規定辦理：\n(一)申請時間：6月1日至6月30日。"
+  },
+  {
+   "id": "K12",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案寫一般研究所學生與在職專班學生不得互轉"
+  },
+  {
+   "id": "K13",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫到：系所經報教育部核備有學籍分組者，得申請轉組",
+   "in_context": true,
+   "context_quote": "系所經報教育部同意核備有學籍分組者得申請轉組。"
+  },
+  {
+   "id": "K14",
+   "verdict": "relevant",
+   "claims": [
+    "c6"
+   ],
+   "reason": "答案寫申請標準由各系所自訂並明列於修業規定中"
+  },
+  {
+   "id": "K15",
+   "verdict": "relevant",
+   "claims": [
+    "c18"
+   ],
+   "reason": "答案寫申請轉所當學期不得休學"
+  },
+  {
+   "id": "K16",
+   "verdict": "relevant",
+   "claims": [
+    "c19"
+   ],
+   "reason": "答案寫若核准後辦理休學，轉所自始無效"
+  },
+  {
+   "id": "K17",
+   "verdict": "relevant",
+   "claims": [
+    "c21"
+   ],
+   "reason": "答案寫轉所核准後不得再申請更改或轉回原所"
+  },
+  {
+   "id": "K18",
+   "verdict": "relevant",
+   "claims": [
+    "c16"
+   ],
+   "reason": "答案寫轉所於新學期生效"
+  },
+  {
+   "id": "K19",
+   "verdict": "relevant",
+   "claims": [
+    "c17"
+   ],
+   "reason": "答案寫生效當學期開課日起二週內填寫學分認定申請書並附成績單"
+  },
+  {
+   "id": "K20",
+   "verdict": "relevant",
+   "claims": [
+    "c17"
+   ],
+   "reason": "答案寫學分認定申請書送至轉入系所辦理審核"
+  },
+  {
+   "id": "K21",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫錄取名額以招生名額一成為原則：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K22",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫陸生轉所的名額流用規定：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K23",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到甄試入學、外國學生、僑生是否能轉所由各系所自行規範：",
+   "in_context": true,
+   "context_quote": "碩士班甄試管道入學之學生、外國學生、\n僑生（含港澳生）是否得以轉系所，由各系所自行規範"
+  },
+  {
+   "id": "K24",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案列「碩士班轉系所申請書」，連結網址帶 QP-T01-05-05（編號只出現在連結網址裡，依本批慣例算陳述）"
+  },
+  {
+   "id": "K25",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案的下載連結與標準的連結一致"
+  },
+  {
+   "id": "K26",
+   "verdict": "relevant",
+   "claims": [
+    "c17"
+   ],
+   "reason": "答案附了學分認定申請書 QP-T01-05-06 的連結"
+  },
+  {
+   "id": "K27",
+   "verdict": "relevant",
+   "claims": [
+    "c14",
+    "c15"
+   ],
+   "reason": "答案寫蔡侑町（教務處）分機 63278（登記的註冊組人員）與註冊組分機 63279（代表線）"
+  },
+  {
+   "id": "K28",
+   "verdict": "relevant",
+   "claims": [
+    "c13"
+   ],
+   "reason": "答案寫註冊組在行政大樓四樓（回推判 c13 沒有依據，因為證據裡該樓層是教務處頁尾；所以是「答對但沒依據」，只影響 Evidence Support）",
+   "in_context": true,
+   "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們"
+  },
+  {
+   "id": "K29",
+   "verdict": "relevant",
+   "claims": [
+    "c12"
+   ],
+   "reason": "答案寫由原就讀系所於每學期結束日前將表單正本送至教務處註冊組"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

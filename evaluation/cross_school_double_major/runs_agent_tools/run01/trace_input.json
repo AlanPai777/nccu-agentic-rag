@@ -1,0 +1,95 @@
+{
+  "query_id": "cross_school_double_major",
+  "run_id": "run01",
+  "task": "回推：把 answer_text 拆成原子主張，為每個主張在 evidence_items 找出支持它的逐字原文；找不到就標 unsupported。",
+  "answer_text": "政大學生申請跨校修讀台聯大（台灣聯合大學系統）雙主修之審核單位與申請流程如下：\n\n### 審核單位\n申請修讀台聯大跨校雙主修須經過以下單位審核同意：\n1. 所屬學系：原就讀之政大系所須同意。\n2. 申請修讀之校系：欲申請之台聯大學校及其對應學系須同意。\n3. 本校註冊組：負責彙整申請件並發函至對校審查。\n\n審核原則： 僅限申請修讀與原就讀系性質不同之學系。\n\n---\n\n### 辦理流程\n若您欲申請台聯大跨校雙主修，請依照下列步驟操作：\n\n第一步：準備申請表單\n*   填寫表單：下載並填寫[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)。\n*   注意項目：請確認申請之系所性質與原就讀系所不同。\n\n第二步：取得原就讀系所同意\n*   持填妥之紙本申請表，經由所屬學系同意核章。\n\n第三步：送件至註冊組\n*   送件地點：將經系所同意之申請表送至政大教務處註冊組（行政大樓四樓）。\n*   聯絡資訊：註冊組分機 63279（查無具體承辦人姓名）。\n*   後續作業：註冊組將於截止後一週彙整申請件，發函至台聯大對校進行審查。\n\n第四步：確認審核結果\n*   公告時間：原則上於 8 月下旬公布榜單。\n*   查詢方式：至教務處網頁查看核定名單。核准後，請依校際選課程序辦理選課。\n\n---\n\n### 申請資格與時間\n*   申請對象：學士班一年級下學期起至三年級止，且當學期須註冊在學之學生。\n*   作業期間：原則上每年 5 月底公告訊息，7 月接受申請（確切日期請參考年度公告）。\n*   重要限制：本校學生跨校修讀雙主修不得以他校雙主修學系畢業。\n\n來源：\n*   https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔\n*   https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系",
+  "stripped_not_scored": {
+    "rationale": [],
+    "sources": "",
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系（11/23 21:40）\n- 已與官網核對，內容無變動：1 頁\n  - https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔（11/23 21:40）",
+    "evidence_source_lines": []
+  },
+  "evidence_items": [
+    {
+      "id": "E1",
+      "kind": "HumanMessage",
+      "tool": null,
+      "source_url": null,
+      "sources": [],
+      "text": "原始問題：政大學生跨校修讀台聯大雙主修需要經過哪些單位審核\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "id": "E2",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('跨校雙主修 台聯大 審核') 找到5筆候選:\n1. [aca] 跨校雙輔 (score=24.7234)\n   URL: https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔\n   跨校雙主修輔系\t\t\t\n\n \n\n \n\n依本校111學年第2學期第2次教務會議決議，及國立臺北藝術大學與本校合作辦理跨校輔系協議書、本校學士班學生修讀雙主修、輔系辦法辦理。\n\n申請對象\n\n本校學士班一年級到三年級註冊在學學生。\n\n申請時間\n\n每學年度下學期申請標準表公告後至五月一日前（確切日程依每學年度公告為準）。\n\n申請方式\n\n填寫紙本申請表，經學系同意後送本校註冊組；註冊組將於截止後一週彙整發\n2. [aca] 跨校雙輔 (score=24.7234)\n   URL: https://aca.nccu.edu.tw/en/服務項目/雙主修-輔系-學程/跨校雙輔\n   跨校雙主修輔系\t\t\t\n\n \n\n \n\n依本校111學年第2學期第2次教務會議決議，及國立臺北藝術大學與本校合作辦理跨校輔系協議書、本校學士班學生修讀雙主修、輔系辦法辦理。\n\n申請對象\n\n本校學士班一年級到三年級註冊在學學生。\n\n申請時間\n\n每學年度下學期申請標準表公告後至五月一日前（確切日程依每學年度公告為準）。\n\n申請方式\n\n填寫紙本申請表，經學系同意後送本校註冊組；註冊組將於截止後一週彙整發\n3. [rtv] Detail?fid=4835&id=32712 (score=19.3914)\n   URL: https://rtv.nccu.edu.tw/PageDocAll/Detail?fid=4835&id=32712\n   \n\n日期：2025-03-03\n\n報名請至：\n\n \n\n你熱愛紀錄片嗎？想看看同學們如何用影像捕捉台灣社區的動人故事？這次 「蹲點．台灣」校園影展政大場，帶來兩部獲獎紀錄片，還有導演與創作學生現場分享，讓你一次吸收滿滿的感動與啟發！\n\n????影展資訊\n\n????時間：3/24（週一）上午 10:30-12:30\n\n????地點：新聞館一樓展演廳\n\n????報名機制：（報名者可領取餐點）\n\n4. [rtv] Detail?fid=2025&id=32712 (score=19.2491)\n   URL: https://rtv.nccu.edu.tw/PageDoc/Detail?fid=2025&id=32712\n   \n\n日期：2025-03-03\n\n報名請至：\n\n \n\n你熱愛紀錄片嗎？想看看同學們如何用影像捕捉台灣社區的動人故事？這次 「蹲點．台灣」校園影展政大場，帶來兩部獲獎紀錄片，還有導演與創作學生現場分享，讓你一次吸收滿滿的感動與啟發！\n\n????影展資訊\n\n????時間：3/24（週一）上午 10:30-12:30\n\n????地點：新聞館一樓展演廳\n\n????報名機制：（報名者可領取餐點）\n\n5. [aca] 80-常用連結?Itemid=1071&start=40 (score=18.8339)\n   URL: https://aca.nccu.edu.tw/en/component/content/category/80-常用連結?Itemid=1071&start=40\n   常用連結    \n\n本次申請114學年度赴國立臺北藝術大學交換學習，業經友校核定結果如下：\n\n \n\n \n\n114學年度台聯大跨校修讀雙主修輔系申請資訊業已更新於台聯大教務專區／跨校修讀雙主修輔系／作業公告項下，敬請參考。本年度申請時間為114年7月1日(二)至114年7月23日(三)下午5點截止；非上班時間、例假日、本校共同暑休日（7/18）及逾期後皆不受理收件。\n\n　　有意申請之同學請詳閱台"
+    },
+    {
+      "id": "E3",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔",
+          "label": "跨校雙輔"
+        }
+      ],
+      "text": "get_page 取得 1278 字，標題: 跨校雙輔，subdomain: aca\n\n全文：\n跨校雙主修輔系\t\t\t\n\n \n\n[台聯大跨校修讀雙主修輔系專區](https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系)\n\n \n\n依本校111學年第2學期第2次教務會議決議，及國立臺北藝術大學與本校合作辦理跨校輔系協議書、本校學士班學生修讀雙主修、輔系辦法辦理。\n\n申請對象\n\n本校學士班一年級到三年級註冊在學學生。\n\n申請時間\n\n每學年度下學期申請標準表公告後至五月一日前（確切日程依每學年度公告為準）。\n\n申請方式\n\n填寫紙本申請表，經學系同意後送本校註冊組；註冊組將於截止後一週彙整發函至北藝大審查。\n\n本校至遲於六月底前於教務處網頁公告本校學生申請結果。\n\n[學士班學生跨校修讀臺北藝術大學輔系申請表](https://aca.nccu.edu.tw/db/upload/%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8%E5%AD%B8%E5%A3%AB%E7%8F%AD%E5%AD%B8%E7%94%9F%E8%B7%A8%E6%A0%A1%E4%BF%AE%E8%AE%80%E8%87%BA%E5%8C%97%E8%97%9D%E8%A1%93%E5%A4%A7%E5%AD%B8%E8%BC%94%E7%B3%BB%E7%94%B3%E8%AB%8B%E8%A1%A8.pdf)\n\n申請相關事項\n\n申請修讀輔系以二學系為限。\n\n已修讀二個輔系之學生，須切結聲明如獲北藝大核准修讀後，欲放棄之校內輔系，屆時由註冊組逕行於系統維護放棄。如欲放棄欲修習之台聯大各校輔系，須先依台聯大系統學校相關規定完成放棄程序，才可再申請。\n\n修課規定\n\n依北藝大學系修業規定辦理。\n\n放棄修讀\n\n須填寫紙本申請表，經就讀學系同意後送本校註冊組辦理。註冊組將協助發函至北藝大審查。\n\n相關法規\n\n[國立政治大學學士班學生修讀雙主修、輔系辦法](https://aca.nccu.edu.tw/download/rulesdata/law12A.pdf)\n\n當年度申請資訊公告\n\n[115學年度申請作業公告](https://aca.nccu.edu.tw/zh/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/%E8%A8%BB%E5%86%8A%E7%B5%84-2/5702-115%E5%AD%B8%E5%B9%B4%E5%BA%A6%E6%9C%AC%E6%A0%A1%E8%88%87%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E8%97%9D%E8%A1%93%E5%A4%A7%E5%AD%B8%E8%B7%A8%E6%A0%A1%E8%BC%94%E7%B3%BB%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E5%85%AC%E5%91%8A)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "id": "E4",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系",
+          "label": "4963-跨校修讀雙主修輔系"
+        }
+      ],
+      "text": "get_page 取得 3134 字，標題: 4963-跨校修讀雙主修輔系，subdomain: aca\n\n[偵測到表單編號: QP-T01-04-21, QP-T01-04-22, QP-T01-04-23]\n\n全文：\n跨校修讀雙主修輔系\t\t\t\n\n \n\n \n\n依本校109學年度第2學期第1次教務會議決議，本校加入台聯大合作辦理學士班跨校雙主 修輔系作業，碩博士班不開放雙主修及輔系(含本校生跨校)。\n\n本校自111學年度起參加台聯大修讀雙主修輔系相關作業。\n\n \n\n \n\n \n\n(一)申請原則：僅限申請修讀與本系性質不同之學系，並須經所屬及申請修讀之校系雙方同意。性質之認定由學生所在學校及申請雙主修及輔系之學校相關學系認定。\n\n \n\n \n\n \n\n(二)申請資格：學士班以一年級下學期起至三年級止，學生得申請台聯大跨校雙主修及輔系，且申請學生當學期須註冊在學。\n\n \n\n \n\n \n\n(三)作業期間：原則每年5月底公告相關訊息，並於7月接受申請，8月下旬公布榜單。\n\n \n\n \n\n \n\n(四)修讀、放棄、學分採計及取得資格證書之呈現依本校修讀雙主修、輔系辦法規定辦理。\n\n     ※本校學生跨校修讀雙主修不得以他校雙主修學系畢業※\n\n \n\n \n\n \n\n相關法規： [台灣聯合大學系統學生跨校修讀雙主修辦法](https://aca.nccu.edu.tw/db/upload/%E5%8F%B0%E7%81%A3%E8%81%AF%E5%90%88%E5%A4%A7%E5%AD%B8%E7%B3%BB%E7%B5%B1%E5%AD%B8%E7%94%9F%E8%B7%A8%E6%A0%A1%E4%BF%AE%E8%AE%80%E9%9B%99%E4%B8%BB%E4%BF%AE%E8%BE%A6%E6%B3%95.pdf)、[台灣聯合大學系統學生跨校修讀輔系辦法](https://aca.nccu.edu.tw/db/upload/%E5%8F%B0%E7%81%A3%E8%81%AF%E5%90%88%E5%A4%A7%E5%AD%B8%E7%B3%BB%E7%B5%B1%E5%AD%B8%E7%94%9F%E8%B7%A8%E6%A0%A1%E4%BF%AE%E8%AE%80%E8%BC%94%E7%B3%BB%E8%BE%A6%E6%B3%95.pdf)\n\n \n\n115學年度台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請資訊公告\n\n(一)申請時間：\n\n115年7月1日(三)至115年7月23日(四)下午5點截止。\n\n非上班時間、例假日、本校共同暑休日及逾期後皆不受理收件。\n\n審查結果公告日期：115年8月31日(一)\n\n(二)[115學年度國立政治大學接受台灣聯合大學系統學生申請跨校雙主修輔系學系一覽表](https://aca.nccu.edu.tw/db/upload/115學年度國立政治大學接受台灣聯合大學系統學生申請跨校雙主修輔系學系一覽表.pdf)\n\n \n\n(三)台聯大他校雙主修、輔系資訊\n\n　(1) [國立中央大學](https://pdc.adm.ncu.edu.tw/p/412-1019-1935.php?Lang=zh-tw)\n\n　(2) [國立清華大學](https://registra.site.nthu.edu.tw/p/406-1211-307945,r219.php?Lang=zh-tw)\n\n　(3) [國立陽明交通大學](https://reurl.cc/X291zg)\n\n(四)\n\n依112年12月4日台灣聯合大學系統112年度第3次四校教務長會議決議：凡通過台聯大系統轉校生可否保留原申請台聯大系統跨校輔系、雙主修資格，應由學生重新向轉入學校學系申請，再由轉入學校發文通知加修學校重啟審查作業。\n\n請務必於跨校雙輔核准名單公佈後一週內提出申請，逾期不再受理。\n\n例：小華原為A大學生，通過台聯大系統轉校，轉至清華大學。後因小華在A大時，曾申請台聯大系統跨校輔系、雙主修，目前已通過取得修習B大輔系、雙主修資格。但小華已轉出A大，應於跨校輔系、雙主修核准名單公佈後一週內重新向轉入學校（清大）申請，再由清大發文給欲加修學校重啟審查。\n\n(五)表格下載\n\n[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)\n\n[台灣聯合大學系統學士班學生放棄跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-22)\n\n[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修畢業資格審查表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-23)\n\n \n\n115學年度台聯大系統跨校修讀雙主修輔系申請結果公告\n\n核定名單如[附件](https://aca.nccu.edu.tw/db/upload/115學年台聯大系統學校學生申請跨校修讀本校雙主修輔系核定名單.pdf)，後續請同學依校際選課程序辦理選課事宜。\n\nThe approved list of Inter-School Academic Minors/Inter-School Academic Double Majors under the University System of Taiwan (UST) in Academic Year 2026\n\nThe approved list is [attached](https://aca.nccu.edu.tw/db/upload/115學年台聯大系統學校學生申請跨校修讀本校雙主修輔系核定名單.pdf)(pdf), please follow the  inter-university  course selection procedures for course registration.\n\n \n\n115學年度台聯大系統跨校修讀雙主修輔系申請結果公告\n\n核定名單如[附件](https://aca.nccu.edu.tw/db/upload/115學年本校學生申請跨校修讀台聯大系統學校雙主修輔系核定名單.pdf)，後續請同學依校際選課程序辦理選課事宜。\n\nThe approved list of Inter-School Academic Minors/Inter-School Academic Double Majors under the University System of Taiwan (UST) in Academic Year 2026\n\nThe approved list is [attached](https://aca.nccu.edu.tw/db/upload/115學年本校學生申請跨校修讀台聯大系統學校雙主修輔系核定名單.pdf)(pdf), please follow the inter-university course selection procedures for course registration.\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們\n\n【頁尾聯絡資訊】\n電話 886-2-29393091 傳真 886-2-29394044 教務長室分機 62162 註冊組分機 63279 課務組分機 62185 綜業組分機 67892 通識中心分機 67874 教發中心分機 62865 教務處聯絡信箱: mainshow@nccu.edu.tw"
+    }
+  ],
+  "output_file": "trace.json",
+  "output_format": {
+    "claims": [
+      {
+        "id": "c1",
+        "answer_span": "答案正文裡的一段逐字原文（這個主張對應的那一小段）",
+        "status": "supported | unsupported",
+        "evidence": [
+          {
+            "item": "E1",
+            "quote": "該證據項目裡的一段逐字原文"
+          },
+          {
+            "item": "E2",
+            "quote": "（網址主張才用）該項目 sources 裡的一個完整網址",
+            "from": "sources"
+          }
+        ],
+        "why": "一句話說明"
+      }
+    ],
+    "judge": {
+      "model": "",
+      "prompt_version": "",
+      "note": ""
+    },
+    "rules": [
+      "把答案拆成原子主張：一個主張只講一件事（總機與分機是兩件事、傳真是另一件）。",
+      "引言、標題、「如下」這類沒有事實內容的字句不要列成主張。",
+      "answer_span 必須逐字取自 answer_text；quote 必須逐字取自該證據項目的 text（網址主張例外，見最後一條）；程式會驗證，找不到會被退回。",
+      "status=supported 要附至少一段 evidence；找不到依據就寫 unsupported，evidence 留空陣列。",
+      "判斷『有沒有依據』只看 evidence_items 裡的文字，不用你自己知道的事。",
+      "把人與職稱、分機配成一對的主張，要證據把「同一個人」配「同樣的職稱與分機」才算 supported；姓名、職稱、分機任一項與證據不同（包含分機是證據裡另一個人的），就是 unsupported。",
+      "一個人的姓名、職稱、分機寫成同一個主張，不要把分機拆出去（拆出去的分機會失去它屬於誰的資訊）。",
+      "只出現在網址或連結位址裡的字，不算該單位職掌等內容的證據。",
+      "各主張的 answer_span 不得互相重疊（一個字最多屬於一個主張）；不要同時列出整句與其中一部分。",
+      "答案裡的網址主張（網址本身就是要說的內容，例如「下載連結：https://…」）可以引用證據項目的 sources：evidence 寫 {\"item\": \"E2\", \"quote\": \"<sources 裡的一個完整網址，逐字>\", \"from\": \"sources\"}。quote 必須等於 sources 裡的一個完整網址（不是網址的一部分），程式會驗證；這個網址對不對得上答案說的東西（例如是不是休學申請書的連結），要看該網址在 sources 裡的 label；網址路徑裡的字仍然不算其他主張的證據（規則 8）；網址不在 sources 裡就是 unsupported。"
+    ]
+  }
+}

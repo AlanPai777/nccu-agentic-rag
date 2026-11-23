@@ -1,0 +1,102 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "電話： (02) 2939-3091 分機 62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "電話：總務處出納組 (02)2939-3091分機62120",
+          "verified": true,
+          "start": 841,
+          "end": 871
+        }
+      ],
+      "why": "證據中出納組的電話為 (02)2939-3091 分機 62120，僅空白格式不同。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        20,
+        47
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "傳真： (02) 2939-4784",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "傳真：(02)2939-4784",
+          "verified": true,
+          "start": 872,
+          "end": 888
+        }
+      ],
+      "why": "證據頁尾列出相同傳真號碼。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        52,
+        70
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "電子郵件： nccuga@nccu.edu.tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "EMail：nccuga@nccu.edu.tw",
+          "verified": true,
+          "start": 889,
+          "end": 913
+        }
+      ],
+      "why": "證據頁尾列出相同電子郵件。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        75,
+        99
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "地點： 行政大樓五樓 160512 室",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "(行政大樓五樓160512室)",
+          "verified": true,
+          "start": 825,
+          "end": 840
+        }
+      ],
+      "why": "證據頁尾地址括號內為行政大樓五樓160512室，僅空白格式不同。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        104,
+        123
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

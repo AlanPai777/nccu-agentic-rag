@@ -1,0 +1,31 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只說「未提供出納組的具體電話號碼或分機資訊」，沒有給出總機號碼",
+   "in_context": true,
+   "context_quote": "總機電話：02-29393091 緊急事件通聯窗口"
+  },
+  {
+   "id": "K2",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有給出任何分機，只說沒有提供",
+   "in_context": false,
+   "context_reason": "搜尋 62120 與出納組分機：5 個項目都沒有；第 1 項只提到「與出納組電話確認細節」，沒有號碼"
+  },
+  {
+   "id": "K3",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有列出任何承辦人姓名與分機，條件 answer_names_contact_person 不成立"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

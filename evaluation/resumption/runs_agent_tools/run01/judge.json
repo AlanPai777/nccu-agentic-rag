@@ -1,0 +1,195 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c2",
+    "c13"
+   ],
+   "reason": "答案寫休學期滿者列印繳費單、繳費完成，並須依規定期限辦妥註冊"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c11"
+   ],
+   "reason": "答案寫必須於欲復學之當學期加退選結束前完成申請"
+  },
+  {
+   "id": "K3",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案寫表單名稱「學生提早復學申請書」，沒有寫編號 QP-T01-03-04，連結（law.nccu.edu.tw）也不帶編號",
+   "in_context": true,
+   "context_quote": "表單編號：QP-T01-03-04\n保存年限：1年\n國立政治大學學生 提早復學 申請書"
+  },
+  {
+   "id": "K4",
+   "verdict": "wrong",
+   "claims": [
+    "c7",
+    "c8"
+   ],
+   "reason": "答案的連結是 law.nccu.edu.tw 的下載網址，不是標準的校務表單服務連結（QP-T01-03-04）；與 B3 在其他題的判法一致",
+   "in_context": false,
+   "context_reason": "搜尋 viewdetail=QP-T01-03-04：沒有 moltke 的下載連結"
+  },
+  {
+   "id": "K5",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫本人要攜帶學生證或身分證件正本",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事；「學生證」只出現在休學流程"
+  },
+  {
+   "id": "K6",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到非本人親辦要附委託書與被委託人身分證件正本",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K7",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到委託書，條件不成立"
+  },
+  {
+   "id": "K8",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只寫「申請單上指定的會簽單位」，沒有寫系所會辦蓋章",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K9",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到生僑組",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K10",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到生僑組，條件不成立"
+  },
+  {
+   "id": "K11",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到國際合作事務處",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K12",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組由承辦人擬准、組長蓋章",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K13",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到學士班加會學士班統籌",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K14",
+   "verdict": "relevant",
+   "claims": [
+    "c10"
+   ],
+   "reason": "答案寫將核章後的申請書送至教務處註冊組辦理"
+  },
+  {
+   "id": "K15",
+   "verdict": "relevant",
+   "claims": [
+    "c6",
+    "c12"
+   ],
+   "reason": "答案寫「註冊組各系所服務櫃台」與分機 63279；63279 是登記表註冊組的代表分機（休退學相關問題）。使用者決定（2026-11-23）：Q4 K15 的 gold 看起來是漏寫「或註冊組的代表線」（Q5、Q6 的註冊組 keypoint 明寫可用代表線），判 relevant，與規則版一致"
+  },
+  {
+   "id": "K16",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組在行政大樓四樓",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K17",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到生僑組，條件不成立"
+  },
+  {
+   "id": "K18",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到生僑組，條件不成立"
+  },
+  {
+   "id": "K19",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到國合處，條件不成立"
+  },
+  {
+   "id": "K20",
+   "verdict": "not_applicable",
+   "claims": [],
+   "reason": "答案沒有提到國合處，條件不成立"
+  },
+  {
+   "id": "K21",
+   "verdict": "relevant",
+   "claims": [
+    "c13"
+   ],
+   "reason": "答案寫完成復學程序後仍須依規定在期限內辦妥註冊相關事宜"
+  },
+  {
+   "id": "K22",
+   "verdict": "relevant",
+   "claims": [
+    "c16"
+   ],
+   "reason": "答案寫保留原因消失欲提早復學者限第一學期（每年八月）申請，第二學期不得申請"
+  },
+  {
+   "id": "K23",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫申請經核准後即完成復學手續",
+   "in_context": false,
+   "context_reason": "系統讀到的 3 項（原問題、流程文件、法律系的提早復學申請書頁頭）都沒有這件事"
+  },
+  {
+   "id": "K24",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫期滿者繳費完成即完成復學註冊手續（沒寫選課上課；另外 c3 說還要填「休學申請單」，與 gold 無對應的 keypoint，不影響此判斷）"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}
