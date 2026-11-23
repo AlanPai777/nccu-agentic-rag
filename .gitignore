@@ -39,6 +39,7 @@ CLAUDE.md
 
 # Phase J live-fetch (docs/phase_j_live_fetch_plan.md)
 rag/live/_cache/
+evaluation/**/live_cache/
 rag/live/_logs/
 experiments/live_spikes/_out/
 experiments/live_fixtures/

@@ -156,7 +156,9 @@ BREAKER_THRESHOLD = _env_int("LIVE_BREAKER_THRESHOLD", 5)
 BREAKER_COOLDOWN = _env_float("LIVE_BREAKER_COOLDOWN", 300.0)
 
 # --- cache of live results (the lifetimes are estimates, to be tuned after measuring) ------------
-CACHE_DIR = ROOT / "rag" / "live" / "_cache"
+# LIVE_CACHE_DIR points the whole cache (the sqlite file and the pdf folder beside it) somewhere else, e.g. one folder per evaluation run
+# so that runs never share fetched pages. Unset or empty keeps the default folder, so nothing changes for normal use. Read once at import.
+CACHE_DIR = Path(os.environ["LIVE_CACHE_DIR"]).expanduser().resolve() if os.environ.get("LIVE_CACHE_DIR", "").strip() else ROOT / "rag" / "live" / "_cache"
 CACHE_DB = CACHE_DIR / "live.sqlite"
 TTL_SECONDS = {
     "page": _env_int("LIVE_TTL_PAGE", 600),
