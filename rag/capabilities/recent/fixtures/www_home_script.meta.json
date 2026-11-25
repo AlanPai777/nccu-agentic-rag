@@ -1,0 +1,19 @@
+{
+  "name": "www_home_script",
+  "url": "https://www.nccu.edu.tw/var/file/js/combine_fr_1baf67f3e3.js",
+  "note": "The combined script of the university home page. It defines hajaxOpenUrl, which fills the announcement boxes.",
+  "fetched_at": "2026-11-25T15:40:36+08:00",
+  "status": 200,
+  "final_url": "https://www.nccu.edu.tw/var/file/js/combine_fr_1baf67f3e3.js",
+  "content_type": "application/javascript",
+  "chain": [
+    [
+      "https://www.nccu.edu.tw/var/file/js/combine_fr_1baf67f3e3.js",
+      200
+    ]
+  ],
+  "elapsed": 0.39,
+  "kind": "asset",
+  "robots_allowed": true,
+  "bytes": 623637
+}

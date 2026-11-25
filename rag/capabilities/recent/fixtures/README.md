@@ -21,6 +21,8 @@ To capture again, or to compare with today's pages, run the script from the repo
 | `aca_home` | 200 | maybe | Academic affairs home page. A latest-announcements box with title, update date and unit. The update date is not always the publication date. |
 | `moltke_conference_list` | 200 | yes | Upcoming events of the activity registration site, static html, no login. Dates are the dates of the events. |
 | `www_home` | 200 | maybe | University home page. Announcement boxes are filled in by script, so the static html holds no items. |
-| `www_home_announcement_module` | 404 | no | The script call that fills the home page's announcement box. Empty body, so only the meta file exists. |
+| `www_home_announcement_module` | 404 | no | The script call that fills the home page's announcement box, sent with GET. Empty body, so only the meta file exists. |
+| `www_home_announcement_post` | 404 | no | The same call sent as POST, which is how the page's own script sends it. Also 404 with an empty body, so only the meta file exists. The box's content could not be read. |
+| `www_home_script` | 200 | reference | The home page's combined script, saved as text and never run. It shows that the page loads its announcement boxes with `$.post`. |
 
 "Usable" is a judgement made while choosing the sources of the first stage, not a property of the pages. The reasoning is in the plan.

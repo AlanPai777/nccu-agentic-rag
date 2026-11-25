@@ -8,8 +8,9 @@ Every request goes to the university's servers, so the rules below are deliberat
 
 - Dry run by default. Without --run the script only prints what it would request and sends nothing.
 - Only *.nccu.edu.tw is requested. Redirects are followed by hand and checked against that rule.
-- One GET per target, no retries. A page that does not answer 200 is saved as it came and reported, never
-  retried and never opened in a browser.
+- One request per target, no retries. It is a GET, except for a target marked post, which the page's own script
+  loads with POST. A POST has an empty body and never follows a redirect. A page that does not answer 200 is
+  saved as it came and reported, never retried and never opened in a browser.
 - Requests to the same host are at least two seconds apart.
 - robots.txt is applied. A page is requested only when the host's saved or freshly fetched robots.txt allows it.
   A 4xx answer means no rules, any other failure means the host is treated as disallowed.
@@ -45,14 +46,17 @@ HOST_GAP_SECONDS = 2.0
 REQUEST_TIMEOUT_SECONDS = 60.0
 MAX_REDIRECTS = 4
 TAIPEI = timezone(timedelta(hours=8))
+# The headers a browser's jQuery adds to $.post. Nothing else is added, and the body is empty.
+XHR_HEADERS = {"X-Requested-With": "XMLHttpRequest", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"}
 
 
 @dataclass(frozen=True)
 class Target:
     name: str   # file name stem inside the fixtures folder
     url: str
-    kind: str   # "robots" or "page"
+    kind: str   # "robots", "page" or "asset" (a script file, read as text and never run)
     note: str   # why this url is here, including what turned out not to work
+    post: bool = False  # the page's own script loads this url with POST, so a GET answers 404
 
 
 TARGETS = [
@@ -74,7 +78,14 @@ TARGETS = [
     Target("www_home", "https://www.nccu.edu.tw/", "page",
            "The university home page. Its announcement boxes are filled in by script, so the static html holds no items."),
     Target("www_home_announcement_module", "https://www.nccu.edu.tw/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=206",
-           "page", "The script call that fills the home page's announcement box. Answered 404 with an empty body, reason unknown."),
+           "page", "The script call that fills the home page's announcement box, sent with GET. Answered 404 with an empty body "
+                   "because the page's own script uses POST."),
+    Target("www_home_announcement_post", "https://www.nccu.edu.tw/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=206",
+           "page", "The same call sent the way the home page's script sends it: POST with an empty body. This is what the home page's "
+                   "announcement box shows. It also answered 404 with an empty body, so the box could not be read this way. The page "
+                   "carries a bot-defence script, which may be the reason, but that was not checked.", post=True),
+    Target("www_home_script", "https://www.nccu.edu.tw/var/file/js/combine_fr_1baf67f3e3.js", "asset",
+           "The combined script of the university home page. It defines hajaxOpenUrl, which fills the announcement boxes."),
     Target("aca_news_all", "https://aca.nccu.edu.tw/zh/常用連結/最新消息1", "page",
            "The page that the academic affairs home page's \"more news\" link points to."),
 ]
@@ -121,7 +132,9 @@ class Requester:
             time.sleep(gap)
         self.last_hit[host] = time.monotonic()
 
-    def get(self, url: str) -> dict:
+    def get(self, url: str, post: bool = False) -> dict:
+        """One request. A GET follows redirects by hand, a POST never does: a redirect after a POST would turn into a GET
+        and stop being the call the page makes, so it is reported as it came."""
         chain: list[list] = []
         current = url
         started = time.monotonic()
@@ -130,11 +143,14 @@ class Requester:
                 return {"error": f"redirect leaves {ALLOWED_DOMAIN}: {current}", "chain": chain}
             self.wait(urlsplit(current).hostname or "")
             try:
-                response = self.client.get(current, follow_redirects=False)
+                if post:
+                    response = self.client.request("POST", current, content=b"", headers=XHR_HEADERS, follow_redirects=False)
+                else:
+                    response = self.client.get(current, follow_redirects=False)
             except Exception as exc:  # recorded in the meta file, never retried
                 return {"error": f"{type(exc).__name__}: {exc}", "chain": chain}
             chain.append([current, response.status_code])
-            if response.status_code in (301, 302, 303, 307, 308) and response.headers.get("location"):
+            if not post and response.status_code in (301, 302, 303, 307, 308) and response.headers.get("location"):
                 current = urljoin(current, response.headers["location"])
                 continue
             return {"status": response.status_code, "final_url": current, "content_type": response.headers.get("content-type"),
@@ -143,7 +159,7 @@ class Requester:
 
 
 def save(out: Path, target: Target, result: dict, extra: dict) -> None:
-    ext = "txt" if target.kind == "robots" else "html"
+    ext = {"robots": "txt", "asset": "js"}.get(target.kind, "html")
     meta = {"name": target.name, "url": target.url, "note": target.note,
             "fetched_at": datetime.now(TAIPEI).isoformat(timespec="seconds"),
             **{k: v for k, v in result.items() if k != "body"}, "kind": target.kind, **extra}
@@ -194,11 +210,11 @@ def main() -> int:
             elif not rp.can_fetch(USER_AGENT, target.url):
                 rows.append((target.name, target.url, "skipped: robots.txt disallows it"))
             elif not requester:
-                rows.append((target.name, target.url, "would request"))
+                rows.append((target.name, f"{'POST ' if target.post else ''}{target.url}", "would request"))
             else:
-                result = requester.get(target.url)
-                save(args.out, target, result, {"robots_allowed": True})
-                rows.append((target.name, target.url, result.get("status") or result.get("error")))
+                result = requester.get(target.url, post=target.post)
+                save(args.out, target, result, {"robots_allowed": True, "method": "POST" if target.post else "GET"})
+                rows.append((target.name, f"{'POST ' if target.post else ''}{target.url}", result.get("status") or result.get("error")))
     finally:
         if client:
             client.close()
