@@ -1,0 +1,19 @@
+{
+  "name": "aca_news_all",
+  "url": "https://aca.nccu.edu.tw/zh/常用連結/最新消息1",
+  "note": "The page that the academic affairs home page's \"more news\" link points to.",
+  "fetched_at": "2026-11-25T15:29:33+08:00",
+  "status": 200,
+  "final_url": "https://aca.nccu.edu.tw/zh/常用連結/最新消息1",
+  "content_type": "text/html; charset=utf-8",
+  "chain": [
+    [
+      "https://aca.nccu.edu.tw/zh/常用連結/最新消息1",
+      200
+    ]
+  ],
+  "elapsed": 0.8,
+  "kind": "page",
+  "robots_allowed": true,
+  "bytes": 270338
+}
