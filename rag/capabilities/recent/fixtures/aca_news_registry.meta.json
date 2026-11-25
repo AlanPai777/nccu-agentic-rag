@@ -1,0 +1,17 @@
+{
+  "url": "https://aca.nccu.edu.tw/zh/最新消息/註冊組-2",
+  "fetched_at": "2026-11-25T15:08:08+08:00",
+  "status": 200,
+  "final_url": "https://aca.nccu.edu.tw/zh/最新消息/註冊組-2",
+  "content_type": "text/html; charset=utf-8",
+  "chain": [
+    [
+      "https://aca.nccu.edu.tw/zh/最新消息/註冊組-2",
+      200
+    ]
+  ],
+  "elapsed": 1.95,
+  "kind": "list_page",
+  "robots_allowed": true,
+  "bytes": 261175
+}

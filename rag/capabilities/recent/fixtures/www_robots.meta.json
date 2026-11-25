@@ -1,0 +1,16 @@
+{
+  "url": "https://www.nccu.edu.tw/robots.txt",
+  "fetched_at": "2026-11-25T15:08:01+08:00",
+  "status": 200,
+  "final_url": "https://www.nccu.edu.tw/robots.txt",
+  "content_type": "text/plain",
+  "chain": [
+    [
+      "https://www.nccu.edu.tw/robots.txt",
+      200
+    ]
+  ],
+  "elapsed": 0.06,
+  "kind": "robots",
+  "bytes": 23
+}
