@@ -26,3 +26,12 @@ To capture again, or to compare with today's pages, run the script from the repo
 | `www_home_script` | 200 | reference | The home page's combined script, saved as text and never run. It shows that the page loads its announcement boxes with `$.post`. |
 
 "Usable" is a judgement made while choosing the sources of the first stage, not a property of the pages. The reasoning is in the plan.
+
+## How the university home page shows announcements
+
+Read from `www_home.html` and `www_home_script.js`, not from a rendered page.
+
+- The home page has four tabs (latest, admissions, teacher recruitment, recruitment). Each tab starts as an empty container and the page's script fills it with a POST to `/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=N`, where N is 206, 125, 42 and 40.
+- The static html therefore holds no announcement items. A plain GET or POST of the module url from outside a browser answered 404 with an empty body, and the reason is not known. The list page that the "all announcements" link leads to is `www_campus_announcements`, which is static.
+- A person who looks at the home page sees only the first 5 rows of that list page, with the date written as month and day, in the same order and with the same pinned row first. This was compared by eye against a screenshot, not by program.
+- The longer description, with the annotated source of the relevant parts, is kept in the project's plan notes (`p7_site_structure_notes`).
