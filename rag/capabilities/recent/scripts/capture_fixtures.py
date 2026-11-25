@@ -65,6 +65,9 @@ TARGETS = [
     Target("moltke_robots", "https://moltke.nccu.edu.tw/robots.txt", "robots", "Answers 404, which means no rules."),
     Target("www_campus_announcements", "https://www.nccu.edu.tw/p/403-1000-206-1.php?Lang=zh-tw", "page",
            "The campus announcements list: date, title and unit per row. Pinned rows come first, so the rows are not in date order."),
+    Target("www_campus_announcements_p2", "https://www.nccu.edu.tw/p/403-1000-206-2.php?Lang=zh-tw", "page",
+           "The second page of the campus announcements list. The first page's own script holds the address pattern "
+           "/p/403-1000-206-PAGE.php, and this checks that a plain GET of page 2 works."),
     Target("www_news_160", "https://www.nccu.edu.tw/p/403-1000-160-1.php?Lang=zh-tw", "page",
            "Not usable as university news: it is the UAiTED (Taiwan Comprehensive University System) news list."),
     Target("aca_news_root", "https://aca.nccu.edu.tw/zh/最新消息", "page",

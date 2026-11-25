@@ -9,9 +9,8 @@ import unittest
 from datetime import date
 from unittest import mock
 
-from rag.capabilities.recent.timeintent import (
-    RECENT_DAYS, Window, default_window, has_time_expression, parse_window, resolve_today,
-)
+from rag.capabilities.recent import timeintent
+from rag.capabilities.recent.timeintent import Window, has_time_expression, parse_window, resolve_today
 
 WED = date(2026, 11, 25)
 
@@ -33,19 +32,66 @@ class RelativeWordsTest(unittest.TestCase):
         self.assertEqual(parse_window("本週", monday), Window(monday, monday, "week"))
         self.assertEqual(parse_window("本週", sunday), Window(monday, sunday, "week"))
 
-    def test_recent_words_are_the_last_seven_days(self):
-        expected = Window(date(2026, 11, 19), WED, "recent")
-        for word in ("最近", "近期", "最新"):
-            self.assertEqual(parse_window(f"{word}有什麼公告", WED), expected, word)
-        self.assertEqual(RECENT_DAYS, 7)
+    def test_this_month_starts_on_the_first(self):
+        self.assertEqual(parse_window("本月有什麼公告", WED), Window(date(2026, 11, 1), WED, "month"))
+        self.assertEqual(parse_window("這個月有什麼公告", WED).kind, "month")
 
     def test_the_narrowest_word_decides(self):
-        self.assertEqual(parse_window("今天和昨天和最近", WED).kind, "today")
-        self.assertEqual(parse_window("昨天和最近", WED).kind, "yesterday")
+        self.assertEqual(parse_window("今天和昨天", WED).kind, "today")
+        self.assertEqual(parse_window("昨天和本週", WED).kind, "yesterday")
+        self.assertEqual(parse_window("今天和最近三天", WED).kind, "today")
 
-    def test_no_time_gives_none_and_a_default_window(self):
-        self.assertIsNone(parse_window("政大有什麼公告", WED))
-        self.assertEqual(default_window(WED), Window(date(2026, 11, 19), WED, "default"))
+
+class VagueWordsTest(unittest.TestCase):
+    def test_words_that_name_no_period_give_no_window(self):
+        for text in ("最近有什麼公告", "近期有什麼活動", "最新消息", "政大有什麼公告"):
+            self.assertIsNone(parse_window(text, WED), text)
+
+    def test_the_vague_words_still_count_as_time_expressions(self):
+        for text in ("最近有什麼公告", "近期有什麼活動", "最新消息"):
+            self.assertTrue(has_time_expression(text), text)
+
+
+class SpansTest(unittest.TestCase):
+    def span(self, text, days):
+        window = parse_window(text, WED)
+        self.assertIsNotNone(window, text)
+        self.assertEqual(window.kind, "span", text)
+        self.assertEqual(window.end, WED, text)
+        self.assertEqual((window.end - window.start).days + 1, days, text)
+
+    def test_days(self):
+        self.span("最近三天有什麼公告", 3)
+        self.span("近7天有什麼公告", 7)
+        self.span("過去十四天", 14)
+        self.span("最近 7 天", 7)
+        self.span("這3天", 3)
+        self.span("5天內的公告", 5)
+        self.span("最近二十天", 20)
+
+    def test_weeks_are_seven_days_and_months_thirty(self):
+        self.span("過去兩週", 14)
+        self.span("一週內有什麼公告", 7)
+        self.span("近兩個星期", 14)
+        self.span("近一個月", 30)
+        self.span("最近三個月", 90)
+
+    def test_a_count_without_a_cue_is_not_a_span(self):
+        for text in ("第3天的活動", "報名要3天"):
+            self.assertIsNone(parse_window(text, WED), text)
+            self.assertFalse(has_time_expression(text), text)
+
+    def test_zero_is_not_a_span(self):
+        self.assertIsNone(parse_window("最近0天", WED))
+
+    def test_chinese_numbers(self):
+        for text, number in (("三", 3), ("兩", 2), ("十", 10), ("十五", 15), ("二十", 20), ("二十一", 21), ("12", 12)):
+            self.assertEqual(timeintent._number(text), number, text)
+        self.assertIsNone(timeintent._number("abc"))
+
+    def test_a_span_does_not_swallow_a_date(self):
+        window = parse_window("10月14日有什麼公告", WED)
+        self.assertEqual((window.kind, window.start), ("explicit", date(2026, 10, 14)))
 
 
 class ExplicitDatesTest(unittest.TestCase):
@@ -76,8 +122,9 @@ class ExplicitDatesTest(unittest.TestCase):
         window = parse_window("10/14到10/20有什麼公告", WED)
         self.assertEqual((window.start, window.end, window.kind), (date(2026, 10, 14), date(2026, 10, 20), "explicit"))
 
-    def test_a_date_wins_over_a_relative_word(self):
+    def test_a_date_wins_over_a_relative_word_and_a_span(self):
         self.assertEqual(parse_window("今天還是 10/14 的公告", WED).kind, "explicit")
+        self.assertEqual(parse_window("最近三天還是 10/14 的公告", WED).kind, "explicit")
 
     def test_things_that_are_not_dates_are_not_read_as_dates(self):
         for text in ("13/45", "2/30", "第 1125 號", "公告 1234"):
@@ -89,8 +136,8 @@ class ExplicitDatesTest(unittest.TestCase):
 
 
 class HasTimeExpressionTest(unittest.TestCase):
-    def test_true_for_words_and_dates(self):
-        for text in ("今天有什麼新消息", "最新的公告", "10/31 有什麼活動", "115年10月14日"):
+    def test_true_for_words_dates_and_spans(self):
+        for text in ("今天有什麼新消息", "最新的公告", "10/31 有什麼活動", "115年10月14日", "最近三天", "本月公告"):
             self.assertTrue(has_time_expression(text), text)
 
     def test_false_for_questions_without_a_time(self):
