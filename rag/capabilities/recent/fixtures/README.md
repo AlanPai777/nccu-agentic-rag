@@ -15,6 +15,7 @@ To capture again, or to compare with today's pages, run the script from the repo
 | `moltke_robots` | 404 | yes | A 404 means no rules. The body is the server's error page. |
 | `www_campus_announcements` | 200 | yes | Campus announcements list (14 pages, the first one captured). Date, title and unit per row. Pinned rows come first, so rows are not in date order. |
 | `www_campus_announcements_p2` | 200 | yes | The second page of the same list, read with a plain GET at `/p/403-1000-206-2.php`. Ten rows dated 2026-11-16 to 2026-11-20, none repeated from page 1, and the page says it is page 2 of 14. The page links in the first page are script calls, so the address pattern was taken from the page's own script (`/p/403-1000-206-PAGE.php`) and then checked with this request. |
+| `moltke_event_detail` | 200 | reference | The detail page of one event of the activity list. It holds what the list does not show, such as `承辦單位： 學務處藝文中心`, and the system's own text extraction keeps that line. It is what an agent reads when it calls `get_page` on an event's link. |
 | `www_news_160` | 200 | no | The UAiTED news list, not the university's own news. The university's news list is page 195, which was not captured. |
 | `aca_news_root` | 500 | no | The server answered with a template error (`behavior::tooltip not found`). The body is only the navigation. |
 | `aca_news_registry` | 200 | maybe | One unit's news category, 10 rows, dates as `YYYY-MM-DD`. |

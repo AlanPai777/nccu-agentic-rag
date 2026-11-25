@@ -68,6 +68,9 @@ TARGETS = [
     Target("www_campus_announcements_p2", "https://www.nccu.edu.tw/p/403-1000-206-2.php?Lang=zh-tw", "page",
            "The second page of the campus announcements list. The first page's own script holds the address pattern "
            "/p/403-1000-206-PAGE.php, and this checks that a plain GET of page 2 works."),
+    Target("moltke_event_detail", "https://moltke.nccu.edu.tw/Registration/registration.do?action=conferenceInfo&conferenceID=X26693", "page",
+           "The detail page of one event of the activity list, to see what a page the agent reads with get_page holds, "
+           "such as the organising unit that the list does not show."),
     Target("www_news_160", "https://www.nccu.edu.tw/p/403-1000-160-1.php?Lang=zh-tw", "page",
            "Not usable as university news: it is the UAiTED (Taiwan Comprehensive University System) news list."),
     Target("aca_news_root", "https://aca.nccu.edu.tw/zh/最新消息", "page",
