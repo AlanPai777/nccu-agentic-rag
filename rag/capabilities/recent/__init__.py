@@ -16,5 +16,8 @@ so that a scheduled job could use them:
     collect.py      reads the list pages of the registry (cache, robots.txt, fetch, browser, parse)
     message.py      what was read -> the message that carries it into the conversation
 
-    node.py         the graph node, the only module that knows about the conversation
+Two modules know about the graph and the conversation:
+
+    node.py         the graph node that reads the list pages and adds the message
+    agent.py        the loop after it, with its own instructions and tools, and how it is wired into a graph
 """

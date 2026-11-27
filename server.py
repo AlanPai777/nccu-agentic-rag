@@ -118,7 +118,7 @@ def _status_text(node_name: str, delta: dict) -> str | None:
             host = hit.group(1) if "." in hit.group(1) else f"{hit.group(1)}.nccu.edu.tw"
             return f"縮小搜尋範圍：{site_name(host)}"
         return "不限定單一網站，搜尋全部網站" if "無（" in text else None
-    if node_name == "agent_node":
+    if node_name in ("agent_node", "recent_agent_node"):
         # agent_node's docstring notes resp.content is generated as a side effect of the bind_tools() call and then discarded -- it is
         # already in delta["messages"]. Empty when the model replied with tool_calls only (then the action blocks speak for it).
         msgs = delta.get("messages") or []
@@ -232,7 +232,7 @@ async def _pump(
     """
     from langfuse import get_client
     get_client().update_current_span(metadata={"session_id": session_id, "subdomain_hint": subdomain_hint})
-    current_turn = 0  # tracks state["turn"] as rewrite_node advances it, so
+    current_turn = 0  # tracks state["turn"] as the two search loops advance it, so
     # _is_retry_signal can mirror _after_self_eval's own ceiling check below
     try:
         if session_id:
@@ -273,7 +273,7 @@ async def _pump(
             elif stream_mode == "updates":
                 for node_name, delta in payload.items():
                     delta = delta or {}
-                    if node_name == "rewrite_node" and "turn" in delta:
+                    if node_name in ("rewrite_node", "recent_agent_node") and "turn" in delta:
                         current_turn = delta["turn"]
                     # Reset before the status line explaining why -- the
                     # frontend files the just-cleared draft into its

@@ -53,7 +53,8 @@ class PromptTest(unittest.TestCase):
     def test_the_rules_say_what_was_agreed(self):
         rules = message.ANSWER_RULES
         for words in ("不可當作近期公告或活動", "網站置頂", "不在問的期間內", "不要寫「沒有其他」「沒有更多」", "問的期間內沒有項目",
-                      "必須告知同學", "未查到", "更多公告請見"):
+                      "必須告知同學", "未查到", "更多公告請見",
+                      "讀到的列表分頁與內頁", "段落標題用清單名稱", "公告清單的日期是發布日", "之後的分頁可能還有"):
             self.assertIn(words, rules)
 
     def test_the_words_the_rules_quote_are_the_words_the_message_writes(self):

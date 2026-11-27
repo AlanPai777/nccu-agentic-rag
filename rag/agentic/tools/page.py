@@ -28,11 +28,18 @@ from rag.live.prefetch import maybe_start as start_prefetch
 @observe(as_type="tool", name="get_page_tool")
 def get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
     """取得已知URL的完整頁面內容。只在已有明確URL時呼叫。"""
+    return read_page(url, state)
+
+
+def read_page(url: str, state: dict, detect: bool = True) -> str:
+    """The text get_page_tool returns. With `detect` off, the forms and offices the page mentions are not looked for, so no marker
+    asks the graph to fetch them and no model is called to find the offices. The page is also not prefetched for them."""
     snapshot = _get_page_raw(url, subdomain=state.get("subdomain_hint"))
     live = state.get("live")            # this question's choice (None = LIVE_FETCH alone decides)
     title = "" if "error" in snapshot else snapshot.get("title", "")
     with events.group("page", title or events.url_title(url)) as g:     # progress events for the front end; the returned text is unchanged
-        start_prefetch(url, snapshot, live=live)   # no-op unless live and LIVE_PREFETCH=on; runs in the background, before the live check
+        if detect:
+            start_prefetch(url, snapshot, live=live)   # no-op unless live and LIVE_PREFETCH=on; runs in the background, before the live check
         rid = g.row("start", url=url, title=title, state="pending") if live_enabled(live) else None
         t0 = time.monotonic()
         p = apply_page(url, snapshot, live)
@@ -44,10 +51,10 @@ def get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
         header = f"get_page 取得 {len(text)} 字，標題: {p.get('title','')}，subdomain: {p.get('subdomain','')}"
         if p.get("live_marker"):       # live (or an explicit live=False): the ledger line sits in the header, never in the page text
             header += "\n" + p["live_marker"]
-        form_ids = sorted(extract_form_ids(text))
+        form_ids = sorted(extract_form_ids(text)) if detect else []
         if form_ids:
             header += f"\n[偵測到表單編號: {', '.join(form_ids)}]"
-        else:
+        elif detect:
             # Only check here when there's no form -- when a form IS present,
             # resource_node scans the form's own (freshly-fetched) text,
             # not this page's narrative text.

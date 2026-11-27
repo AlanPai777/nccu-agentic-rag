@@ -29,7 +29,7 @@ from rag.agentic.nodes.resource import resource_node, _after_resource
 from rag.agentic.nodes.contact import contact_node
 from rag.agentic.nodes.synthesis import synthesis_node
 from rag.agentic.nodes.compound import multi_sub_query_node
-from rag.capabilities.recent.node import recent_node
+from rag.capabilities.recent.agent import add_recent_loop
 from rag.agentic.nodes.self_eval import self_eval_node, _after_self_eval
 from rag.agentic.logic.rewrite import _render_messages
 from rag.agentic.tools import TOOLS
@@ -45,7 +45,6 @@ def build_graph(checkpointer=None):
     g.add_node("tools", ToolNode(TOOLS))
     g.add_node("resource_node", resource_node)
     g.add_node("contact_node", contact_node)
-    g.add_node("recent_node", recent_node)
     g.add_node("synthesis_node", synthesis_node)
     g.add_node("self_eval_node", self_eval_node)
     g.add_node("multi_sub_query_node", multi_sub_query_node)
@@ -61,9 +60,10 @@ def build_graph(checkpointer=None):
     g.add_conditional_edges("tools", _after_tools, {"resource": "resource_node", "contact": "contact_node", "rewrite": "rewrite_node", "end": "synthesis_node"})
     g.add_conditional_edges("resource_node", _after_resource, {"contact": "contact_node", "rewrite": "rewrite_node"})
     g.add_edge("contact_node", "rewrite_node")
-    g.add_edge("recent_node", "rewrite_node")
+    add_recent_loop(g, "synthesis_node")      # recent_node and its own loop
     g.add_edge("synthesis_node", "self_eval_node")
-    g.add_conditional_edges("self_eval_node", _after_self_eval, {"end": END, "rewrite": "rewrite_node", "plan": "plan_node"})
+    g.add_conditional_edges("self_eval_node", _after_self_eval,
+                             {"end": END, "rewrite": "rewrite_node", "recent": "recent_agent_node", "plan": "plan_node"})
 
     return g.compile(checkpointer=checkpointer)
 

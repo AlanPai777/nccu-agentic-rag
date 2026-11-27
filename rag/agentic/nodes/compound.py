@@ -24,7 +24,7 @@ from rag.agentic.nodes.loop import (
 )
 from rag.agentic.nodes.resource import resource_node, _after_resource
 from rag.agentic.nodes.contact import contact_node
-from rag.capabilities.recent.node import recent_node
+from rag.capabilities.recent.agent import add_recent_loop
 from rag.agentic.tools import TOOLS
 
 _loop_graph_cache = None
@@ -32,7 +32,7 @@ _loop_graph_cache = None
 
 def _build_loop_graph():
     """Compiles rewrite_node<->agent_node<->tools (plus resource_node/
-    contact_node's marker chain) as an INDEPENDENT StateGraph, separate
+    contact_node's marker chain, and the separate loop of a recent question) as an INDEPENDENT StateGraph, separate
     from the outer graph (agentic_rag.py at the repo root) -- reused by
     multi_sub_query_node's nested .invoke() calls so each sub-query gets
     its own fully isolated turn/rewritten/subdomain_hint/query_type, with
@@ -55,7 +55,6 @@ def _build_loop_graph():
     g.add_node("tools", ToolNode(TOOLS))
     g.add_node("resource_node", resource_node)
     g.add_node("contact_node", contact_node)
-    g.add_node("recent_node", recent_node)
     g.add_conditional_edges(START, _after_plan,
                              {"knowledge": "rewrite_node", "resource": "resource_node", "contact": "contact_node",
                               "recent": "recent_node"})
@@ -65,7 +64,7 @@ def _build_loop_graph():
     g.add_conditional_edges("tools", _after_tools, {"resource": "resource_node", "contact": "contact_node", "rewrite": "rewrite_node", "end": END})
     g.add_conditional_edges("resource_node", _after_resource, {"contact": "contact_node", "rewrite": "rewrite_node"})
     g.add_edge("contact_node", "rewrite_node")
-    g.add_edge("recent_node", "rewrite_node")
+    add_recent_loop(g, END)
     _loop_graph_cache = g.compile()
     return _loop_graph_cache
 

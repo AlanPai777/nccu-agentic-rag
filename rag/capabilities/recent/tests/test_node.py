@@ -15,7 +15,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 import agentic_rag
 from rag.agentic.nodes import compound
-from rag.capabilities.recent import message, node
+from rag.capabilities.recent import agent, message, node
 from rag.capabilities.recent.tests.test_collect import FakeSites
 from rag.live import ledger
 from rag.live.cache import LiveCache
@@ -135,13 +135,16 @@ class GraphTest(Base):
         keep = self.seen_by_synthesis
         self.stand_ins(compound)
         self.seen_by_synthesis = keep
+        patcher = mock.patch.object(agent, "recent_agent_node", lambda s: {"turn": 1, "messages": [AIMessage(content="夠了")]})
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def recent_messages(self):
         return [m for m in self.seen_by_synthesis if str(m.content).startswith(message.HEADER)]
 
-    def test_a_recent_question_goes_through_the_node_and_then_the_ordinary_loop(self):
+    def test_a_recent_question_goes_through_the_node_and_then_its_own_loop(self):
         visited, state = self.run_graph("今天有什麼公告")
-        self.assertEqual(visited[:4], ["plan_node", "recent_node", "rewrite_node", "domain_router_node"])
+        self.assertEqual(visited, ["plan_node", "recent_node", "recent_agent_node", "synthesis_node", "self_eval_node"])
         self.assertEqual(state["query_type"], "recent")
         self.assertEqual(len(self.recent_messages()), 1)
         self.assertIn("【資料狀態】", ledger.status_section(ledger.parse_markers(self.seen_by_synthesis)))
