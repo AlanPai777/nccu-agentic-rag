@@ -44,6 +44,7 @@ class CampusAnnouncementsTest(unittest.TestCase):
 
     def test_every_row_has_a_date_a_unit_and_a_link(self):
         for item in self.items:
+            self.assertEqual(item.time, "")
             self.assertIsNotNone(item.date)
             self.assertTrue(item.unit)
             self.assertTrue(item.url.startswith("https://www.nccu.edu.tw/p/"))
@@ -95,8 +96,13 @@ class ActivityListTest(unittest.TestCase):
         self.assertEqual(first.kind, "event")
         self.assertEqual(first.category, "藝文活動")
         self.assertEqual(first.place, "藝文中心3樓 視聽館")
+        self.assertEqual(first.time, "115年11月25日(三)，19:30-21:10")
         self.assertEqual(first.unit, "")
         self.assertIn("conferenceID=X26693", first.url)
+
+    def test_every_event_has_a_time_kept_as_the_page_writes_it(self):
+        self.assertTrue(all(i.time for i in self.items))
+        self.assertIn("115年12月05日(六)10：00-12：00；13：30-16：30 每場5小時", [i.time for i in self.items])
 
     def test_dates_run_from_today_forward(self):
         dates = [i.date for i in self.items]
@@ -109,7 +115,7 @@ class ActivityListTest(unittest.TestCase):
             <i class="fa-calendar-days"></i>2026/12/01 (二)
             <a href="registration.do?action=conferenceInfo&conferenceID=A1">detail</a></div></div>"""
         items = parse.parse_moltke_events(html, MOLTKE)
-        self.assertEqual([(i.title, i.date) for i in items], [("Talk", date(2026, 12, 1))])
+        self.assertEqual([(i.title, i.date, i.time, i.place) for i in items], [("Talk", date(2026, 12, 1), "", "")])
 
 
 class PagesThatAreNotListsTest(unittest.TestCase):

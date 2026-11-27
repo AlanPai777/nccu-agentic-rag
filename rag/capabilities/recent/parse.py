@@ -34,6 +34,7 @@ class Item:
     pinned: bool = False      # shown first by the site whatever its date
     category: str = ""        # the type of an event, as the site names it
     place: str = ""           # where an event takes place
+    time: str = ""            # when in the day an event takes place, in the words of the page
 
 
 _ISO_DATE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
@@ -109,8 +110,10 @@ def parse_joomla_list(html: str, base_url: str) -> list[Item]:
 
 def parse_moltke_events(html: str, base_url: str) -> list[Item]:
     """The events of the activity registration site. Each event is one block that holds a heading with the link to its detail page,
-    the date next to a calendar icon, and the place next to a pin icon. The list does not name the organising unit, so the unit is
-    empty. An event can be linked twice in the page, so events are told apart by their link."""
+    the date next to a calendar icon, the time next to a clock icon and the place next to a pin icon. The time is free text typed by
+    the organiser (one range, several ranges, a note about the hours), so it is kept as written and not split into a start and an
+    end. The list does not name the organising unit, so the unit is empty. An event can be linked twice in the page, so events are
+    told apart by their link."""
     soup = BeautifulSoup(html, "html.parser")
     items: list[Item] = []
     seen: set[str] = set()
@@ -126,6 +129,7 @@ def parse_moltke_events(html: str, base_url: str) -> list[Item]:
         while block.parent is not None and len(block.parent.find_all("h4")) == 1:
             block = block.parent
         calendar = block.find("i", class_="fa-calendar-days")
+        clock = block.find("i", class_="fa-clock")
         place = block.find("i", class_="fa-location-dot")
         type_box = block.find(class_="event-type")
         items.append(Item(
@@ -135,6 +139,7 @@ def parse_moltke_events(html: str, base_url: str) -> list[Item]:
             kind="event",
             category=_text(type_box),
             place=_text(place.parent) if place else "",
+            time=_text(clock.parent) if clock else "",
         ))
     return items
 
