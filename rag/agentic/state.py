@@ -21,8 +21,9 @@ class AgentState(TypedDict):
     subdomain_hint: str | None  # set once by domain_router_node (turn 1), reused
                                  # for the rest of the loop
     query_type:     str | None  # "procedure" / "contact" / "resource" / "knowledge" /
-                                 # "compound" -- set by plan_node. PROCEDURE is
-                                 # a label only, not a distinct graph path
+                                 # "recent" / "compound" -- set by plan_node. PROCEDURE is
+                                 # a label only, not a distinct graph path, and so is
+                                 # RECENT while the graph has no node for it
     turn:           int         # incremented once per rewrite_node/agent_node cycle;
                                  # doom-loop/risk-ceiling checks read this
     rewritten:      str         # this turn's rewrite_node output

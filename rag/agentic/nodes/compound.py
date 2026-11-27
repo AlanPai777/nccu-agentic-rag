@@ -98,6 +98,8 @@ def multi_sub_query_node(state: AgentState) -> dict:
                 "query": clause, "subdomain_hint": None, "query_type": qt.value,
                 "turn": 0, "rewritten": "", "stuck_turns": 0, "messages": [],
                 "answer": None, "self_eval_note": None,
+                # the asker's choices for this question hold for every part of it: whether to check the site, and what day it is
+                "today": state.get("today"), "live": state.get("live"),
             })
             all_messages.extend(result.get("messages", []))
         except Exception as e:
