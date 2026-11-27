@@ -107,6 +107,14 @@ def _after_recent_tools(state: AgentState) -> str:
     return "agent"
 
 
+def after_synthesis(state: AgentState) -> str:
+    """Whether the written answer is judged. A recent question asked without the live check is not: its answer only says to switch the
+    check on, and a second attempt would have nothing to read but the old snapshot."""
+    if state.get("query_type") == "recent" and not live_enabled(state.get("live")):
+        return "end"
+    return "judge"
+
+
 def add_recent_loop(graph: StateGraph, done: str) -> None:
     """Adds recent_node and the loop after it to a graph, so the outer graph and the graph of a sub-query are wired the same way.
     `done` is where the graph goes when nothing more is to be read. The caller routes questions to "recent_node"."""

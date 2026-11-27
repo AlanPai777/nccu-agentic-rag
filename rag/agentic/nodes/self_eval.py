@@ -30,7 +30,6 @@ from rag.agentic.state import AgentState
 from rag.agentic.logic.self_eval_checks import stage1_checklist
 from rag.agentic.tools.grep import _fetched_urls
 from rag.capabilities.recent.agent import SELF_EVAL_NOTE as _RECENT_NOTE
-from rag.live.config import live_enabled
 
 _SELF_EVAL_MAX_TURN = 20  # generous risk-only ceiling (not a correctness cap,
 # same philosophy as _MAX_STUCK/removing _MAX_TURNS elsewhere in this package) --
@@ -78,9 +77,6 @@ def self_eval_node(state: AgentState) -> dict:
     catch the cheap, unambiguous failures before Stage 2's softer
     judgment is asked to do any work is the direct mitigation for that,
     not a claim that Stage 2 itself became more reliable."""
-    recent = state.get("query_type") == "recent"
-    if recent and not live_enabled(state.get("live")):
-        return {"self_eval_note": None}      # nothing can be read, so a second attempt could not do better
     stage1_failures = stage1_checklist(state)
     if stage1_failures:
         hint = "\n".join(f"- {f}" for f in stage1_failures)
@@ -98,7 +94,7 @@ def self_eval_node(state: AgentState) -> dict:
         urls="、".join(urls) if urls else "（尚無）",
         answer=state.get("answer") or "（無答案）",
     )
-    if recent:
+    if state.get("query_type") == "recent":
         prompt += _RECENT_NOTE
     raw = simple_chat(messages=[{"role": "user", "content": prompt}], max_tokens=400)
     try:

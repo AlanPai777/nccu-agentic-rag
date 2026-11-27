@@ -100,15 +100,15 @@ class NodeTest(unittest.TestCase):
 
 
 class SelfEvalTest(unittest.TestCase):
-    def run_eval(self, query_type, live=True):
+    def run_eval(self, query_type):
         prompts = []
 
         def model(messages, max_tokens=None):
             prompts.append(messages[0]["content"])
             return '{"verdict": "情況A", "reminder": "再看一次"}'
 
-        state = {"query": "今天有什麼公告", "query_type": query_type, "live": live, "messages": [], "answer": "答", "turn": 1}
-        with mock.patch.object(self_eval, "simple_chat", side_effect=model), mock.patch.dict("os.environ", {"LIVE_FETCH": ""}):
+        state = {"query": "今天有什麼公告", "query_type": query_type, "live": True, "messages": [], "answer": "答", "turn": 1}
+        with mock.patch.object(self_eval, "simple_chat", side_effect=model):
             update = self_eval.self_eval_node(state)
         return prompts, update, self_eval._after_self_eval({**state, **update})
 
@@ -122,9 +122,11 @@ class SelfEvalTest(unittest.TestCase):
         self.assertEqual(route, "rewrite")
         self.assertNotIn("近期公告或活動", prompts[0])
 
-    def test_a_recent_answer_without_the_live_check_is_not_judged(self):
-        prompts, update, route = self.run_eval("recent", live=False)
-        self.assertEqual((prompts, update["self_eval_note"], route), ([], None, "end"))
+    def test_only_a_recent_answer_without_the_live_check_goes_unjudged(self):
+        with mock.patch.dict("os.environ", {"LIVE_FETCH": ""}):
+            for query_type, live, expected in (("recent", False, "end"), ("recent", None, "end"), ("recent", True, "judge"),
+                                               ("knowledge", False, "judge"), ("compound", False, "judge")):
+                self.assertEqual(agent.after_synthesis({"query_type": query_type, "live": live}), expected, (query_type, live))
 
 
 class GraphTest(Base):
@@ -151,11 +153,11 @@ class GraphTest(Base):
                 patcher.start()
                 self.addCleanup(patcher.stop)
 
-    def run_graph(self, question, replies, verdicts=('{"verdict": "通過"}',)):
+    def run_graph(self, question, replies, verdicts=('{"verdict": "通過"}',), live=True):
         replies, verdicts = iter(replies), iter(verdicts)
         with mock.patch.object(agent, "_invoke_llm", side_effect=lambda m: next(replies)), \
              mock.patch.object(self_eval, "simple_chat", side_effect=lambda **kw: next(verdicts)):
-            start = agentic_rag.initial_state(question, None, True)
+            start = agentic_rag.initial_state(question, None, live)
             start["today"] = "2026-11-25"
             visited, state = [], None
             for mode, chunk in agentic_rag.build_graph().stream(start, {"recursion_limit": 100}, stream_mode=["updates", "values"]):
@@ -188,6 +190,12 @@ class GraphTest(Base):
                                     ['{"verdict": "情況B"}', '{"verdict": "通過"}'])
         self.assertEqual((visited.count("recent_node"), visited.count("recent_agent_node")), (2, 2))
         self.assertEqual(len(self.sites.pages_asked()), 3)
+
+    def test_without_the_live_check_the_answer_is_the_last_step(self):
+        with mock.patch.dict("os.environ", {"LIVE_FETCH": ""}):
+            visited, state = self.run_graph("今天有什麼公告", [], [], live=False)       # an empty script: any model call fails the test
+        self.assertEqual(visited, ["plan_node", "recent_node", "synthesis_node"])
+        self.assertEqual((state["answer"], self.sites.asked), ("答", []))
 
     def test_the_recent_part_of_a_compound_question_takes_the_recent_loop(self):
         visited, _ = self.run_graph("如何辦理休學，今天有什麼公告", [call(ITEM), AIMessage(content="夠了")])
