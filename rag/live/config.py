@@ -166,6 +166,7 @@ TTL_SECONDS = {
     "contact": _env_int("LIVE_TTL_CONTACT", 3600),
     "form": _env_int("LIVE_TTL_FORM", 3600),
     "pdf": _env_int("LIVE_TTL_PDF", 86400),
+    "robots": _env_int("LIVE_TTL_ROBOTS", 86400),   # a day, the longest the robots standard says a copy should be kept
 }
 
 # --- slow-question notices: they only warn and never abort anything ---------------------------
