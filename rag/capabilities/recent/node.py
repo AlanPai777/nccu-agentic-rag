@@ -24,15 +24,11 @@ from rag.live.hook import get_fetcher
 PROGRESS_TITLE = "近期公告與活動"
 
 
-def has_recent_message(messages: list) -> bool:
-    return any(isinstance(m, HumanMessage) and str(m.content).startswith(message.HEADER) for m in messages)
-
-
 @observe(name="recent_node")
 def recent_node(state: AgentState) -> dict:
     # messages before the boundary belong to earlier turns of a conversation, whose list is not this question's
     this_turn = (state.get("messages") or [])[state.get("compacted_boundary") or 0:]
-    if has_recent_message(this_turn):
+    if message.has_recent_message(this_turn):
         return {}
 
     today = resolve_today(state.get("today"))

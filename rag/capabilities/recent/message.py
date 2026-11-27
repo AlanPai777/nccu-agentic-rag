@@ -1,7 +1,7 @@
 """
 rag/capabilities/recent/message.py
 The text that carries the recent items into the conversation, for the model that writes the answer and for the ledger that lists
-what was read.
+what was read, and the rules the answering model follows when such a message is there.
 
 Facts are stated here by the program, so the model only has to retell them: how far each page reaches, whether a period holds
 nothing, and what must be said because it was not read. A count of the items in a period is written only when the page covered the
@@ -16,6 +16,8 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from langchain_core.messages import HumanMessage
+
 from rag.capabilities.recent import collect as C
 from rag.capabilities.recent.organize import Selection, organize
 from rag.capabilities.recent.parse import Item
@@ -29,6 +31,40 @@ _KIND_NAMES = {"announcement": "公告，日期是發布日", "event": "活動�
 PINNED = "（網站置頂）"
 PINNED_OUTSIDE = "（網站置頂，不在問的期間內）"
 ADDED = "（不在問的期間內，是離期間最近的項目）"
+
+
+# Added to the end of the answering prompt only when the conversation holds a recent message, so every other question keeps its prompt
+# as it was. The example is written with placeholders on purpose, to give a small model less to copy into an answer. That it follows
+# these rules cannot be checked without running it.
+ANSWER_RULES = """【近期公告與活動】對話歷史裡有開頭為「[近期項目」的區塊。回答近期公告或活動的部分時，
+另外遵守下面的規則（問題的其他部分仍照上面的規則）：
+
+甲. 近期的公告與活動只能取自這個區塊，以及用區塊裡的連結讀到的內頁。
+    搜尋工具查到的其他內容是舊資料，不可當作近期公告或活動。
+乙. 依單位分段。只列和問題有關的類別：問公告列公告，問活動列活動，問消息或更新兩者都列。
+丙. 每則寫日期、標題、連結，活動再加時間與地點。標題照原文，不要改寫。
+    期間內的優先，筆數多時挑重點列。
+丁. 標「（網站置頂）」的要寫明是置頂。標「不在問的期間內」的要和期間內的分開，
+    明說它不是那段期間的。
+戊. 不要計算或宣稱總數，不要寫「沒有其他」「沒有更多」。
+    只有區塊寫明「問的期間內沒有項目」時，才可以說那個單位在那段期間沒有。
+己. 區塊寫「必須告知同學」的內容一定要寫進答案，並附該單位的列表頁連結。
+    「未查到」的單位要說沒有查到，不能說沒有公告。
+庚. 結尾寫一行「更多公告請見：」列出相關單位的列表頁連結，並說明其他單位沒有查。
+    這部分的來源用這一行即可。
+辛. 這部分不需要步驟、承辦人或表單。
+
+寫法範例（內容是虛構的，只示範格式，不可抄進答案）：
+【某單位甲】
+・（日期） ○○○ <連結>
+【某單位乙】問的期間內沒有項目。以下是最近的（不是那段期間的）：
+・（日期） ○○○（置頂） <連結>
+【某單位丙】這次沒有查到，不代表沒有更新，請看 <列表頁連結>
+更多公告請見：<列表頁連結>。其他單位沒有查。"""
+
+
+def has_recent_message(messages: list) -> bool:
+    return any(isinstance(m, HumanMessage) and str(m.content).startswith(HEADER) for m in messages)
 
 
 def _clean(text: str) -> str:
