@@ -108,16 +108,20 @@ def _failure_reason(result: C.PageResult) -> str:
     return reason + ("，用瀏覽器再試一次仍讀不到" if result.rendered else "")
 
 
+def marker(result: C.PageResult) -> str:
+    """The ledger line of a page that was read."""
+    return ledger.make_marker(_link(result.page.list_url), ledger.LIVE_NEW, taipei_minute(result.fetched_at or None), config.SNAPSHOT_ASOF,
+                              result.tls_unverified, cached=result.cached, age_min=result.age_min, title=result.page.unit)
+
+
 def _block(result: C.PageResult, window: Window | None, today: date) -> list[str]:
     page = result.page
     heading = f"{_clean(page.unit)}（{_KIND_NAMES[page.kind]}）　列表頁：{_link(page.list_url)}"
     if not result.ok:
         return [heading, f"未查到：{_failure_reason(result)}。", "必須告知同學：這個單位沒有查到，不代表沒有更新，請附上列表頁連結。"]
     selection = organize(result.items, window, page.kind, today=today)
-    marker = ledger.make_marker(_link(page.list_url), ledger.LIVE_NEW, taipei_minute(result.fetched_at or None), config.SNAPSHOT_ASOF,
-                                result.tls_unverified, cached=result.cached, age_min=result.age_min, title=page.unit)
     items = [_item_line(item, selection) for item in selection.shown()]
-    return [marker, heading] + _coverage_lines(result, selection, window) + items
+    return [marker(result), heading] + _coverage_lines(result, selection, window) + items
 
 
 def compose(results: list[C.PageResult], window: Window | None, today: date) -> str:

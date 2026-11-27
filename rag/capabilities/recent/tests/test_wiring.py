@@ -46,8 +46,9 @@ class RouterTest(unittest.TestCase):
             with mock.patch("rag.llm_client.chat_with_tools", return_value=(answer, None)):
                 self.assertEqual(router._llm_route("x"), expected, answer)
 
-    def test_while_the_graph_has_no_node_for_it_a_recent_question_takes_the_ordinary_path(self):
-        self.assertEqual(_after_plan({"query_type": "recent"}), "knowledge")
+    def test_a_recent_question_goes_to_its_own_node(self):
+        self.assertEqual(_after_plan({"query_type": "recent"}), "recent")
+        self.assertEqual(_after_plan({"query_type": "procedure"}), "knowledge")
 
 
 class CompoundStartingStateTest(unittest.TestCase):

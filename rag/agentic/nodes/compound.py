@@ -24,6 +24,7 @@ from rag.agentic.nodes.loop import (
 )
 from rag.agentic.nodes.resource import resource_node, _after_resource
 from rag.agentic.nodes.contact import contact_node
+from rag.capabilities.recent.node import recent_node
 from rag.agentic.tools import TOOLS
 
 _loop_graph_cache = None
@@ -38,7 +39,7 @@ def _build_loop_graph():
     zero risk of the concurrent-write InvalidUpdateError a shared graph
     run would hit. Reuses the exact same node functions the outer graph
     uses -- no logic duplicated, just a second, smaller assembly of them.
-    Entry routing reuses _after_plan's own contact/resource/knowledge
+    Entry routing reuses _after_plan's own contact/resource/recent/knowledge
     logic (a sub-query's query_type is already set by multi_sub_query_node
     before invoking this, so no plan_node/compound-detection step is
     needed here -- compound-within-compound is out of scope). Compiled
@@ -54,14 +55,17 @@ def _build_loop_graph():
     g.add_node("tools", ToolNode(TOOLS))
     g.add_node("resource_node", resource_node)
     g.add_node("contact_node", contact_node)
+    g.add_node("recent_node", recent_node)
     g.add_conditional_edges(START, _after_plan,
-                             {"knowledge": "rewrite_node", "resource": "resource_node", "contact": "contact_node"})
+                             {"knowledge": "rewrite_node", "resource": "resource_node", "contact": "contact_node",
+                              "recent": "recent_node"})
     g.add_edge("rewrite_node", "domain_router_node")
     g.add_edge("domain_router_node", "agent_node")
     g.add_conditional_edges("agent_node", _after_agent, {"tools": "tools", "end": END})
     g.add_conditional_edges("tools", _after_tools, {"resource": "resource_node", "contact": "contact_node", "rewrite": "rewrite_node", "end": END})
     g.add_conditional_edges("resource_node", _after_resource, {"contact": "contact_node", "rewrite": "rewrite_node"})
     g.add_edge("contact_node", "rewrite_node")
+    g.add_edge("recent_node", "rewrite_node")
     _loop_graph_cache = g.compile()
     return _loop_graph_cache
 

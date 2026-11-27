@@ -22,8 +22,7 @@ class AgentState(TypedDict):
                                  # for the rest of the loop
     query_type:     str | None  # "procedure" / "contact" / "resource" / "knowledge" /
                                  # "recent" / "compound" -- set by plan_node. PROCEDURE is
-                                 # a label only, not a distinct graph path, and so is
-                                 # RECENT while the graph has no node for it
+                                 # a label only, not a distinct graph path
     turn:           int         # incremented once per rewrite_node/agent_node cycle;
                                  # doom-loop/risk-ceiling checks read this
     rewritten:      str         # this turn's rewrite_node output
@@ -38,7 +37,7 @@ class AgentState(TypedDict):
     today:          str         # YYYY-MM-DD in
                                  # Asia/Taipei, refilled every turn by initial_state() via
                                  # rag/live/clock.py. It is the reference date that "今天", "10/14" and "本週"
-                                 # resolve against. No node reads it yet.
+                                 # resolve against. recent_node reads it.
     live:           bool | None  # this question's "查現場" choice (front end switch via /ask?live=, CLI --live);
                                  # None = not said, rag/live/config.py live_enabled() then falls back to LIVE_FETCH alone.
                                  # Refilled every turn by initial_state().

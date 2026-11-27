@@ -72,7 +72,8 @@ _STREAM_DONE = object()  # sentinel distinct from a legitimate None chunk
 # of question this is, where the search is narrowed to, what a page mentioned, that the data is enough). Nodes with nothing to add return
 # None and send no line.
 _QUERY_TYPE_LABEL = {
-    "procedure": "辦理流程", "contact": "聯絡資訊", "resource": "表單與連結", "knowledge": "一般資訊", "compound": "多個問題",
+    "procedure": "辦理流程", "contact": "聯絡資訊", "resource": "表單與連結", "knowledge": "一般資訊", "recent": "近期公告與活動",
+    "compound": "多個問題",
 }
 _DONE_WORDS = {"夠了", "够了", "足夠", "足够", "完成", "done"}
 

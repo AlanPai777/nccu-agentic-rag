@@ -10,5 +10,11 @@ The core is split so that it does not depend on who calls it:
     organize.py     items + window -> what to show, with the fill rule
     registry.py     which list pages exist, read from data/recent-pages.csv
 
-Nothing in these modules touches the network or the graph. A node, or a scheduled job, fetches the pages and calls them.
+These four touch neither the network nor the graph. Two more modules read the pages and word the result, still without the graph,
+so that a scheduled job could use them:
+
+    collect.py      reads the list pages of the registry (cache, robots.txt, fetch, browser, parse)
+    message.py      what was read -> the message that carries it into the conversation
+
+    node.py         the graph node, the only module that knows about the conversation
 """
