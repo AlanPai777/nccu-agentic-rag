@@ -1,0 +1,137 @@
+"""
+rag/capabilities/recent/message.py
+The text that carries the recent items into the conversation, for the model that writes the answer and for the ledger that lists
+what was read.
+
+Facts are stated here by the program, so the model only has to retell them: how far each page reaches, whether a period holds
+nothing, and what must be said because it was not read. A count of the items in a period is written only when the page covered the
+whole period, because otherwise the number is only what happened to be on the page.
+
+Titles, units, places and times are words taken from web pages. They are put on one line each, behind an indent, and cannot pass as a
+ledger marker. The only lines that start with a marker are the ones written here, one for each page that was read.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+
+from rag.capabilities.recent import collect as C
+from rag.capabilities.recent.organize import Selection, organize
+from rag.capabilities.recent.parse import Item
+from rag.capabilities.recent.timeintent import Window
+from rag.live import config, ledger
+from rag.live.clock import taipei_minute
+
+HEADER = "[近期項目]"
+_WEEKDAYS = "一二三四五六日"
+_KIND_NAMES = {"announcement": "公告，日期是發布日", "event": "活動，日期是舉辦日"}
+PINNED = "（網站置頂）"
+PINNED_OUTSIDE = "（網站置頂，不在問的期間內）"
+ADDED = "（不在問的期間內，是離期間最近的項目）"
+
+
+def _clean(text: str) -> str:
+    return ledger.sanitize(re.sub(r"\s+", " ", text or "")).strip()
+
+
+def _link(url: str) -> str:
+    return _clean(url).replace(" ", "%20")
+
+
+def _period(window: Window | None) -> str:
+    if window is None:
+        return "沒有指定期間，列最新的項目"
+    if window.start == window.end:
+        return window.start.isoformat()
+    return f"{window.start.isoformat()} 到 {window.end.isoformat()}"
+
+
+def _opening(today: date, window: Window | None) -> list[str]:
+    return [
+        f"{HEADER} 查詢日 {today.isoformat()}（星期{_WEEKDAYS[today.weekday()]}）。問的期間：{_period(window)}。",
+        "下面是這次現場讀取各網站列表頁的結果。",
+        f"搜尋工具查到的是約 {config.SNAPSHOT_ASOF} 的舊資料，不可當作近期公告或近期活動。",
+        "下面沒有列出的單位沒有查，不代表沒有更新。",
+    ]
+
+
+def _item_line(item: Item, selection: Selection) -> str:
+    outside = item in selection.pinned_extra and selection.coverage != "latest"
+    if item.pinned:
+        label = PINNED_OUTSIDE if outside else PINNED
+    else:
+        label = ADDED if item in selection.added else ""
+    if item.kind == "event":
+        parts = [item.date.isoformat(), _clean(item.title)]
+        parts += [f"{name}：{_clean(value)}" for name, value in (("類型", item.category), ("時間", item.time), ("地點", item.place)) if value]
+    else:
+        parts = [item.date.isoformat()] + ([_clean(item.unit)] if item.unit else []) + [_clean(item.title)]
+    return "  " + "　".join(parts + [_link(item.url)]) + label
+
+
+def _coverage_lines(result: C.PageResult, selection: Selection, window: Window | None) -> list[str]:
+    url = _link(result.page.list_url)
+    reach = f"讀了列表第 1 頁，抓到 {selection.total} 則"
+    if selection.covered_from:
+        reach += f"，這一頁最舊到 {selection.covered_from.isoformat()}"
+    if result.page.kind == "event":
+        dated = [it.date for it in result.items if it.date]
+        if dated:
+            reach += f"，清單是今天起的活動，列到 {max(dated).isoformat()}"
+    lines = [f"涵蓋：{reach}。"]
+    if window is not None and selection.coverage == "full":
+        if selection.in_window_total == 0:
+            lines.append("問的期間內沒有項目（這一頁完整涵蓋了問的期間）。")
+        elif selection.more:
+            lines.append(f"問的期間內有 {selection.in_window_total} 則（涵蓋完整），這裡列出 {len(selection.in_window)} 則。")
+        else:
+            lines.append(f"問的期間內有 {selection.in_window_total} 則（涵蓋完整）。")
+    if selection.disclose:
+        why = {"none": "這一頁沒有涵蓋到問的期間", "partial": "這一頁只涵蓋到問的期間的一部分",
+               "unknown": "讀不到有日期的項目"}.get(selection.coverage, "沒有完整查到問的期間")
+        lines.append(f"必須告知同學：{why}，沒有查到的部分不能說沒有，請附上列表頁 {url}")
+    if selection.total and selection.undated * 2 >= selection.total:
+        lines.append(f"必須告知同學：多數項目讀不到日期，網頁版型可能改了，請附上列表頁 {url}")
+    return lines
+
+
+def _failure_reason(result: C.PageResult) -> str:
+    reason = {
+        C.ROBOTS_DISALLOWED: "該網站的 robots.txt 不允許自動讀取此頁",
+        C.ROBOTS_UNREACHABLE: "無法取得該網站的 robots.txt，依規範視為不允許",
+        C.CERTIFICATE: "該網站的憑證無法驗證",
+        C.FETCH_FAILED: "連線失敗或網站回應錯誤",
+        C.UNREADABLE: "頁面結構讀不出項目",
+        C.TIMED_OUT: "網站逾時沒有回應",
+    }[result.state]
+    return reason + ("，用瀏覽器再試一次仍讀不到" if result.rendered else "")
+
+
+def _block(result: C.PageResult, window: Window | None, today: date) -> list[str]:
+    page = result.page
+    heading = f"{_clean(page.unit)}（{_KIND_NAMES[page.kind]}）　列表頁：{_link(page.list_url)}"
+    if not result.ok:
+        return [heading, f"未查到：{_failure_reason(result)}。", "必須告知同學：這個單位沒有查到，不代表沒有更新，請附上列表頁連結。"]
+    selection = organize(result.items, window, page.kind, today=today)
+    marker = ledger.make_marker(_link(page.list_url), ledger.LIVE_NEW, taipei_minute(result.fetched_at or None), config.SNAPSHOT_ASOF,
+                                result.tls_unverified, cached=result.cached, age_min=result.age_min, title=page.unit)
+    items = [_item_line(item, selection) for item in selection.shown()]
+    return [marker, heading] + _coverage_lines(result, selection, window) + items
+
+
+def compose(results: list[C.PageResult], window: Window | None, today: date) -> str:
+    lines = _opening(today, window)
+    for result in results:
+        lines.append("")
+        lines += _block(result, window, today)
+    return "\n".join(lines)
+
+
+def live_off(today: date) -> str:
+    """For a question that did not ask for the site to be checked. Nothing was read, so there is no marker."""
+    return "\n".join([
+        f"{HEADER} 查詢日 {today.isoformat()}。這次沒有開啟查現場，所以沒有讀取任何網站。",
+        f"近期公告與活動需要開啟查現場才能查。目前資料庫是約 {config.SNAPSHOT_ASOF} 的資料，不能代表近期狀況。",
+        "必須告知同學：請開啟查現場後再問一次。",
+    ])

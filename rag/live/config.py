@@ -162,7 +162,7 @@ CACHE_DIR = Path(os.environ["LIVE_CACHE_DIR"]).expanduser().resolve() if os.envi
 CACHE_DB = CACHE_DIR / "live.sqlite"
 TTL_SECONDS = {
     "page": _env_int("LIVE_TTL_PAGE", 600),
-    "listing": _env_int("LIVE_TTL_LISTING", 300),
+    "listing": _env_int("LIVE_TTL_LISTING", 600),   # the items of a list page, kept as long as a page
     "contact": _env_int("LIVE_TTL_CONTACT", 3600),
     "form": _env_int("LIVE_TTL_FORM", 3600),
     "pdf": _env_int("LIVE_TTL_PDF", 86400),
