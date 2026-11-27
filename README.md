@@ -42,10 +42,10 @@ The corpus is a snapshot (pages as of 2026-08-19; the office contact directory a
 
 ## Recent announcements and events
 
-Questions such as 今天有什麼公告 or 昨天有什麼活動 are answered from three list pages read at that moment: the campus announcements of the university home page, the news of the Office of Academic Affairs, and the activity registration site.
+Questions such as 今天有什麼公告 or 昨天有什麼活動 are answered from list pages read at that moment: the campus announcements of the university home page, the news of the Office of Academic Affairs, and the activity registration site. A question that names a registered unit, such as 圖書館最近有什麼公告, reads that unit's news instead (general affairs, two student affairs units, the library, the computer centre, academic affairs).
 
 - It **needs live mode**. Without it the answer only asks you to turn the check on, because the database snapshot cannot say what is new.
-- Only the first page of each list is read at the start, and other units are not read. An answer says when a period is not covered.
+- Only the first page of each list is read at the start, and units that are not registered are not read. An answer says when a period is not covered.
 - How it works: [docs/architecture.md](docs/architecture.md#recent-announcements-and-events). Adding a list page: [rag/capabilities/recent/README.md](rag/capabilities/recent/README.md).
 
 ## Documentation

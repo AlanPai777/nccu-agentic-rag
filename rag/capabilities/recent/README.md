@@ -8,7 +8,9 @@ How it fits into the pipeline is described in [docs/architecture.md](../../../do
 `data/recent-pages.csv` is the file a person edits, one row for each list page. `data/recent-pages.jsonl` is generated from it and is
 what the system reads. The columns are explained at the top of `registry.py`.
 
-Only the rows with `preset` set to `yes` are read today. Reading a `preset=no` row when a question names its unit is not built yet.
+A question that names no unit reads the rows with `preset` set to `yes`. A question that names a unit, by one of its `aliases`, reads
+that unit's rows only. A question that names an office listed under `parent` reads every unit under it, and the answer is told that
+the rest of the office was not read. After the answer, the program offers one further question for each unit that was not read.
 The `pagination` column is a note for a person. The system does not use it.
 
 ### Adding or changing a page
@@ -27,7 +29,8 @@ The `pagination` column is a note for a person. The system does not use it.
 
 ### A page with a new layout
 
-`parse.py` has one parser for each layout (`jl_table`, `joomla_list`, `moltke_events`). A new layout needs a new function in
+`parse.py` has one parser for each layout (`jl_table`, `joomla_list`, `mbox_list`, `moltke_events`). Try the existing ones on a new
+page before writing another, and look at what they return, because a parser can find rows and still miss which ones are pinned. A new layout needs a new function in
 `PARSERS` and a saved copy of the page in `fixtures/` to test it against. `scripts/capture_fixtures.py` makes such copies. It is a dry
 run unless `--run` is given, and a real run sends requests to the university's servers, so ask the project owner first.
 

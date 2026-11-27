@@ -7,7 +7,8 @@ an empty list. The caller decides what that means: a page that is empty because 
 case from a page that really has no news, and the parser cannot tell them apart.
 
     jl_table       a table with the columns 日期, 標題 and 單位名稱 (the university's campus announcements)
-    joomla_list    a Joomla category list of title and publication date (the academic affairs news)
+    joomla_list    a Joomla category list of title and publication date (academic, general and student affairs news)
+    mbox_list      a list of blocks with title and publication date (the library, the computer centre)
     moltke_events  the activity registration site's list of upcoming events
 
 The layouts were read from pages captured under ../fixtures. A layout that changes will make a parser return fewer items or none,
@@ -17,7 +18,7 @@ and the tests that read the fixtures show it.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -89,21 +90,70 @@ def _joomla_unit(url: str) -> str:
 
 
 def parse_joomla_list(html: str, base_url: str) -> list[Item]:
-    """Rows of a Joomla category list: a link as the title and a cell with the publication date."""
+    """Rows of a Joomla category list: a link as the title and a cell with the publication date. The title cell is a header cell on
+    some sites and an ordinary cell on others. Some sites also have a cell naming the unit, which is used when it is there.
+
+    A site marks a pinned row with the class "set-top". A list without that mark can still start with rows the site holds at the top,
+    so see _leading_older_rows."""
     soup = BeautifulSoup(html, "html.parser")
     items: list[Item] = []
+    marked: list[bool] = []
     for row in soup.select("tr"):
-        link = row.select_one("th.list-title a[href]")
+        link = _title_link(row.select_one(".list-title"))
         date_cell = row.select_one("td.list-date")
         if link is None or date_cell is None:
             continue
         url = urljoin(base_url, link["href"])
+        unit_cell = row.select_one("td.list-category")
         items.append(Item(
             title=_text(link),
             url=url,
             date=_to_date(_ISO_DATE.search(_text(date_cell))),
             kind="announcement",
-            unit=_joomla_unit(url),
+            # the cell repeats the name of the whole list before the unit's name
+            unit=_text(unit_cell).removeprefix("訊息公告").strip() if unit_cell else _joomla_unit(url),
+        ))
+        marked.append(row.select_one(".set-top") is not None)
+    pinned = marked if any(marked) else _leading_older_rows(items)
+    return [replace(item, pinned=pin) for item, pin in zip(items, pinned)]
+
+
+def _title_link(cell: Tag | None) -> Tag | None:
+    """The link to the item itself. A title cell can also hold links to tags, which stand in a block of their own."""
+    if cell is None:
+        return None
+    return next((a for a in cell.find_all("a", href=True) if a.find_parent(class_="tags") is None), None)
+
+
+def _leading_older_rows(items: list[Item]) -> list[bool]:
+    """Which rows are held at the top without a mark: the first rows that are older than some row further down. A list that runs from
+    the newest to the oldest has none. This is a choice made from one page that the project owner confirmed. A row held at the top that
+    is newer than everything below it cannot be told apart, and it stands where its date would put it anyway."""
+    held = []
+    for i, item in enumerate(items):
+        later = [x.date for x in items[i + 1:] if x.date]
+        if not item.date or not later or item.date >= max(later):
+            break
+        held.append(True)
+    return held + [False] * (len(items) - len(held))
+
+
+def parse_mbox_list(html: str, base_url: str) -> list[Item]:
+    """The list of blocks that some unit sites use: each block holds a title link and a publication date, and a pinned one also an
+    image of class "topimg". The list does not name a unit."""
+    soup = BeautifulSoup(html, "html.parser")
+    items: list[Item] = []
+    for box in soup.select("div.mbox"):
+        link = box.select_one(".mtitle a[href]")
+        stamp = box.select_one("i.mdate")
+        if link is None or stamp is None:
+            continue
+        items.append(Item(
+            title=_text(link),
+            url=urljoin(base_url, link["href"]),
+            date=_to_date(_ISO_DATE.search(_text(stamp))),
+            kind="announcement",
+            pinned=box.select_one("i.topimg") is not None,
         ))
     return items
 
@@ -147,5 +197,6 @@ def parse_moltke_events(html: str, base_url: str) -> list[Item]:
 PARSERS = {
     "jl_table": parse_jl_table,
     "joomla_list": parse_joomla_list,
+    "mbox_list": parse_mbox_list,
     "moltke_events": parse_moltke_events,
 }

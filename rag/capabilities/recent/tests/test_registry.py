@@ -13,7 +13,7 @@ from rag.capabilities.recent import registry
 from rag.capabilities.recent.parse import PARSERS
 
 GOOD = {
-    "unit": "校首頁", "host": "www.nccu.edu.tw", "list_url": "https://www.nccu.edu.tw/p/1.php", "kind": "announcement",
+    "unit": "校首頁", "aliases": "", "parent": "", "host": "www.nccu.edu.tw", "list_url": "https://www.nccu.edu.tw/p/1.php", "kind": "announcement",
     "parser": "jl_table", "preset": "yes", "pagination": "", "verified_on": "2026-11-25", "evidence": "seen", "note": "",
 }
 
@@ -29,11 +29,14 @@ def read_rows(rows: list[dict], columns=registry.COLUMNS):
 
 
 class TheShippedRegistryTest(unittest.TestCase):
-    def test_the_three_first_stage_pages(self):
+    def test_the_preset_pages_and_the_unit_pages(self):
         pages = registry.read_csv()
-        self.assertEqual([p.unit for p in pages], ["校首頁", "教務處", "活動網"])
-        self.assertEqual([p.kind for p in pages], ["announcement", "announcement", "event"])
-        self.assertEqual(len(registry.preset_pages(pages)), 3)
+        preset = registry.preset_pages(pages)
+        self.assertEqual([p.unit for p in preset], ["校首頁", "教務處", "活動網"])
+        self.assertEqual([p.kind for p in preset], ["announcement", "announcement", "event"])
+        units = [p for p in pages if not p.preset]
+        self.assertEqual([p.unit for p in units], ["總務處", "課外活動組", "身心健康中心", "圖書館", "電算中心"])
+        self.assertTrue(all(p.aliases and p.kind == "announcement" for p in units))
 
     def test_every_parser_named_exists(self):
         for page in registry.read_csv():

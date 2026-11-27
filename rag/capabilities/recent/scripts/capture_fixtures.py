@@ -68,6 +68,16 @@ TARGETS = [
     Target("www_campus_announcements_p2", "https://www.nccu.edu.tw/p/403-1000-206-2.php?Lang=zh-tw", "page",
            "The second page of the campus announcements list. The first page's own script holds the address pattern "
            "/p/403-1000-206-PAGE.php, and this checks that a plain GET of page 2 works."),
+    Target("nccuga_news", "https://nccuga.nccu.edu.tw/zh/訊息公告_", "page",
+           "The general affairs office's news. Title, publishing unit and publication time. Three rows are held at the top without a mark."),
+    Target("osa_activity_news", "https://osa.nccu.edu.tw/tw/課外活動組/最新消息", "page",
+           "The extracurricular activities section's news. The title is in an ordinary cell, and pinned rows are marked set-top."),
+    Target("osa_health_news", "https://osa.nccu.edu.tw/tw/身心健康中心/最新消息", "page",
+           "The counselling and health centre's news, the same layout as osa_activity_news."),
+    Target("lib_news", "https://www.lib.nccu.edu.tw/p/403-1000-12-1.php?Lang=zh-tw", "page",
+           "The library's news: blocks with a title and a date, pinned ones with an image."),
+    Target("cc_news", "https://cc.nccu.edu.tw/p/403-1001-11-1.php?Lang=zh-tw", "page",
+           "The computer centre's news, the same layout as lib_news."),
     Target("moltke_event_detail", "https://moltke.nccu.edu.tw/Registration/registration.do?action=conferenceInfo&conferenceID=X26693", "page",
            "The detail page of one event of the activity list, to see what a page the agent reads with get_page holds, "
            "such as the organising unit that the list does not show."),

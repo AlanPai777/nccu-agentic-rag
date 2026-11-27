@@ -22,7 +22,7 @@ from rag.live.fetcher import Fetcher
 from rag.live.ratelimit import RateLimiter
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
-PAGES = registry.load()
+PAGES = registry.preset_pages(registry.load())      # the pages read when a question names no unit
 WWW, ACA, MOLTKE = PAGES
 LISTS = {
     "www.nccu.edu.tw": "www_campus_announcements.html",

@@ -18,7 +18,7 @@ from rag.capabilities.recent.timeintent import parse_window
 from rag.live import ledger
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
-PAGES = registry.load()
+PAGES = registry.preset_pages(registry.load())      # the pages read when a question names no unit
 WWW, ACA, MOLTKE = PAGES
 NAMES = {WWW.parser: "www_campus_announcements", ACA.parser: "aca_news_all", MOLTKE.parser: "moltke_conference_list"}
 TODAY = date(2026, 11, 25)

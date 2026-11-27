@@ -9,11 +9,15 @@ jsonl cannot be rebuilt.
 
 Columns
     unit         the name shown to the asker
+    aliases      the words by which a question names the unit, separated by "|", or empty when it cannot be named
+    parent       the names of the office the unit belongs to, separated by "|" with the one to show first, or empty. A question that
+                 names the office reads every page under it
     host         the host of the page, which must be the host of list_url
     list_url     the address of the list page
     kind         "announcement" (dates are publication dates) or "event" (dates are the dates on which events take place)
     parser       a name from parse.PARSERS
-    preset       "yes" when the page is read for a question that names no unit, "no" when only a question that names the unit reads it
+    preset       "yes" when the page is read for a question that names no unit, "no" when only a question that names the unit reads it.
+                 A question that names units reads their pages only
     pagination   how later pages are addressed, or empty when it was not looked at
     verified_on  the day a person last confirmed that the row works
     evidence     what was seen and how it was confirmed, so that a later reader can judge it again
@@ -36,13 +40,15 @@ DATA_DIR = Path(__file__).resolve().parent / "data"
 CSV_PATH = DATA_DIR / "recent-pages.csv"
 JSONL_PATH = DATA_DIR / "recent-pages.jsonl"
 
-COLUMNS = ("unit", "host", "list_url", "kind", "parser", "preset", "pagination", "verified_on", "evidence", "note")
+COLUMNS = ("unit", "aliases", "parent", "host", "list_url", "kind", "parser", "preset", "pagination", "verified_on", "evidence", "note")
 KINDS = ("announcement", "event")
 
 
 @dataclass(frozen=True)
 class Page:
     unit: str
+    aliases: str
+    parent: str
     host: str
     list_url: str
     kind: str
@@ -102,3 +108,23 @@ def load(path: Path = JSONL_PATH) -> list[Page]:
 
 def preset_pages(pages: list[Page]) -> list[Page]:
     return [p for p in pages if p.preset]
+
+
+def _words(field: str) -> list[str]:
+    return [w.strip() for w in field.split("|") if w.strip()]
+
+
+def office_name(page: Page) -> str:
+    """The name of the office a unit belongs to, or "" when the registry gives none."""
+    names = _words(page.parent)
+    return names[0] if names else ""
+
+
+def named_pages(pages: list[Page], query: str) -> tuple[list[Page], list[str]]:
+    """The pages of the units a question names, in the order of the registry, and the offices that were read through their units. An
+    office is spread over its units only when the question names none of them, so 學務處身心健康中心 reads the one centre."""
+    named = [p for p in pages if any(w in query for w in _words(p.aliases))]
+    offices = {office_name(p) for p in pages
+               if any(w in query for w in _words(p.parent)) and not any(office_name(n) == office_name(p) for n in named)}
+    chosen = [p for p in pages if p in named or office_name(p) in offices]
+    return chosen, sorted(offices)

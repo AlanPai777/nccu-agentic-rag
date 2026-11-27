@@ -11,7 +11,8 @@ from langfuse import observe, get_client
 
 from rag.agentic.nodes.loop import _llm
 from rag.agentic.state import AgentState
-from rag.capabilities.recent.message import ANSWER_RULES as _RECENT_ANSWER_RULES, has_recent_message
+from rag.capabilities.recent import registry as _recent_registry
+from rag.capabilities.recent.message import ANSWER_RULES as _RECENT_ANSWER_RULES, has_recent_message, suggestions
 from rag.live.ledger import parse_gate_none, parse_markers, parse_uncovered, status_section
 
 _SYNTHESIS_PROMPT = """你是政大學務問答系統的最終答案撰寫者，讀取以下對話歷史（已找到的頁面內容、表單全文、辦公室聯絡資訊），撰寫一則完整、有根據的答案。
@@ -93,6 +94,8 @@ def synthesis_node(state: AgentState) -> dict:
     # answers run long (1000-2000+ tokens), and the Ollama cloud API needs a
     # positive num_predict, not -1/unlimited.
     answer = _invoke_synthesis_llm(prompt).content
+    # Written by program from the registry, so every question offered is one the system can take. Empty unless a list page was read.
+    answer += suggestions(state["messages"], _recent_registry.load())
     # The data-status section is written by program from the source ledger, not by the LLM. Empty
     # (answer unchanged) unless pages were read with LIVE_FETCH=on.
     answer += status_section(parse_markers(state["messages"]), parse_gate_none(state["messages"]),

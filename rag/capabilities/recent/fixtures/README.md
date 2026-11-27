@@ -2,7 +2,9 @@
 
 Real pages captured from nccu.edu.tw, kept so the parser and the node can be tested offline against the pages as they were.
 Every file was made by `../scripts/capture_fixtures.py`, and each has a `.meta.json` next to it with the url, status, redirect chain, fetch time, size and a note.
-All files were captured on 2026-11-25 with plain HTTP, one request each, no retries.
+All files were captured on 2026-11-25 with plain HTTP, one request each, no retries, except the five unit news pages named `*_news` for
+general affairs, extracurricular activities, counselling and health, the library and the computer centre. Those were captured on
+2026-11-27, each after its host's robots.txt, by a one-off script that used the system's own fetcher. Their meta files say so.
 
 To capture again, or to compare with today's pages, run the script from the repository root. It is a dry run unless `--run` is given, and every real run sends requests to the university's servers, so ask the project owner first.
 
@@ -15,6 +17,11 @@ To capture again, or to compare with today's pages, run the script from the repo
 | `moltke_robots` | 404 | yes | A 404 means no rules. The body is the server's error page. |
 | `www_campus_announcements` | 200 | yes | Campus announcements list (14 pages, the first one captured). Date, title and unit per row. Pinned rows come first, so rows are not in date order. |
 | `www_campus_announcements_p2` | 200 | yes | The second page of the same list, read with a plain GET at `/p/403-1000-206-2.php`. Ten rows dated 2026-11-16 to 2026-11-20, none repeated from page 1, and the page says it is page 2 of 14. The page links in the first page are script calls, so the address pattern was taken from the page's own script (`/p/403-1000-206-PAGE.php`) and then checked with this request. |
+| `nccuga_news` | 200 | yes | General affairs news, 30 rows: title, publishing unit and publication time. The first three rows are older than rows below them and carry no mark. The project owner confirmed that they are pinned. |
+| `osa_activity_news` | 200 | yes | Extracurricular activities news, 10 rows, 6 of them pinned (class `set-top`, shown with a heart). |
+| `osa_health_news` | 200 | yes | Counselling and health news, 10 rows, 3 of them pinned. |
+| `lib_news` | 200 | yes | Library news, 12 blocks, 2 of them pinned (image of class `topimg`). 2 pages. |
+| `cc_news` | 200 | yes | Computer centre news, 12 blocks, none pinned. 26 pages. |
 | `moltke_event_detail` | 200 | reference | The detail page of one event of the activity list. It holds what the list does not show, such as `承辦單位： 學務處藝文中心`, and the system's own text extraction keeps that line. It is what an agent reads when it calls `get_page` on an event's link. |
 | `www_news_160` | 200 | no | The UAiTED news list, not the university's own news. The university's news list is page 195, which was not captured. |
 | `aca_news_root` | 500 | no | The server answered with a template error (`behavior::tooltip not found`). The body is only the navigation. |

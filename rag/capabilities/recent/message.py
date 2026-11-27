@@ -19,6 +19,7 @@ from datetime import date
 from langchain_core.messages import HumanMessage
 
 from rag.capabilities.recent import collect as C
+from rag.capabilities.recent import registry
 from rag.capabilities.recent.organize import Selection, organize
 from rag.capabilities.recent.parse import Item
 from rag.capabilities.recent.timeintent import Window
@@ -163,12 +164,35 @@ def _block(result: C.PageResult, window: Window | None, today: date) -> list[str
     return [marker(result), heading] + _coverage_lines(result, selection, window) + items
 
 
-def compose(results: list[C.PageResult], window: Window | None, today: date) -> str:
+def _office_line(office: str, results: list[C.PageResult]) -> str:
+    units = "、".join(r.page.unit for r in results if registry.office_name(r.page) == office)
+    return f"必須告知同學：指名「{office}」，這次只查了登錄的 {units}，{office}的其他單位沒有查。"
+
+
+def compose(results: list[C.PageResult], window: Window | None, today: date, offices: list[str] | None = None) -> str:
     lines = _opening(today, window)
+    lines += [_office_line(office, results) for office in offices or []]
     for result in results:
         lines.append("")
         lines += _block(result, window, today)
     return "\n".join(lines)
+
+
+def suggestions(messages: list, pages: list[registry.Page]) -> str:
+    """Further questions to offer after an answer: one for each unit of the registry that the recent lists of this conversation did not
+    read. A unit that belongs to an office is offered under the office's name. Each is a whole question, so asking it needs nothing from
+    this one, and it is worded so that the keyword layer of the router takes it as recent. Empty when no list page was read."""
+    heads = [str(m.content) for m in messages if isinstance(m, HumanMessage) and str(m.content).startswith(HEADER)]
+    read = [p for p in pages if any(f"列表頁：{_link(p.list_url)}" in text for text in heads)]
+    if not read:
+        return ""
+    name = lambda page: registry.office_name(page) or page.unit
+    done = {name(p) for p in read}
+    # units that are read without being named come last, so the ones a reader has not met come first
+    others = [name(p) for p in sorted(pages, key=lambda p: p.preset) if p.aliases and name(p) not in done]
+    if not others:
+        return ""
+    return "\n\n如果想知道更多，可以查看：\n" + "\n".join(f"・{unit}最近有什麼新公告" for unit in dict.fromkeys(others))
 
 
 def live_off(today: date) -> str:

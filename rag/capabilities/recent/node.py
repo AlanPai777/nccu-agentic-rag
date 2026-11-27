@@ -36,10 +36,12 @@ def recent_node(state: AgentState) -> dict:
         return {"messages": [HumanMessage(content=message.live_off(today))]}
 
     window = parse_window(state["query"], today)
-    pages = registry.preset_pages(registry.load())
+    known = registry.load()
+    pages, offices = registry.named_pages(known, state["query"])
+    pages = pages or registry.preset_pages(known)
     with events.group("page", PROGRESS_TITLE) as progress:      # progress events for the front end
         results = collect(pages, get_fetcher())
         for result in results:
             if result.ok:       # a page that was not read gets no row, the answer says why it is missing
                 progress.row("done", url=result.page.list_url, title=result.page.unit, marker=message.marker(result))
-    return {"messages": [HumanMessage(content=message.compose(results, window, today))]}
+    return {"messages": [HumanMessage(content=message.compose(results, window, today, offices))]}

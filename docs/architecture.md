@@ -95,8 +95,10 @@ live check on    plan_node ─▶ recent_node ─▶ recent_agent_node ⇄ recen
 live check off   plan_node ─▶ recent_node ─▶ synthesis_node ─▶ END   (not judged)
 ```
 
-- **`recent_node`** reads the preset list pages (campus announcements, academic affairs news, activity registration site) and puts one
-  message into the conversation. It asks each host's `robots.txt` first (RFC 9309, only the `*` group, cached for a day). Successful
+- **`recent_node`** reads the list pages and puts one message into the conversation. A question that names no unit reads the preset
+  pages (campus announcements, academic affairs news, activity registration site). A question that names a registered unit reads that
+  unit's page only, and naming an office reads the units registered under it. The units and the words that name them are in the
+  registry, matched as text with no model call. It asks each host's `robots.txt` first (RFC 9309, only the `*` group, cached for a day). Successful
   reads are cached for 10 minutes. A browser is used when a page comes back empty, as a Cloudflare challenge or a 403, or yields no
   item. It waits at most 60 seconds, and a page that was not read is named in the message with the reason.
 - **The message states the facts the program can work out**: the period the question means (今天, 昨天, 本週, a date, and so on), how
@@ -106,6 +108,9 @@ live check off   plan_node ─▶ recent_node ─▶ synthesis_node ─▶ END  
   which read the site only and never the database. There is no search, form lookup or office lookup. The model decides whether to open
   an item or look for older pages. The loop stops after 20 turns or on repeated calls.
 - **Answering rules** are appended to the synthesis prompt only when such a message is present, so other questions keep their prompt.
+- **Further questions** are appended to the answer by program, one for each registered unit that was not read, for example
+  圖書館最近有什麼新公告. Each is a whole question. The system does not carry anything over from the previous question. The command line
+  shows them. They are not streamed to the front end.
 - **`self_eval_node`** sends a rejected recent answer back to the recent loop. Without the live check the answer is not judged.
 - **In a compound question** the recent part goes through the same loop. If the whole answer is rejected, the retry uses the general loop.
 
@@ -115,7 +120,8 @@ These come from the design or from a handful of single runs, not from a measured
 
 - Only the first page of each list is read at the start, so an older date may not be found. The next page of the campus announcements
   is a script button with no address on the page.
-- Units outside the three lists are not read.
+- Only registered units can be read. A follow-up typed by hand, such as 那昨天呢, is not understood as one.
+- A question that says 新公告 without a word for a time is left to the LLM layer of the router.
 - A question wrongly classified as recent has no search tool to fall back on.
 - A publication date can be presented as if it were the day an event takes place. A rule now asks the model not to.
 - A question about announcements may also list events.
