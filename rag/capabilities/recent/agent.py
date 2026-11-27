@@ -1,8 +1,8 @@
 """
 rag/capabilities/recent/agent.py
 The loop a question about recent news goes through after recent_node has read the list pages. It has its own instructions and only
-the two tools that read a page the model points to. It has no search over the snapshot, because the snapshot is old and cannot hold
-recent news, and no automatic lookup of forms or office contacts, because the unit names on a list page would set that off for
+the two tools that read a page the model points to. Both read the site alone and never the snapshot, which is old and cannot hold
+recent news. So it has no search over the snapshot either, and no automatic lookup of forms or office contacts, because the unit names on a list page would set that off for
 offices the question is not about.
 
 The model decides what to read: an item it wants the details of, or older pages of a list. The program does not turn the pages.
@@ -21,7 +21,7 @@ from langgraph.prebuilt import InjectedState, ToolNode
 
 from rag.agentic.nodes import loop as general
 from rag.agentic.state import AgentState
-from rag.agentic.tools.page import extract_links_tool, read_page
+from rag.agentic.tools.page import read_links, read_page
 from rag.capabilities.recent.node import recent_node
 from rag.live.config import live_enabled
 
@@ -60,10 +60,17 @@ SELF_EVAL_NOTE = """
 @observe(as_type="tool", name="recent_get_page_tool")
 def recent_get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
     """取得已知URL的完整頁面內容。只在已有明確URL時呼叫。"""
-    return read_page(url, state, detect=False)
+    return read_page(url, state, detect=False, database=False)
 
 
-TOOLS = [recent_get_page_tool, extract_links_tool]
+@tool("extract_links_tool")
+@observe(as_type="tool", name="recent_extract_links_tool")
+def recent_extract_links_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
+    """取得頁面正文明確提到的其他連結。當目前頁面內容不足以回答問題、但內文提到其他相關文件或頁面時使用。"""
+    return read_links(url, state, database=False)
+
+
+TOOLS = [recent_get_page_tool, recent_extract_links_tool]
 _llm_with_tools = general._llm.bind_tools(TOOLS)
 
 

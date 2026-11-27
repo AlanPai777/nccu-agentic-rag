@@ -31,10 +31,18 @@ def get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
     return read_page(url, state)
 
 
-def read_page(url: str, state: dict, detect: bool = True) -> str:
+def _snapshot(url: str, state: dict, database: bool) -> dict:
+    """The page as the database holds it. With `database` off it is not looked up at all and counts as not held, so only what the site
+    answers can be returned, and a page that cannot be read is reported as unread."""
+    if not database:
+        return {"error": f"只讀官網，這個網址讀不到: {url}"}
+    return _get_page_raw(url, subdomain=state.get("subdomain_hint"))
+
+
+def read_page(url: str, state: dict, detect: bool = True, database: bool = True) -> str:
     """The text get_page_tool returns. With `detect` off, the forms and offices the page mentions are not looked for, so no marker
     asks the graph to fetch them and no model is called to find the offices. The page is also not prefetched for them."""
-    snapshot = _get_page_raw(url, subdomain=state.get("subdomain_hint"))
+    snapshot = _snapshot(url, state, database)
     live = state.get("live")            # this question's choice (None = LIVE_FETCH alone decides)
     title = "" if "error" in snapshot else snapshot.get("title", "")
     with events.group("page", title or events.url_title(url)) as g:     # progress events for the front end; the returned text is unchanged
@@ -72,10 +80,15 @@ def read_page(url: str, state: dict, detect: bool = True) -> str:
 @observe(as_type="tool", name="extract_links_tool")
 def extract_links_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
     """取得頁面正文明確提到的其他連結。當目前頁面內容不足以回答問題、但內文提到其他相關文件或頁面時使用。"""
+    return read_links(url, state)
+
+
+def read_links(url: str, state: dict, database: bool = True) -> str:
+    """The text extract_links_tool returns."""
     # The links come from the page as the live check left it (the snapshot when nothing changed or the live fetch failed, the live text
     # when the page changed), not from the snapshot alone. get_page_tool just read this URL, so with LIVE_FETCH=on the side cache normally
     # answers without a new request. With LIVE_FETCH=off apply_page returns the snapshot page untouched: same links as before.
-    snapshot = _get_page_raw(url, subdomain=state.get("subdomain_hint"))
+    snapshot = _snapshot(url, state, database)
     live = state.get("live")
     title = "" if "error" in snapshot else snapshot.get("title", "")
     with events.group("links", title or events.url_title(url)) as g:    # progress events for the front end; the returned text is unchanged

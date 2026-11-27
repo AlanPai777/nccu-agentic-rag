@@ -60,6 +60,26 @@ class ToolTest(unittest.TestCase):
         self.fakes["start_prefetch"].assert_not_called()
         self.assertEqual([s.url for s in ledger.parse_markers([ToolMessage(text, tool_call_id="1")])], [ITEM])
 
+    def test_neither_tool_of_the_loop_looks_into_the_database(self):
+        for tool in agent.TOOLS:
+            tool.invoke({"url": ITEM, "state": {"live": True}})
+        self.fakes["_get_page_raw"].assert_not_called()
+        self.assertEqual(self.fakes["apply_page"].call_count, 2)
+        for args in self.fakes["apply_page"].call_args_list:
+            self.assertIn("error", args.args[1])
+
+    def test_a_page_the_site_does_not_give_is_reported_as_unread(self):
+        self.fakes["apply_page"].side_effect = lambda url, snapshot, live: snapshot      # what it returns when the fetch failed
+        reading, links = (tool.invoke({"url": ITEM, "state": {"live": True}}) for tool in agent.TOOLS)
+        self.assertTrue(reading.startswith("get_page 失敗: 只讀官網"))
+        self.assertEqual(links, "extract_links 找到 0 個連結")
+        self.assertEqual(ledger.parse_markers([ToolMessage(reading, tool_call_id="1")]), [])
+
+    def test_the_general_tools_still_look_into_it(self):
+        for tool in (page.get_page_tool, page.extract_links_tool):
+            tool.invoke({"url": ITEM, "state": {"live": True, "subdomain_hint": "aca"}})
+        self.assertEqual(self.fakes["_get_page_raw"].call_args_list, [mock.call(ITEM, subdomain="aca")] * 2)
+
     def test_the_general_tool_still_looks_for_them(self):
         text = page.get_page_tool.invoke({"url": ITEM, "state": {"live": True}})
         self.assertIn("[偵測到表單編號: QP-T01-03-02]", text)
