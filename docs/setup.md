@@ -144,6 +144,15 @@ again within 10 minutes does not render again. `LIVE_BROWSER=off` stops the brow
 
 Only `*.nccu.edu.tw` is ever fetched (allowlist, redirects included).
 
+**Recent announcements and events** need live mode, because they are read from list pages at the moment of the question:
+
+```bash
+python agentic_rag.py "今天有什麼公告" --live on --no-eval
+```
+
+Without live mode the answer only asks you to turn the check on. Such a question requests the `robots.txt` of three hosts, their three
+list pages, and any page the model then opens. See [architecture.md](architecture.md#recent-announcements-and-events).
+
 **Looking at the live UI without any network or LLM.** `scripts/replay_sse.py`
 is a stand-in for `server.py` that replays one **fictional** run through the real event code
 (same endpoints and event shapes, same default port 8001):

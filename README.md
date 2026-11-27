@@ -40,6 +40,14 @@ The corpus is a snapshot (pages as of 2026-08-19; the office contact directory a
 - Searching (`search_texts`, `grep_texts`) always reads the database; only reading a page, a form, or an office's staff page checks the site.
 - How to run it and what the settings mean: [docs/setup.md](docs/setup.md#path-1c--live-mode-checking-pages-against-nccuedutw). How it works: [docs/architecture.md](docs/architecture.md#live-check-against-nccuedutw-phase-j).
 
+## Recent announcements and events
+
+Questions such as 今天有什麼公告 or 昨天有什麼活動 are answered from three list pages read at that moment: the campus announcements of the university home page, the news of the Office of Academic Affairs, and the activity registration site.
+
+- It **needs live mode**. Without it the answer only asks you to turn the check on, because the database snapshot cannot say what is new.
+- Only the first page of each list is read at the start, and other units are not read. An answer says when a period is not covered.
+- How it works: [docs/architecture.md](docs/architecture.md#recent-announcements-and-events). Adding a list page: [rag/capabilities/recent/README.md](rag/capabilities/recent/README.md).
+
 ## Documentation
 
 | I want to... | See |
