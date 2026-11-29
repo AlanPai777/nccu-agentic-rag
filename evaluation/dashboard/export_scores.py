@@ -35,8 +35,10 @@ HERE = Path(__file__).resolve().parent
 EVAL = HERE.parent
 sys.path.insert(0, str(EVAL))
 sys.path.insert(0, str(EVAL / "registry"))
+sys.path.insert(0, str(HERE))
 from baselines import FULL, check_system, system_of_dir  # noqa: E402
 import registry_lib  # noqa: E402
+import row_detail  # noqa: E402
 import reference_answer  # noqa: E402
 import score_programmatic  # noqa: E402   與規則版、階段 3 用同一個比對（norm）
 DEFAULT_CASES = HERE / "sample" / "preview_cases.json"
@@ -259,6 +261,11 @@ def build_row(entry: dict, root: Path = EVAL) -> dict:
                 "failure": ((pred.get("failure") or {}).get("log_tail") or "")[-300:] if status != "ok" else None},
         "routing": {"expected": gold.get("query_type"), "router": (pred.get("trace") or {}).get("query_type")},
     }
+    # 指標明細：只有帶明細的新版分數才有；舊版分數匯出的列不變
+    stage2 = _read(case / "scores.stage2.json") or {}
+    if "detail" in stage2 and judge and "keypoint" in scores:
+        row["detail"] = row_detail.build_detail(stage2, scores, judge, _read(case / "trace.checked.json") or {},
+                                                _read(case / "trace_input.json") or {}, context, pred_refs)
     return row
 
 
@@ -277,8 +284,9 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--root", type=Path, default=EVAL, help="放題目資料夾的目錄（重算過的批次用它自己的資料夾）")
     a = ap.parse_args()
-    rows = export(a.cases, a.out)
+    rows = export(a.cases, a.out, root=a.root.resolve())
     for r in rows:
         k = r["keypoint"]
         print(f"Q{r['query']['query_id']:<2d} {r['query']['short']:<10s} {r['source']:<12s} {r['case']:<12s} "
