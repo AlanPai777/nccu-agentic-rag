@@ -1,0 +1,178 @@
+{
+  "query_id": "course_limit",
+  "run_id": "run02",
+  "query": "選課上限幾學分",
+  "task": "對每個 keypoint 判斷答案：relevant / irrelevant / wrong，並指出直接陳述它的主張編號（見 trace.json）。",
+  "answer_text": "根據目前的對話歷史紀錄，關於「選課上限學分」的資訊如下：\n\n1. 一般學期選課上限\n目前提供的資料中，未發現全校統一的每學期選課學分上限規定。僅在「課程精實方案」相關問答中提到，新制課程精實方案曾建議學生每學期選課 6 門，但此為方案討論內容，非正式之學分上限規定。\n\n2. 暑期校際選課上限\n針對在學學士班學生選修校際暑期通識課程，其上限規定如下：\n*   總額上限：每學期（暑期）兩個學院合計選修以 6 學分 為上限。\n*   特定計畫上限：\n    *   SOS！暑期線上學院：每人選課上限為 4 學分。\n    *   全國夏季學院：每人選課上限為 3 門課。\n\n3. 其他特定學分認定上限\n*   自主學習書院通識課程：修畢後可認定為「書院通識」學分，上限 3 學分。其中「認證型」自主學習每次申請採計上限為 2 學分。\n\n若您需要查詢一般學期的正式選課學分上限，建議洽詢教務處註冊組（分機：63279）。\n\n來源：\n*   教務處QA：https://aca.nccu.edu.tw/zh/常用連結/教務處qa\n*   2025年暑期校際選課公告：https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+  "gold_content": "學士班學生每學期選課學分上限為 25 學分（第一至第三學年每學期不得少於 12 學分，第四學年不得少於 10 學分）。具雙主修身分者上限提高為 31 學分，具輔系身分者為 28 學分。經系主任核可，學士班學生可超修或減修學分，至多 6 學分。碩、博士班每學期修習學分由各系（所）自定。",
+  "keypoints": [
+    {
+      "id": "K1",
+      "text": "學士班學生每學期修習學分上限為 25 學分"
+    },
+    {
+      "id": "K2",
+      "text": "具雙主修身分者每學期學分上限提高為 31 學分"
+    },
+    {
+      "id": "K3",
+      "text": "具輔系身分者每學期學分上限提高為 28 學分"
+    },
+    {
+      "id": "K4",
+      "text": "經系主任核可，學士班學生可於當學期超修或減修學分，超減修至多 6 學分"
+    },
+    {
+      "id": "K5",
+      "text": "碩、博士班學生每學期修習學分由各系（所）自定"
+    },
+    {
+      "id": "K6",
+      "text": "學士班學生第一至第三學年每學期修習學分的下限為 12 學分"
+    },
+    {
+      "id": "K7",
+      "text": "學士班學生第四學年每學期修習學分的下限為 10 學分"
+    }
+  ],
+  "context_items": [
+    {
+      "index": 1,
+      "role": "HumanMessage",
+      "tool": null,
+      "kind": null,
+      "chars": 25,
+      "title": "原始問題：選課上限幾學分"
+    },
+    {
+      "index": 2,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "kind": null,
+      "chars": 1636,
+      "title": "search_texts('選課上限 學分') 找到5筆候選:"
+    },
+    {
+      "index": 3,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "kind": null,
+      "chars": 1633,
+      "title": "search_texts('選課上限 學分規定') 找到5筆候選:"
+    },
+    {
+      "index": 4,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "kind": null,
+      "chars": 134,
+      "title": "grep_texts('最高學分') 找到1筆，前3筆:"
+    },
+    {
+      "index": 5,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "kind": null,
+      "chars": 25,
+      "title": "grep_texts('每學期 學分') 0筆結果"
+    },
+    {
+      "index": 6,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "kind": null,
+      "chars": 1627,
+      "title": "search_texts('選課指南 學分') 找到5筆候選:"
+    },
+    {
+      "index": 7,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "kind": null,
+      "chars": 223,
+      "title": "grep_texts('修業規定') 找到20筆，前3筆:"
+    },
+    {
+      "index": 8,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 21748,
+      "title": "get_page 取得 21539 字，標題: 教務處qa，subdomain: aca"
+    },
+    {
+      "index": 9,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "kind": null,
+      "chars": 320,
+      "title": "grep_texts('選課上限') 找到20筆，前3筆:"
+    },
+    {
+      "index": 10,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 3176,
+      "title": "get_page 取得 2872 字，標題: 5574-2025年暑期校際選課公告，subdomain: aca"
+    },
+    {
+      "index": 11,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "kind": null,
+      "chars": 1790,
+      "title": "search_texts('每學期 選課上限 學分') 找到5筆候選:"
+    },
+    {
+      "index": 12,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "kind": null,
+      "chars": 24,
+      "title": "grep_texts('選課 門數') 0筆結果"
+    },
+    {
+      "index": 13,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "kind": null,
+      "chars": 1614,
+      "title": "search_texts('修業規定 學分上限') 找到5筆候選:"
+    }
+  ],
+  "context_note": "系統讀到的文字在 prediction.json 的 context[index-1].text（只列出文字長度與標題）。判斷 in_context 時用搜尋找關鍵字，不必整份讀。規則見 output_format.rules 的最後三條。",
+  "notes": {},
+  "output_file": "judge.json",
+  "output_format": {
+    "keypoints": [
+      {
+        "id": "K1",
+        "verdict": "relevant | irrelevant | wrong | not_applicable",
+        "claims": [
+          "c1"
+        ],
+        "reason": "一句話說明",
+        "in_context": "true | false（只在需要時填，見最後三條規則）",
+        "context_quote": "（in_context=true 時）從系統讀到的文字裡原樣抄出的一小段，證明那個事實在裡面",
+        "context_reason": "一句話說明為什麼判讀到／沒讀到"
+      }
+    ],
+    "judge": {
+      "model": "",
+      "prompt_version": "",
+      "note": ""
+    },
+    "rules": [
+      "relevant：答案裡有與這個 keypoint 相關且一致的陳述（不必每個細節都一樣，最重要的資訊一致即可）。",
+      "irrelevant：答案沒有提到，或只說資訊不足。",
+      "wrong：答案對這個 keypoint 給了具體但不同的內容。",
+      "not_applicable：只用在有適用條件的 keypoint（text 寫「答案若…」）。答案沒有滿足條件（例如根本沒列承辦人）時判 not_applicable；分數上算沒提到（仍在分母）。滿足條件才判 relevant、irrelevant 或 wrong。",
+      "claims 列出 trace.json 裡直接陳述這個 keypoint 的主張編號；沒提到就留空陣列。同一個主張可以同時連到多個 keypoint。",
+      "每個 keypoint 都要有一筆。",
+      "in_context（系統有沒有讀到這個 keypoint 要的事實）：由你判斷「事實」有沒有在系統讀到的文字裡，不是比對字句；寫法不同、版面不同都不影響，要看意思，而且事實要歸在對的單位或人（例如分機要是出納組的，不是別的單位的）。系統讀到的文字在 prediction.json 的 context（judge_input 的 context_items 列出每一項）。",
+      "什麼時候要填 in_context：verdict 是 relevant、而且它連到的主張有依據（supported）時不用填（程式直接算讀到）；其餘（irrelevant、wrong、not_applicable，或 relevant 但沒有依據）一定要填。not_applicable 的 keypoint 問的是它描述的事實有沒有讀到（例如條件是「答案提到出納組」，就看有沒有讀到出納組的聯絡人與分機）。",
+      "in_context=true 一定要附 context_quote：從系統讀到的文字（context_items 裡的某一項）原樣抄一小段（20～60 字以內），程式會驗證它真的在系統讀到的文字裡；驗證失敗會被當成沒讀到。in_context=false 不用附引文，寫 context_reason 說明找過什麼、沒找到。"
+    ]
+  }
+}

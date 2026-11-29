@@ -1,0 +1,278 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 77.6,
+  "query_id": "course_limit",
+  "query": "選課上限幾學分",
+  "run_id": "run02",
+  "label": "batch08",
+  "started_at": "2026-11-29T20:44:08+08:00",
+  "finished_at": "2026-11-29T20:45:26+08:00",
+  "system": "agent_tools",
+  "system_version": "ebe6f4c",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "根據目前的對話歷史紀錄，關於「選課上限學分」的資訊如下：\n\n**1. 一般學期選課上限**\n目前提供的資料中，未發現全校統一的每學期選課學分上限規定。僅在「課程精實方案」相關問答中提到，新制課程精實方案曾建議學生每學期選課 6 門，但此為方案討論內容，非正式之學分上限規定。\n\n**2. 暑期校際選課上限**\n針對在學學士班學生選修校際暑期通識課程，其上限規定如下：\n*   **總額上限**：每學期（暑期）兩個學院合計選修以 **6 學分** 為上限。\n*   **特定計畫上限**：\n    *   **SOS！暑期線上學院**：每人選課上限為 **4 學分**。\n    *   **全國夏季學院**：每人選課上限為 **3 門課**。\n\n**3. 其他特定學分認定上限**\n*   **自主學習書院通識課程**：修畢後可認定為「書院通識」學分，上限 **3 學分**。其中「認證型」自主學習每次申請採計上限為 **2 學分**。\n\n若您需要查詢一般學期的正式選課學分上限，建議洽詢教務處註冊組（分機：63279）。\n\n**來源：**\n*   教務處QA：https://aca.nccu.edu.tw/zh/常用連結/教務處qa\n*   2025年暑期校際選課公告：https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告\n\n---\n【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容無變動：2 頁\n  - https://aca.nccu.edu.tw/zh/常用連結/教務處qa（11/29 20:44）\n  - https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告（11/29 20:45）",
+  "answer_body": "根據目前的對話歷史紀錄，關於「選課上限學分」的資訊如下：\n\n**1. 一般學期選課上限**\n目前提供的資料中，未發現全校統一的每學期選課學分上限規定。僅在「課程精實方案」相關問答中提到，新制課程精實方案曾建議學生每學期選課 6 門，但此為方案討論內容，非正式之學分上限規定。\n\n**2. 暑期校際選課上限**\n針對在學學士班學生選修校際暑期通識課程，其上限規定如下：\n*   **總額上限**：每學期（暑期）兩個學院合計選修以 **6 學分** 為上限。\n*   **特定計畫上限**：\n    *   **SOS！暑期線上學院**：每人選課上限為 **4 學分**。\n    *   **全國夏季學院**：每人選課上限為 **3 門課**。\n\n**3. 其他特定學分認定上限**\n*   **自主學習書院通識課程**：修畢後可認定為「書院通識」學分，上限 **3 學分**。其中「認證型」自主學習每次申請採計上限為 **2 學分**。\n\n若您需要查詢一般學期的正式選課學分上限，建議洽詢教務處註冊組（分機：63279）。\n\n**來源：**\n*   教務處QA：https://aca.nccu.edu.tw/zh/常用連結/教務處qa\n*   2025年暑期校際選課公告：https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+  "stripped": {
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容無變動：2 頁\n  - https://aca.nccu.edu.tw/zh/常用連結/教務處qa（11/29 20:44）\n  - https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告（11/29 20:45）",
+    "sources": "",
+    "rationale": []
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "HumanMessage",
+      "tool": null,
+      "text": "原始問題：選課上限幾學分\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('選課上限 學分') 找到5筆候選:\n1. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n2. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [law] download?file=666a6492dca3a3744bd578cb (score=20.0776)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=6841506bdca3a3437e8a06c4 (score=20.0776)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=6841506bdca3a3437e8a06c4\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "message_index": 4,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('選課上限 學分規定') 找到5筆候選:\n1. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n2. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [law] download?file=666a6492dca3a3744bd578cb (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=6841506bdca3a3437e8a06c4 (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=6841506bdca3a3437e8a06c4\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "message_index": 6,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('最高學分') 找到1筆，前3筆:\n1. [aca] 大學校院學士班學生就學期間服役彈性修業實施指引.pdf | URL: https://aca.nccu.edu.tw/db/upload/大學校院學士班學生就學期間服役彈性修業實施指引.pdf"
+    },
+    {
+      "message_index": 8,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('每學期 學分') 0筆結果"
+    },
+    {
+      "message_index": 10,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('選課指南 學分') 找到5筆候選:\n1. [aca] 51-選課業務?Itemid=1071 (score=13.6462)\n   URL: https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/51-選課業務?Itemid=1071\n   選課業務    \n\n一、每學期非歸責學生事由選課處理結束後，出納組將公告學分費繳費注意事項，請自行列印繳費單並於期限內完成學分費繳交事宜。\n\n二、學分費未依期限繳費，該科目即以零分計算。學生於當學期休學截止日前經專案申請核准補繳者，除應繳納原規定各項費用外並加收滯納金。滯納金依逾期天數計算，每逾二日按原應繳費用總額百分之一收取，以收取應繳費用總額百分之十五為上限且不逾新臺幣二千元。」。\n\n※如有任\n2. [aca] 選課業務 (score=13.5656)\n   URL: https://aca.nccu.edu.tw/zh/常用連結/教務處qa/選課業務\n   一、每學期非歸責學生事由選課處理結束後，出納組將公告學分費繳費注意事項，請自行列印繳費單並於期限內完成學分費繳交事宜。\n\n二、學分費未依期限繳費，該科目即以零分計算。學生於當學期休學截止日前經專案申請核准補繳者，除應繳納原規定各項費用外並加收滯納金。滯納金依逾期天數計算，每逾二日按原應繳費用總額百分之一收取，以收取應繳費用總額百分之十五為上限且不逾新臺幣二千元。」。\n\n※如有任何疑問，請洽註冊組分\n3. [psy] PageDoc?fid=2930 (score=13.5201)\n   URL: https://psy.nccu.edu.tw/PageDoc?fid=2930\n   \n\n\n\n日期：2019-06-06\n\n輔系\n\n115學年度起錄取者適用：\n\n接收名額\n\n17名\n\n修讀標準\n\n申請資格：開放全校學士班非延畢生申請。\n\n錄取方式：依學生申請前各學期系內平均成績百分比擇優錄取。\n\n備註：申請人免送輔系申請表。\n\n修習科目\n\n指定科目（共17學分）：\n\n普通心理學（上下共6學分）\n\n\t\t\t心理與教育統計（上下共6學分）\n\n\t\t\t心理實驗法（2學分）\n\n\t\t\t心理測驗（\n4. [psy] Detail?fid=2930&id=783 (score=13.5201)\n   URL: https://psy.nccu.edu.tw/PageDoc/Detail?fid=2930&id=783\n   \n\n\n\n日期：2019-06-06\n\n輔系\n\n115學年度起錄取者適用：\n\n接收名額\n\n17名\n\n修讀標準\n\n申請資格：開放全校學士班非延畢生申請。\n\n錄取方式：依學生申請前各學期系內平均成績百分比擇優錄取。\n\n備註：申請人免送輔系申請表。\n\n修習科目\n\n指定科目（共17學分）：\n\n普通心理學（上下共6學分）\n\n\t\t\t心理與教育統計（上下共6學分）\n\n\t\t\t心理實驗法（2學分）\n\n\t\t\t心理測驗（\n5. [aca] 45-faq?Itemid=1071&start=40 (score=13.4582)\n   URL: https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=40\n   FAQ    \n\n一、學校選課分為初選、加退選、加簽暨退課三個階段。\n\n \n\n二、初選與加退選於網路選課系統作業；加簽暨退課則應於選課系統列印表單後送請任課老師同意、分別送開課單位辦理加簽；教務處辦理退課。\n\n \n\n三、學生於三階段選課作業結束後一週內，如有非歸責於學生事由須辦理加退課程者，應附相關證明文件及學生選課報告說明，經任課教師及開課單位同意，送請學生所屬系所簽辦，經教務長同意後辦理。\n\n"
+    },
+    {
+      "message_index": 12,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('修業規定') 找到20筆，前3筆:\n1. [aca] 學生證業務 | URL: https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務\n2. [aca] 教務處qa | URL: https://aca.nccu.edu.tw/zh/常用連結/教務處qa\n3. [aca] 跨校雙輔 | URL: https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔"
+    },
+    {
+      "message_index": 14,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 21539 字，標題: 教務處qa，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-29T20:44 snap=2026-08-19 tls=0 t=%E6%95%99%E5%8B%99%E8%99%95qa url=https://aca.nccu.edu.tw/zh/常用連結/教務處qa]\n\n全文：\n自主學習書院通識課程Q&A（FAQs on Self-Directed Learning Course ）\n\n基本資訊\n\nQ：自主學習書院通識課程是什麼課程？\n\nA：為發展書院通識特色課程，培養學生自主學習、問題解決及跨領域實作等綜合能力，提供學生主動規劃發展課程之機會，建立師生共學校園文化，依申請方式分為「開課型」及「認證型」二類自主學習。\n\nQ：可以認定為通識學分嗎？\n\nA：依據「國立政治大學通識教育課程實施準則」，修畢自主學習書院通識課程可以認定為「書院通識」學分，上限 3 學分。\n\nQ：「開課型」及「認證型」二類自主學習有什麼不同？\n\nA：「開課型」自主學習課程係指學習內容與方式由學生自主規劃，或師生共同規劃設計之課程，比照新開通識課程申請開課；「認證型」自主學習係為鼓勵學生發展問題解決和創新實踐能力，得經相關領域教師輔導或獨立完成學習計畫，學習場域不限於校內。\n\n「開課型」自主學習課程\n\nQ：如何申請開課？\n\nA：填寫募課申請書及新開通識申請表，並檢附籌備會議紀錄送交通識教育中心，另請留意後續會議審查時需派代表到場說明。每年 3 月、10 月受理開課申請，截止日期請留意教務處網頁公告，或可洽詢通識教育中心承辦人。\n\nQ：開課是否有人數限制？\n\nA：一人即可提出申請，通過後列入選課系統開放全校同學選課，選課人數達七人方可成功開課。\n\nQ：每門課程學分數是多少？ \n\nA：每門課程學分數為一至二學分，由師生共同規劃決定。\n\nQ：成績如何計算呢？\n\nA：依本校相關規定採「通過或不通過」或「等第制」，可由師生討論議定；惟「自主學習」課程完成後，需進行成果發表並提交成果報告，形式可以為文件、相片、影音、表演、展覽、設計成品等。\n\nQ：課程師資來源？\n\nA：課程需邀請本校專兼任教師或具教師資格之專任研究人員擔任開課教師，另得視需要邀請校外教師、業師指導，指導時數與方式需有指導紀錄供本中心備查。\n\nQ：課程中若有安排校外教師、業師指導或安排演講等需要，相關費用如何支應？\n\nA：每門課程預算上限以教授授課鐘點費乘以學分數乘以上課週數計，經費運用由師生共同討論議定。\n\nQ：可以半途放棄嗎？  \n\nA：如無法完成課程，請依照一般課程棄修規定辦理。\n\n「認證型」自主學習課程\n\nQ：如何申請認證？                    \n\nA：採事先登記，事後認證。事先填寫 Google 表單報備（[https://forms.gle/kQB3AH7JRmNYhPkr7](https://forms.gle/kQB3AH7JRmNYhPkr7)），於學習計畫完成後進行成果發表並檢具學習檔案，每年 3 月、10 月受理學分認證申請，截止日期請留意教務處網頁公告，或可洽詢通識教育中心承辦人。\n\nQ：規劃認證型自主學習計畫有哪些注意事項？\n\nA：認證型自主學習分為社會實踐類、學術探索類及創新實作類，不限制其方式、場域及時程，可以參與校內外各式計畫，也可以是課程所學的延伸，亦或是您有興趣深入學習的主題，每個學習規劃以 2 人以上為原則。若您想執行認證型自主學習，建議可以先與校內教師（或班級導師）商談討論，也有利於後續順利進行喔！\n\nQ：申請認證通識學分有哪些條件？\n\nA：認證以一學分為基本單位，採計上限二學分，申請認證須進行成果發表並檢具學習檔案。成果發表可以選擇自行公開發表，或參加通識中心自主學習期末聯合成果展；學習檔案則須包含以下四點：學習目標、方法與過程、成果及個人反思，並檢附佐證資料。\n\nQ：學習過程中需要協助，該怎麼辦？\n\nA：有任何問題，都可以與指導教師或通識中心商談。如有需要，通識中心也可代為宣傳方便找到合適的夥伴共同執行，或尋找各項資源之訊息。\n\n走在自主學習的路上，我們都是伙伴。這個過程會依狀況滾動式修正，讓我們一起在政大建立起自主學習的制度！\n\n------------\n\nBasic information:\n\nQ: What is a self-directed learning college general course?\n\nA: The University provides opportunities for students to proactively design courses to develop distinctive college general education courses, foster students’ comprehensive abilities in self-directed learning, problem-solving, and interdisciplinary practice, and establish a campus culture of collaborative learning among faculty and students. Based on the application method, there are two types of self-directed learning courses: “course-based” and “certification-based.”\n\nQ: Can it be recognized as general education credits?\n\nA: According to the National Chengchi University Regulations for General Education Courses, a completed self-directed learning college general education course can be recognized as    a “College General Education Course,” up to a maximum of 3 credits.\n\nQ: What are the differences between “Course-Based” and “Certification-Based” self-directed learning courses? \n\nA: “Course-based” self-directed learning courses refer to courses in which the content and method of learning are designed by students or jointly by the instructor and students. The application for opening a course-based self-directing learning course is the same as the application for opening a new general education course. “Certification-based” self-directed learning encourages students to develop skills in problem-solving and innovative practice, allowing them to complete learning projects independently or under the guidance of faculty in the relevant field(s), with learning venues not limited to the campus.\n\n“Course-based” Self-Directed Learning Courses\n\nQ: How to apply for opening a course?\n\nA: Fill in the course proposal form and the new general education application form, attach preparatory meeting minutes, and submit the application materials to the Center of General Education. Please note that the representative(s) of the applicant(s) need(s) to be present for inquiries at the review meeting. The application for opening courses is accepted in March and October each year. Please pay attention to the announcement on the website of the Office of Academic Affairs or contact the person in charge at the Center of General Education for the application deadline.\n\nQ: Is there a limit on the number of participants?\n\nA: The application should be submitted by one or more students. Once approved, the course will be listed in the course selection system and open to all students to select. The course can be successfully opened only if there are seven or more enrolled students.\n\nQ: How many credits does each course have?\n\nA: Each course has one to two credits, determined jointly by the instructor and the students.\n\nQ: How are the grades calculated?\n\nA: According to relevant regulations of the University, the learning performance can be graded based on a \"pass/fail\" or “letter grade” system, as discussed and agreed upon by the instructor and the students. The final presentation which can be in the forms of documents, photos, videos, performances, exhibitions, design products, etc. is required upon course completion. The final report needs to be submitted to the Center of General Education as well.\n\nQ: What are the sources of course instructors?\n\nA: The course requires a full-time or part-time faculty of the University or a full-time researcher with teaching qualifications to be the course instructor. Off-campus instructors or industry professionals may be invited if necessary, with records of guidance hours and methods to be kept for review by the Center. \n\nQ: How will the related expenses be covered for arranging off-campus instructors or industry professionals for instruction or lectures?\n\nA: The budget limit for each course is calculated based on a full professor's hourly teaching fee multiplied\n\nby the number of course credits and the number of weeks the class is held. The use of funds is subject to mutual agreement among the course instructor and the students.\n\nQ: Is it possible to withdraw from the course midway?\n\nA: Yes. If you cannot complete the course, please proceed according to the general course withdrawal regulations.\n\n“Certification-based\" Self-directed Learning Course\n\nQ: How to apply for certification?\n\nA: Sign-up is required, followed by certification after the completion of the learning project. Please fill out the Google Form  ([https://forms.gle/kQB3AH7JRmNYhPkr7](https://forms.gle/kQB3AH7JRmNYhPkr7)) before the beginning of the learning project, present the results after completing the learning project, and submit the learning portfolio for credit certification. Applications for credit certification are accepted in March and October each year. Please pay attention to the announcement on the website of the Office of Academic Affairs or contact the person in charge at the Center of General Education for the application deadline.\n\nQ: What should be noted when planning a certification-based self-directed learning project?\n\nA: Certification-based self-directed courses are categorized into social practice, academic exploration, and innovation implementation. There are no restrictions on methods, venues, or schedules. It may involve participation in various kinds of projects both on and off campus, the extension of course learning, or the topics you are interested in deepening your knowledge about. In principle, there are at least two students in a learning project. If you considering applying for a certification-based self-directed learning course, it is advisable to discuss with a faculty member (or your mentor) first to facilitate your project progression.\n\nQ: What are the requirements for certifying the general education credits?\n\nA: The basic credit unit of a certification-based self-directed learning course is one credit, with a maximum of two credits per application. The applicant must present his or her project results and submit a learning portfolio. Project results can be publicly presented or showcased in the Center of General Education Center’s end-of-semester joint exhibition. The learning portfolio should include the following four components: learning objectives, method(s) and process(es), outcomes, personal reflections, and supporting documents (if applicable).\n\nQ: What should I do if I need assistance during the learning process?\n\nA: You may discuss with your instructor or the Center of General Education for any question. If necessary, the Center of General Education can also assist by finding suitable partners for project collaboration or searching for information on various resources. \n\nOn the path of self-directed learning, we are all partners. This process would make the rolling adjustment according to the situation. Let’s establish a system of self-directed learning together at NCCU!\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/通識課程/5376-自主學習書院通識課程q-a)\n\n暫無其他問答\n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/其他問答/5172-暫無其他問答)\n\n對於課程精實方案推動，如有意見要反應，有何管道？辦理的期程為何？\n\n學校歡迎任何對於課程精實方案的任何意見或建議，您可以透過學校課程精實方案推動專區網頁進行意見回饋。我們也在專區中公佈方案推動的期程及會議進行的日程，請您參考。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4192-對於課程精實方案推動，如有意見-3)\n\n什麼人可以申請電子成績單?\n\n凡本校86學年度起(即民國86年(西元1997年)9月)入學之各學制畢業校友（含退學學生）皆可申請中文及英文電子成績單。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5753-什麼人可以申請電子成績單)\n\n新制課程精實方案預計自105學年度第1學期起執行，排程規劃為何？\n\n預定排程說明如下：\n\n1.     104年3月～5月中旬前：課程精實方案討論研究。\n\n2.     104年4月13日校務諮詢會議規劃案說明。\n\n3.     104年5月6日第659次行政會議報告。\n\n4.     104年6月10日: 辦理師生意見交流座談會。\n\n5.     104年7月15日：行政主管座談會〈含助教〉\n\n6.     104年8月5日：行政會議專案報告\n\n7.     104年9月中旬：行政座談會〈師生〉\n\n8.     104年10月7日：行政會議正式報告\n\n9.     104年10月19日：加開教務會議專案審議\n\n（教務會議通過後，各院得以先行規劃）\n\n10.   104年11月4日：行政會議審議\n\n11.   104年11月21日：校務會議審議，通過後公告實施方案。\n\n12.   104年12月～105年4月：院配合各學系所必修科目三年大修及課程精實方案進行授課時數規劃調整。\n\n13.   105年5月2日：系所必修科目修訂案及各院課程精實計畫方案提送校課程委員會審議。\n\n14.   105年6月校課程委員會決議案提送教務會議審議。\n\n15.   105年5-7月上旬：105學年度第1學期排課作業。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4191-新制課程精實方案預計自105學-3)\n\n跨領域通識可否一魚二吃，認定為兩個領域學分數？ \n\n跨領域通識僅可認定為單一領域之學分數，原則上將認定為相對學分數較少之領域的學分數。\n\nex：修讀跨社會與人文領域之通識，若同學的社會領域通識學分少於人文領域通識學分，將認定為社會領域通識學分。如有需要異動認定領域，請洽註冊組。\n\n※如有任何疑問，請洽通識中心，分機67874\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/通識課程/4005-跨領域通識可否一魚二吃，認定為-2)\n\n請問電子成績單申請後，多久會製發到電子郵件信箱？\n\n電子成績單經申請後，除因資料轉出發生特殊待調整之情事，如文字亂碼，並經學校發信通知外，至遲於5個工作日內製發。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5797-請問電子成績單申請後，多久會製發到電子郵件信箱？)\n\n新制課程精實方案中，規定各學院應設計實習、社會體驗、國際移動、外語能力之學分，納入畢業總學分數內。經費呢？學校提供嗎？如何落實？\n\n依學校目前財務狀況，尚無法提供經費，由各院系所自行規劃，尋求企業合作與經費支援。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4190-新制課程精實方案中，規定各學院-3)\n\n國外學校只接受電子郵件寄交申請，除了電子成績單外，還要求一併寄出其他文件，如申請表、學位證明等，並要在信件內或主旨註明申請編號，請問該如何辦理？\n\n您好，類此特殊需求，請校友依著以下步驟申請：\n\n先提出電子成績單申請：申請時其中一個信箱請填入學校信箱Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它。完成申請付費，請記錄本筆申請案編號。\n\n同時再申請需一併寄交掃描檔文件之紙本申請案，如學位證明等。完成申請付費後，也請記錄本筆申請案編號。\n\n以個人信箱寄信至學校信箱Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它，主旨請填寫「姓名，申請協助電子成績單及掃描檔寄送至國外」，來信中請務必提供\n\nA.國外學校申請編號。\n\nB.步驟(1)及(2)兩文件申請案編號。\n\nC.須透過學校郵件信箱寄至國外單位的電子郵件信箱。\n\n學校收到後，會協助附加相關應增加的文件及內容，並轉寄到申請單位。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5770-國外學校只接受電子郵件寄交申請，除了電子成績單外，還要求一併寄出其他文件，如申請表、學位證明等，並要在信件內或主旨註明申請編號，請問該如何辦理？)\n\n新制課程精實方案中，規定學生每學期選課6門，實難以滿足第二專長之修課學分數，也會造成學士班學生無法提前畢業。學校如何因應？\n\n學校將以3年為過渡期，結合學術導師制，協助同學規劃適當修課科目數，鼓勵學生減少修課數，增加學生實習、社會實踐、國際進修及語言學習的機會。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4189-新制課程精實方案中，規定學生每-3)\n\n我還是在校生，但發現被扣全額公車票價，我要怎麼辦？ \n\n學生如發現已不具學生優惠票價身分，但仍是在校學生時，請持悠遊學生證至教務處註冊組辦理設定身分展期。 \n\n※如有任何疑問，請洽註冊組分機：63279。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3934-我還是在校生，但發現被扣全額公-2)\n\n我已收到學校寄來的電子成績單，但申請的學校要求電子成績單必須是從學校的電子信箱寄出的，我該怎麼辦？\n\n學校電子成績單為經憑證簽章之有效文件，若該校不接受校友直接寄發或上傳電子成績單，並要求必須由學校信箱寄出時，校友須重新申請乙份電子成績單，並填寫該機構電子郵件信箱為收件信箱，學校會再為您製作與寄送。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5769-十、%20我已收到學校寄來的電子成績單，但申請的學校要求電子成績單必須是從學校的電子信箱寄出的，我該怎麼辦)\n\n配合新制課程精實方案，開班學生人數需要調整嗎? \n\n考量課程精實及資源效益，調整開班人數標準為必然趨勢。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4188-配合新制課程精實方案，開班學生-3)\n\n學校的悠遊學生證如何使用悠遊卡功能？ \n\n悠遊學生證原始設定儲值金額為0元，學生只要到悠遊卡公司簽約之加值店家，完成儲值後，即可使用悠遊卡功能。 \n\n※如有任何疑問，請洽註冊組分機：63279。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3933-學校的悠遊學生證如何使用悠遊卡-2)\n\n我已申請過電子成績單，現在因機構要求，必須以學校信箱寄出，我可以直接將檔案寄到學校，請學校寄送嗎？\n\n學校電子成績單為經憑證簽章之有效文件，如因機構要求必須由學校信箱寄出，請校友重新申請乙份電子成績單，並填寫該機構電子郵件信箱為收件信箱。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5768-九、%20我已申請過電子成績單，現在因機構要求，必須以學校信箱寄出，我可以直接將檔案寄到學校，請學校寄送嗎？)\n\n在新制課程精實方案架構下，學校如何解決基礎課程的授課教師時數過重及教師員額不足問題？ \n\n為因應此問題，本校大一國文、英文或基礎課程(如經濟學、微積分課程)， 將採用MOOCs模組化課程。政大MOOCs(磨課師)課程的作法是連結MOOCs與面對面課堂教學的雙軌學習，讓學習更主動、互動，加強學習成效。課程設計預計將由大一國文、英文授課教師籌組教師社群／團隊，針對教材內涵進行單一規劃設計，凝聚共同授課大綱與主題，以強化大一學生之閱讀、寫作和評述能力。英文磨課師課程更將擴展至可供大二、大三修習之進階課。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4187-在新制課程精實方案架構下，學校-3)\n\n核心通識課程和一般通識的不同是什麼？ \n\n一、課程設計不同：核心通識課程以「寬口徑、厚基礎」為課程設計理念，由系所負責規劃並制訂共同課綱。同一門核心通識課程可能由多位不同教師開班，但每位教師的授課內容至少會有70%與共同課綱相同。3學分的課程包含2小時正課及1小時討論課。\n\n二、教學方式的不同：核心通識課程之規劃以培養學生具備宏觀思維、自學能力、獨立思維、公民意識等知能為原則，透過大班教學、小組討論的方式進行，每門課均有教學助理（TA）協助帶領議題討論。\n\n如有任何疑問，請洽通識中心，分機67874\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/通識課程/4001-核心通識課程和一般通識的不同是-2)\n\n畢業或退學後，我的悠遊學生證還可以有悠遊卡功能嗎？ \n\n本校悠遊學生證為無記名式悠遊卡，畢業或退學後學生證仍具有悠遊卡功能，但已無法享有學生優惠票價，且成為無記名悠遊卡。由於畢業或退學後卡片遺失無法再透過學校掛失，同學可至悠遊卡官網->悠遊卡記名設定與掛失->學生/軍警-記名/變更資料進行記名，並請同學妥善保管。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3932-畢業或退學後，我的悠遊學生證還可以有悠遊卡功能嗎？)\n\n申請了電子成績單，但一直沒有收到電子郵件通知？\n\n首先請您先至電子信箱垃圾桶查看是否被視為垃圾郵件；如若您確認未收到電子郵件，請務必與註冊組(02)29393091分機63279聯絡，我們將儘速協助查詢。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5767-八、%20申請了電子成績單，但一直沒有收到電子郵件通知？)\n\n新制課程精實方案與基本績效評量及升等之關係為何？ \n\n教師每學年度須自評，3年總評，未通過者，須於2年內提出復評，各院須以此為基礎作為教師教學、研究、服務比例之配 置。\n\n已過5年總評之教師，有5年緩衝期：現有教師5年內可自行選擇適用新制或舊制，5年後進入新制，但5年內選擇舊制教師，學院應訂定一套教學與服務的分配比例。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4186-新制課程精實方案與基本績效評量-3)\n\n電子成績單如不慎遺失了，可以請學校重新寄送嗎？\n\n學校在寄發您的電子成績單後，即會刪除電子成績單文件，不會保留。如遺失或要寄送其他電子郵件信箱，須重新申請。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5766-七、%20電子成績單如不慎遺失了，可以請學校重新寄送嗎？)\n\n新制通識制度如何分類？ \n\n一、本校通識教育共分語文通識、一般通識及書院通識三類，各類別下設領域向度：\n\n　（一）語文通識\n\n　　　　1.中國語文領域：3-6學分\n\n　　　　2.外國語文領域：\n\n106學年度以前入學學生應修4-6學分\n\n107學年度以後入學學生應修6學分\n\n   （二）一般通識（內含核心通識）\n\n　　　　1.人文學領域：\n\n108學年度以前入學學生應修3-9學分\n\n109學年度起入學學生應修3-7學分\n\n　　　　2.社會科學領域：\n\n108學年度以前入學學生應修3-9學分\n\n109學年度起入學學生應修3-7學分\n\n　　　　3.自然科學領域：\n\n108學年度以前入學學生應修3-9學分\n\n109學年度起入學學生應修3-7學分\n\n　　　　4.資訊領域：\n\n109學年度起入學學生應修2-3學分（部分學系除外）\n\n　（三）書院通識：\n\n108學年度以前入學學生應修0-6學分\n\n109學年度起入學學生應修0-3學分\n\n二、另為培養學生具備宏觀思維、自學能力、獨立思維、公民意識等知能。一般通識類別下規劃核心通識課程，108學年度以前入學學生必須在人文、社會、自然各領域至少修習乙門核心通識課程；109學年度起入學學生則須於人文、社會、自然各領域至少修讀二門不同領域核心通識課程。\n\n三、通識畢業學分規定請詳見教務處通識教育中心網站「通識教育課程架構表」。\n\n※如有任何疑問，請洽通識教育中心（可洽所有同仁），分機67874\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/通識課程/4000-新制通識制度如何分類？-2)\n\n我的悠遊學生證不見了，原本裡面儲值的金額可以退還嗎？ \n\n如果您是在校學生或是即將要辦離校的學生，請至「學生證補發申請（或學生證遺失辦理離校申請）」系統掛失，經悠遊卡公司查核後，扣除退費手續費20元，可退費金額將於14~20個工作天退入學生原於總務處出納組所留帳戶。無帳戶者則會以掛號寄發「悠遊卡處理結果通知單」（郵寄費用由可退費餘額中扣除），學生可持該通知單及身分證明文件至各捷運站旅客詢問處辦理退費。\n\n另外，悠遊卡公司於收到學校退費申請單後起算6小時內，卡片中可用金額餘額風險由持卡人自負。各項公共運輸搭乘優惠措施，如定期票TPASS的退費，依主管機關規定辦理。\n\n悠遊卡公司24小時客服專線：412-8880轉7(手機及金馬地區請加02)。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3931-我的悠遊學生證不見了，原本裡面-2)\n\n新制課程精實方案中，教師選擇研究比例高者，教學評量必須達一定標準，選擇服務比例高者，必須對學校有重要 服務貢獻（例如兼任行政主管），且教學評量必須達一定標準。請問「教學評量必須達一定標準」具體為何？ \n\n\t\t\t\t\t\t\t\t\t\t000\t\t\t\t\t\n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4185-新制課程精實方案中，教師選擇研-3)\n\n為何我剛拿到的學生證，還不能到圖書館劃位？ \n\n由於目前門禁系統資料庫轉檔需時1~2天，如2天後，還不能正常使用，煩請同學與本組聯絡，本組將向電算中心反應協助處理。 \n\n※如有任何疑問，請洽註冊組分機：63279。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3930-為何我剛拿到的學生證，還不能到-2)\n\n本校通識教育佔多少畢業學分？ \n\n本校通識課程108學年度以前入學學生須修滿至少28學分，至多32學分始能畢業；109學年度起入學學生須修滿28學分始能畢業。\n\n超過之學分（含各領域通識學分），不得採計為畢業學分。\n\n通識畢業學分規定請詳見教務處通識教育中心網站「通識教育課程架構表」。\n\n※如有任何疑問，請洽通識教育中心（可洽所有同仁），分機67874\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/通識課程/3999-本校通識教育佔多少畢業學分？-2)\n\n新制課程精實方案中，畢業學分數調降，通識學分亦應等比例調降，如24-28或16-24，目前是否有具體規畫方案？ \n\n通識課程之開課量仍以開出全校總課程量的18-20%為原則，各學院仍應先滿足通識課程開課量後，再進行專業課程規劃。有關通識課的問題，將請教務長與通識教育中心主任、各院院長、通識領域小組召集人，就本校通識領域需求與發展及現代公民應有的素養規劃開課。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4184-新制課程精實方案中，畢業學分數-3)\n\n在校生可以申辦嗎？\n\n在校學生也可以申請電子成績單。但因學生修業尚未結束，考量電子成績單每份新臺幣貳佰元，因此建議學生畢業後再申請。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5764-六、%20在校生可以申辦嗎)\n\n我的新補發學生證又不見了，但之前不見的學生證有找到，可以拿來用嗎？ \n\n新補發學生證後，原學生證皆已註銷使用，已無法再重新啟用，同學必須申請新卡。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3929-我的新補發學生證又不見了，但之-2)\n\n部分學程無專任師資員額，其兼任師資時數如何計算？新制課程精實方案中，若學校提供之兼任教師時數支援無法滿足需求量，系所可否自費聘請兼任教師？ \n\n學程開課由各院協調各系所支援開課或共同開課。在專任教師滿足應授課時數前提下，同意各院得自籌經費聘任兼任教師。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4183-部分學程無專任師資員額，其兼任-3)\n\n如何判斷電子成績單是否有效或沒被修改過？\n\n電子成績單以Adobe Reader或Adobe Acrobat軟體開啟，如未有藍色數位簽章資訊或雖有藍色數位簽章資訊，但有此圖示，均表示非有效之文件。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5763-五、%20如何判斷電子成績單是否有效或沒被修改過？)\n\n新制課程精實方案中，確定全面取消超支鐘點費嗎? 若自願授足8、9、10小時不支領超支鐘點費可以嗎？ \n\n確定取消超支鐘點費，但超授時數會反映在自評的教學貢獻上。同意教師得自願多授時數不支領超支鐘點費。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4182-新制課程精實方案中，確定全面取-3)\n\n碩博甄試提前入學 \n\n碩博士班_碩博甄試提前入學\n\n \n\n經本校於每學年第1學期博士班甄試、碩士班甄試及碩士班在職專班招生考試入學錄取者，符合當學年度招生簡章所訂資格，得於本校公告開放申請時間內，向當年度招生考試簡章開放提前入學之各學系所申請於第2學期辦理註冊入學。\n\n \n\n申請核准提前入學者，其修業規定比照原招生學年度之入學新生，請先向各學系所查詢第2學期課程開設情況。\n\n \n\n同時請注意，依據101學年度第2學期第2次教務會議決議：「提前入學學生不得辦理保留入學資格申請」。\n\n \n\n[113學年度碩博士甄試錄取新生提前入學注意事項](https://aca.nccu.edu.tw/download/Rgr_file/113earlystudy mustknow)\n\n[113學年度碩博士甄試錄取新生提前入學申請表](https://aca.nccu.edu.tw/download/Rgr_file/113earlystudy appform)\n\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/4523-碩博甄試提前入學)\n\n電子成績單如何進行驗證？\n\n本校電子成績單與臺灣網路認證股份有限公司(TWCA)合作，核發文件均經數位簽章及Adobe認證。\n\n請您以Adobe Reader或Adobe Acrobat軟體開啟，文件頂端應有藍色數位簽章資訊。詳如下方圖示：\n\n表示為有效且經認證之文件。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5762-四、%20電子成績單如何進行驗證？)\n\n新制課程精實方案中，現行各項減授機制還續行嗎？為何規定教師減授須以具有科技部個人為主持人之研究計畫為前提? \n\n原各項減授機制中僅保留行政職務減授，其餘現行減授由各院自訂機制。為提升本校科技部研究能量，目前各院如有減授機制，仍以個人為主持人之科技部計畫為條件。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4181-新制課程精實方案中，現行各項減-3)\n\n學生證遺失了，要怎麼辦？ \n\n一、遺失的話，先別急著掛失補發，可先到校門口駐警班找找看。一經確認補發，該學生證即便尋回，也無法再恢復使用（如悠遊卡、學校門禁及圖書館權限等功能）！\n\n二、確實找不到，請登入iNCCU愛政大/校務系統web入口/學生資訊系統/資訊服務-「學生證補發申請（或學生證遺失辦理離校申請）」，進行補發申請。經確認後，列印申請書，再至註冊組走廊自動繳費機繳費（工本費155元）後，持收據及申請書至註冊組系所服務櫃台辧理。\n\n三、申請書紙本送交至教務處註冊組後的二個工作天（不含送件當日)即可憑身分證（或有照片的健保卡、駕照、居留證、護照等）正本至註冊組所屬系所服務櫃台領取新卡。\n\n四、申請期間如有借書需求，可申請臨時學生證（需2吋照片1張）。\n\n五、提醒您：本校悠遊學生證為無記名式悠遊卡，可領到新卡後，至悠遊卡官網->悠遊卡記名設定與掛失->學生/軍警-記名/變更資料進行記名，以保障悠遊卡相關權益。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務/3927-學生證遺失了，要怎麼辦？-2)\n\n我申請電子成績單後，又決定不申請了，可以退費嗎？\n\n電子成績單一經本校簽署憑證及數位電子簽章後，即不得撤銷及申請退費。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5761-我申請電子成績單後，又決定不申請了，可以退費嗎？)\n\n新制課程精實方案中，教師授課時數得在 9 學分以下並可在一學期內授完整學年之學分，此機制有何條件？ \n\n1.      在通過院級課程委員會之認可條件下，教師授課時數得在 9 學分以下並可在一學期內授完整學年之學分，除應有之學術活動外，該教師必須於未授課學期在校內認真研究、服務與指導學生。\n\n2.      先決條件為申請教師需符合下列二條件之一：(1)兼任行政職務者(2)過去3年，每年皆有個人為主持人之科技部計畫。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4180-新制課程精實方案中，教師授課時-3)\n\n電子成績單收費多少?如何繳費？\n\n電子成績單乙份為新臺幣貳佰元整。每次申請可填寫至多六個電子郵件信箱(前二個信箱免費；第三個信箱起，每增加一個加收新臺幣貳拾元處理費)。\n\n申請費用得經由網路申請文件系統以網路ATM或信用卡刷卡方式付費。學校製作完成電子成績單後，會寄至您所登記的電子郵件信箱中。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5760-學校寄送電子成績單的郵件內容是否可以客製化？-2)\n\n新制課程精實方案中，專任教師不再規定一定要開授學士班課程了嗎? \n\n雖未強制規定每位專任教師須開授學士班課程，但各院應訂定學、碩博班之開課比例，並送校課程委員會核備，各學制開課量應以滿足各學制學生的畢業學分數需求為前提。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4179-新制課程精實方案中，專任教師不-3)\n\n學校寄送電子成績單的郵件內容是否可以客製化？\n\n學校寄發的電子郵件為固定文稿，且由系統直接發信並附加電子成績單檔案，郵件內容無法客製化。校友可在系統申請時點選預覽電子郵件。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5759-學校寄送電子成績單的郵件內容是否可以客製化？)\n\n新制課程精實方案中，「全院所屬專任教師每學年平均授課時數12小時」的規定，計算基準為何？ \n\n「全院所屬專任教師每學年平均授課時數12小時」是以院為單位，由學校進行總量管控。由學校以該院現有聘任專任教師數〈包括休假、借調、出國及延長病假等〉，乘以每學年12小時，進行全院總開課時數管控，院系所所屬個別教師之授課時數得由各院系所自訂辦法決定。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4178-新制課程精實方案中，「全院所屬-3)\n\n各學士班調降必修學分數至畢業學分數之 40%，有包括通識嗎? \n\n各學士班調降必修學分數至畢業學分數之40%係指專業必修學分，是不包括通識學分的。 \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4177-各學士班調降必修學分數至畢業學-3)\n\n我是86學年度起入學的畢業校友，現在因出國或特殊需要，必須請學校以電子郵件方式寄送成績單至國外機構，我可以申請紙本成績單，請學校掃描後郵寄嗎？\n\n自86學年度起入學的畢業校友須申請電子成績單，並在申請時填寫寄送的電子郵件信箱後，由學校協助寄出。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5757-我是86學年度起入學的畢業校友，現在因出國或特殊需要，必須請學校以電子郵件方式寄送成績單至國外機構，我可以申請紙本成績單，請學校掃描後郵寄嗎？)\n\n學校在105學年度就要實施新制課程精實方案，調降之畢業或必修學分數適用於105之大一新生，然原有二、三、四年級舊生之畢業學分數需求，如何於新制課程精實減授時數方案下滿足？不足之時數將如何因應？ \n\n未來將採漸進式階段性三年內完成模式：\n\n1.     專任教師時數：依既定目標減授，院平均每學年每位教師12小時，精實前後之開課量差距由校方分二階段提供兼任時數支援。休假、借調、出國及延長病假等教師包含在應開課人數內，但學校提供兼任教師時數支援教學。\n\n2.     兼任教師時數補給：全院專任教師依規定得減授之授課時數，由學校提供兼任教師時數支援開課，依規定得減授之範圍如下：兼任行政職務、休假、借調、出國、延長病假及講座教授減授之時數等〈合聘教師除外〉。\n\n3.     原有兼任教師時數：仍視各院系所需求於原院系所編制教師員額數內聘任。\n\n4.     開課量應以滿足學生的畢業學分數需求為前提。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4176-學校在105學年度就要實施新制-3)\n\n電子成績單可以臨櫃到校填表申請嗎？\n\n電子成績單開放86學年度起(即民國86年(西元1997年)9月)入學之畢業校友\n\n電子成績單僅開放透過本校網路申請文件系統辦理，不開放臨櫃或郵寄等其他方式申辦。\n\n如您為86學年度起(即民國86年(西元1997年)9月)入學之畢業校友（含退學學生），請在完成網路申請文件系統註冊程序後，提出申請。\n\n我已有註冊，請點選前往➡️本校[網路申請文件系統](https://sysca1.nccu.edu.tw/docpnt/index.jsp)。\n\n我尚未註冊，請點選前往➡️[註冊網路申請文件帳號](https://sysca1.nccu.edu.tw/docpnt/preReg.jsp)。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5756-電子成績單可以臨櫃到校填表申請嗎？)\n\n學校推動課程精實立意良好，但各學院間自有差異，是否考慮由各學院依各自情形，申請辦理，而非一體適用？ \n\n學校本即有推動課程精實的作業方式，但相對的門檻過高，造成學院申辦意願太低，這次所推動的精實方案是在以分析目前教師開課狀況以及學生修課情形後，以全校整體進行規劃的，是以將一體適用。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/課程精實相關/4175-學校推動課程精實立意良好，但各-3)\n\n電子成績單如何申請?\n\n電子成績單開放86學年度起(即民國86年(西元1997年)9月)入學之畢業校友（含退學學生）申請。申請電子成績單應透過本校網路申請文件系統，在完成註冊程序後，提出申請。\n\n我已有註冊，請點選前往➡️本校[網路申請文件系統](https://sysca1.nccu.edu.tw/docpnt/index.jsp)。\n\n我尚未註冊，請點選前往➡️[註冊網路申請文件帳號](https://sysca1.nccu.edu.tw/docpnt/preReg.jsp)。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/數位證明（電子成績單）/5754-電子成績單如何申請)\n\n學生應如何申請修讀學分學程?\n\n一、本校學分學程於招生期間會公告於各學分學程網頁，同學請於各學分學程招生期間至各學程網頁查詢或逕洽各學程辦公室詢問申請相關事宜。\n\n \n\n二、因各學程招生時間不同，同學可至教務處網頁/學分學程--總覽經教務會通過之各學分學程，並點選連結至各學程了解該學程內容，依個人興趣及學程招生對象，選擇適合的學程，先行向學程辦公室查詢該學程申請時間，以免錯過申請。\n\n \n\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學分學程申請及開課/4066-學生應如何申請修讀學分學程)\n\n什麼是委託書？ \n\n[http://newdoc.nccu.edu.tw/formservice/44/44_3372.pdf](http://newdoc.nccu.edu.tw/formservice/44/44_)\n\n    非本人申請文件時務需出示委託書，委託書上應填妥委託人與受託人身分證統一編號及連絡電話，並請申請人填寫委託事項。\n \n\n[«閱讀更多»](https://aca.nccu.edu.tw/zh/常用連結/教務處qa/證明文件申辦/3916-什麼是委託書？-2)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "message_index": 16,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('選課上限') 找到20筆，前3筆:\n1. [aca] 5310-2024年暑期校際選課公告 | URL: https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5310-2024年暑期校際選課公告\n2. [aca] 5574-2025年暑期校際選課公告 | URL: https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告\n3. [aca] 5212-112年校際暑期通識課程選課資訊 | URL: https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5212-112年校際暑期通識課程選課資訊"
+    },
+    {
+      "message_index": 18,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 2872 字，標題: 5574-2025年暑期校際選課公告，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-29T20:45 snap=2026-08-19 tls=0 t=5574-2025%E5%B9%B4%E6%9A%91%E6%9C%9F%E6%A0%A1%E9%9A%9B%E9%81%B8%E8%AA%B2%E5%85%AC%E5%91%8A url=https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告]\n\n全文：\n2025年暑期校際選課公告\t\t\t\n\n2025年校際暑期通識課程報名對象為在學學士班學生及準大一新生。\n\n壹、2025年SOS！暑期線上學院Summer Online School計畫\n\n 報名選課系統自04/25（五）09:00至06/25（三）23:59開放，請逕行申請個人帳號始得選課。\n\n 報名選課系統：[https://www.ewant.org/local/enterprise/collegepage.php?id=5](https://www.ewant.org/local/enterprise/collegepage.php?id=5)\n\n 報名流程與說明：[https://www.ewant.org/local/enterprise/coursespage.php?id=114](https://www.ewant.org/local/enterprise/coursespage.php?id=114)\n\n 認抵資訊查詢（經本校認抵之課程方可承認學分）：每人選課上限為4學分[https://www.ewant.org/local/enterprise/generalcourse.php?id=124](https://www.ewant.org/local/enterprise/generalcourse.php?id=124)\n\n 貳、2025年全國夏季學院\n\n 一律採線上報名方式，選課期間才能註冊帳號。\n\n線上報名選課期間：05/14 (三) 10:00 至各課程開課前兩週\n\n請至夏季學院官網查詢認抵資訊（點選國立政治大學，經本校認抵之課程方可承認學分）：每人選課上限為3門課：[https://www.n2.org.tw/enter/reconized_list/start](https://www.n2.org.tw/enter/reconized_list/start)\n\n 注意事項：\n\n選課前請注意是否為本校認抵之課程、認抵學分數、排除之系所。\n\n本校在學學士班學生選修校際暑期通識課程准用「國立政治大學國內校際選課辦法」第三點之規定每學期（暑期）兩個學院合計以選修六學分為上限。\n\n本校準大一新生選修得認抵之通識課程，請於正式入學後，於10月30日(四)下午5:00前主動向通識教育中心申請辦理學分抵免，此屬專案專簽處理，逾時不受理。\n\n本校在學學士班學生選修得認抵之通識課程，登錄為本校暑期課程，於收到成績後，登載在學業成績總表。\n\n本校碩博士班學生修習各類課程，學分成績不予採計，亦不登載學業成績總表。\n\n相關疑問，請來電通識教育中心張小姐（分機63871，Email：Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它）洽詢。\n\n \n\nOpen to current undergraduate students and incoming freshmen.\n\nI.2025 SOS! Summer Online School\n\nCourse Selection Period: April 25 (Fri.) 09:00 – June 25 (Wed.) 23:59\n\nCourse Selection Website:\n\n[https://www.ewant.org/local/enterprise/collegepage.php?id=5](https://www.ewant.org/local/enterprise/collegepage.php?id=5)\n\nCourse Selection Instructions:\n\n[https://www.ewant.org/local/enterprise/coursespage.php?id=114](https://www.ewant.org/local/enterprise/coursespage.php?id=114)\n\nCredit Transfer Information (only NCCU-approved courses can be transferred; up to 4 credits allowed):\n\n[https://www.ewant.org/local/enterprise/generalcourse.php?id=124](https://www.ewant.org/local/enterprise/generalcourse.php?id=124)\n\nⅡ.2025 Summer College\n\nCourse Selection Period:\n\nMay 14 (Wed.) 10:00 – Two weeks before the start date of each course\n\n(Note: The system will be open only during this period.)\n\nCredit Transfer Information: Click “National Chengchi University”on the website to view NCCU-approved courses. Students may enroll in up to 3 courses.\n\nReminders:\n\n   Please review the course credits, eligibility, and transferability before making your selection.\n\n   Undergraduate students and incoming freshmen may transfer up to 6 credits in total.\n\n   The deadline for incoming freshmen to apply for credit transfer is by 5:00 PM, Thursday, October 30, 2025.\n\n   Transferable courses will be recorded as summer courses on transcripts.\n\n   Credits and grades for graduate students will not be counted or recorded on transcripts..\n\n   For further information, please contact Ms. Chang at the Center of General Education.\n\n \n\n (ext.63871 Email：Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "message_index": 20,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('每學期 選課上限 學分') 找到5筆候選:\n1. [law] download?file=5df08e961d41c8022b00080d (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5df08e961d41c8022b00080d\n   法律學系【博士班】專業必修科目一覽表\n〔105學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n2. [law] download?file=5df08e961d41c8022b00080b (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5df08e961d41c8022b00080b\n   法律學系【博士班】專業必修科目一覽表\n〔107學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n3. [law] download?file=60f63adfdca3a31da0001bc1 (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=60f63adfdca3a31da0001bc1\n   法律學系【博士班】專業必修科目一覽表\n〔110學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n4. [law] download?file=5ee8764edca3a32d47000170 (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5ee8764edca3a32d47000170\n   法律學系【博士班】專業必修科目一覽表\n〔109學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n5. [law] download?file=5df08e961d41c8022b00080c (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5df08e961d41c8022b00080c\n   法律學系【博士班】專業必修科目一覽表\n〔106學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  "
+    },
+    {
+      "message_index": 22,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('選課 門數') 0筆結果"
+    },
+    {
+      "message_index": 24,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('修業規定 學分上限') 找到5筆候選:\n1. [edu] 1. 教育學系碩博士班研究生修業須知.pdf (score=23.6699)\n   URL: https://edu.nccu.edu.tw/upload/55/download_file/5780/1. 教育學系碩博士班研究生修業須知.pdf\n   國立政治大學教育學系碩、博士班研究生修業須知\n中華民國85年11月22日系務會議通過\n中華民國86年1月10日系務會議修正通過第6條\n中華民國87年4月21日系務會議修正通過第1、2、8、9條\n中華民國88年1月7日系務會議修正通過第1、2條\n中華民國88年6月17日系務會議修正通過第6條\n中華民國89年10月18日系務會議修正通過第6條\n中華民國89年12月5日系務會議修正通過第1、2條\n中華民\n2. [www.cs] 1120316regulation.pdf (score=23.5588)\n   URL: https://www.cs.nccu.edu.tw/uploads/regulation/tw/1120316regulation.pdf\n   國立政治大學資訊科學系碩士班修業暨學位考試辦法\n111.02.16第308次系務會議修訂通過\n111.03.17第309次系務會議修訂通過\n112.03.16第317次系務會議修訂通過\n第一條 :法源依據\n國立政治大學(以下簡稱本大學)，資訊科學系（以下簡稱本系），本辦法依\n本校學則及研究生學位考試要點等相關規定訂定之。\n第二條：修業學分1\n(一) 先修課程：學生應自［資料結構、演算法、作業系統、\n3. [aca] 256m.pdf (score=23.0724)\n   URL: https://aca.nccu.edu.tw/download/must/107/master/256m.pdf\n   公共行政學系【碩士班】專業必修科目表\n（107 學年度入學學生適用）\n1070703\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 | 第二學年 | 備註 |\n| --- | --- | --- | --- | --- | --- |\n| 行政組織與管理 | 必 | 3 | v |  |  |\n| 質性研究法 | 必 | 3 | v |  | 碩博合開 |\n| 量化研究法 | 必 | \n4. [aca] 256m.pdf (score=23.0724)\n   URL: https://aca.nccu.edu.tw/download/must/105/master/256m.pdf\n   公共行政學系【碩士班】專業必修科目表\n（105 學年度入學學生適用）\n1050712\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 | 第二學年 | 備註 |\n| --- | --- | --- | --- | --- | --- |\n| 行政組織與管理 | 必 | 3 | v |  |  |\n| 質性研究法 | 必 | 3 | v |  | 碩博合開 |\n| 量化研究法 | 必 | \n5. [aca] 256m.pdf (score=23.0724)\n   URL: https://aca.nccu.edu.tw/download/must/106/master/256m.pdf\n   公共行政學系【碩士班】專業必修科目表\n（106 學年度入學學生適用）\n1060721\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 | 第二學年 | 備註 |\n| --- | --- | --- | --- | --- | --- |\n| 行政組織與管理 | 必 | 3 | v |  |  |\n| 質性研究法 | 必 | 3 | v |  | 碩博合開 |\n| 量化研究法 | 必 | "
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 12,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [
+      {
+        "message_index": 1,
+        "name": "search_texts",
+        "args": {
+          "query": "選課上限 學分"
+        }
+      },
+      {
+        "message_index": 3,
+        "name": "search_texts",
+        "args": {
+          "query": "選課上限 學分規定"
+        }
+      },
+      {
+        "message_index": 5,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "最高學分"
+        }
+      },
+      {
+        "message_index": 7,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "每學期 學分"
+        }
+      },
+      {
+        "message_index": 9,
+        "name": "search_texts",
+        "args": {
+          "query": "選課指南 學分"
+        }
+      },
+      {
+        "message_index": 11,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "修業規定"
+        }
+      },
+      {
+        "message_index": 13,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://aca.nccu.edu.tw/zh/常用連結/教務處qa"
+        }
+      },
+      {
+        "message_index": 15,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "選課上限"
+        }
+      },
+      {
+        "message_index": 17,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告"
+        }
+      },
+      {
+        "message_index": 19,
+        "name": "search_texts",
+        "args": {
+          "query": "每學期 選課上限 學分"
+        }
+      },
+      {
+        "message_index": 21,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "選課 門數"
+        }
+      },
+      {
+        "message_index": 23,
+        "name": "search_texts",
+        "args": {
+          "query": "修業規定 學分上限"
+        }
+      }
+    ],
+    "baseline": {
+      "system": "agent_tools",
+      "tool_rounds": 12,
+      "tool_calls": [
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "選課上限 學分"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "選課上限 學分規定"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "最高學分"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "每學期 學分"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "選課指南 學分"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "修業規定"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://aca.nccu.edu.tw/zh/常用連結/教務處qa"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "選課上限"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "每學期 選課上限 學分"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "選課 門數"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "修業規定 學分上限"
+          }
+        }
+      ],
+      "stopped_by": "agent"
+    }
+  }
+}
