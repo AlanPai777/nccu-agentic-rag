@@ -27,7 +27,7 @@
 
 - 每次 `run_system.py` 都建新資料夾 `runs/<run_id>/`，**不覆蓋舊的**；目前 `run_id` 是流水號 `run01`、`run02`…（`new_run_id()` 一個函式，之後要改隨機碼只改它）。
 - 路徑不帶資訊。時間、模型、`system_version`、標籤都在 `prediction.json` 裡；看有哪幾次用 `python evaluation/list_runs.py evaluation/<題>`。
-- **對照系統（計畫 13.22）的 run 放在同一題資料夾的另一個子資料夾**：B1 `bm25_only` → `runs_bm25_only/`、B2 `agent_tools` → `runs_agent_tools/`，`runs/` 一直是現有系統 B3（`full`）。各自的編號都從 `run01` 起算；`prediction.json` 的 `system` 欄位寫系統（B3 的舊檔沒有這個欄位，視為 `full`）。對照系統的 live 快取放在該 run 的 `live_cache/`（`.gitignore` 已排除，不進 git）。看對照組用 `python evaluation/list_runs.py evaluation/<題> --system bm25_only`。
+- **對照系統（計畫 13.22）的 run 放在同一題資料夾的另一個子資料夾**：B1 `bm25_only` → `runs_bm25_only/`、B2 `agent_tools` → `runs_agent_tools/`，`runs/` 一直是現有系統 B3（`full`）。各自的編號都從 `run01` 起算；`prediction.json` 的 `system` 欄位寫系統（B3 的舊檔沒有這個欄位，視為 `full`）。每個 run 的 live 快取放在該 run 的 `live_cache/`，開始時是空的（對照系統一直如此；`full` 2026-11-29 起也是，之前的 B3 run 用共用的 `rag/live/_cache/`）（`.gitignore` 已排除，不進 git）。看對照組用 `python evaluation/list_runs.py evaluation/<題> --system bm25_only`。
 - 不要的 run 自己刪資料夾（像 Langfuse 自己決定刪不刪 trace）。已 commit 的，git 歷史還在；沒 commit 就刪掉就沒了。
 - 刪掉最後一個之後，下一個 run 會重用那個編號，所以不要在文件或 commit 訊息裡永久引用某個編號；要引用就靠標籤。
 - `cashier_contact/runs/` 裡 `run01` 是原 `20261109-234225`（改名時一併改了檔案裡的 `run_id`）；另外三個以時間命名的是更早的試跑，尚未整理。

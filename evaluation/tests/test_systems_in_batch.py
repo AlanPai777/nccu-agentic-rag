@@ -88,7 +88,7 @@ class RunSystemTest(unittest.TestCase):
         self.assertIn("evaluation/baselines", run_system.system_paths("bm25_only"))
 
     def _run_child(self, root, system, run_id=None):
-        """Run run_system.main() in a subprocess whose baseline is a stub; print the LIVE_CACHE_DIR it saw."""
+        """Run run_system.main() in a subprocess whose system is a stub; print the LIVE_CACHE_DIR it saw."""
         code = (
             "import os, sys, json\n"
             f"sys.path.insert(0, {str(helpers.EVAL)!r})\n"
@@ -99,7 +99,7 @@ class RunSystemTest(unittest.TestCase):
             "    print('CACHE=' + os.environ.get('LIVE_CACHE_DIR', ''))\n"
             "    return {'messages': [ToolMessage(content='get_page 取得 1 字，標題: t，subdomain: s\\n\\n全文：\\n甲', name='get_page_tool', tool_call_id='1')],\n"
             "            'answer': '答案', 'baseline': {'system': " + repr(system) + ", 'pages': []}}\n"
-            f"importlib.import_module('baselines.{system}').run = fake\n"
+            + ("import agentic_rag\nagentic_rag.run = fake\n" if system == "full" else f"importlib.import_module('baselines.{system}').run = fake\n") +
             "sys.argv = ['run_system.py'] + json.loads(os.environ['ARGS'])\n"
             "run_system.main()\n")
         args = [str(root / "qa" / "gold.json"), "--system", system] + (["--run-id", run_id] if run_id else [])
@@ -124,6 +124,18 @@ class RunSystemTest(unittest.TestCase):
         self.assertTrue((root / "qa" / "runs_bm25_only" / "run02" / "prediction.json").exists())
         again = self._run_child(root, "bm25_only", run_id="run01")
         self.assertNotEqual(again.returncode, 0)
+        self.assertIn("run01", again.stderr)
+
+    def test_the_full_system_also_gets_its_own_cache_in_each_run(self):
+        root = fake_root(self)
+        for run_id in ("run01", "run02"):
+            r = self._run_child(root, "full")
+            self.assertEqual(r.returncode, 0, r.stderr[-1500:])
+            run_dir = root / "qa" / "runs" / run_id
+            self.assertIn(f"CACHE={run_dir / 'live_cache'}", r.stdout)              # not the shared rag/live/_cache, and not the other run's
+            self.assertNotIn("baseline", json.loads((run_dir / "prediction.json").read_text(encoding="utf-8"))["trace"])
+        again = self._run_child(root, "full", run_id="run01")
+        self.assertNotEqual(again.returncode, 0)                                    # a taken run id is refused, not overwritten
         self.assertIn("run01", again.stderr)
 
     def test_full_system_prediction_has_no_baseline_trace(self):

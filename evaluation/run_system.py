@@ -21,7 +21,8 @@ main() 才拿掉它。LANGFUSE_TRACING_ENABLED=false 在 import 系統之前設�
 輸出：
   <gold 所在資料夾>/runs/<run_id>/prediction.json                 （預設的系統 full，也就是現有的 agentic_rag）
   <gold 所在資料夾>/runs_<system>/<run_id>/prediction.json        （--system bm25_only 或 agent_tools，計畫 13.22 的對照組）
-對照組的 live 快取放在自己的 run 資料夾裡（<run_id>/live_cache/，git 不收），不和別的 run 或正式系統共用。
+每個 run（三個系統都是，2026-11-29 起 full 也是）的 live 快取放在自己的 run 資料夾裡（<run_id>/live_cache/，git 不收），開始時是空的，
+不和別的 run 或正式服務的 rag/live/_cache 共用：各系統都要自己向資料來源取。
 run_id 是資料夾名，同時寫在 prediction.json 裡；時間、模型、版本、標籤也都在檔案裡，不放進路徑。
 每次跑都是新資料夾，不覆蓋舊的；不要的 run 自己刪資料夾；用 evaluation/list_runs.py 看有哪幾次。
 """
@@ -264,14 +265,13 @@ def main():
     query = args.query or gold["query"]
     system = args.system
 
-    # 對照組：run 資料夾先建好，live 快取放在裡面。LIVE_CACHE_DIR 在 import rag.live.config 時只讀一次，所以要在任何 import 之前設。
-    # full 不動（維持原本共用的 rag/live/_cache，結果與之前的 run 可比）。
+    # run 資料夾先建好，live 快取放在裡面（每個系統、每個 run 各自一份）。LIVE_CACHE_DIR 在 import rag.live.config 時只讀一次，
+    # 所以要在任何 import 之前設；外面已經設的值也蓋掉。
     runs_root = runs_dir(gold_path.parent, system)
     run_id = args.run_id or new_run_id(runs_root)
     out_dir = runs_root / run_id
-    if system != FULL:
-        out_dir.mkdir(parents=True, exist_ok=False)          # 已存在就報錯，不覆蓋舊 run
-        os.environ["LIVE_CACHE_DIR"] = str(out_dir / "live_cache")
+    out_dir.mkdir(parents=True, exist_ok=False)              # 已存在就報錯，不覆蓋舊 run
+    os.environ["LIVE_CACHE_DIR"] = str(out_dir / "live_cache")
 
     live_on = args.live == "on"
     browser_on = (args.browser == "on") if args.browser else live_on
@@ -336,7 +336,7 @@ def main():
     }
     if system != FULL:
         prediction["trace"]["baseline"] = final_state.get("baseline")       # 對照組自己的紀錄：搜了什麼、讀了哪幾頁／跑了幾輪、為什麼停
-    out_dir.mkdir(parents=True, exist_ok=(system != FULL))          # full：已存在就報錯，不覆蓋舊 run（對照組上面已經建過了）
+    out_dir.mkdir(parents=True, exist_ok=True)               # 上面已經建過了
     if (out_dir / "prediction.json").exists():
         raise FileExistsError(f"{out_dir / 'prediction.json'} 已存在，不覆蓋")
     out = out_dir / "prediction.json"

@@ -198,8 +198,8 @@ def classify(res: dict, run_dir: Path) -> str:
 def write_failure_stub(run_dir: Path, q: dict, status: str, res: dict, label: str, version: str, live: bool, browser: bool, timeout: int,
                        system: str = FULL):
     """逾時或出錯的題目也留一個 run：沒有答案，儀表板上看得到那題失敗了。
-    對照組的 run 資料夾可能已經在了（子程序先建好放 live 快取的 live_cache/），所以資料夾已存在沒關係，已經有 prediction.json 才是錯。"""
-    run_dir.mkdir(parents=True, exist_ok=(system != FULL))
+    run 資料夾可能已經在了（子程序先建好放 live 快取的 live_cache/），所以資料夾已存在沒關係，已經有 prediction.json 才是錯。"""
+    run_dir.mkdir(parents=True, exist_ok=True)
     if (run_dir / "prediction.json").exists():
         raise FileExistsError(f"{run_dir / 'prediction.json'} 已存在，不覆蓋")
     _write(run_dir / "prediction.json", {
