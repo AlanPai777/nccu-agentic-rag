@@ -1,0 +1,66 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "reason": "答案寫學士班每學期「不得多於 25 學分」（第一至第三學年與第四學年都寫）"
+  },
+  {
+   "id": "K2",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到雙主修 31 學分",
+   "in_context": false,
+   "context_reason": "系統讀到學則頁（第 14 項）只有學士班 25 學分上限，搜尋 31、28、雙主修、輔系：只有連結文字與輔系名額頁，沒有學分上限數字"
+  },
+  {
+   "id": "K3",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有提到輔系 28 學分",
+   "in_context": false,
+   "context_reason": "系統讀到學則頁（第 14 項）只有學士班 25 學分上限，搜尋 31、28、雙主修、輔系：只有連結文字與輔系名額頁，沒有學分上限數字"
+  },
+  {
+   "id": "K4",
+   "verdict": "relevant",
+   "claims": [
+    "c3"
+   ],
+   "reason": "答案寫經系主任核可得超修或減修，至多 6 學分"
+  },
+  {
+   "id": "K5",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案寫碩、博士班每學期修習學分由各系（所）自定"
+  },
+  {
+   "id": "K6",
+   "verdict": "relevant",
+   "claims": [
+    "c1"
+   ],
+   "reason": "答案寫第一至第三學年每學期不得少於 12 學分"
+  },
+  {
+   "id": "K7",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫第四學年每學期不得少於 10 學分"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

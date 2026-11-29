@@ -1,0 +1,422 @@
+{
+  "query_id": "dorm_deposit",
+  "run_id": "run01",
+  "system_version": "1796a95+uncommitted",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照）；表單 2026-08（output/ 快照；表單 QP-M03-01-05）",
+    "live": "2026-11-13（現場）（住宿組「退離宿程序」頁、學務處 FAQ，curl；moltke 表單連結回 302 轉登入頁，沒有跟隨）；住宿組、出納組的聯絡人與樓層的現場依據在 evaluation/registry/"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.1713,
+    "r": 0.5126,
+    "f": 0.2568
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 7,
+    "hit": 3,
+    "accuracy": 0.4286,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "context_chars": 9289,
+    "sentence": {
+      "p": 0.0391,
+      "r": 0.6522,
+      "f": 0.0738,
+      "read": 15,
+      "applicable": 23,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.1991,
+      "r": 0.7791,
+      "f": 0.3171
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "填寫列印『離宿暨退還「住宿保證金」申請表』"
+      },
+      {
+        "id": "K2",
+        "found": true,
+        "matched_reference": "持上表 至宿舍服務台(檢查寢室簽章)"
+      },
+      {
+        "id": "K3",
+        "found": true,
+        "matched_reference": "持上表 至宿舍服務台(檢查寢室簽章) ↓ 三天內持上表及「宿費繳費收據」至住宿組(行政大樓3樓)"
+      },
+      {
+        "id": "K4",
+        "found": true,
+        "matched_reference": "三天內持上表及「宿費繳費收據」至住宿組(行政大樓3樓)"
+      },
+      {
+        "id": "K5",
+        "found": true,
+        "matched_reference": "辦理退宿註記、退宿費或住宿保證金"
+      },
+      {
+        "id": "K6",
+        "found": true,
+        "matched_reference": "由住宿組造冊匯入同學(於政大網頁-在校學生-個人基本資料)登記之帳戶"
+      },
+      {
+        "id": "K7",
+        "found": true,
+        "matched_reference": "僅退住宿保證金者可不交宿費收據"
+      },
+      {
+        "id": "K8",
+        "found": true,
+        "matched_reference": "「宿費繳費收據」若遺失，可至iNccu補發"
+      },
+      {
+        "id": "K9",
+        "found": true,
+        "matched_reference": "期末規定離宿日前一週內離宿者，本表可交由「宿舍區服務中心/服務台」轉交"
+      },
+      {
+        "id": "K10",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K11",
+        "found": true,
+        "matched_reference": "若未依規定辦理退離宿手續者，住宿保證金不予退還"
+      },
+      {
+        "id": "K12",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K13",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K14",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K15",
+        "found": true,
+        "matched_reference": "僑生及外籍生因離宿後即出國、帳戶已結清無法領取者，另再填"
+      },
+      {
+        "id": "K16",
+        "found": true,
+        "matched_reference": "外籍交換生請向相關系所辦理退還「住宿保證金」"
+      },
+      {
+        "id": "K17",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K18",
+        "found": true,
+        "matched_reference": "[請下載填寫： 『退離宿暨退還「住宿保證金」申請表』](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)"
+      },
+      {
+        "id": "K19",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K20",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K21",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K22",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K23",
+        "found": null,
+        "matched_reference": null
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 15,
+    "wrong": 0,
+    "irrelevant": 8,
+    "total": 23,
+    "not_applicable": 0,
+    "excluded": 0,
+    "completeness": 0.6522,
+    "hallucination": 0.0,
+    "irrelevance": 0.3478
+  },
+  "fact_unit": {
+    "precision": 1.0,
+    "recall": 0.6522,
+    "f1": 0.7895,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 19,
+    "correct_claims": 13,
+    "precision": 0.6842,
+    "recall": 0.6522,
+    "f1": 0.6678,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 1.0,
+    "supported": 19,
+    "claims": 19,
+    "unsupported_claims": []
+  },
+  "ungrounded_correct_keypoints": [],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K3",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K4",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K5",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K6",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K7",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K8",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K9",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K10",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K11",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K12",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K13",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K14",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K15",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K16",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K17",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K18",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K19",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K20",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K21",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K22",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K23",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": []
+}

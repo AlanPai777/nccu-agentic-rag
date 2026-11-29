@@ -1,0 +1,363 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 136.7,
+  "query_id": "leave_and_library_phone",
+  "query": "如何辦理休學，圖書館的電話是多少",
+  "run_id": "run01",
+  "label": "batch07 Q2-Q11",
+  "started_at": "2026-11-23T21:35:36+08:00",
+  "finished_at": "2026-11-23T21:37:53+08:00",
+  "system": "agent_tools",
+  "system_version": "1796a95+uncommitted",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "關於您詢問的休學辦理流程以及圖書館聯絡電話，資訊如下：\n\n### 一、如何辦理休學\n根據「辦理學生申請休(復)學作業流程」，具體操作步驟如下：\n\n**第一步：填寫申請單**\n*   **準備表單：** 填寫「休學申請單」。\n*   **注意細節：** \n    1. **申請期限：** 當學期已註冊者，須於行事曆訂定之休學截止日前提出申請；申請當學期休學者，須於期末考試以前辦理，逾期不予受理。\n    2. **休學年限：** 學生申請休學，得由學校一次核准一學期至二學年，累計以二學年為原則。\n    3. **特殊情況：** 若當學期未註冊且未逾休學年限者，將被令休學。\n\n**第二步：提交申請與核驗**\n*   **攜帶物品：** \n    1. 填寫完畢之「休學申請單」。\n    2. 學生證（供查驗後當場發還）。\n*   **辦理地點：** 送至**教務處註冊組**辦理。\n*   **聯絡資訊：** \n    *   承辦人員：註冊組各系所服務櫃台\n    *   聯絡電話：02-29393091 轉63279\n\n**第三步：領取證明**\n*   **領取方式：** 申請三天後可至註冊組領取「休學證明書」。若需郵寄，請於申請時檢附貼足郵資之回郵信封。\n\n---\n\n### 二、圖書館聯絡電話\n國立政治大學圖書館（校史與檔案組）之聯絡資訊如下：\n*   **總機電話：** (02) 2939-3091\n*   **相關分機：**\n    *   陳世娟（組長）分機：67097 —— 選擇原因：綜理規劃並督導校史與檔案組各項業務。\n    *   張惠真（編審）分機：62942 —— 選擇原因：負責校史與檔案資料徵集、維護與典藏規劃。\n\n**來源：**\n*   [辦理學生申請休(復)學作業流程.pdf](https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf)\n*   [圖書館校史與檔案組人員資訊](https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw)\n\n---\n【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容無變動：2 頁\n  - https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf（11/23 21:35）\n  - https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw（11/23 21:37）",
+  "answer_body": "關於您詢問的休學辦理流程以及圖書館聯絡電話，資訊如下：\n\n### 一、如何辦理休學\n根據「辦理學生申請休(復)學作業流程」，具體操作步驟如下：\n\n**第一步：填寫申請單**\n*   **準備表單：** 填寫「休學申請單」。\n*   **注意細節：** \n    1. **申請期限：** 當學期已註冊者，須於行事曆訂定之休學截止日前提出申請；申請當學期休學者，須於期末考試以前辦理，逾期不予受理。\n    2. **休學年限：** 學生申請休學，得由學校一次核准一學期至二學年，累計以二學年為原則。\n    3. **特殊情況：** 若當學期未註冊且未逾休學年限者，將被令休學。\n\n**第二步：提交申請與核驗**\n*   **攜帶物品：** \n    1. 填寫完畢之「休學申請單」。\n    2. 學生證（供查驗後當場發還）。\n*   **辦理地點：** 送至**教務處註冊組**辦理。\n*   **聯絡資訊：** \n    *   承辦人員：註冊組各系所服務櫃台\n    *   聯絡電話：02-29393091 轉63279\n\n**第三步：領取證明**\n*   **領取方式：** 申請三天後可至註冊組領取「休學證明書」。若需郵寄，請於申請時檢附貼足郵資之回郵信封。\n\n---\n\n### 二、圖書館聯絡電話\n國立政治大學圖書館（校史與檔案組）之聯絡資訊如下：\n*   **總機電話：** (02) 2939-3091\n*   **相關分機：**\n    *   陳世娟（組長）分機：67097\n    *   張惠真（編審）分機：62942\n\n**來源：**\n*   [辦理學生申請休(復)學作業流程.pdf](https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf)\n*   [圖書館校史與檔案組人員資訊](https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw)",
+  "stripped": {
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容無變動：2 頁\n  - https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf（11/23 21:35）\n  - https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw（11/23 21:37）",
+    "sources": "",
+    "rationale": [
+      "—— 選擇原因：綜理規劃並督導校史與檔案組各項業務。",
+      "—— 選擇原因：負責校史與檔案資料徵集、維護與典藏規劃。"
+    ]
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "HumanMessage",
+      "tool": null,
+      "text": "原始問題：如何辦理休學，圖書館的電話是多少\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('辦理休學') 找到5筆候選:\n1. [tailit] 辦理學生申請休(復)學作業流程.pdf (score=13.4709)\n   URL: https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf\n   辦理學生申請休(復)學作業流程\n業務單位：教務處註冊組\n承辦人員：註冊組各系所服務櫃台\n職務代理：職務指定之代理人\n聯絡電話：02-29393091 轉63279\n辦理休學時間：一、當學期已註冊者：行事曆訂定之休學截止日前提出申請，逾期\n不予受理。\n二、當學期未註冊，未逾第四十一條所定休學年限者即令休學。\n三、休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳\n費通知單，繳費後即完成復學註冊手\n2. [aca] 繳費註冊 (score=12.8651)\n   URL: https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊\n   繳費註冊\t\t\t\n\n \n\n註冊訊息\n\n請詳閱\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止\n3. [aca] 繳費註冊 (score=12.8651)\n   URL: https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊\n   繳費註冊\t\t\t\n\n \n\n註冊訊息\n\n請詳閱\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止\n4. [aca] 單篇文章錨點?start=64 (score=12.722)\n   URL: https://aca.nccu.edu.tw/en/單篇文章錨點?start=64\n   未分類    \n\n註冊訊息\n\n請詳閱\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止日後申\n5. [aca] 新生faqs-學士班 (score=12.6358)\n   URL: https://aca.nccu.edu.tw/zh/學士班/新生faqs-學士班\n   新生FAQs\t\t\t\n\n \n\n新 生 學 籍 Q & A \n\n【繳費註冊】\n\n法規依據：學則第十三條\n\n學生應於每學期規定期限內繳納各種費用並完成註冊通知單規定之各項手續。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，當學年度入學新生即令註銷學籍；其他學生未逾第四十一條所定休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n第四十二條之一\n\n新生及"
+    },
+    {
+      "message_index": 3,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('圖書館 電話') 找到5筆候選:\n1. [chinese] 畢業離校手續.pdf (score=9.5327)\n   URL: https://chinese.nccu.edu.tw/upload/35/download_file/7727/畢業離校手續.pdf\n   畢業離校及論文繳交\n離校手續及學位論文繳交注意事項\n辦理離校手續前之提醒：\n請務必在辦理離校前還清所有圖書與繳清滯還金(含本校圖書館、館際借書證單位)。\n請確定所申請之國內外館際借書及複印資料均已取件及繳清費用。\n研究生請注意：依96學年度第一學期第一次教務會議決議，畢業論文既經考試委員評定完成，並已繳交至圖書館，應視\n為本校之檔案，不得再行抽換；關於授權事項亦採一經授權，不得變更之原則處理。\n辦\n2. [tcsl] 畢業離校手續.pdf (score=9.5327)\n   URL: https://tcsl.nccu.edu.tw/upload/35/download_file/7727/畢業離校手續.pdf\n   畢業離校及論文繳交\n離校手續及學位論文繳交注意事項\n辦理離校手續前之提醒：\n請務必在辦理離校前還清所有圖書與繳清滯還金(含本校圖書館、館際借書證單位)。\n請確定所申請之國內外館際借書及複印資料均已取件及繳清費用。\n研究生請注意：依96學年度第一學期第一次教務會議決議，畢業論文既經考試委員評定完成，並已繳交至圖書館，應視\n為本校之檔案，不得再行抽換；關於授權事項亦採一經授權，不得變更之原則處理。\n辦\n3. [ncculias] PageDoc?fid=5790 (score=9.3947)\n   URL: https://ncculias.nccu.edu.tw/PageDoc?fid=5790\n   \n\n\n\n日期：2020-03-23\n\n年度\n\n地點\n\n日期\n\n交流單位\n\n2019\n\n澳門、珠海、香港\n\n2019.4.2-4.6\n\n澳門大學圖書館、中山大學珠海校區圖書館、香港理工大學圖書館\n\n2018\n\n廈門、福建\n\n2018.3.31-4.6\n\n福建省檔案局(館)、福建省檔案學會、福建省圖書館、南靖檔案館、福建師範大學社會歷史學院\n\n2017\n\n沖繩\n\n2017.4.15-18\n\n沖繩縣立圖\n4. [ncculias] Detail?fid=5790&id=2974 (score=9.3947)\n   URL: https://ncculias.nccu.edu.tw/PageDoc/Detail?fid=5790&id=2974\n   \n\n\n\n日期：2020-03-23\n\n年度\n\n地點\n\n日期\n\n交流單位\n\n2019\n\n澳門、珠海、香港\n\n2019.4.2-4.6\n\n澳門大學圖書館、中山大學珠海校區圖書館、香港理工大學圖書館\n\n2018\n\n廈門、福建\n\n2018.3.31-4.6\n\n福建省檔案局(館)、福建省檔案學會、福建省圖書館、南靖檔案館、福建師範大學社會歷史學院\n\n2017\n\n沖繩\n\n2017.4.15-18\n\n沖繩縣立圖\n5. [aca] F-K13-003 國立政治大學圖書館場地借用申請表 (score=9.2705)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-K13-00-03\n   國立政治大學圖書館場地借用申請表\n申請日期： 年 月 日\n※本表單蒐集之個人資料，僅限特定目的使用，非經當事人同意，絕不作其他用途，並遵循本校個資保護相關規定辦理。\n\n| 申請單位名稱(系所/組織) |  |  |  |\n| --- | --- | --- | --- |\n| 申請人姓名 |  | 電子郵件 |  |\n| 連絡電話 | (分機) (手機) |  |  |\n| 使用用途 | □ 學術"
+    },
+    {
+      "message_index": 5,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 779 字，標題: 辦理學生申請休(復)學作業流程.pdf，subdomain: tailit\n[live:src status=live_same kind=page checked=2026-11-23T21:35 snap=2026-08-19 tls=0 t=%E8%BE%A6%E7%90%86%E5%AD%B8%E7%94%9F%E7%94%B3%E8%AB%8B%E4%BC%91%28%E5%BE%A9%29%E5%AD%B8%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.pdf url=https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf]\n\n全文：\n辦理學生申請休(復)學作業流程\n業務單位：教務處註冊組\n承辦人員：註冊組各系所服務櫃台\n職務代理：職務指定之代理人\n聯絡電話：02-29393091 轉63279\n辦理休學時間：一、當學期已註冊者：行事曆訂定之休學截止日前提出申請，逾期\n不予受理。\n二、當學期未註冊，未逾第四十一條所定休學年限者即令休學。\n三、休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳\n費通知單，繳費後即完成復學註冊手續。\n法令依據：本校學則第四十一及四十三條。\n注意事項：一、學生因特殊事故得申請休學、延長休學或退學；申請當學期休學者，\n須於期末考試以前辦理，逾期不予受理。\n學生申請休學，得由學校一次核准一學期至二學年。休學累計以二\n學年為原則，期滿因重病或特殊事故需再申請延長休學一學期或一\n學年者，得專案報請校長核准，申請延長休學以一次為原則。\n請准休學學生，其休學期間之修課紀錄予以刪除。\n二、學生休學或保留學籍期滿即應復學，如於尚未期滿前提早復學，應\n於復學之當學期加退選前辦理完成復學程序，並依規定期限辦妥註\n冊相關事宜。復學時仍應在原肄業系（所）相銜接之學年或學期肄\n業；學期中途休學或保留學籍者，復學時應入原肄業之年級或學期\n肄業。\n作 業 流 程\n1.正常復學：學生休學期滿即應復學，\n填寫休學申請單\n並依規定期限辦妥註冊相關事宜。\n..\n2.提早復學：於欲復學之當學期加退選\n結束前以書面提出申請。\n至會簽單位登記核章（詳申請單） 3.原保留入學資格，因保留原因消失欲\n提早復學（入學）者，限於第一學期\n申請（每年八月），第二學期不得申\n請攜帶 1.休學申請單 請入學。\n2.學生證（查驗後當場發還），\n送教務處註冊組辦理。三天後可至\n註冊組領取休學證明書或於申請\n學生復學後仍須依規定完成註冊相關\n時檢附貼足郵資回郵信封乙個。\n手續。\n107.11修訂"
+    },
+    {
+      "message_index": 6,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('圖書館 聯絡我們 電話') 找到5筆候選:\n1. [www.lib] 240521806.pdf (score=17.8552)\n   URL: https://www.lib.nccu.edu.tw/var/file/0/1000/img/11/240521806.pdf\n   教師「圖書館精靈」服務申請單\n聯絡人： 系所：\n聯絡電話： E-Mail:\n地點：\n時間：\n希望了解項目：(可複選)\n□ 借閱規則及相關圖書館服務介紹\n□ 研究主題相關資料庫查詢方法\n□ 特定資料庫安裝及設定問題\n□ 館際合作及文獻傳遞服務\n為能使我們的說明更貼近您的需求，請提供主要教學與研究的主題名稱：\n其他說明事項：\n【預約方式】請於一週前預約\n此申請單填寫後寄至：libnews@nccu.e\n2. [ncculias] Detail?fid=4640&id=1411 (score=16.9816)\n   URL: https://ncculias.nccu.edu.tw/PageStaffing/Detail?fid=4640&id=1411\n   \n\n\n\n胡歐蘭\n名譽教授\n\n職稱\n\n名譽教授\n\n類別\n\n名譽\n\n研究專長\n\n圖書資訊學、資訊組織、圖書館管理、圖書館自動化、專門圖書館\n\n)\n\n\n電話 : (02)29393091 ext.62952　傳真：(02)29384704 地址 : (116)台北市文山區指南路二段64號 百年樓4樓330415室 e-mail : cswu@nccu.edu.tw | 聯絡我們 瀏覽人次： 130408\n3. [ncculias] Detail?fid=6093&id=860 (score=16.9737)\n   URL: https://ncculias.nccu.edu.tw/PageAlbum/Detail?fid=6093&id=860\n   \n\n\n\n\n\n\n\n)\n\n\n電話 : (02)29393091 ext.62952　傳真：(02)29384704 地址 : (116)台北市文山區指南路二段64號 百年樓4樓330415室 e-mail : cswu@nccu.edu.tw | 聯絡我們 瀏覽人次： 1304048\n4. [ncculias] Detail?fid=1095&id=33071 (score=16.4797)\n   URL: https://ncculias.nccu.edu.tw/PageDocAll/Detail?fid=1095&id=33071\n   \n\n\n\n日期：2025-03-18\n\n本所「圖書館資料科學微學程」於112年通過設立，為推廣讓全校學生皆有機會修習本微學程課程，業經114年2月17日所務會議修正通過，開放全校學士班三年級以上(含碩、博士班)學生皆可修習本微學程。\n\n \n\n相關檔案\n\n\n\n\n\n電話 : (02)29393091 ext.62952　傳真：(02)29384704 地址 : (116)台北市文山區指南路二段64號 百\n5. [ncculias] PageDownload?fid=5104 (score=16.4261)\n   URL: https://ncculias.nccu.edu.tw/PageDownload?fid=5104\n   \n\n\n\n檔案名稱\n\n檔案格式\n\n「數位人文技術與應用學分學程」結業證明書申請表\n\n「圖書館資料科學微學程」修業證明書申請表\n\n中華民國圖書館學會學生會員入會申請表\n\n中華圖書資訊學教育學會學生會員入會申請表\n\n)\n\n\n電話 : (02)29393091 ext.62952　傳真：(02)29384704 地址 : (116)台北市文山區指南路二段64號 百年樓4樓330415室 e-mail : "
+    },
+    {
+      "message_index": 8,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('聯絡我們') 找到20筆，前3筆:\n1. [aca] 學生證業務 | URL: https://aca.nccu.edu.tw/zh/常用連結/教務處qa/學生證業務\n2. [aca] 5790-公告114學年度第2學期成績未到科目及授課教師名單 | URL: https://aca.nccu.edu.tw/zh/身份索引/教師/教師相關教務訊息-2/5790-公告114學年度第2學期成績未到科目及授課教師名單\n3. [aca] 外語檢定 | URL: https://aca.nccu.edu.tw/zh/服務項目/學士班畢業/外語檢定"
+    },
+    {
+      "message_index": 9,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('聯絡電話') 找到20筆，前3筆:\n1. [aca] 教室資訊 | URL: https://aca.nccu.edu.tw/zh/服務項目/教室資訊/教室資訊\n2. [aca] 115-1註冊通知單_中文版.pdf | URL: https://aca.nccu.edu.tw/db/upload/115-1註冊通知單_中文版.pdf\n3. [aca] 5522-114學年度碩（博）招生考試新生（含通知可遞補之備取生）報到提醒事項 | URL: https://aca.nccu.edu.tw/zh/最新消息（新生服務網）/5522-114學年度碩（博）招生考試新生（含通知可遞補之備取生）報到提醒事項"
+    },
+    {
+      "message_index": 11,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('圖書館 聯絡方式 電話') 找到5筆候選:\n1. [www.lib] 240521806.pdf (score=15.846)\n   URL: https://www.lib.nccu.edu.tw/var/file/0/1000/img/11/240521806.pdf\n   教師「圖書館精靈」服務申請單\n聯絡人： 系所：\n聯絡電話： E-Mail:\n地點：\n時間：\n希望了解項目：(可複選)\n□ 借閱規則及相關圖書館服務介紹\n□ 研究主題相關資料庫查詢方法\n□ 特定資料庫安裝及設定問題\n□ 館際合作及文獻傳遞服務\n為能使我們的說明更貼近您的需求，請提供主要教學與研究的主題名稱：\n其他說明事項：\n【預約方式】請於一週前預約\n此申請單填寫後寄至：libnews@nccu.e\n2. [www.lib] 國立政治大學圖書館校友借書證申請表 (score=15.5599)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-K08-01-04\n   國立政治大學圖書館校友借書證申請表\n序號：\n規定與說明：\n1. 借書證權限及申請需附文件\n(若有異動依圖書館借書規則為準)\n2. 辦證與退證請於週一至週五8:30-17:00至中正館親自辦理。\n3. 借書證限本人使用，圖書館各項資源利用依相關規定辦理。\n4. 校友辦理校友借書證均需繳交保證金方能生效，始能借書、借影片與使用悅讀區等。\n5. 逾期滯還金每日每書新台幣5元，逾期與否係以系統借書到期日為\n3. [osa] 5033-國家圖書館編輯徵才 (score=15.5282)\n   URL: https://osa.nccu.edu.tw/tw/職涯發展中心/最新消息/5033-國家圖書館編輯徵才\n   \n\n 發佈: 2018年10月11日                    \n\n 點擊數: 6269                        \n\n\n\n一、徵才機關：國家圖書館二、人員區分：教育人員\n\n三、職    稱：編輯（比照助理教授聘任） 四、名  額：1 名\n\n五、性    別：不拘\n\n六、工作地點：國家圖書館（臺北市中山南路 20 號）\n\n七、上網期間：自 107 年 10 月 5 \n4. [osa] 4820-國家圖書館徵才-甄選編輯1名 (score=15.4808)\n   URL: https://osa.nccu.edu.tw/tw/職涯發展中心/最新消息/4820-國家圖書館徵才-甄選編輯1名\n   \n\n 發佈: 2018年08月21日                    \n\n 點擊數: 6043                        \n\n\n\n一、 徵才機關：國家圖書館 \n\n二、人員區分： \n\n三、職 稱：編輯（比照助理教授聘任）\n\n四、名 額： 1名\n\n五、性 別：不拘 別：不拘\n\n六、工作地 點：國家圖書館 （臺北市 中山南路 20 號）\n\n七、上網期間： 自 10 7年 8月 \n5. [comm] 圖書館借書證申請表(保證金方式)V2.pdf (score=15.3287)\n   URL: https://comm.nccu.edu.tw/eng/upload/75/doc/18901/圖書館借書證申請表(保證金方式)V2.pdf\n   國立政治大學圖書館借書證申請表（保證金方式）\n規定與說明：\n1. 借書證權限及申請需附文件\n2. 辦理晶片借書證須繳交工本費新台幣150元，符合本館場地借用資格之讀者，若未辦理晶片借書證，恕無法預約登記及使用本館場地。\n3. 辦證與退證請於週一至週五8:30-17:00至中正館親自辦理。\n4. 借書證限本人使用，憑證使用圖書館各項資源，惟電子資源使用依相關規定辦理。各種身分讀者借書證有效期限至其聘"
+    },
+    {
+      "message_index": 13,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('電話') 找到20筆，前3筆:\n1. [aca] 課務組-1 | URL: https://aca.nccu.edu.tw/zh/法規-表單/教務處法規資料庫/課務組-1\n2. [aca] 教務處qa | URL: https://aca.nccu.edu.tw/zh/常用連結/教務處qa\n3. [aca] 人員職掌-教務長室 | URL: https://aca.nccu.edu.tw/zh/人員職掌-教務長室"
+    },
+    {
+      "message_index": 15,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('site:lib.nccu.edu.tw 聯絡電話') 找到5筆候選:\n1. [esc] Detail?fid=3429&id=4880 (score=13.7466)\n   URL: https://esc.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n2. [gids] Detail?fid=3429&id=4880 (score=13.7466)\n   URL: https://gids.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n3. [iir] Detail?fid=3429&id=4880 (score=13.7466)\n   URL: https://iir.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n4. [politics] Detail?fid=3429&id=4880 (score=13.7466)\n   URL: https://politics.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n5. [www.ahs] 9?cid=5845 (score=13.4823)\n   URL: https://www.ahs.nccu.edu.tw/ischool/publish_page/9?cid=5845\n   \n\n |  | \n\n/政大圖書館高中生申請進館閱覽服務要點\n\n政附高中部同學可至政附圖書館領取申請表，填妥後請指導教師、及教務處或學務處核章，\n\n再送政大圖書館典藏閱覽組。\n\n-------------------------------------------------------------------------------------------------\n\n國立政治大學圖書館開放高中"
+    },
+    {
+      "message_index": 16,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('site:lib.nccu.edu.tw 聯絡我們') 找到5筆候選:\n1. [esc] Detail?fid=3429&id=4880 (score=15.6068)\n   URL: https://esc.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n2. [gids] Detail?fid=3429&id=4880 (score=15.6068)\n   URL: https://gids.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n3. [iir] Detail?fid=3429&id=4880 (score=15.6068)\n   URL: https://iir.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n4. [politics] Detail?fid=3429&id=4880 (score=15.6068)\n   URL: https://politics.nccu.edu.tw/PageStaffing/Detail?fid=3429&id=4880\n   \n\n\n\n郭益昌\n助理教授\n\n職稱\n\n助理教授\n\n直撥電話\n\n02-2938-7271\n\n校內分機\n\n50703\n\n電子郵件\n\n\n\n辦公地點\n\n 綜合院館270703研究室\n\n個人網站\n\n\n\n類別\n\n專任\n\n研究專長\n\n自然資源與發展、大洋洲區域社會與文化（巴布亞紐幾內亞）、世界化中國研究、陽剛特質與性別研究\n\n;)\n\n;)\n\n郭益昌*, 2026.05, 'Graun i laip (‘Land \n5. [www.ahs] 9?cid=5845 (score=13.4823)\n   URL: https://www.ahs.nccu.edu.tw/ischool/publish_page/9?cid=5845\n   \n\n |  | \n\n/政大圖書館高中生申請進館閱覽服務要點\n\n政附高中部同學可至政附圖書館領取申請表，填妥後請指導教師、及教務處或學務處核章，\n\n再送政大圖書館典藏閱覽組。\n\n-------------------------------------------------------------------------------------------------\n\n國立政治大學圖書館開放高中"
+    },
+    {
+      "message_index": 18,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('聯絡電話') 找到20筆，前3筆:\n1. [aca] 教室資訊 | URL: https://aca.nccu.edu.tw/zh/服務項目/教室資訊/教室資訊\n2. [aca] 115-1註冊通知單_中文版.pdf | URL: https://aca.nccu.edu.tw/db/upload/115-1註冊通知單_中文版.pdf\n3. [aca] 5522-114學年度碩（博）招生考試新生（含通知可遞補之備取生）報到提醒事項 | URL: https://aca.nccu.edu.tw/zh/最新消息（新生服務網）/5522-114學年度碩（博）招生考試新生（含通知可遞補之備取生）報到提醒事項"
+    },
+    {
+      "message_index": 19,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('電話') 找到20筆，前3筆:\n1. [aca] 課務組-1 | URL: https://aca.nccu.edu.tw/zh/法規-表單/教務處法規資料庫/課務組-1\n2. [aca] 教務處qa | URL: https://aca.nccu.edu.tw/zh/常用連結/教務處qa\n3. [aca] 人員職掌-教務長室 | URL: https://aca.nccu.edu.tw/zh/人員職掌-教務長室"
+    },
+    {
+      "message_index": 21,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('圖書館 聯絡資訊') 找到5筆候選:\n1. [osa] 5033-國家圖書館編輯徵才 (score=15.1109)\n   URL: https://osa.nccu.edu.tw/tw/職涯發展中心/最新消息/5033-國家圖書館編輯徵才\n   \n\n 發佈: 2018年10月11日                    \n\n 點擊數: 6269                        \n\n\n\n一、徵才機關：國家圖書館二、人員區分：教育人員\n\n三、職    稱：編輯（比照助理教授聘任） 四、名  額：1 名\n\n五、性    別：不拘\n\n六、工作地點：國家圖書館（臺北市中山南路 20 號）\n\n七、上網期間：自 107 年 10 月 5 \n2. [osa] 4820-國家圖書館徵才-甄選編輯1名 (score=15.0752)\n   URL: https://osa.nccu.edu.tw/tw/職涯發展中心/最新消息/4820-國家圖書館徵才-甄選編輯1名\n   \n\n 發佈: 2018年08月21日                    \n\n 點擊數: 6043                        \n\n\n\n一、 徵才機關：國家圖書館 \n\n二、人員區分： \n\n三、職 稱：編輯（比照助理教授聘任）\n\n四、名 額： 1名\n\n五、性 別：不拘 別：不拘\n\n六、工作地 點：國家圖書館 （臺北市 中山南路 20 號）\n\n七、上網期間： 自 10 7年 8月 \n3. [ncculias] PageDoc?fid=4633 (score=14.6506)\n   URL: https://ncculias.nccu.edu.tw/PageDoc?fid=4633\n   \n\n\n\n日期：2020-02-15\n\n展望未來，本所將致力於：\n\n吸收各種不同學科背景的人才，造就多元化的圖書館與資訊機構專業人才，積極培育檔案管理專業人才。\n\n參與國家文化建設，積極加入數位圖書館與數位學習研究，培育數位內容與數位學習產業人才。\n\n促進圖書資訊學、檔案學以及跨領域之整合，以創造資訊服務的新境界。\n\n成立數位圖書館與數位學習研究中心，建構實驗室與資訊系統，引進數位圖書館與數位學習研\n4. [ncculias] Detail?fid=4633&id=2136 (score=14.6506)\n   URL: https://ncculias.nccu.edu.tw/PageDoc/Detail?fid=4633&id=2136\n   \n\n\n\n日期：2020-02-15\n\n展望未來，本所將致力於：\n\n吸收各種不同學科背景的人才，造就多元化的圖書館與資訊機構專業人才，積極培育檔案管理專業人才。\n\n參與國家文化建設，積極加入數位圖書館與數位學習研究，培育數位內容與數位學習產業人才。\n\n促進圖書資訊學、檔案學以及跨領域之整合，以創造資訊服務的新境界。\n\n成立數位圖書館與數位學習研究中心，建構實驗室與資訊系統，引進數位圖書館與數位學習研\n5. [ncculias] Detail?fid=4640&id=1411 (score=14.2107)\n   URL: https://ncculias.nccu.edu.tw/PageStaffing/Detail?fid=4640&id=1411\n   \n\n\n\n胡歐蘭\n名譽教授\n\n職稱\n\n名譽教授\n\n類別\n\n名譽\n\n研究專長\n\n圖書資訊學、資訊組織、圖書館管理、圖書館自動化、專門圖書館\n\n)\n\n\n電話 : (02)29393091 ext.62952　傳真：(02)29384704 地址 : (116)台北市文山區指南路二段64號 百年樓4樓330415室 e-mail : cswu@nccu.edu.tw | 聯絡我們 瀏覽人次： 130408"
+    },
+    {
+      "message_index": 22,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('圖書館 分機') 找到5筆候選:\n1. [www.lib] 404-1000-542.php?Lang=zh-tw (score=11.0304)\n   URL: https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw\n   校史與檔案組\n\n\t字體大小調整\n\t;)\n;)\n;)\n\n您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態\n\n陳世娟 組長\n\n        一、綜理規劃並督導校史與檔案組各項業務\n\n\t\t\t       二、校史與檔案組館舍空間及經費統籌與規劃\n\n\t\t\t       三、校史資料業務統籌與規劃\n\n\t\t\t       四、檔案資料業務統籌與規劃\n\n\n2. [osa] 7431-國家圖書館公開甄選助理編輯1名 (score=10.9835)\n   URL: https://osa.nccu.edu.tw/tw/職涯發展中心/最新消息/7431-國家圖書館公開甄選助理編輯1名\n   \n\n 發佈: 2020年11月09日                    \n\n 點擊數: 7015                        \n\n\n\n\n\n國家圖書館為辦理公開甄選助理編輯1名，如有符合資格且有意願者，請於期限內將相關資料逕寄該館人事室。\n\n\n\n學務處意見信箱： nccuosa@nccu.edu.tw 總機電話：02-29393091 緊急事件通聯窗口（24小時） 學安、校安中\n3. [stat] 常用行政電話一覽表.pdf (score=10.8741)\n   URL: https://stat.nccu.edu.tw/uploads/asset/data/6a6c5abf6c08dbf03ce2a188/常用行政電話一覽表.pdf\n   ］\n(八)常用行政電話一覽表\n\n| 單位 | 聯絡電話 |\n| --- | --- |\n| 學校總機 | (02)2939-3091 |\n| 統計系主任辦公室 | 分機：89027 |\n| 統計系辦公室 | (02)2938-7115；(02)2938-7116；或 分機：89020；89021 FAX：2939-8024 |\n| 統計諮詢中心 | 分機：81162；81163 |\n| 統計系碩士\n4. [osa] 7209-國家圖書館甄選助理編輯1名（自行申請） (score=10.799)\n   URL: https://osa.nccu.edu.tw/tw/職涯發展中心/最新消息/7209-國家圖書館甄選助理編輯1名（自行申請）\n   \n\n 發佈: 2020年09月17日                    \n\n 點擊數: 6327                        \n\n\n\n\n\n詳情請看徵才訊息(附件一、二)，如有符合資格且有意願者，請於期限內將相關資料逕送國家圖書館人事室。\n\n\n\n學務處意見信箱： nccuosa@nccu.edu.tw 總機電話：02-29393091 緊急事件通聯窗口（24小時） 學安、校安中\n5. [www.ahs] 9?cid=96 (score=10.7287)\n   URL: https://www.ahs.nccu.edu.tw/ischool/publish_page/9?cid=96\n   \n\n |  | \n\n/組織成員\n\n名稱\n\n簡介\n\n照片\n\n圖書館主任\n\n姓名：顧主任\n\n電話：(02)8237-7500分機9601\n\n職掌：綜理本校圖書館業務\n\n \n\n \n\n圖書資訊組長\n\n \n\n姓名：鍾組長\n\n電話：(02)8237-7500分機9611\n\n職掌：資訊中心管理、資訊設備維護\n\n \n\n閱讀推動教師\n\n \n\n姓名：孫老師\n\n電話：(02)8237-7500分機9612\n\n職掌：\n\n"
+    },
+    {
+      "message_index": 24,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 2114 字，標題: 404-1000-542.php?Lang=zh-tw，subdomain: www.lib\n[live:src status=live_same kind=page checked=2026-11-23T21:37 snap=2026-08-19 tls=0 t=404-1000-542.php%3FLang%3Dzh-tw url=https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw]\n\n全文：\n校史與檔案組\n\n\t字體大小調整\n\t[小](javascript:void(0);)\n[中](javascript:void(0);)\n[大](javascript:void(0);)\n\n您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態\n\n陳世娟 組長\n\n        一、綜理規劃並督導校史與檔案組各項業務\n\n\t\t\t       二、校史與檔案組館舍空間及經費統籌與規劃\n\n\t\t\t       三、校史資料業務統籌與規劃\n\n\t\t\t       四、檔案資料業務統籌與規劃\n\n\t\t\t       五、其他交辦事項 \n\n電話：(02)2939-3091 分機：67097   \n\n職務代理人：張惠真\n\n張惠真 編審\n\n        一、校史與檔案資料徵集、維護與典藏規劃\n\n\t\t\t       二、校史與檔案數位內容建置與加值推廣規劃\n\n\t\t\t       三、託管資料業務連絡窗口\n\n\t\t\t       四、本組閱覽空間與庫房館舍安全之管理\n\n\t\t\t       五、本組電腦資訊設備管理與維護\n\n\t\t\t       六、本組資訊安全及個人資料保護業務\n\n\t\t\t       七、其他交辦事項 \n\n電話：(02)2939-3091 分機：62942   \n\n職務代理人：侯季晴、謝珮婕\n\n侯季晴 行政專員\n\n        一、孫中山紀念圖書館閱覽室及庫房管理\n\n\t\t\t       二、孫中山紀念圖書館資料之資訊組織、加工與書目控制\n\n\t\t\t       三、校史資料書目控制\n\n\t\t\t       四、本組總務(財管及空間管理)、公共設施管理與維護\n\n\t\t\t       五、勞務型兼任助理及助學金學生管理\n\n\t\t\t       六、每月業務統計報表之彙整與製作\n\n\t\t\t       七、孫中山紀念圖書館服務櫃臺輪值\n\n\t\t\t       八、其他交辦事項 \n\n電話：(02)2939-3091 分機：66912   \n\n職務代理人：謝珮婕、賴欣鈺\n\n謝珮婕 一級行政專員\n\n        一、檔案資料徵集、維護與典藏\n\n\t\t\t       二、檔案資料數位化規劃與執行\n\n\t\t\t       三、檔案庫房管理與維護\n\n\t\t\t       四、檔案資料應用與推廣\n\n\t\t\t       五、校史資料應用與推廣活動規劃與執行\n\n\t\t\t       六、政大故事館空間改造專案執行\n\n\t\t\t       七、ISO文件維護與管理\n\n\t\t\t       八、其他交辦事項\n\n電話：(02)2939-3091 分機：66914  \n\n職務代理人：侯季晴、張惠真\n\n賴欣鈺 組員\n\n        一、校史資料徵集、維護與典藏\n\n\t\t\t       二、校史資料數位典藏執行\n\n\t\t\t       三、校史庫房管理與維護\n\n\t\t\t       四、校史系統及網頁維運管理\n\n\t\t\t       五、孫中山紀念圖書館服務櫃臺輪值\n\n\t\t\t       六、其他交辦事項 \n\n電話：(02)2939-3091 分機：66911   \n\n職務代理人：侯季晴、謝珮婕\n\n陳在眉 計畫專任助理\n\n        一、檔案清點與整理\n\n\t\t\t       二、檔案數位典藏作業執行\n\n\t\t\t       三、檔案庫房管理\n\n\t\t\t       四、檔案資料庫系統維護\n\n\t\t\t       五、高教深耕兼任助理管理\n\n\t\t\t       六、協辦校史資料加值與推廣活動之規劃與執行\n\n\t\t\t       七、其他交辦事項 \n\n電話：(02)2939-3091 分機：63005   \n\n職務代理人：魏靜怡、王如妤\n\n王如妤 計畫專任助理\n\n        一、檔案清點與整理\n\n\t\t\t       二、檔案數位典藏作業執行\n\n\t\t\t       三、協辦孫中山紀念圖書館館藏維護\n\n\t\t\t       四、孫中山紀念圖書館服務櫃臺輪值\n\n\t\t\t       五、其他交辦事項 \n\n電話：(02)2939-3091 分機：66915   \n\n職務代理人：魏靜怡、藍暄侑\n\n魏靜怡 計畫專任助理\n\n        一、檔案清點與整理\n\n\t\t\t       二、檔案數位典藏作業執行\n\n\t\t\t       三、檔案資料庫系統維護\n\n\t\t\t       四、孫中山紀念圖書館服務櫃臺輪值\n\n\t\t\t       五、其他交辦事項 \n\n電話：(02)2939-3091 分機：62921   \n\n職務代理人：陳在眉、王如妤\n\n劉庭伃 計畫專任助理\n\n        一、檔案清點與整理\n\n\t\t\t       二、檔案數位典藏作業執行\n\n\t\t\t       三、協辦庫房管理\n\n\t\t\t       四、協辦校史業務\n\n\t\t\t       五、其他交辦事項 \n\n電話：(02)2939-3091 分機：63210   \n\n職務代理人：王如妤、魏靜怡\n\n瀏覽數:\n\n[友善列印](https://www.lib.nccu.edu.tw/p/16-1000-542.php?Lang=zh-tw)\n\n分享"
+    },
+    {
+      "message_index": 25,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('圖書館 聯絡方式 site:lib.nccu.edu.tw') 找到5筆候選:\n1. [www.ahs] 9?cid=5845 (score=24.494)\n   URL: https://www.ahs.nccu.edu.tw/ischool/publish_page/9?cid=5845\n   \n\n |  | \n\n/政大圖書館高中生申請進館閱覽服務要點\n\n政附高中部同學可至政附圖書館領取申請表，填妥後請指導教師、及教務處或學務處核章，\n\n再送政大圖書館典藏閱覽組。\n\n-------------------------------------------------------------------------------------------------\n\n國立政治大學圖書館開放高中\n2. [www.ahs] 9?cid=336 (score=21.3716)\n   URL: https://www.ahs.nccu.edu.tw/ischool/publish_page/9?cid=336\n   \n\n |  | \n\n/政大圖書館與借書證問題\n\n政大附中同仁申辦「政大圖書館借書證」說明(115.04.29修)\n\n＊限政大附中編制內教職員工申請：如有疑義請洽政大附中圖書館\n\n＊辦理方式\n\n   (一)「新辦」或「舊證遺失」：檢附申請表、一吋照片1張、辦證費150元\n\n                                                     送至政大附中圖書館\n\n\n3. [www.lib] 16-1000-307.php?Lang=zh-tw (score=19.0703)\n   URL: https://www.lib.nccu.edu.tw/p/16-1000-307.php?Lang=zh-tw\n   場地借用\n\n\t字體大小調整\n\t;)\n;)\n;)\n\n您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態\n\n歡迎借用~\n\n   \n\n \n\n本館可申請的場地簡介如下：\n\n中正圖書館\n\n一、展演空間\n\n本館展演空間包含大廳及迴旋藝廊、陳芳明書房兩種類型場地可供借用。\n\n 大廳及迴旋藝廊：欲借用本場地舉行靜態藝文展覽，校內各單位、社團可於活動前二個月內申\n4. [www.lib] 404-1000-307.php?Lang=zh-tw (score=19.0667)\n   URL: https://www.lib.nccu.edu.tw/p/404-1000-307.php?Lang=zh-tw\n   場地借用\n\n\t字體大小調整\n\t;)\n;)\n;)\n\n您的瀏覽器不支援JavaScript功能，若網頁功能無法正常使用時，請開啟瀏覽器JavaScript狀態\n\n歡迎借用~\n\n   \n\n \n\n本館可申請的場地簡介如下：\n\n中正圖書館\n\n一、展演空間\n\n本館展演空間包含大廳及迴旋藝廊、陳芳明書房兩種類型場地可供借用。\n\n 大廳及迴旋藝廊：欲借用本場地舉行靜態藝文展覽，校內各單位、社團可於活動前二個月內申\n5. [www.ahs] 9?cid=296 (score=18.4466)\n   URL: https://www.ahs.nccu.edu.tw/ischool/publish_page/9?cid=296\n   \n\n |  | \n\n/各式圖書館\n\n\n\n\n\n\n\n\n\n\n\n\n\n最新消息 \n\n單位:全部圖書館資訊安全議題推廣類別:全部通知緊急重要公告最新消息輸入關鍵字\n\n時間\n\n類別\n\n標題\n\n點閱\n\n\n;);););)\n\n歡迎來到悠閱閣 \n\n開啟一本書，就是開啟一個世界！\n\n\t本館於民國94年啟用，館藏以配合師生教、學、研究之需要為主，\n\n\t並積極建構數位化設備，以達到「全校都是圖書館」為願景。\n\n\t現有館藏圖"
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 9,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [
+      {
+        "message_index": 1,
+        "name": "search_texts",
+        "args": {
+          "query": "辦理休學"
+        }
+      },
+      {
+        "message_index": 1,
+        "name": "search_texts",
+        "args": {
+          "query": "圖書館 電話"
+        }
+      },
+      {
+        "message_index": 4,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf"
+        }
+      },
+      {
+        "message_index": 4,
+        "name": "search_texts",
+        "args": {
+          "query": "圖書館 聯絡我們 電話"
+        }
+      },
+      {
+        "message_index": 7,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "聯絡我們",
+          "subdomain": "www.lib.nccu.edu.tw"
+        }
+      },
+      {
+        "message_index": 7,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "聯絡電話",
+          "subdomain": "www.lib.nccu.edu.tw"
+        }
+      },
+      {
+        "message_index": 10,
+        "name": "search_texts",
+        "args": {
+          "query": "圖書館 聯絡方式 電話"
+        }
+      },
+      {
+        "message_index": 12,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "電話",
+          "subdomain": "www.lib.nccu.edu.tw"
+        }
+      },
+      {
+        "message_index": 14,
+        "name": "search_texts",
+        "args": {
+          "query": "site:lib.nccu.edu.tw 聯絡電話"
+        }
+      },
+      {
+        "message_index": 14,
+        "name": "search_texts",
+        "args": {
+          "query": "site:lib.nccu.edu.tw 聯絡我們"
+        }
+      },
+      {
+        "message_index": 17,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "聯絡電話"
+        }
+      },
+      {
+        "message_index": 17,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "電話"
+        }
+      },
+      {
+        "message_index": 20,
+        "name": "search_texts",
+        "args": {
+          "query": "圖書館 聯絡資訊"
+        }
+      },
+      {
+        "message_index": 20,
+        "name": "search_texts",
+        "args": {
+          "query": "圖書館 分機"
+        }
+      },
+      {
+        "message_index": 23,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw"
+        }
+      },
+      {
+        "message_index": 23,
+        "name": "search_texts",
+        "args": {
+          "query": "圖書館 聯絡方式 site:lib.nccu.edu.tw"
+        }
+      }
+    ],
+    "baseline": {
+      "system": "agent_tools",
+      "tool_rounds": 9,
+      "tool_calls": [
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "辦理休學"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "圖書館 電話"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "圖書館 聯絡我們 電話"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "聯絡我們",
+            "subdomain": "www.lib.nccu.edu.tw"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "聯絡電話",
+            "subdomain": "www.lib.nccu.edu.tw"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "圖書館 聯絡方式 電話"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "電話",
+            "subdomain": "www.lib.nccu.edu.tw"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "site:lib.nccu.edu.tw 聯絡電話"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "site:lib.nccu.edu.tw 聯絡我們"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "聯絡電話"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "電話"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "圖書館 聯絡資訊"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "圖書館 分機"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://www.lib.nccu.edu.tw/p/404-1000-542.php?Lang=zh-tw"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "圖書館 聯絡方式 site:lib.nccu.edu.tw"
+          }
+        }
+      ],
+      "stopped_by": "agent"
+    }
+  }
+}

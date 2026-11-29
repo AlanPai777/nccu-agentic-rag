@@ -1,0 +1,33 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案寫「電話： (02) 2939-3091 分機 62120」，電話號碼 (02)2939-3091 與標準的總機一致（只差空白）"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案給出分機 62120，與官網頁尾標示的分機一致，沒有出現其他分機"
+    },
+    {
+      "id": "K3",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有列出任何承辦人姓名與分機，條件 answer_names_contact_person 不成立",
+      "in_context": false,
+      "context_reason": "讀到的文字只有出納組單位的總機與分機 62120（頁尾），沒有任何承辦人姓名，沒有人名與分機的配對"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+  }
+}

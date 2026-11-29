@@ -1,0 +1,197 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c6",
+    "c7"
+   ],
+   "reason": "答案列「台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表」，連結網址帶 QP-T01-04-21（依本批慣例算陳述）"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c7"
+   ],
+   "reason": "答案的下載連結與標準的連結一致"
+  },
+  {
+   "id": "K3",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫對象是學士班、碩博士班不開放（只有表單名稱帶學士班）：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K4",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫申請資格（一年級下學期起至三年級止）：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K5",
+   "verdict": "relevant",
+   "claims": [
+    "c17"
+   ],
+   "reason": "答案寫跨校修讀輔系限申請加修不同性質的學系"
+  },
+  {
+   "id": "K6",
+   "verdict": "relevant",
+   "claims": [
+    "c1"
+   ],
+   "reason": "答案寫審核流程需經過原就讀學校與加修學校兩端的單位核准",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K7",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫原就讀的主修學系先審核是否同意跨校申請",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K8",
+   "verdict": "relevant",
+   "claims": [
+    "c3"
+   ],
+   "reason": "答案寫經主修學系同意後送至教務處註冊組辦理",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K9",
+   "verdict": "relevant",
+   "claims": [
+    "c4"
+   ],
+   "reason": "答案寫加修學系審核是否准予修讀",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K10",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案寫加修學系核准後由友校註冊組完成核定",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K11",
+   "verdict": "relevant",
+   "claims": [
+    "c2",
+    "c3",
+    "c4",
+    "c5"
+   ],
+   "reason": "答案依序寫原校主修學系→教務處註冊組→加修學系→友校註冊組四站（與 gold 相同）",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K12",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫兩個學系的站各有承辦人與單位主管簽核：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K13",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫兩個註冊組的站各有承辦人與組長簽核：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K14",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案寫通常需檢附中文歷年成績單",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K15",
+   "verdict": "relevant",
+   "claims": [
+    "c14"
+   ],
+   "reason": "答案寫待友校核定後學生可至教務處網頁查詢結果",
+   "in_context": false,
+   "context_reason": "系統讀到的流程文字是「政大學士班學生跨校修讀臺北藝術大學輔系申請表」（第 3 項）的，台聯大辦法的這個流程沒有讀到；內容與 gold 相同是因為兩張表結構類似，不能算讀到台聯大的"
+  },
+  {
+   "id": "K16",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案寫的是「已修讀兩個輔系者放棄其中一個校內輔系」，沒有寫政大生申請外校雙主修通過會自動放棄校內雙主修：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K17",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只寫輔系上限兩個，沒有寫台聯大跨校修讀上限一個雙主修及二個輔系：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K18",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫作業期間：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K19",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫不得以他校雙主修學系畢業（寫的是不得兩校同一學系同時作為輔系或雙主修）：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 5 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K20",
+   "verdict": "relevant",
+   "claims": [
+    "c12"
+   ],
+   "reason": "答案寫註冊組分機 63279（代表線）；依本批慣例登記表登記的代表線算對"
+  },
+  {
+   "id": "K21",
+   "verdict": "relevant",
+   "claims": [
+    "c11"
+   ],
+   "reason": "答案寫註冊組在行政大樓四樓"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

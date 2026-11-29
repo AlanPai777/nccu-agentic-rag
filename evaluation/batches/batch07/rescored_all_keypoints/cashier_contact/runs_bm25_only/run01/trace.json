@@ -1,0 +1,28 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前查得之文件中僅提及出納組負責之業務（如所得扣繳類別認定、收據開發規劃等）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "請參考出納組網頁"},
+        {"item": "E1", "quote": "出納組擬將本項需求併入相關專案"}
+      ],
+      "why": "E1 提到所得扣繳類別認定請參考出納組網頁，以及出納組擬將收據需求併入專案規劃。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "未提供出納組的具體電話號碼或分機資訊",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "出納組電話確認細節"}
+      ],
+      "why": "證據只說到與出納組電話確認細節，沒有出現出納組的電話號碼或分機（否定主張，證據裡找不到號碼）。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

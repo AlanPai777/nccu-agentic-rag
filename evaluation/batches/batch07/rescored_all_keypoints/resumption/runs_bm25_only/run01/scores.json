@@ -1,0 +1,438 @@
+{
+  "query_id": "resumption",
+  "run_id": "run01",
+  "system_version": "1796a95+uncommitted",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照）；表單 2026-08（output/ 快照；表單版本 2024修訂8版）",
+    "live": "2026-11-13（現場）（教務處頁面、註冊通知單 115-1、各處室人員頁；人員、樓層、表單連結的現場依據在 evaluation/registry/）"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.1166,
+    "r": 0.443,
+    "f": 0.1846
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 9,
+    "hit": 2,
+    "accuracy": 0.2222,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "context_chars": 5522,
+    "sentence": {
+      "p": 0.0346,
+      "r": 0.7083,
+      "f": 0.066,
+      "read": 17,
+      "applicable": 24,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.1556,
+      "r": 0.8188,
+      "f": 0.2616
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K2",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K3",
+        "found": true,
+        "matched_reference": "表單編號：QP-T01-03-04"
+      },
+      {
+        "id": "K4",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K5",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K6",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K7",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K8",
+        "found": true,
+        "matched_reference": "系 所 會 辦"
+      },
+      {
+        "id": "K9",
+        "found": true,
+        "matched_reference": "生 僑 組 | (僅男生及僑生需辦理)"
+      },
+      {
+        "id": "K10",
+        "found": true,
+        "matched_reference": "(請繳交歸屬證書正本或體位證書正本或退伍令影本)"
+      },
+      {
+        "id": "K11",
+        "found": true,
+        "matched_reference": "國 際 合 作 事 務 處 | （僅國際學生需辦理）"
+      },
+      {
+        "id": "K12",
+        "found": true,
+        "matched_reference": "註 冊 組 承 辦 人 | 擬 准予 學年第 學期復學。 學士班請加會學士班統籌； |  |  | 註 冊 組 組 長"
+      },
+      {
+        "id": "K13",
+        "found": true,
+        "matched_reference": "學士班請加會學士班統籌"
+      },
+      {
+        "id": "K14",
+        "found": true,
+        "matched_reference": "請至各單位（雙線以上）蓋章完畢後，送註冊組辦理"
+      },
+      {
+        "id": "K15",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K16",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K17",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K18",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K19",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K20",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K21",
+        "found": true,
+        "matched_reference": "完成復學手續後，應依規定期限辦理註冊"
+      },
+      {
+        "id": "K22",
+        "found": true,
+        "matched_reference": "限於第一學期申請（每年 八月），第二學期不得申請入學"
+      },
+      {
+        "id": "K23",
+        "found": true,
+        "matched_reference": "本申請經核准後，即完成復學手續"
+      },
+      {
+        "id": "K24",
+        "found": false,
+        "matched_reference": null
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 14,
+    "wrong": 2,
+    "irrelevant": 8,
+    "total": 24,
+    "not_applicable": 0,
+    "excluded": 0,
+    "completeness": 0.5833,
+    "hallucination": 0.0833,
+    "irrelevance": 0.3333
+  },
+  "fact_unit": {
+    "precision": 0.875,
+    "recall": 0.5833,
+    "f1": 0.7,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 24,
+    "correct_claims": 14,
+    "precision": 0.5833,
+    "recall": 0.5833,
+    "f1": 0.5833,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 0.9583,
+    "supported": 23,
+    "claims": 24,
+    "unsupported_claims": [
+      "c2"
+    ]
+  },
+  "ungrounded_correct_keypoints": [],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K3",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "表單編號：QP-T01-03-04\n保存年限：1年\n國立政治大學學生 提早復學 申請書",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K4",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "wrong"
+    },
+    {
+      "id": "K5",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K6",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "wrong"
+    },
+    {
+      "id": "K7",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K8",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K9",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K10",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K11",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K12",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "註 冊 組 承 辦 人 | 擬 准予 學年第 學期復學。",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K13",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "學士班請加會學士班統籌； |  |  |  |  | 註 冊 組 組 長",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K14",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K15",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K16",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K17",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K18",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K19",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K20",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K21",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K22",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K23",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K24",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": []
+}
