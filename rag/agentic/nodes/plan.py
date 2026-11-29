@@ -3,8 +3,8 @@ rag/agentic/nodes/plan.py
 plan_node: classification and compound-query detection, merged into one node because one node is simpler.
 
 PROCEDURE and KNOWLEDGE are NOT different graph paths. The classification label is recorded for logging and self_eval
-only, and both fall through to the same "knowledge" branch in _after_plan. CONTACT and RESOURCE get a genuine direct
-route straight to contact_node or resource_node, skipping the main rewrite/domain_router/agent/tools loop entirely.
+only, and both fall through to the same "knowledge" branch in _after_plan. CONTACT, RESOURCE and RECENT get a genuine direct
+route straight to contact_node, resource_node or recent_node, before the main rewrite/domain_router/agent/tools loop.
 """
 
 from __future__ import annotations
@@ -54,4 +54,6 @@ def _after_plan(state: AgentState) -> str:
         return "contact"
     if qt == "resource":
         return "resource"
+    if qt == "recent":
+        return "recent"
     return "knowledge"  # procedure + knowledge share one path

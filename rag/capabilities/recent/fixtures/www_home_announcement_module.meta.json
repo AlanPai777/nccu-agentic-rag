@@ -1,0 +1,17 @@
+{
+  "url": "https://www.nccu.edu.tw/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=206",
+  "fetched_at": "2026-11-25T15:14:31+08:00",
+  "status": 404,
+  "final_url": "https://www.nccu.edu.tw/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=206",
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+    [
+      "https://www.nccu.edu.tw/app/index.php?Action=mobileloadmod&Type=mobile_rcg_mstr&Nbr=206",
+      404
+    ]
+  ],
+  "elapsed": 0.14,
+  "kind": "list_page",
+  "robots_allowed": true,
+  "bytes": 0
+}

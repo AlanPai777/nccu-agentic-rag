@@ -1,0 +1,12 @@
+{
+  "name": "osa_activity_news",
+  "url": "https://osa.nccu.edu.tw/tw/課外活動組/最新消息",
+  "note": "The extracurricular activities section's news. The title is in an ordinary cell, and pinned rows are marked set-top.",
+  "fetched_at": "2026-11-27T22:47:43+08:00",
+  "status": 200,
+  "final_url": "https://osa.nccu.edu.tw/tw/課外活動組/最新消息",
+  "kind": "page",
+  "robots_allowed": true,
+  "bytes": 94671,
+  "captured_by": "a one-off script with the system's own fetcher and robots check, not capture_fixtures.py"
+}

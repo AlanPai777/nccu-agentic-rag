@@ -1,0 +1,12 @@
+{
+  "name": "osa_health_news",
+  "url": "https://osa.nccu.edu.tw/tw/身心健康中心/最新消息",
+  "note": "The counselling and health centre's news, the same layout as osa_activity_news.",
+  "fetched_at": "2026-11-27T22:47:53+08:00",
+  "status": 200,
+  "final_url": "https://osa.nccu.edu.tw/tw/身心健康中心/最新消息",
+  "kind": "page",
+  "robots_allowed": true,
+  "bytes": 98046,
+  "captured_by": "a one-off script with the system's own fetcher and robots check, not capture_fixtures.py"
+}

@@ -28,11 +28,26 @@ from rag.live.prefetch import maybe_start as start_prefetch
 @observe(as_type="tool", name="get_page_tool")
 def get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
     """取得已知URL的完整頁面內容。只在已有明確URL時呼叫。"""
-    snapshot = _get_page_raw(url, subdomain=state.get("subdomain_hint"))
+    return read_page(url, state)
+
+
+def _snapshot(url: str, state: dict, database: bool) -> dict:
+    """The page as the database holds it. With `database` off it is not looked up at all and counts as not held, so only what the site
+    answers can be returned, and a page that cannot be read is reported as unread."""
+    if not database:
+        return {"error": f"只讀官網，這個網址讀不到: {url}"}
+    return _get_page_raw(url, subdomain=state.get("subdomain_hint"))
+
+
+def read_page(url: str, state: dict, detect: bool = True, database: bool = True) -> str:
+    """The text get_page_tool returns. With `detect` off, the forms and offices the page mentions are not looked for, so no marker
+    asks the graph to fetch them and no model is called to find the offices. The page is also not prefetched for them."""
+    snapshot = _snapshot(url, state, database)
     live = state.get("live")            # this question's choice (None = LIVE_FETCH alone decides)
     title = "" if "error" in snapshot else snapshot.get("title", "")
     with events.group("page", title or events.url_title(url)) as g:     # progress events for the front end; the returned text is unchanged
-        start_prefetch(url, snapshot, live=live)   # no-op unless live and LIVE_PREFETCH=on; runs in the background, before the live check
+        if detect:
+            start_prefetch(url, snapshot, live=live)   # no-op unless live and LIVE_PREFETCH=on; runs in the background, before the live check
         rid = g.row("start", url=url, title=title, state="pending") if live_enabled(live) else None
         t0 = time.monotonic()
         p = apply_page(url, snapshot, live)
@@ -44,10 +59,10 @@ def get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
         header = f"get_page 取得 {len(text)} 字，標題: {p.get('title','')}，subdomain: {p.get('subdomain','')}"
         if p.get("live_marker"):       # live (or an explicit live=False): the ledger line sits in the header, never in the page text
             header += "\n" + p["live_marker"]
-        form_ids = sorted(extract_form_ids(text))
+        form_ids = sorted(extract_form_ids(text)) if detect else []
         if form_ids:
             header += f"\n[偵測到表單編號: {', '.join(form_ids)}]"
-        else:
+        elif detect:
             # Only check here when there's no form -- when a form IS present,
             # resource_node scans the form's own (freshly-fetched) text,
             # not this page's narrative text.
@@ -65,10 +80,15 @@ def get_page_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
 @observe(as_type="tool", name="extract_links_tool")
 def extract_links_tool(url: str, state: Annotated[dict, InjectedState]) -> str:
     """取得頁面正文明確提到的其他連結。當目前頁面內容不足以回答問題、但內文提到其他相關文件或頁面時使用。"""
+    return read_links(url, state)
+
+
+def read_links(url: str, state: dict, database: bool = True) -> str:
+    """The text extract_links_tool returns."""
     # The links come from the page as the live check left it (the snapshot when nothing changed or the live fetch failed, the live text
     # when the page changed), not from the snapshot alone. get_page_tool just read this URL, so with LIVE_FETCH=on the side cache normally
     # answers without a new request. With LIVE_FETCH=off apply_page returns the snapshot page untouched: same links as before.
-    snapshot = _get_page_raw(url, subdomain=state.get("subdomain_hint"))
+    snapshot = _snapshot(url, state, database)
     live = state.get("live")
     title = "" if "error" in snapshot else snapshot.get("title", "")
     with events.group("links", title or events.url_title(url)) as g:    # progress events for the front end; the returned text is unchanged

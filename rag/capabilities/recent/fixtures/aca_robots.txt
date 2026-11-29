@@ -1,0 +1,21 @@
+# robots.txt for aca.nccu.edu.tw (Joomla)
+# Updated: 2026-09 - added Sitemap, allowed images/media/templates for rendering
+
+User-agent: *
+Disallow: /administrator/
+Disallow: /api/
+Disallow: /bin/
+Disallow: /cache/
+Disallow: /cli/
+Disallow: /components/
+Disallow: /includes/
+Disallow: /installation/
+Disallow: /language/
+Disallow: /layouts/
+Disallow: /libraries/
+Disallow: /logs/
+Disallow: /modules/
+Disallow: /plugins/
+Disallow: /tmp/
+
+Sitemap: https://aca.nccu.edu.tw/sitemap.xml

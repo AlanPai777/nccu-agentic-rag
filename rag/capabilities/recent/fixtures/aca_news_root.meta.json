@@ -1,0 +1,17 @@
+{
+  "url": "https://aca.nccu.edu.tw/zh/最新消息",
+  "fetched_at": "2026-11-25T15:08:06+08:00",
+  "status": 500,
+  "final_url": "https://aca.nccu.edu.tw/zh/最新消息",
+  "content_type": "text/html; charset=utf-8",
+  "chain": [
+    [
+      "https://aca.nccu.edu.tw/zh/最新消息",
+      500
+    ]
+  ],
+  "elapsed": 0.66,
+  "kind": "list_page",
+  "robots_allowed": true,
+  "bytes": 245753
+}

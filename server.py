@@ -72,7 +72,8 @@ _STREAM_DONE = object()  # sentinel distinct from a legitimate None chunk
 # of question this is, where the search is narrowed to, what a page mentioned, that the data is enough). Nodes with nothing to add return
 # None and send no line.
 _QUERY_TYPE_LABEL = {
-    "procedure": "辦理流程", "contact": "聯絡資訊", "resource": "表單與連結", "knowledge": "一般資訊", "compound": "多個問題",
+    "procedure": "辦理流程", "contact": "聯絡資訊", "resource": "表單與連結", "knowledge": "一般資訊", "recent": "近期公告與活動",
+    "compound": "多個問題",
 }
 _DONE_WORDS = {"夠了", "够了", "足夠", "足够", "完成", "done"}
 
@@ -117,7 +118,7 @@ def _status_text(node_name: str, delta: dict) -> str | None:
             host = hit.group(1) if "." in hit.group(1) else f"{hit.group(1)}.nccu.edu.tw"
             return f"縮小搜尋範圍：{site_name(host)}"
         return "不限定單一網站，搜尋全部網站" if "無（" in text else None
-    if node_name == "agent_node":
+    if node_name in ("agent_node", "recent_agent_node"):
         # agent_node's docstring notes resp.content is generated as a side effect of the bind_tools() call and then discarded -- it is
         # already in delta["messages"]. Empty when the model replied with tool_calls only (then the action blocks speak for it).
         msgs = delta.get("messages") or []
@@ -231,7 +232,7 @@ async def _pump(
     """
     from langfuse import get_client
     get_client().update_current_span(metadata={"session_id": session_id, "subdomain_hint": subdomain_hint})
-    current_turn = 0  # tracks state["turn"] as rewrite_node advances it, so
+    current_turn = 0  # tracks state["turn"] as the two search loops advance it, so
     # _is_retry_signal can mirror _after_self_eval's own ceiling check below
     try:
         if session_id:
@@ -272,7 +273,7 @@ async def _pump(
             elif stream_mode == "updates":
                 for node_name, delta in payload.items():
                     delta = delta or {}
-                    if node_name == "rewrite_node" and "turn" in delta:
+                    if node_name in ("rewrite_node", "recent_agent_node") and "turn" in delta:
                         current_turn = delta["turn"]
                     # Reset before the status line explaining why -- the
                     # frontend files the just-cleared draft into its

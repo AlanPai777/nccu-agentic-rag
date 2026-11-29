@@ -1,0 +1,12 @@
+{
+  "name": "cc_news",
+  "url": "https://cc.nccu.edu.tw/p/403-1001-11-1.php?Lang=zh-tw",
+  "note": "The computer centre's news, the same layout as lib_news.",
+  "fetched_at": "2026-11-27T22:47:57+08:00",
+  "status": 200,
+  "final_url": "https://cc.nccu.edu.tw/p/403-1001-11-1.php?Lang=zh-tw",
+  "kind": "page",
+  "robots_allowed": true,
+  "bytes": 26140,
+  "captured_by": "a one-off script with the system's own fetcher and robots check, not capture_fixtures.py"
+}

@@ -29,12 +29,14 @@ from rag.llm_client import simple_chat
 from rag.agentic.state import AgentState
 from rag.agentic.logic.self_eval_checks import stage1_checklist
 from rag.agentic.tools.grep import _fetched_urls
+from rag.capabilities.recent.agent import SELF_EVAL_NOTE as _RECENT_NOTE
 
 _SELF_EVAL_MAX_TURN = 20  # generous risk-only ceiling (not a correctness cap,
 # same philosophy as _MAX_STUCK/removing _MAX_TURNS elsewhere in this package) --
 # self_eval's retry loops (both 情況A and 情況B) route back through
-# rewrite_node, which increments state["turn"] every pass, so this reuses
-# that existing counter instead of inventing a new one just for self_eval.
+# rewrite_node or recent_agent_node, which increment state["turn"] every pass,
+# so this reuses that existing counter instead of inventing a new one just for
+# self_eval.
 
 _SELF_EVAL_PROMPT = """你是品質複核者，任務是判斷這次的回答有沒有問題——不是重新回答問題，只需要判斷。
 
@@ -92,6 +94,8 @@ def self_eval_node(state: AgentState) -> dict:
         urls="、".join(urls) if urls else "（尚無）",
         answer=state.get("answer") or "（無答案）",
     )
+    if state.get("query_type") == "recent":
+        prompt += _RECENT_NOTE
     raw = simple_chat(messages=[{"role": "user", "content": prompt}], max_tokens=400)
     try:
         start, end = raw.index("{"), raw.rindex("}") + 1
@@ -118,4 +122,5 @@ def _after_self_eval(state: AgentState) -> str:
         return "end"  # risk-only ceiling, not a correctness judgment
     if state.get("query_type") is None:
         return "plan"  # 情況B (or a Stage 1 failure, which never clears query_type -- see below)
-    return "rewrite"  # 情況A, or a Stage 1 failure
+    # 情況A, or a Stage 1 failure. A recent question goes back to its own loop
+    return "recent" if state.get("query_type") == "recent" else "rewrite"

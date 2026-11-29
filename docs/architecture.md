@@ -14,9 +14,10 @@ with the alternatives that were considered, are the author's own planning docume
 LLM tool-loop over the crawled NCCU academic-affairs corpus, replacing an
 earlier multi-skill LangGraph pipeline (Phase E, deleted). Query
 classification is a logging label, not a routing decision for most
-queries; RESOURCE (form lookup) and CONTACT (office lookup) are the only
-genuine early-exit routes, and even those loop back into the main tool
-loop afterward so the agent can decide if more work is needed.
+queries. RESOURCE (form lookup) and CONTACT (office lookup) are early-exit
+routes that loop back into the main tool loop afterward so the agent can
+decide if more work is needed. RECENT (what is new) has a path and a loop of
+its own, see "Recent announcements and events".
 
 ## Pipeline
 
@@ -25,9 +26,12 @@ Query
   │
   ▼
 plan_node — rag/router.py's 2-layer classifier (keyword → LLM fallback).
-             4-way split: compound / resource / contact / knowledge.
+             5-way split: compound / resource / contact / recent / knowledge.
              PROCEDURE is a label only (logging/self_eval) — it folds
              into "knowledge" here, not a separate graph route.
+  │
+  ├─(recent)───▶ recent_node ──▶ recent_agent_node ⇄ recent_tools ──▶ synthesis_node
+  │                                                (its own loop, see below)
   │
   ├─(compound)──▶ multi_sub_query_node ──▶ synthesis_node
   │               (splits on 逗號/句號; each sub-query runs its own nested
@@ -80,6 +84,49 @@ plan_node — rag/router.py's 2-layer classifier (keyword → LLM fallback).
 - **No hardcoded office/form lists.** Office detection (`_detect_offices()`) and form extraction work against whatever the retrieved content actually contains, not a fixed list tied to one procedure (e.g. leave-of-absence).
 - **`self_eval_node` runs on every path**, including ones routed directly — a smooth routing path doesn't guarantee a correct answer. Two-stage: a free deterministic checklist gate first, LLM judgment only if that passes. No hard retry cap, just a generous turn-count ceiling as a safety net.
 - **No parametric fallback.** If retrieval genuinely finds nothing, the system says so — it does not answer from the LLM's own training knowledge. NCCU-specific institutional detail (which office handles what, current phone extensions, form IDs) is exactly the kind of long-tail fact no LLM's training data reliably has right.
+
+## Recent announcements and events
+
+A question that names both a time and something that gets announced (公告, 活動, 講座, 消息, 新聞, 更新) is classified `recent` by the
+keyword layer. When the keywords do not settle it, the LLM layer can also choose `recent`. The code is in `rag/capabilities/recent/`.
+
+```
+live check on    plan_node ─▶ recent_node ─▶ recent_agent_node ⇄ recent_tools ─▶ synthesis_node ─▶ self_eval_node
+live check off   plan_node ─▶ recent_node ─▶ synthesis_node ─▶ END   (not judged)
+```
+
+- **`recent_node`** reads the list pages and puts one message into the conversation. A question that names no unit reads the preset
+  pages (campus announcements, academic affairs news, activity registration site). A question that names a registered unit reads that
+  unit's page only, and naming an office reads the units registered under it. The units and the words that name them are in the
+  registry, matched as text with no model call. It asks each host's `robots.txt` first (RFC 9309, only the `*` group, cached for a day). Successful
+  reads are cached for 10 minutes. A browser is used when a page comes back empty, as a Cloudflare challenge or a 403, or yields no
+  item. It waits at most 60 seconds, and a page that was not read is named in the message with the reason.
+- **The message states the facts the program can work out**: the period the question means (今天, 昨天, 本週, a date, and so on), how
+  far back each page reaches, whether a period holds nothing, which items are pinned or outside the period, and what must be told to
+  the asker. A count is written only when a page covers the whole period.
+- **Its loop is separate from the general one.** It has its own instructions and two tools, `get_page_tool` and `extract_links_tool`,
+  which read the site only and never the database. There is no search, form lookup or office lookup. The model decides whether to open
+  an item or look for older pages. The loop stops after 20 turns or on repeated calls.
+- **Answering rules** are appended to the synthesis prompt only when such a message is present, so other questions keep their prompt.
+- **Further questions** are appended to the answer by program, one for each registered unit that was not read, for example
+  圖書館最近有什麼新公告. Each is a whole question. The system does not carry anything over from the previous question. The command line
+  shows them. They are not streamed to the front end.
+- **`self_eval_node`** sends a rejected recent answer back to the recent loop. Without the live check the answer is not judged.
+- **In a compound question** the recent part goes through the same loop. If the whole answer is rejected, the retry uses the general loop.
+
+### Limitations
+
+These come from the design or from a handful of single runs, not from a measured evaluation.
+
+- Only the first page of each list is read at the start, so an older date may not be found. The next page of the campus announcements
+  is a script button with no address on the page.
+- Only registered units can be read. A follow-up typed by hand, such as 那昨天呢, is not understood as one.
+- A question that says 新公告 without a word for a time is left to the LLM layer of the router.
+- A question wrongly classified as recent has no search tool to fall back on.
+- A publication date can be presented as if it were the day an event takes place. A rule now asks the model not to.
+- A question about announcements may also list events.
+- Pages the model opens are not checked against `robots.txt`. Only the list pages are.
+- Rendering a list page in the browser has been tested with a stand-in only.
 
 ## Assistant API server
 
@@ -181,7 +228,7 @@ contact_node ──▶ contacts.fetch_contact_pages ┤          side cache rag/
 ### Known limitations
 
 - `aff.nccu.edu.tw` and `mend.nccu.edu.tw` do not send an intermediate certificate, like `cashier`, but they are not on the exception list. Their pages show as unreachable.
-- robots.txt is not read while running. The 10-second pace for `osa` is written into the settings by hand, and other hosts' robots.txt files have not been checked.
+- robots.txt is read while running only for the list pages of recent announcements. Other page reads do not check it. The 10-second pace for `osa` is written into the settings by hand.
 - A page that is fetched but yields no people is not reported as such to the user.
 - The failure message "未能連上官網" is shown for every failed fetch, including a 404 or an empty page.
 - Contact lists are limited to a few people per office in the final answer, even when the page lists many more.
@@ -200,11 +247,12 @@ contact_node ──▶ contacts.fetch_contact_pages ┤          side cache rag/
 | `rag/agentic/logic/` | Pure functions behind the nodes — office/form detection, rewrite, self-eval checks — testable without any graph state |
 | `rag/agentic/tools/` | The 5 tools the agent can call: `search_texts` (FTS5 on the rewritten query and on the question as asked, merged, then an LLM judge; F37), `grep_texts`, `get_page`, `extract_links`, `get_form` |
 | `rag/router.py` | 2-layer query classifier (keyword → LLM fallback), reused by `plan_node` |
+| `rag/capabilities/recent/` | Recent announcements and events: time window, list parsers, registry, reading, message, graph node and its loop |
 | `rag/agent_tools.py` | Retrieval primitives reading from `output/<subdomain>/extracted_*.jsonl` |
 | `rag/llm_client.py` | Ollama cloud / OpenRouter client |
 | `rag/eval.py` | 13-criteria / 26-point scoring used in regression testing |
 | `rag/skills/office_lookup_skill.py` | Office-contact lookup against `output/office_contacts_index.jsonl`; regex-parses labeled/tabular page layouts first, falls back to an LLM extraction pass (`_llm_extract_contacts()`) over the whole page when the regex layer can't find an explicit name label (2026-09-03 fix — see `debug.md`) |
-| `rag/live/` | Live check against nccu.edu.tw: `hook.py` (`apply_page`/`apply_form`), `fetcher.py`, `browser.py` (Chromium owner thread), `escalate.py` (when a static result is not enough, and the shared static-then-browser sequence), `contacts.py`, `forms.py`, `compare.py`, `resolve.py`, `ledger.py` (markers, footer), `sources.py`, `events.py`, `site_names.py`, `config.py` |
+| `rag/live/` | Live check against nccu.edu.tw: `hook.py` (`apply_page`/`apply_form`), `fetcher.py`, `browser.py` (Chromium owner thread), `escalate.py` (when a static result is not enough, and the shared static-then-browser sequence), `contacts.py`, `forms.py`, `compare.py`, `resolve.py`, `robots.py`, `ledger.py` (markers, footer), `sources.py`, `events.py`, `site_names.py`, `config.py` |
 | `rag/classic_rag.py` | Separate, stable classic (embedding-based) RAG system — not part of this pipeline, see README |
 
 ## Project structure
@@ -255,6 +303,9 @@ rag/
 │       └── form.py                   get_form_tool
 │
 ├── live/                     # Phase J: live check against nccu.edu.tw (see the section above)
+│
+├── capabilities/
+│   └── recent/                   # Recent announcements and events (see the section above)
 │
 ├── skills/
 │   ├── office_lookup_skill.py    # Dynamic office-contact lookup (output/office_contacts_index.jsonl)
