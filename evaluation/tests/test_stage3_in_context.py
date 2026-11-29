@@ -1,9 +1,9 @@
 """
 「系統有沒有讀到」（in_context）改由 Claude 判斷之後的行為（2026-11-15，plan 13.19）。離線，不呼叫 LLM。
 
-  * 答對而且有依據的 keypoint → 直接算讀到（inferred）；不適用的不判
-  * 沒答對的 keypoint → 看 judge.json 的 in_context；true 一定要附引文，引文要真的在系統讀到的文字裡；沒有判斷 → 警告、算沒讀到
-  * Context Sentence Recall = 讀到的 ÷ 適用的 keypoint（含引用登記表的）；Precision 仍是字串比對；F1 混合
+  * 答對而且有依據的 keypoint → 直接算讀到（inferred）
+  * 沒答對的 keypoint（含條件不成立的 not_applicable，2026-11-29）→ 看 judge.json 的 in_context；true 一定要附引文，引文要真的在系統讀到的文字裡；沒有判斷 → 警告、算沒讀到
+  * Context Sentence Recall = 讀到的 ÷ 全部 keypoint（扣 excluded；含引用登記表的）；Precision 仍是字串比對；F1 混合
   * in_context 無論怎麼判，Completeness、Hallucination、Irrelevance、事實／答案為單位、Accuracy 都不能變
 """
 import copy
@@ -57,7 +57,7 @@ class InferredTest(unittest.TestCase):
         for row in s2["keypoints"]["funnel_stage2"]:
             self.assertNotIn("in_context", row)
             self.assertNotIn("matched_reference", row)
-        self.assertEqual(s2["metrics_version"], "2026-11-15.excluded-keypoints")
+        self.assertEqual(s2["metrics_version"], "2026-11-29.all-keypoints")
 
 
 class JudgedTest(unittest.TestCase):
@@ -96,12 +96,23 @@ class JudgedTest(unittest.TestCase):
 
 
 class NotApplicableTest(unittest.TestCase):
-    def test_a_not_applicable_keypoint_is_left_out_of_the_denominator(self):
+    def run_na(self, **extra):
         j = copy.deepcopy(JUDGE)
-        j["keypoints"][2].update({"verdict": "not_applicable", "claims": []})
-        s = run_score(j)
-        self.assertEqual(funnel(s)["K3"]["in_context"], None)
-        self.assertEqual((s["context"]["sentence"]["read"], s["context"]["sentence"]["applicable"], s["context"]["sentence"]["r"]), (2, 2, 1.0))
+        j["keypoints"][2].update({"verdict": "not_applicable", "claims": [], **extra})
+        return run_score(j)
+
+    def test_a_not_applicable_keypoint_stays_in_the_denominator_and_is_judged_for_reading(self):
+        s = self.run_na(in_context=False, context_reason="沒有")
+        self.assertEqual((funnel(s)["K3"]["verdict"], funnel(s)["K3"]["in_context"], funnel(s)["K3"]["stated_correctly"]), ("not_applicable", False, False))
+        self.assertEqual((s["context"]["sentence"]["read"], s["context"]["sentence"]["applicable"]), (2, 3))
+        quote = PRED["context"][1]["text"][:30]
+        s = self.run_na(in_context=True, context_quote=quote)
+        self.assertEqual((s["context"]["sentence"]["read"], s["context"]["sentence"]["r"]), (3, 1.0))
+
+    def test_a_not_applicable_keypoint_without_a_judgement_is_a_warning(self):
+        s = self.run_na()
+        self.assertEqual(funnel(s)["K3"]["in_context_source"], "missing")
+        self.assertTrue(any("K3" in w and "in_context" in w for w in s["warnings"]))
 
 
 class NothingElseMovesTest(unittest.TestCase):
@@ -122,7 +133,7 @@ class LabelsTest(unittest.TestCase):
         self.assertIn("Claude", sen["r_source"])
         self.assertIn("字串比對", sen["p_source"])
         self.assertIn("混合", sen["f_note"])
-        self.assertEqual(s["metrics_version"], "2026-11-15.excluded-keypoints")
+        self.assertEqual(s["metrics_version"], "2026-11-29.all-keypoints")
         self.assertIn("不能與之後的直接比較", s["context"]["metrics_note"])
         self.assertIsNotNone(sen["f"])
 

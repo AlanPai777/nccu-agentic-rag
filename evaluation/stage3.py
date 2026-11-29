@@ -23,9 +23,10 @@ evaluation/stage3.py
 
 命名：K = gold 的 keypoint，c = 答案的主張（claim），E = 證據項目（evidence item）。
 
-定義（2026-11-11 與使用者確認）：
-  Keypoint        Completeness / Hallucination / Irrelevance = Relevant / Wrong / Irrelevant 的 keypoint ÷ keypoint 總數
-  事實為單位      P = Relevant ÷ (Relevant + Wrong)   R = Relevant ÷ keypoint 總數   F1 = 調和平均
+定義（2026-11-11 與使用者確認，2026-11-29 改分母與 F1）：
+  K 一律是全部 keypoint，只扣 gold 標了 excluded 的；條件不成立的條件式 keypoint（not_applicable）算沒提到。
+  Keypoint        Completeness / Hallucination / Irrelevance = Relevant / Wrong / 沒提到 的 keypoint ÷ K
+  事實為單位      P = Relevant ÷ (Relevant + Wrong)（沒講到任何事實時沒有數值）   R = Relevant ÷ K   F1 = 2×Relevant ÷ (Relevant + Wrong + K)
   答案為單位      P = 正確陳述某個 keypoint 的主張 ÷ 全部主張   R = Relevant ÷ keypoint 總數   F1
                   （額外但正確的資訊在這一組會讓 P 下降，這組量的是答案聚焦程度，不是對錯）
   有依據的主張比例  有證據支持的主張 ÷ 全部主張（單獨一個數，沒有 R 與 F1；唯一管 gold 沒列的敘述）
@@ -86,11 +87,11 @@ OUTPUT_FORMAT = {
             "relevant：答案裡有與這個 keypoint 相關且一致的陳述（不必每個細節都一樣，最重要的資訊一致即可）。",
             "irrelevant：答案沒有提到，或只說資訊不足。",
             "wrong：答案對這個 keypoint 給了具體但不同的內容。",
-            "not_applicable：只用在有適用條件的 keypoint（text 寫「答案若…」）。答案沒有滿足條件（例如根本沒列承辦人）時判 not_applicable，不計入分母；滿足條件才判 relevant 或 wrong。",
+            "not_applicable：只用在有適用條件的 keypoint（text 寫「答案若…」）。答案沒有滿足條件（例如根本沒列承辦人）時判 not_applicable；分數上算沒提到（仍在分母）。滿足條件才判 relevant、irrelevant 或 wrong。",
             "claims 列出 trace.json 裡直接陳述這個 keypoint 的主張編號；沒提到就留空陣列。同一個主張可以同時連到多個 keypoint。",
             "每個 keypoint 都要有一筆。",
             "in_context（系統有沒有讀到這個 keypoint 要的事實）：由你判斷「事實」有沒有在系統讀到的文字裡，不是比對字句；寫法不同、版面不同都不影響，要看意思，而且事實要歸在對的單位或人（例如分機要是出納組的，不是別的單位的）。系統讀到的文字在 prediction.json 的 context（judge_input 的 context_items 列出每一項）。",
-            "什麼時候要填 in_context：verdict 是 relevant、而且它連到的主張有依據（supported）時不用填（程式直接算讀到）；not_applicable 不用填；其餘（irrelevant、wrong，或 relevant 但沒有依據）一定要填。",
+            "什麼時候要填 in_context：verdict 是 relevant、而且它連到的主張有依據（supported）時不用填（程式直接算讀到）；其餘（irrelevant、wrong、not_applicable，或 relevant 但沒有依據）一定要填。not_applicable 的 keypoint 問的是它描述的事實有沒有讀到（例如條件是「答案提到出納組」，就看有沒有讀到出納組的聯絡人與分機）。",
             "in_context=true 一定要附 context_quote：從系統讀到的文字（context_items 裡的某一項）原樣抄一小段（20～60 字以內），程式會驗證它真的在系統讀到的文字裡；驗證失敗會被當成沒讀到。in_context=false 不用附引文，寫 context_reason 說明找過什麼、沒找到。",
         ],
     },
@@ -385,7 +386,9 @@ def check_trace(ti: dict, tr: dict) -> dict:
 
 # --- score --------------------------------------------------------------------
 def _f1(p, r):
-    return None if p is None or r is None or (p + r) == 0 else round(2 * p * r / (p + r), 4)
+    if p is None or r is None:
+        return None
+    return 0.0 if (p + r) == 0 else round(2 * p * r / (p + r), 4)
 
 
 def _r(x):
@@ -418,12 +421,13 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
     rel = sum(v["verdict"] == "relevant" for v in live_v.values())
     wrong = sum(v["verdict"] == "wrong" for v in live_v.values())
     na = sum(v["verdict"] == "not_applicable" for v in live_v.values())
-    K = K_all - len(excl) - na           # 不適用的條件式 keypoint、被排除的 keypoint 都不計入分母
-    irr = K - rel - wrong
+    K = K_all - len(excl)                # 只有被排除的 keypoint 不進分母；條件不成立（not_applicable）的算沒提到
+    irr = K - rel - wrong                # 含 not_applicable
 
     # 事實為單位
     p_fact = rel / (rel + wrong) if (rel + wrong) else None
     r_fact = rel / K if K else None
+    f1_fact = _r(2 * rel / (rel + wrong + K)) if K else None      # 用條數算：沒講到任何事實時 P 沒有數值，F1 是 0
 
     # 答案為單位：正確陳述某個 keypoint 的主張
     linked_ok = set()
@@ -457,8 +461,8 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
                                   "rule_detail": {k: rule[kid].get(k) for k in ("matched_expressions", "wrong") if rule[kid].get(k)}})
 
     # 系統有沒有讀到每個 keypoint 要的事實（in_context）：不再比對 gold 的引用（2026-11-15）。
-    #   答對而且有依據 → 直接算讀到（答案那句話已有「系統看到的內容」當依據）；條件不適用 → 不判；
-    #   其餘（沒寫、寫錯、答對但沒依據）→ 看 judge.json 裡 Claude 的 in_context 判斷，true 要附原樣引文，程式驗證引文真的在系統讀到的文字裡。
+    #   答對而且有依據 → 直接算讀到（答案那句話已有「系統看到的內容」當依據）；
+    #   其餘（沒寫、寫錯、條件不成立、答對但沒依據）→ 看 judge.json 裡 Claude 的 in_context 判斷，true 要附原樣引文，程式驗證引文真的在系統讀到的文字裡。
     pred = _read(run_dir / "prediction.json")
     readable = readable_context(pred.get("context") or [])
     in_ctx: dict[str, dict] = {}
@@ -466,8 +470,6 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
         kid, v = k["id"], verdicts[k["id"]]
         if kid in excl:
             in_ctx[kid] = {"value": None, "source": "excluded", "quote": None}
-        elif v["verdict"] == "not_applicable":
-            in_ctx[kid] = {"value": None, "source": "not_applicable", "quote": None}
         elif v["verdict"] == "relevant" and kid not in ungrounded:
             in_ctx[kid] = {"value": True, "source": "inferred", "quote": None}
         else:
@@ -503,10 +505,6 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
             funnel.append({"id": k["id"], "verdict": "excluded", "in_context": None, "in_context_source": "excluded",
                            "stated_correctly": None, "grounded": None, "excluded_reason": excl[k["id"]].get("reason")})
             continue
-        if v["verdict"] == "not_applicable":
-            funnel.append({"id": k["id"], "verdict": "not_applicable", "in_context": None, "in_context_source": "not_applicable",
-                           "stated_correctly": None, "grounded": None})
-            continue
         funnel.append({
             "id": k["id"],
             "in_context": ic["value"],
@@ -530,8 +528,8 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
         "keypoint": {"relevant": rel, "wrong": wrong, "irrelevant": irr, "total": K, "not_applicable": na, "excluded": len(excl),
                      "completeness": _r(rel / K) if K else None, "hallucination": _r(wrong / K) if K else None,
                      "irrelevance": _r(irr / K) if K else None},
-        "fact_unit": {"precision": _r(p_fact), "recall": _r(r_fact), "f1": _f1(p_fact, r_fact),
-                      "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ keypoint 總數"},
+        "fact_unit": {"precision": _r(p_fact), "recall": _r(r_fact), "f1": f1_fact,
+                      "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"},
         "claim_unit": {"claims": C, "correct_claims": len(linked_ok), "precision": _r(p_claim), "recall": _r(r_fact),
                        "f1": _f1(p_claim, r_fact),
                        "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"},
@@ -546,7 +544,7 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
     def fmt(x):
         return "—" if x is None else f"{x:.2f}"
     print(f"\n題目：{gold['query']}   run：{st2['run_id']}")
-    print(f"Keypoint            Completeness {fmt(scores['keypoint']['completeness'])}  Hallucination {fmt(scores['keypoint']['hallucination'])}  Irrelevance {fmt(scores['keypoint']['irrelevance'])}   (relevant {rel} / wrong {wrong} / irrelevant {irr}" + (f" / 不適用 {na}" if na else "") + ")")
+    print(f"Keypoint            Completeness {fmt(scores['keypoint']['completeness'])}  Hallucination {fmt(scores['keypoint']['hallucination'])}  Irrelevance {fmt(scores['keypoint']['irrelevance'])}   (relevant {rel} / wrong {wrong} / irrelevant {irr}" + (f"，其中條件不成立 {na}" if na else "") + f"；K={K})")
     print(f"事實為單位 P／R／F1   {fmt(p_fact)} / {fmt(r_fact)} / {fmt(scores['fact_unit']['f1'])}")
     print(f"答案為單位 P／R／F1   {fmt(p_claim)} / {fmt(r_fact)} / {fmt(scores['claim_unit']['f1'])}   (主張 {C}，正確 {len(linked_ok)})")
     print(f"有依據的主張比例      {fmt(support_rate)}   ({len(supported)}/{C})" + (f"  沒依據：{unsupported}" if unsupported else ""))

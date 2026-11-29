@@ -18,7 +18,7 @@ class RuleAccuracyTest(unittest.TestCase):
     def test_switchboard_and_extension_without_any_person(self):
         v, s, _ = verdicts("電話 (02)2939-3091 分機 62120")
         self.assertEqual(v, {"K1": "hit", "K2": "hit", "K3": "not_applicable"})
-        self.assertEqual((s["hit"], s["hard_keypoints"], s["accuracy"]), (2, 2, 1.0))     # 不適用的不計入
+        self.assertEqual((s["hit"], s["hard_keypoints"], s["accuracy"]), (2, 3, 0.6667))  # 條件不成立的 K3 仍在分母
 
     def test_a_correct_person_pair_makes_k3_applicable_and_a_hit(self):
         v, s, _ = verdicts("電話 (02)2939-3091 分機 62120；劉桂芬（組長）分機 62120")
@@ -46,7 +46,7 @@ class RuleAccuracyTest(unittest.TestCase):
     def test_an_answer_with_no_number_misses_everything_it_can_miss(self):
         v, s, _ = verdicts("請洽出納組辦理。")
         self.assertEqual(v, {"K1": "miss", "K2": "miss", "K3": "not_applicable"})
-        self.assertEqual((s["hit"], s["hard_keypoints"], s["accuracy"]), (0, 2, 0.0))
+        self.assertEqual((s["hit"], s["hard_keypoints"], s["accuracy"]), (0, 3, 0.0))
 
     def test_an_allowed_extension_alone_hits_k2_but_not_k1(self):
         v, _, _ = verdicts("辦公室分機為 62123")

@@ -55,7 +55,7 @@ class NoExclusionTest(unittest.TestCase):
         self.assertEqual(s["excluded_keypoints"], [])
         self.assertEqual(s["keypoint"]["excluded"], 0)
         self.assertEqual(s["keypoint"]["total"], len(GOLD["keypoints"]))
-        self.assertEqual(s["metrics_version"], "2026-11-15.excluded-keypoints")
+        self.assertEqual(s["metrics_version"], "2026-11-29.all-keypoints")
 
 
 class ExclusionTest(unittest.TestCase):

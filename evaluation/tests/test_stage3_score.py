@@ -3,7 +3,7 @@ stage3 score 與 score_programmatic：整條離線管線在三個出納組案例
 
   乾淨答案      列了兩位承辦人，配對都對，6 個主張全有依據
   改壞的答案    劉桂芬配 62123、林瓊蓮職稱錯、傳真與樓層錯、憑空的辦公時間與職掌；隔離回推用 tampered_v1 的記錄
-  沒列承辦人    K3 不適用，不計入分母
+  沒列承辦人    K3 條件不成立，仍在分母、算沒提到（2026-11-29）
 
 這些數字是 2026-11-11 與使用者確認的定義（plan/phase_k_evaluation_design.md 第 13 節）。
 若這裡的斷言失敗，代表有人改了指標的算法：那是定義變更，要註明版本，舊分數不能與新分數直接比較。
@@ -75,7 +75,7 @@ class TamperedAnswerTest(unittest.TestCase):
 
 
 class NoPersonAnswerTest(unittest.TestCase):
-    def test_k3_is_not_applicable_and_left_out_of_the_denominators(self):
+    def test_k3_is_not_applicable_and_counts_as_not_stated(self):
         text = "總務處出納組的聯絡資訊如下：\n\n*   電話： (02) 2939-3091 分機 62120\n*   傳真： (02) 2939-4784\n*   地點： 行政大樓 5 樓"
         ev = lambda q: [{"item": "E1", "quote": q}]
         trace = {"claims": [
@@ -85,7 +85,7 @@ class NoPersonAnswerTest(unittest.TestCase):
             {"id": "c4", "answer_span": "行政大樓 5 樓", "status": "supported", "evidence": ev("行政大樓 5 樓")}],
             "judge": {"model": "test"}}
         judge = {"keypoints": [{"id": "K1", "verdict": "relevant", "claims": ["c1"]}, {"id": "K2", "verdict": "relevant", "claims": ["c2"]},
-                               {"id": "K3", "verdict": "not_applicable", "claims": []}], "judge": {"model": "test"}}
+                               {"id": "K3", "verdict": "not_applicable", "claims": [], "in_context": False}], "judge": {"model": "test"}}
         ti = dict(helpers.read(helpers.TAMPER / "trace_input.json"), answer_text=text)
         pred = dict(PRED, answer_raw=text, answer_body=text, run_id="nopeople")
         with tempfile.TemporaryDirectory() as d:
@@ -93,12 +93,13 @@ class NoPersonAnswerTest(unittest.TestCase):
             helpers.build_run(d, prediction=pred, trace_input=ti, trace=trace, judge=judge)
             s = helpers.score(d)
         kp = s["keypoint"]
-        self.assertEqual((kp["relevant"], kp["not_applicable"], kp["total"]), (2, 1, 2))
-        self.assertEqual(kp["completeness"], 1.0)
-        self.assertEqual(s["fact_unit"]["f1"], 1.0)
+        self.assertEqual((kp["relevant"], kp["irrelevant"], kp["not_applicable"], kp["total"]), (2, 1, 1, 3))
+        approx(self, kp["completeness"], 2 / 3)
+        self.assertEqual(s["fact_unit"]["precision"], 1.0)
+        approx(self, s["fact_unit"]["f1"], 0.8)                     # 2×2 ÷（2＋3）
         approx(self, s["claim_unit"]["precision"], 0.5)             # 4 個主張裡 2 個直接陳述 keypoint
-        approx(self, s["claim_unit"]["f1"], 2 / 3)
-        self.assertEqual((s["accuracy_rule"]["hit"], s["accuracy_rule"]["hard_keypoints"]), (2, 2))
+        approx(self, s["claim_unit"]["f1"], 0.5714)
+        self.assertEqual((s["accuracy_rule"]["hit"], s["accuracy_rule"]["hard_keypoints"]), (2, 3))
         self.assertEqual(s["disagreements"], [])
         self.assertEqual([f["verdict"] for f in s["funnel"]], ["relevant", "relevant", "not_applicable"])
 

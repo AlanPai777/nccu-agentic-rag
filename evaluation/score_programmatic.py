@@ -17,6 +17,7 @@ evaluation/score_programmatic.py
 輸出：同資料夾的 scores.stage2.json，並印出摘要。
 """
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -29,11 +30,15 @@ from pathlib import Path
 # 2026-11-15（第二次）：gold 的 keypoint 可以標 `excluded`（議題 F39：定義不夠明確，先不計分）。標了的不進任何分母（Completeness、Hallucination、
 # Irrelevance、Context Recall、規則版 Accuracy、Words／Sentence 字串比對），判定照舊保留，scores.json 另列被排除的項目與理由。沒有標 excluded 的題目，
 # 數字與前一版逐位元相同；有標的題目與前一版不能直接比較。
-METRICS_VERSION = "2026-11-15.excluded-keypoints"
-METRICS_NOTE = ("Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對；分母含引用登記表的 keypoint。"
-                "Sentence Precision 與 Words 指標是字串比對的機械指標，只供跨 run 比較；Sentence F1 混用兩者。"
-                "此版本之前的 Context Sentence Recall／F1 不能與之後的直接比較。"
-                "gold 標了 excluded 的 keypoint 不計入任何分母。")
+# 2026-11-29：(1) 分母改用全部 keypoint：條件式 keypoint 的條件不成立時（verdict not_applicable，標籤保留）算「沒提到」，
+# 不再移出分母，也要判有沒有讀到；規則版 Accuracy 的分母是全部 hard keypoint。只有 excluded 不進分母。(2) Keypoint F1 = 2×relevant ÷（relevant＋wrong＋K），
+# 沒講到任何事實時是 0（Precision 仍沒有數值）；P＋R＝0 的 F1 記 0。(3) Sentence Precision 的分子按字的位置算，重疊的原文只算一次。
+# (4) Words 與 ROUGE-L 忽略純標點的詞（含空詞）。(5) scores.stage2.json 存下三個字面指標的明細與輸入指紋。此版本之前的分數不能與之後的直接比較。
+METRICS_VERSION = "2026-11-29.all-keypoints"
+METRICS_NOTE = ("分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。"
+                "Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。"
+                "Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。"
+                "ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent / "registry"))
@@ -63,13 +68,49 @@ def prf(p: float, r: float) -> float:
     return 0.0 if (p + r) == 0 else 2 * p * r / (p + r)
 
 
+def is_punct(w: str) -> bool:
+    """這個詞是不是只有標點、符號或空白（空詞也算）；Words 與 ROUGE-L 不計這種詞。"""
+    return all(unicodedata.category(ch)[0] in "PSZC" for ch in w)
+
+
 # --- ROUGE-L -------------------------------------------------------------
-def rouge_l(hyp: str, ref: str) -> dict:
+def rouge_tokens(text: str) -> list[str]:
+    """ROUGE-L 比對用的詞：jieba 切詞後去掉標點與空白。"""
     import jieba
+    return [w for w in jieba.cut(text or "") if not is_punct(w)]
+
+
+def lcs_positions(a: list[str], b: list[str]) -> tuple[list[int], list[int]]:
+    """最長共同子序列在兩邊的位置（可能有多種對法，取其中一種）。"""
+    n, m = len(a), len(b)
+    t = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            t[i][j] = t[i - 1][j - 1] + 1 if a[i - 1] == b[j - 1] else max(t[i - 1][j], t[i][j - 1])
+    i, j, ai, bi = n, m, [], []
+    while i and j:
+        if a[i - 1] == b[j - 1]:
+            ai.append(i - 1)
+            bi.append(j - 1)
+            i, j = i - 1, j - 1
+        elif t[i - 1][j] > t[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return ai[::-1], bi[::-1]
+
+
+def rouge_detail(hyp: str, ref: str) -> dict:
+    h, r = rouge_tokens(hyp), rouge_tokens(ref)
+    hi, ri = lcs_positions(h, r)
+    return {"answer_words": h, "gold_words": r, "lcs": len(hi), "answer_hit": hi, "gold_hit": ri}
+
+
+def rouge_l(hyp: str, ref: str) -> dict:
     import rouge_chinese
 
-    h = " ".join(jieba.cut(hyp or ""))
-    r = " ".join(jieba.cut(ref or ""))
+    h = " ".join(rouge_tokens(hyp))
+    r = " ".join(rouge_tokens(ref))
     if not h.strip() or not r.strip():
         return {"p": 0.0, "r": 0.0, "f": 0.0}
     try:
@@ -95,7 +136,7 @@ def counted_context(context: list[dict]) -> tuple[list[dict], list[int]]:
 
 def _words(text: str) -> list[str]:
     import jieba
-    return [w for w in jieba.cut(text) if w.strip()]          # 與 WSM split_words 相同：只去掉空白詞
+    return [w for w in jieba.cut(text) if not is_punct(w)]    # WSM split_words 只去掉空白詞；2026-11-29 起標點也不算詞
 
 
 def context_scores(keypoints: list[dict], context: list[dict]) -> tuple[dict, list[dict]]:
@@ -104,7 +145,7 @@ def context_scores(keypoints: list[dict], context: list[dict]) -> tuple[dict, li
     ctx_norm = norm(ctx_text)
     ctx_words = set(_words(ctx_text))
 
-    per_kp, matched_chars, gold_words = [], 0, set()
+    per_kp, covered, matches, gold_words = [], set(), [], set()
     for kp in keypoints:
         if kp.get("excluded"):
             per_kp.append({"id": kp["id"], "in_context": None, "matched_reference": None, "n_references": 0,
@@ -126,14 +167,18 @@ def context_scores(keypoints: list[dict], context: list[dict]) -> tuple[dict, li
             "n_references": len(refs),
         })
         if best:
-            matched_chars += len(norm(best))
+            # 按字的位置算：標在讀入文字上第一次出現的地方，重疊的部分只算一次
+            t = norm(best)
+            start = ctx_norm.find(t)
+            covered |= set(range(start, start + len(t)))
+            matches.append({"id": kp["id"], "text": best, "start": start, "chars": len(t)})
         # Words 的 gold 詞集合：每個 keypoint 取與 context 詞重疊最多的那條 reference
         if refs:
             def overlap(r):
                 return len(set(_words(r)) & ctx_words)
             gold_words |= set(_words(max(refs, key=overlap)))
 
-    s_precision = matched_chars / len(ctx_norm) if ctx_norm else 0.0   # 字數，WSM EIR 做法（字串比對；只供比較）
+    s_precision = len(covered) / len(ctx_norm) if ctx_norm else 0.0   # 字數（字串比對；只供比較）。WSM 逐句累加，這裡重疊只算一次
     common = gold_words & ctx_words
     w_precision = len(common) / len(ctx_words) if ctx_words else 0.0
     w_recall = len(common) / len(gold_words) if gold_words else 0.0
@@ -145,6 +190,10 @@ def context_scores(keypoints: list[dict], context: list[dict]) -> tuple[dict, li
         "words": {"p": round(w_precision, 4), "r": round(w_recall, 4), "f": round(prf(w_precision, w_recall), 4)},
         "string_match": [{"id": k["id"], "found": k["in_context"], "matched_reference": k["matched_reference"]} for k in per_kp],
         "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+        "detail": {
+            "sentence": {"matches": matches, "matched_chars": len(covered), "context_chars": len(ctx_norm)},
+            "words": {"common": sorted(common), "gold_only": sorted(gold_words - ctx_words), "context_words": sorted(ctx_words)},
+        },
     }
     return scores, per_kp
 
@@ -208,10 +257,9 @@ def accuracy(gold: dict, answer: str, context: list[dict]) -> tuple[dict, list[d
             reg = _registry()
             row.update(registry_lib.check_keypoint(kp, answer, reg))
             row["applies_if"] = kp.get("applies_if")
-            if row["verdict"] != "not_applicable":
-                hard_total += 1
-                if row["verdict"] == "hit":
-                    hard_hit += 1
+            hard_total += 1                       # 條件不成立（not_applicable）也在分母，算沒命中
+            if row["verdict"] == "hit":
+                hard_hit += 1
             per_kp.append(row)
             continue
         if kp.get("value_check") == "extension_pairs":
@@ -219,11 +267,11 @@ def accuracy(gold: dict, answer: str, context: list[dict]) -> tuple[dict, list[d
             row["applies_if"] = kp.get("applies_if")
             pairs = check_pairs(answer, people)
             row["pairs_checked"] = pairs
+            hard_total += 1
             if not pairs:
-                row.update(verdict="not_applicable", note="答案沒有列出承辦人的姓名與分機，這個 keypoint 不適用，不計入")
+                row.update(verdict="not_applicable", note="答案沒有列出承辦人的姓名與分機，條件不成立，算沒命中")
                 per_kp.append(row)
                 continue
-            hard_total += 1
             bad = [{k: v for k, v in c.items() if k != "ok"} for c in pairs if not c["ok"]]
             if bad:
                 row.update(verdict="wrong", wrong={"pair_mismatches": bad})
@@ -262,8 +310,25 @@ def accuracy(gold: dict, answer: str, context: list[dict]) -> tuple[dict, list[d
         "hard_keypoints": hard_total,
         "hit": hard_hit,
         "accuracy": round(hard_hit / hard_total, 4) if hard_total else None,
-        "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；條件式 keypoint 不適用時不計入",
+        "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中",
     }, per_kp
+
+
+def input_fingerprint(gold_path: Path, pred: dict) -> dict:
+    """算分用的輸入指紋：之後重算對不上時，查得出是 gold、答案還是斷詞／ROUGE 套件變了。"""
+    from importlib.metadata import PackageNotFoundError, version
+
+    def pkg(name):
+        try:
+            return version(name)
+        except PackageNotFoundError:
+            return None
+
+    def sha(data: bytes) -> str:
+        return hashlib.sha256(data).hexdigest()
+
+    return {"gold_sha256": sha(gold_path.read_bytes()), "answer_sha256": sha((pred.get("answer_raw") or "").encode("utf-8")),
+            "packages": {n: pkg(n) for n in ("jieba", "rouge-chinese")}}
 
 
 def main():
@@ -286,6 +351,8 @@ def main():
 
     # 漏斗在階段 3 才完整（有沒有讀到、被答案用到、說對了）；這裡只留規則版的判定
     funnel = [{"id": k["id"], "rule_verdict": k["verdict"]} for k in acc_kp]
+    detail = ctx.pop("detail")
+    detail["rouge_l"] = rouge_detail(answer, gold["content"])
 
     out = {
         "query_id": gold["query_id"],
@@ -297,6 +364,8 @@ def main():
         "accuracy": acc,
         "context": ctx,
         "keypoints": {"accuracy_rule": acc_kp, "funnel_stage2": funnel},
+        "detail": detail,
+        "inputs": input_fingerprint(Path(args.gold), pred),
     }
     out_path = pred_path.with_name("scores.stage2.json")
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

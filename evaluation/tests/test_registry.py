@@ -317,10 +317,10 @@ class AccuracyWithRegistryTest(unittest.TestCase):
         summary, rows = accuracy(_gold(self.KPS), answer, [])
         return summary, {r["id"]: r["verdict"] for r in rows}
 
-    def test_conditional_offices_not_mentioned_are_not_counted(self):
+    def test_conditional_offices_not_mentioned_stay_in_the_denominator(self):
         s, v = self.run_acc("請洽註冊組王組長（分機 63273）。")
         self.assertEqual(v, {"Kr": "hit", "Ks": "not_applicable", "Kf": "not_applicable"})
-        self.assertEqual((s["hard_keypoints"], s["hit"]), (1, 1))
+        self.assertEqual((s["hard_keypoints"], s["hit"]), (3, 1))
 
     def test_mentioned_offices_are_scored(self):
         s, v = self.run_acc("註冊組王組長 63273；生僑組盧誼甄 62226；國合處在行政大樓八樓。")
