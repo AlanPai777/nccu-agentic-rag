@@ -53,10 +53,10 @@
 |---|---|---|---|
 | 0 建 gold | `python evaluation/cashier_contact/build_gold.py` | 從來源原文建 `gold.json`，每條引句逐字驗證，找不到就中止、不寫檔 | 上網查證官網前要使用者批准 |
 | 1 跑系統 | `python evaluation/run_system.py evaluation/cashier_contact/gold.json --label "…"` | 跑一次 `agentic_rag`，存 `runs/<run_id>/prediction.json`（答案與系統讀到的內容）；`--label` 選填；`--system bm25_only|agent_tools` 改跑對照系統（存 `runs_<system>/<run_id>/`，見下面「對照實驗」一節）；預設 `live=False`，`--live on` 才查現場（會連 nccu.edu.tw，`--browser off` 關瀏覽器），`--run-id` 指定資料夾名 | **會呼叫 ollama-cloud，要使用者指示才跑；`--live on` 另外要使用者批准連 nccu.edu.tw** |
-| 2 程式計算 | `python evaluation/score_programmatic.py <gold> <run_dir>/prediction.json` | ROUGE-L、規則版 Accuracy、Context 的 Sentence Precision 與 Words P／R／F1（字串比對，只供比較；**Sentence Recall 不在這裡算**） | 無，離線 |
+| 2 程式計算 | `python evaluation/score_programmatic.py <gold> <run_dir>/prediction.json` | ROUGE-L、規則版 Accuracy、Context 的 Sentence Precision 與 Words P／R／F1（字串比對，只供比較；**Sentence Recall 不在這裡算**），並存下明細與輸入指紋 | 無，離線 |
 | 3 準備 | `python evaluation/stage3.py prepare <gold> <run_dir>` | 產生 `trace_input.json`（答案正文＋答案模型實際看到的證據，**不含 gold**）與 `judge_input.json` | 無，離線 |
 | 3 回推（隔離） | 只把 `trace_input.json` 複製到全新的空資料夾，交給新的子代理，寫出 `trace.json` | 答案拆成原子主張，為每個主張找證據；做法見 `cashier_contact/tests/README.md` | 開子代理要使用者同意 |
-| 3 Keypoint 判斷 | 讀 `judge_input.json` 與 `trace.json`，寫 `judge.json` | 每個 keypoint 判 relevant／irrelevant／wrong／not_applicable，並連到直接陳述它的主張；**沒答對的 keypoint 另判 `in_context`（系統有沒有讀到那個事實），true 要附原樣引文** | 由 Claude Code 做，不呼叫 ollama |
+| 3 Keypoint 判斷 | 讀 `judge_input.json` 與 `trace.json`，寫 `judge.json` | 每個 keypoint 判 relevant／irrelevant／wrong／not_applicable，並連到直接陳述它的主張；**沒答對的 keypoint（含 not_applicable）另判 `in_context`（系統有沒有讀到那個事實），true 要附原樣引文** | 由 Claude Code 做，不呼叫 ollama |
 | 3 驗證 | `python evaluation/stage3.py check <run_dir>` | `answer_span` 與每段證據 `quote` 必須是原文的子字串；被包含的短主張不重複計入；`in_context=true` 的引文必須在系統讀到的文字裡 | 無，離線 |
 | 3 算分 | `python evaluation/stage3.py score <gold> <run_dir>` | 合併成 `scores.json` | 無，離線 |
 
@@ -96,8 +96,25 @@ python evaluation/batch.py export batchNN     # B3 的列由 --references 指的
 ```
 
 - manifest 的每筆有 `system`（`full` 不寫）；`cases_all.json` 的每筆有 `system` 與 `from_batch`；`dashboard_all.jsonl` 的列沒有 `system` 欄位就是 B3。儀表板有 Compare 檢視。
-- 第一輪（2026-11-23，`batch07`）：22 個 run 全部評測。**結果、值得看的現象與要如實說的限制在 `evaluation/batches/batch07/findings.md`，判斷時的取捨在同資料夾的 `judging_notes.md`**。11 題平均 Completeness：B1 0.363、B2 0.603、B3 0.776。單次樣本，B3 與 B1、B2 不是同時判的，不是盲的。
+- 第一輪（2026-11-23，`batch07`）：22 個 run 全部評測。**結果、值得看的現象與要如實說的限制在 `evaluation/batches/batch07/findings.md`，判斷時的取捨在同資料夾的 `judging_notes.md`**。11 題平均 Completeness：B1 0.363、B2 0.603、B3 0.776（當時的指標版本）；**用 `2026-11-29.all-keypoints` 重算是 0.354、0.549、0.776**（`batch07/rescored_all_keypoints/`）。單次樣本，B3 與 B1、B2 不是同時判的，不是盲的；B3 的 Q7、Q8、Q9、Q11 是修正系統後重跑的結果（只看其餘 7 題：0.205、0.499、0.817）。
 - 測試：`test_live_cache_dir.py`、`test_baselines_bm25_only.py`、`test_baselines_agent_tools.py`、`test_systems_in_batch.py`（含 batch06 的 11 列重新匯出與現有檔逐位元組相同）。
+
+## 指標版本：分母改為全部 keypoint（2026-11-29，`metrics_version` = `2026-11-29.all-keypoints`）
+
+**為什麼改。** 以前條件不成立的條件式 keypoint 不進分母，同一題三個系統的分母不同（例如 Q5：60、46、44），少寫的答案分母較小。改成同一把尺（議題 F8）。
+
+| 項目 | 現在 |
+|---|---|
+| 分母 K | 全部 keypoint，只扣 `excluded`；`not_applicable` 標籤保留，分數上算沒提到，**也要判 `in_context`** |
+| 規則版 Accuracy | 命中 ÷ 全部 hard keypoint |
+| Keypoint F1 | 2×Relevant ÷ (Relevant＋Wrong＋K)；沒講到任何事實時 Precision 沒有數值、F1 是 0 |
+| Sentence Precision | 按字的位置算，重疊的原文只算一次 |
+| Words、ROUGE-L | 標點與空詞不算詞 |
+| 明細 | `scores.stage2.json` 的 `detail`（比中位置、詞表、ROUGE 對到的詞）與 `inputs`（gold 指紋、套件版本） |
+
+**舊批次**：`python evaluation/rescore_batch.py evaluation/batches/<批次> --name <新資料夾>` 在複本上重算（併入 `<批次>/in_context_supplement.json` 的補判），原檔不改。版本之間不能直接比較。下面各節描述的是更早的版本。
+
+**儀表板**：新版分數的列帶明細，展開某一題最下方的「Metrics」可看每個指標的分子、分母、項目與誰判的；Compare 有同一指標三系統並排、「各類 keypoint」與「漏在哪一段」兩張表。舊版分數檔照樣能載入，只是沒有這些。
 
 ## 指標版本：gold 可以標 `excluded`，先不計分（2026-11-15，`metrics_version` = `2026-11-15.excluded-keypoints`，議題 F39）
 
@@ -136,6 +153,9 @@ python evaluation/compare_tests.py evaluation/cashier_contact/tests/tampered_v1 
 
 | 測試檔 | 檢查什麼 |
 |---|---|
+| `test_metric_rules.py` | 2026-11-29 的指標規則：重疊原文只算一次、標點不算詞、沒講到事實時 F1 是 0、存下的明細重算得出分數 |
+| `test_rescore_batch.py` | 批次重算：原檔不改、補判併進複本、對不上就停、不覆寫 |
+| `test_export_detail.py` | 匯出列的明細重算得出分數；舊版分數匯出不帶明細 |
 | `test_split_answer.py` | 答案剝除：資料狀態、來源行、「——選擇原因：…」；正文裡的「來源」二字、非網址的來源行不會被誤剝 |
 | `test_rule_accuracy.py` | 規則版 Accuracy 在 7 種手寫答案上的判定：K1 總機、K2 任一允許分機、K3 條件式（配對）；未知分機、禁止值、不適用 |
 | `test_stage3_prepare.py` | 證據的篩選與剝除（contact_page、節點指示、標記行、純網址的來源行）；`prepare` 的輸入不含 gold |
@@ -173,7 +193,8 @@ python evaluation/compare_tests.py evaluation/cashier_contact/tests/tampered_v1 
 | `master_double_major/` | 碩士班雙主修輔系申請需要經過哪些單位審核（三段連續審核）：`gold.json`（23 個 keypoint；所屬學系所 → 申請學系所 → 教務處註冊組，順序與各站簽核人用專門的 keypoint 考；表單連結與註冊組聯絡人引用登記表）、`build_gold.py`、`sources/`（含現場 curl、辦法 PDF 與 `live_check.md`）、`tests/pipeline_setup/`（5 份假設答案的流程測試，`report.md`，不是評測結果） |
 | `overseas_exchange_credit/` | 出國交換學分抵免，體育、通識、外文通識分別送哪個單位（條件分岔）：`gold.json`（26 個 keypoint；體育→體育室、一般通識→通識教育中心、外文通識→外文中心三個必要，順序用 K15；表單連結、註冊組與三個審查單位的聯絡人與樓層引用登記表）、`build_gold.py`、`sources/`（含現場 curl、動態抓取的人員頁、辦法 PDF 與 `live_check.md`）、`tests/pipeline_setup/`（5 份假設答案的流程測試，`report.md`，不是評測結果） |
 | `cross_school_double_major/` | 政大學生跨校修讀台聯大雙主修需要經過哪些單位審核（跨校的四站連續審核）：`gold.json`（21 個 keypoint；原就讀學校主修學系 → 原校註冊組 → 加修學校加修學系 → 加修學校註冊組，順序與各站簽核人用專門的 keypoint 考；表單連結與政大註冊組聯絡人、樓層引用登記表）、`build_gold.py`、`sources/`（含現場 curl、辦法 PDF 與 `live_check.md`）、`tests/pipeline_setup/`（5 份假設答案的流程測試，`report.md`，不是評測結果） |
-| `dashboard/` | 逐題分數頁面的原型（階段 5）：`index.html`（本機完整檔，開啟後用 Choose File 載入 `.jsonl`；指標分兩層、右側滑出的指標說明、11 題兩個分組；展開區的 Ground Truth 是像 Prediction 的真實參考答案（gold 的 `reference_answer`，只顯示不評分，標記格式見 `evaluation/reference_answer.py`），可替換處標「可替換」（登記表人員或分機，姓名須對上分機），少數 hard 事實標「不可替換」）、`export_scores.py`（把各題的評測結果組成每題一行的 `.jsonl`）、`build_preview.py`（產生內嵌預覽資料的 `sample/preview.html`；給兩個參數 `<資料.jsonl> <輸出.html>` 可產生別的預覽，例如比較分頁的示意版 `sample/preview_compare.*`，其中 B1、B2 的數字是編的）；資料列可有選填的 `system`（缺值＝`full`），有多個系統時頁面出現系統切換與 Compare 分頁，表格上方的「n questions × k runs each」由資料算出（設計見計畫 13.22）、`sample/`（預覽用的案例清單與 `.jsonl`；預覽資料有假設答案，不是評測結果） |
+| `dashboard/` | 逐題分數頁面的原型（階段 5）：`index.html`（本機完整檔，開啟後用 Choose File 載入 `.jsonl`；指標分兩層、右側滑出的指標說明、11 題兩個分組；展開區的 Ground Truth 是像 Prediction 的真實參考答案（gold 的 `reference_answer`，只顯示不評分，標記格式見 `evaluation/reference_answer.py`），可替換處標「可替換」（登記表人員或分機，姓名須對上分機），少數 hard 事實標「不可替換」）、`export_scores.py`（把各題的評測結果組成每題一行的 `.jsonl`；`--root` 指到重算批次的資料夾）、`row_detail.py`（每個指標的明細）、`build_preview.py`（產生內嵌預覽資料的 `sample/preview.html`；給兩個參數 `<資料.jsonl> <輸出.html>` 可產生別的預覽，例如比較分頁的示意版 `sample/preview_compare.*`，其中 B1、B2 的數字是編的）；資料列可有選填的 `system`（缺值＝`full`），有多個系統時頁面出現系統切換與 Compare 分頁，表格上方的「n questions × k runs each」由資料算出（設計見計畫 13.22）、`sample/`（預覽用的案例清單與 `.jsonl`；預覽資料有假設答案，不是評測結果） |
 | `baselines/` | 對照系統（計畫 13.22；B3 是現有系統，不在這裡）：`base.py`（基底類別：各自取資料，再用同一個 `synthesis_node` 寫答案，回傳與 `agentic_rag.run()` 同形的結果；共用的頁面讀取與 ToolMessage 格式）、`bm25_only.py`（B1：原問題查 BM25 取前 5 整頁、一次 synthesis，沒有改寫、subdomain 提示、judge、工具、連結、表單、聯絡人與自我檢查）。只從 `rag/` 匯入，`rag/` 不匯入它們；`agent_tools.py`（B2：agent + 工具迴圈；prompt 是 B3 的 `_AGENT_SYSTEM` 切掉「自動化機制說明」整段、什麼都不補（`derive_prompt`，B3 的 prompt 改了切不到時會報錯）；`search_texts` 回 BM25 前 5 頁列表、沒有 judge；`get_page_tool` 是不含辦公室偵測的包裝；其餘三個工具直接用 B3 的；沒有 plan、改寫、domain_router、resource／contact 節點與 self_eval；不設輪數上限，只有連續 3 次相同呼叫就結束的規則）。`__init__.py` 只放系統名稱與各系統的 run 資料夾名（`runs_name`）。用法：`run_system.py gold.json --system bm25_only|agent_tools`（結果放 `<題>/runs_<system>/runNN/`，live 快取放在那個 run 的 `live_cache/`，git 不收；預設 `full` 仍是 `runs/`）；`batch.py run --systems bm25_only,agent_tools --references batch06` 每題各跑一次，B3 不重跑，匯出時引用 batch06 的 run；`batch.py rerun` 有多個系統時要加 `--systems`；dashboard 的列沒有 `system` 欄位 = full |
+| `rescore_batch.py` | 指標改版後把一個批次另算一份（離線，見上面的指標版本一節） |
 | `cashier_contact/` | 出納組：`gold.json`、`build_gold.py`、`sources/`（來源原文複本與官網查證記錄）、`runs/`（每次 run）、`tests/`（隔離回推材料） |
 | `tests/` | 評測程式的單元測試與 fixtures |

@@ -375,7 +375,7 @@ To show what the design of the full system (`agentic_rag.py`, "B3") contributes,
 - **B1 `bm25_only`**: one BM25 search with the question as asked, the first five distinct pages read whole, one synthesis. No rewrite, subdomain hint, judge, tools, contact or form nodes, or self-evaluation.
 - **B2 `agent_tools`**: an agent with the five tools and no judge. Its system prompt is the full system's `_AGENT_SYSTEM` with the "automation" section cut out and nothing added (derived in code, so a change to the full system's prompt is noticed); `get_page_tool` is the full system's output without the office detection. No plan, rewrite, domain-router, resource/contact nodes or self-evaluation, and no turn cap of its own.
 
-The code lives in `evaluation/baselines/` and only imports from `rag/`; nothing in `rag/` imports it. Their runs go to `evaluation/<question>/runs_<system>/`, each with its own live cache (`LIVE_CACHE_DIR`). How to run them, and the first round's results and limitations: `evaluation/README.md` ("對照實驗") and `evaluation/batches/batch07/findings.md`. Design record: `plan/phase_k_evaluation_design.md` 13.22.
+The code lives in `evaluation/baselines/` and only imports from `rag/`; nothing in `rag/` imports it. Their runs go to `evaluation/<question>/runs_<system>/`, each with its own live cache (`LIVE_CACHE_DIR`). How to run them, and the first round's results and limitations: `evaluation/README.md` ("對照實驗") and `evaluation/batches/batch07/findings.md`. Scores of every system use the same denominator (all keypoints of a question, metric version `2026-11-29.all-keypoints`). Design record: `plan/phase_k_evaluation_design.md` 13.22.
 
 ## Current status
 
