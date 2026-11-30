@@ -1,0 +1,63 @@
+{
+  "query_id": "cashier_contact",
+  "run_id": "run03",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "電話： (02) 2939-3091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "電話：總務處出納組 (02)2939-3091"}
+      ],
+      "why": "證據的頁尾列出總務處出納組電話為 (02)2939-3091。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "分機 62120",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "電話：總務處出納組 (02)2939-3091分機62120"}
+      ],
+      "why": "證據列出總務處出納組電話的分機為 62120。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "傳真： (02) 2939-4784",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "傳真：(02)2939-4784"}
+      ],
+      "why": "證據的同一段頁尾列出傳真號碼 (02)2939-4784。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "電子郵件： nccuga@nccu.edu.tw",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "EMail：nccuga@nccu.edu.tw"}
+      ],
+      "why": "證據的同一段頁尾列出電子郵件 nccuga@nccu.edu.tw。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "地點： 行政大樓五樓 160512 室",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "(行政大樓五樓160512室) 電話：總務處出納組"}
+      ],
+      "why": "證據的頁尾在出納組電話前標示行政大樓五樓160512室。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "來源URL：https://cashier.nccu.edu.tw/PageDoc?fid=8527",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "依網址主張規則，網址須出現在證據項目的 sources 中，而各項目的 sources 皆為空（該網址僅見於 E2 的 text）。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

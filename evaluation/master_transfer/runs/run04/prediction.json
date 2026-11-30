@@ -1,0 +1,22 @@
+{
+  "status": "error",
+  "elapsed_seconds": 33.1,
+  "query_id": "master_transfer",
+  "run_id": "run04",
+  "label": "batch09",
+  "finished_at": "2026-11-30T15:28:41+08:00",
+  "system_version": "ea628e9",
+  "live": true,
+  "browser": true,
+  "answer_raw": "",
+  "answer_body": "",
+  "stripped": {},
+  "context": [],
+  "checks": {},
+  "trace": {},
+  "failure": {
+    "timeout_seconds": null,
+    "returncode": 1,
+    "log_tail": " in sync_wrapper\n    raise e\n  File \"/mnt/d/NCCU_DATA/NCCU-AI-SYSTEM/venv/lib/python3.14/site-packages/langfuse/_client/observe.py\", line 407, in sync_wrapper\n    result = func(*args, **kwargs)\n  File \"/mnt/d/NCCU_DATA/NCCU-AI-SYSTEM/nccu-academic-rag/rag/llm_client.py\", line 77, in chat_with_tools\n    return _ollama_chat(full_messages, tools, max_tokens)\n  File \"/mnt/d/NCCU_DATA/NCCU-AI-SYSTEM/nccu-academic-rag/rag/llm_client.py\", line 134, in _ollama_chat\n    response = client.chat(\n        model=OLLAMA_MODEL,\n    ...<2 lines>...\n        options={\"num_predict\": num_predict},\n    )\n  File \"/mnt/d/NCCU_DATA/NCCU-AI-SYSTEM/venv/lib/python3.14/site-packages/ollama/_client.py\", line 387, in chat\n    return self._request(\n           ~~~~~~~~~~~~~^\n      ChatResponse,\n      ^^^^^^^^^^^^^\n    ...<14 lines>...\n      stream=stream,\n      ^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/mnt/d/NCCU_DATA/NCCU-AI-SYSTEM/venv/lib/python3.14/site-packages/ollama/_client.py\", line 199, in _request\n    return cls(**self._request_raw(*args, **kwargs).json())\n                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/mnt/d/NCCU_DATA/NCCU-AI-SYSTEM/venv/lib/python3.14/site-packages/ollama/_client.py\", line 145, in _request_raw\n    raise ConnectionError(CONNECTION_ERROR_MESSAGE) from None\nConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download\nDuring task with name 'rewrite_node' and id '47ae16e2-c569-ac1f-c6d4-5b6fd628e160'\n"
+  }
+}

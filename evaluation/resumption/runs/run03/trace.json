@@ -1,0 +1,251 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "學生於休學或保留學籍期滿後即應復學",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "學生休學或保留學籍期滿即應復學"}],
+      "why": "頁面明載期滿即應復學。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "請依規定期限辦妥繳費註冊相關事宜",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "並依規定期限辦妥繳費註冊相關事宜"}],
+      "why": "頁面明載依規定期限辦妥繳費註冊。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "下載並填妥[提早復學申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-04)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "填妥「提早復學申請書」"},
+        {"item": "E4", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-04", "from": "sources"}
+      ],
+      "why": "需填妥提早復學申請書，且該網址的標籤即為提早復學申請書。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "需明確勾選原申請項目（如：休學、保留學籍、保留入學資格或學士班專案服役保留學籍）",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "原 申 請 項 目：□休學 □保留學籍 □保留入學資格 □學士班專案服役保留學籍"}],
+      "why": "表單有原申請項目勾選欄，選項相同。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "若通訊地址有變更，請務必填寫",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "【通訊處未更改者免填】"}],
+      "why": "表單註明通訊處未更改者免填，即有更改者需填。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "本人應攜帶學生證或身分證件正本",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "應於復學之當學期加退選結束前，本人攜帶學生證或身分證件正本"}],
+      "why": "提早復學規定要求本人攜帶證件正本。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "若委託他人辦理，需附上[各項證明文件申辦委託書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-02-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "非本人親辦，需附委託書及被委託人身分證件正本"},
+        {"item": "E4", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-02-05", "from": "sources"}
+      ],
+      "why": "非本人親辦需附委託書，網址標籤為各項證明文件申辦委託書。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "被委託人之身分證件正本",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "需附委託書及被委託人身分證件正本"}],
+      "why": "頁面明載需附被委託人身分證件正本。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "請持申請書前往以下單位依序核章",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "提早復學的規定與表單只要求至系所及各處室蓋章完畢，沒有說須依序；「依序前往辦理」出現在休學/保留學籍申請書上。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "原系所： 辦理系所會辦蓋章",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "| 會 辦 單 位 蓋 章 | 系 所 會 辦 |"},
+        {"item": "E3", "quote": "填妥「提早復學申請書」並依說明至系所及各處室蓋章後"}
+      ],
+      "why": "表單有系所會辦蓋章欄。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "生活事務暨僑生輔導組（行政大樓 3 樓）",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "(僅男生及僑生需辦理) (請繳交歸屬證書正本或體位證書正本或退伍令影本) 【行政大樓三樓】"}],
+      "why": "表單生僑組欄標示行政大樓三樓。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "僅限男生及僑生辦理",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "(僅男生及僑生需辦理)"}],
+      "why": "表單註明僅男生及僑生需辦理。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "請繳交歸屬證書正本、體位證書正本或退伍令影本",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "(請繳交歸屬證書正本或體位證書正本或退伍令影本)"}],
+      "why": "表單列出相同文件。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "盧翠婷（組長）分機 63010",
+      "status": "supported",
+      "evidence": [{"item": "E5", "quote": "盧翠婷（組長 Section Chief）分機 63010"}],
+      "why": "生僑組名單中姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "國際合作事務處（行政大樓 8 樓）",
+      "status": "supported",
+      "evidence": [{"item": "E5", "quote": "國際合作事務處　行政大樓 8 樓"}],
+      "why": "聯絡資訊標示行政大樓 8 樓。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "僅限國際學生辦理",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "（僅國際學生需辦理）"}],
+      "why": "提早復學表單註明僅國際學生需辦理。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "薛健吾（組長）分機 67800",
+      "status": "supported",
+      "evidence": [{"item": "E5", "quote": "薛健吾（組長）分機 67800"}],
+      "why": "國合處名單中姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "送交教務處註冊組審核（行政大樓 4 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "註冊組　行政大樓 4 樓"},
+        {"item": "E3", "quote": "送至教務處註冊組"}
+      ],
+      "why": "送至教務處註冊組，且該組位於行政大樓 4 樓。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "將蓋章完畢的申請書送至註冊組辦理",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "請至各單位（雙線以上）蓋章完畢後，送註冊組辦理。"}],
+      "why": "表單注意事項明載。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "經註冊組承辦人核對並擬准復學",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "註 冊 組 承 辦 人 | 擬 准予 學年第 學期復學。"}],
+      "why": "表單承辦人欄為擬准予復學。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "王組長 分機 63273",
+      "status": "supported",
+      "evidence": [{"item": "E5", "quote": "王組長（）分機 63273"}],
+      "why": "註冊組名單中稱呼與分機一致（證據未說明此人是承辦人）。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "經註冊組組長簽核",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "| 註 冊 組 組 長 |"}],
+      "why": "提早復學表單有註冊組組長簽章欄。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "。\n    *   王組長 分機 63273\n3.",
+      "status": "supported",
+      "evidence": [{"item": "E5", "quote": "王組長（）分機 63273"}],
+      "why": "第二次列出的王組長與分機和註冊組名單一致。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "最後由教務長批核",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "提早復學申請書的簽核欄只到註冊組組長；「教務長 批 示」是休學/保留學籍申請書的欄位。"
+    },
+    {
+      "id": "c25",
+      "answer_span": "劉吉軒（教務長）分機 62160",
+      "status": "supported",
+      "evidence": [{"item": "E5", "quote": "劉吉軒（教務長）分機 62160"}],
+      "why": "教務長室名單中姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c26",
+      "answer_span": "本申請經核准後即完成復學手續",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "本申請經核准後，即完成復學手續。"}],
+      "why": "表單注意事項明載。"
+    },
+    {
+      "id": "c27",
+      "answer_span": "您必須依規定期限辦理註冊（繳費）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "完成復學手續後，應依規定期限辦理註冊。"},
+        {"item": "E3", "quote": "並依規定期限辦妥繳費註冊相關事宜"}
+      ],
+      "why": "表單要求依規定期限辦理註冊。"
+    },
+    {
+      "id": "c28",
+      "answer_span": "若延誤將依延誤註冊規定處理",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "(如有延誤，依延誤註冊規定處理)"}],
+      "why": "表單注意事項明載。"
+    },
+    {
+      "id": "c29",
+      "answer_span": "提早復學申請必須於欲復學之當學期加退選結束前書面提出",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "提前復學之申請，請於欲復學之當學期加退選結束前（學則第43條）書面提出申請。"}],
+      "why": "表單注意事項明載期限與書面提出。"
+    },
+    {
+      "id": "c30",
+      "answer_span": "復學時應在原肄業系（所）相銜接之學年或學期肄業",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "復學時仍應在原肄業系（所）相銜接之學年或學期肄業"}],
+      "why": "頁面明載。"
+    },
+    {
+      "id": "c31",
+      "answer_span": "若為學期中途休學/保留學籍者，應入原肄業之年級或學期",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "學期中途休學或保留學籍者，復學時應入原肄業之年級或學期肄業"}],
+      "why": "頁面明載。"
+    },
+    {
+      "id": "c32",
+      "answer_span": "民國 94 年以後出生之學士班役男學生，復學後須主動向註冊組提出「彈性修業申請」以適用相關規定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "對象為民國94年以後出生之學士班役男學生。"},
+        {"item": "E4", "quote": "復學後須主動向註冊組提 出彈性修業申請，始適用專案服役修課彈性措施之相關規定。"}
+      ],
+      "why": "表單專案服役說明有此對象與申請要求（答案省略了「新生入學後即先服兵役或自行辦理休學完役」的條件）。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

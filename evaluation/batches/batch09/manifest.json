@@ -1,0 +1,333 @@
+{
+  "batch_id": "batch09",
+  "created_at": "2026-11-30T15:18:21+08:00",
+  "git": {
+    "commit": "ea628e9",
+    "system_uncommitted": false,
+    "evaluation_uncommitted": false,
+    "run_system_version": "ea628e9"
+  },
+  "live": true,
+  "browser": true,
+  "timeout_seconds": 600,
+  "model": "gemma4:31b-cloud",
+  "questions": [
+    {
+      "id": 1,
+      "question": "cashier_contact",
+      "run_id": "run10",
+      "status": "ok",
+      "elapsed_seconds": 23.8,
+      "at": "2026-11-30T15:18:48+08:00"
+    },
+    {
+      "id": 2,
+      "question": "course_limit",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 51.1,
+      "at": "2026-11-30T15:19:39+08:00"
+    },
+    {
+      "id": 3,
+      "question": "leave_form_download",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 73.0,
+      "at": "2026-11-30T15:20:52+08:00"
+    },
+    {
+      "id": 4,
+      "question": "resumption",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 112.4,
+      "at": "2026-11-30T15:22:45+08:00"
+    },
+    {
+      "id": 5,
+      "question": "leave_of_absence",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 85.2,
+      "at": "2026-11-30T15:24:10+08:00"
+    },
+    {
+      "id": 6,
+      "question": "leave_and_library_phone",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 234.4,
+      "at": "2026-11-30T15:28:04+08:00"
+    },
+    {
+      "id": 7,
+      "question": "master_transfer",
+      "run_id": "run05",
+      "status": "ok",
+      "elapsed_seconds": 46.3,
+      "at": "2026-11-30T16:01:41+08:00",
+      "attempts": [
+        {
+          "run_id": "run04",
+          "status": "error",
+          "elapsed_seconds": 33.1,
+          "at": "2026-11-30T15:28:37+08:00"
+        }
+      ],
+      "first_attempt": {
+        "run_id": "run04",
+        "status": "error",
+        "elapsed_seconds": 33.1,
+        "at": "2026-11-30T15:28:37+08:00"
+      },
+      "note": "重跑（2026-11-30，git ea628e9）：Ollama 連線失敗；舊的 run 都保留"
+    },
+    {
+      "id": 8,
+      "question": "dorm_deposit",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 65.9,
+      "at": "2026-11-30T15:29:47+08:00"
+    },
+    {
+      "id": 9,
+      "question": "master_double_major",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 63.0,
+      "at": "2026-11-30T15:30:50+08:00"
+    },
+    {
+      "id": 10,
+      "question": "overseas_exchange_credit",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 63.1,
+      "at": "2026-11-30T15:31:54+08:00"
+    },
+    {
+      "id": 11,
+      "question": "cross_school_double_major",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 61.9,
+      "at": "2026-11-30T15:32:56+08:00"
+    },
+    {
+      "id": 1,
+      "question": "cashier_contact",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 216.4,
+      "at": "2026-11-30T15:36:32+08:00"
+    },
+    {
+      "id": 2,
+      "question": "course_limit",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 21.2,
+      "at": "2026-11-30T15:36:53+08:00"
+    },
+    {
+      "id": 3,
+      "question": "leave_form_download",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 34.8,
+      "at": "2026-11-30T15:37:28+08:00"
+    },
+    {
+      "id": 4,
+      "question": "resumption",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 28.0,
+      "at": "2026-11-30T15:37:56+08:00"
+    },
+    {
+      "id": 5,
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 28.5,
+      "at": "2026-11-30T15:38:25+08:00"
+    },
+    {
+      "id": 6,
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 32.8,
+      "at": "2026-11-30T15:38:57+08:00"
+    },
+    {
+      "id": 7,
+      "question": "master_transfer",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 24.7,
+      "at": "2026-11-30T15:39:22+08:00"
+    },
+    {
+      "id": 8,
+      "question": "dorm_deposit",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 64.1,
+      "at": "2026-11-30T15:40:26+08:00"
+    },
+    {
+      "id": 9,
+      "question": "master_double_major",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 31.8,
+      "at": "2026-11-30T15:40:58+08:00"
+    },
+    {
+      "id": 10,
+      "question": "overseas_exchange_credit",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 66.2,
+      "at": "2026-11-30T15:42:04+08:00"
+    },
+    {
+      "id": 11,
+      "question": "cross_school_double_major",
+      "system": "bm25_only",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 31.2,
+      "at": "2026-11-30T15:42:36+08:00"
+    },
+    {
+      "id": 1,
+      "question": "cashier_contact",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 26.7,
+      "at": "2026-11-30T15:43:02+08:00"
+    },
+    {
+      "id": 2,
+      "question": "course_limit",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 73.6,
+      "at": "2026-11-30T15:44:16+08:00"
+    },
+    {
+      "id": 3,
+      "question": "leave_form_download",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 40.4,
+      "at": "2026-11-30T15:44:56+08:00"
+    },
+    {
+      "id": 4,
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 36.4,
+      "at": "2026-11-30T15:45:33+08:00"
+    },
+    {
+      "id": 5,
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 29.4,
+      "at": "2026-11-30T15:46:02+08:00"
+    },
+    {
+      "id": 6,
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 70.8,
+      "at": "2026-11-30T15:47:13+08:00"
+    },
+    {
+      "id": 7,
+      "question": "master_transfer",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 24.4,
+      "at": "2026-11-30T15:47:38+08:00"
+    },
+    {
+      "id": 8,
+      "question": "dorm_deposit",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 28.1,
+      "at": "2026-11-30T15:48:06+08:00"
+    },
+    {
+      "id": 9,
+      "question": "master_double_major",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 33.4,
+      "at": "2026-11-30T15:48:39+08:00"
+    },
+    {
+      "id": 10,
+      "question": "overseas_exchange_credit",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 62.4,
+      "at": "2026-11-30T15:49:42+08:00"
+    },
+    {
+      "id": 11,
+      "question": "cross_school_double_major",
+      "system": "agent_tools",
+      "run_id": "run03",
+      "status": "ok",
+      "elapsed_seconds": 29.7,
+      "at": "2026-11-30T15:50:11+08:00"
+    }
+  ],
+  "systems": [
+    "full",
+    "bm25_only",
+    "agent_tools"
+  ],
+  "reruns": [
+    {
+      "at": "2026-11-30",
+      "git": "ea628e9",
+      "questions": [
+        "Q7"
+      ],
+      "reason": "Ollama 連線失敗",
+      "note": "這些題用重跑的新 run（失敗的重跑除外，見每題的 attempts）；舊的 run 都保留"
+    }
+  ]
+}

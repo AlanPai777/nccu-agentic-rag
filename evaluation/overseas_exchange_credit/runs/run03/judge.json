@@ -1,0 +1,262 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c2"
+      ],
+      "reason": "答案：下載並填寫「政治大學學生出國國內交換選課抵免學分申請表」 / （表單編號：QP-T01-04-05）"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：[表單下載連結](https://moltke.nccu.edu.tw/form"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c5",
+        "c7"
+      ],
+      "reason": "答案：一般學生：於次學期三分之一基準日前向就讀系辦理。 / 將填妥的申請表與成績單送交就讀系所審查。"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：需出具於交換大學修習之全部科目含學分數之「正式成績單」或「成績證明書」"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：一般學生：於次學期三分之一基準日前向就讀系辦理。"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c9",
+        "c10",
+        "c11"
+      ],
+      "reason": "答案：體育科目 $\\rightarrow$ 送請 體育室 審定。 / 一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定。 / 外文通識科目 $\\rightarrow$ 送請 外文中心 審定。"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：體育科目 $\\rightarrow$ 送請 體育室 審定。"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定。"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：外文通識科目 $\\rightarrow$ 送請 外文中心 審定。"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：將填妥的申請表與成績單送交就讀系所審查。 / 系所將認定科目是否抵免以及是否列入畢業最低學分總數內計算。"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案：經審查「同意抵免」之科目，將由教務處註冊組核定後，登錄於本校成績總表。"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案：經審查「同意抵免」之科目，將由教務處註冊組核定後，登錄於本校成績總表。"
+    },
+    {
+      "id": "K15",
+      "verdict": "wrong",
+      "claims": [
+        "c7",
+        "c9",
+        "c13"
+      ],
+      "reason": "順序題：流程是就讀系所→體育室等審定→教務處（註冊組）核定→登錄成績總表，少了教務長核定（順序少一站判 wrong，同 batch07／08）",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c9",
+        "c10",
+        "c11"
+      ],
+      "reason": "答案：體育科目 $\\rightarrow$ 送請 體育室 審定。 / 一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定。 / 外文通識科目 $\\rightarrow$ 送請 外文中心 審定。"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c19",
+        "c20"
+      ],
+      "reason": "答案：王組長 分機 63273 / 鄧編審 分機 63277"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：地點：行政大樓 4 樓"
+    },
+    {
+      "id": "K22",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "通識中心分機 67874 是登記的代表線"
+    },
+    {
+      "id": "K23",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "「行政大樓 4 樓」寫在註冊組底下，沒有寫通識教育中心的樓層",
+      "in_context": true,
+      "context_quote": "獎狀製作\n\n五、\n\n核心通識課程經費審查會議相關業務\n\n六、\n\n社會領域通識相關業務\n\n七、\n\n其他交辦事項\n\n62856 \n\n第一職代\n\n張惟喬\n\n(62847)\n\n第二職代\n\n吳睿芸\n\n(62872)\n\n計畫專任助理\n\n吳睿芸\n\n一、\n\n人文領域通識、中文領域通識、外文領域通識相關業務\n\n二、\n\n優良通識教師遴選相關業務、教育部傑出通識教師獎校內遴選報部\n\n三、\n\n中心官網、社群管理與維護及其他文宣發布\n\n四、\n\n雙主修、輔系、學分學程認定通識學分、學生出國／國內交換學分抵免相關事宜\n\n五、\n\n通識相關議題活動規劃與辦理\n\n六、\n\n工讀生招募、培訓、管理\n\n七、\n\n個資盤點\n\n八、\n\n其他交辦事項\n\n63872 \n\n第一職代\n\n張皓雅\n\n(63871) \n\n \n\n第二職代\n\n張惟喬\n\n(62847)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "id": "K24",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到體育室但沒寫聯絡人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K25",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到外文中心但沒寫聯絡人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K26",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到外文中心但沒寫它在國際大樓",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K27",
+      "verdict": "relevant",
+      "claims": [
+        "c19",
+        "c20"
+      ],
+      "reason": "王組長 63273、鄧編審 63277 與名冊相符"
+    },
+    {
+      "id": "K28",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只給通識中心代表線，沒有列承辦人",
+      "in_context": true,
+      "context_quote": "分機 62846\n    • 楊編審（）分機 62858\n    • 第二職代（）分機 6387"
+    },
+    {
+      "id": "K29",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到體育室但沒列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K30",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到外文中心但沒列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

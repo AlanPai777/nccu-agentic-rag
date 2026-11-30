@@ -1,0 +1,152 @@
+{
+  "query_id": "cross_school_double_major",
+  "run_id": "run03",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "原所屬學系：須經學生目前就讀之學系同意。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "並須經所屬及申請修讀之校系雙方同意。"}
+      ],
+      "why": "台聯大專區頁面寫明須經所屬校系同意。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "申請修讀之校系：須經台聯大目標申請學校之相關學系認定並同意。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "並須經所屬及申請修讀之校系雙方同意。性質之認定由學生所在學校及申請雙主修及輔系之學校相關學系認定。"}
+      ],
+      "why": "證據寫明須經申請修讀之校系同意，且性質由申請學校相關學系認定。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "本校教務處註冊組：負責彙整申請件並發函至對校審查。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中註冊組彙整發函的敘述是針對臺北藝術大學的跨校輔系作業，台聯大頁面沒有這項說明。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "申請對象：學士班一年級下學期起至三年級註冊在學學生。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "(二)申請資格：學士班以一年級下學期起至三年級止，學生得申請台聯大跨校雙主修及輔系，且申請學生當學期須註冊在學。"}
+      ],
+      "why": "與台聯大申請資格一致。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "僅限申請修讀與本系性質不同之學系",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "(一)申請原則：僅限申請修讀與本系性質不同之學系"}
+      ],
+      "why": "逐字見於申請原則。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "性質認定由原就讀學校及申請學校相關學系認定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "性質之認定由學生所在學校及申請雙主修及輔系之學校相關學系認定。"}
+      ],
+      "why": "與證據的性質認定方式一致。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "本校學生跨校修讀雙主修不得以他校雙主修學系畢業",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "※本校學生跨校修讀雙主修不得以他校雙主修學系畢業※"}
+      ],
+      "why": "逐字見於台聯大頁面。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "填寫[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "(五)表格下載\n\n[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)"}
+      ],
+      "why": "台聯大頁面的表格下載列出同名申請表與相同連結。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "將填妥之紙本申請表提交至原就讀學系辦公室，取得學系同意核章。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "台聯大頁面只說須經校系同意；紙本申請表的流程屬臺北藝術大學作業，且學系辦公室與核章均未出現。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "將經學系同意後的申請表送至本校教務處註冊組。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "經學系同意後送註冊組的敘述是針對臺北藝術大學的跨校輔系，台聯大頁面沒有此步驟。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "辦理地點：行政大樓四樓。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "行政大樓四樓僅出現在網頁頁尾地址，未說明是本申請的辦理地點。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "註冊組 分機 63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "註冊組分機 63279"}
+      ],
+      "why": "頁尾聯絡資訊列出註冊組分機 63279。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "註冊組將於截止後一週彙整發函至台聯大對校審查。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據原文是彙整發函至北藝大審查，並非台聯大。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "審查結果將於教務處網頁公告",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "於教務處網頁公告結果的敘述屬臺北藝術大學作業，台聯大頁面只列公告日期與核定名單，未寫明公告於教務處網頁。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "原則上於 8 月下旬公布榜單",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "(三)作業期間：原則每年5月底公告相關訊息，並於7月接受申請，8月下旬公布榜單。"}
+      ],
+      "why": "與台聯大作業期間一致。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "申請期間：115 年 7 月 1 日(三)至 115 年 7 月 23 日(四) 下午 5 點截止。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "115年7月1日(三)至115年7月23日(四)下午5點截止。"}
+      ],
+      "why": "與 115 學年度申請時間一致。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "結果公告：115 年 8 月 31 日(一)。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "審查結果公告日期：115年8月31日(一)"}
+      ],
+      "why": "與 115 學年度審查結果公告日期一致。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}
