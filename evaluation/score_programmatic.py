@@ -216,7 +216,9 @@ def check_pairs(answer: str, people: list[dict]) -> list[dict]:
             tail = text[m.end(): m.end() + _PAIR_WINDOW + 20]
             ext = _EXT_RE.search(tail)
             if ext and ext.start() <= _PAIR_WINDOW + 8:
-                out.append({"name": name, "said": ext.group(), "expected": p["extension"], "ok": ext.group() == p["extension"]})
+                stale = bool(p.get("stale"))                     # 只在舊快照的人：寫出這一對算錯
+                out.append({"name": name, "said": ext.group(), "expected": None if stale else p["extension"],
+                            "ok": not stale and ext.group() == p["extension"], **({"stale": True} if stale else {})})
     return out
 
 

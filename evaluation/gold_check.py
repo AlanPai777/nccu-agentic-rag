@@ -65,10 +65,10 @@ def keypoint_people(gold: dict, k: dict, reg: dict | None) -> list[dict] | None:
             o = registry_lib.office(reg, spec["office"])
         except KeyError:
             return None
-        return [{"names": {n["value"] for n in e["names"]}, "ext": e["ext"]} for e in o["staff"]]
+        return [{"names": {n["value"] for n in e["names"]}, "ext": e["ext"]} for e in registry_lib.current_staff(o)]
     if k.get("value_check") == "extension":
         av = gold.get("allowed_values") or {}
-        by_ext = {p["extension"]: p for p in av.get("extension_by_person", [])}
+        by_ext = {p["extension"]: p for p in av.get("extension_by_person", []) if not p.get("stale")}
         out = []
         for e in av.get("extension", []):
             p = by_ext.get(e["value"])

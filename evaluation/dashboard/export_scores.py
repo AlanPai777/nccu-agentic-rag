@@ -68,8 +68,9 @@ def registry_alternatives(spec: dict, reg: dict) -> dict | None:
     try:
         if need in ("who", "pair"):
             o = registry_lib.office(reg, spec["office"])
-            items = [_staff_item(e) for e in o["staff"]]
-            example = next((i for i, e in enumerate(o["staff"]) if e.get("status") == "both"), 0)    # 代表組：現場與快照都有的人員優先
+            staff = registry_lib.current_staff(o)
+            items = [_staff_item(e) for e in staff]
+            example = next((i for i, e in enumerate(staff) if e.get("status") == "both"), 0)    # 代表組：現場與快照都有的人員優先
             if need == "pair":
                 return {"summary": f"every {o['name']} person the answer lists must match one of {len(items)} registered staff", "items": items}
             return {"summary": f"any one of {len(items)} registered staff of {o['name']}, with the matching extension", "items": items, "example": example}
@@ -104,7 +105,7 @@ def extension_alternatives(gold: dict) -> dict | None:
     exts = av.get("extension") or []
     if not exts:
         return None
-    by_ext = {p["extension"]: p for p in av.get("extension_by_person", [])}
+    by_ext = {p["extension"]: p for p in av.get("extension_by_person", []) if not p.get("stale")}
     items, example = [], None
     for e in exts:
         p = by_ext.get(e["value"])

@@ -202,7 +202,7 @@ class TestReferencesAndAlternatives(unittest.TestCase):
         self.assertEqual(len(reps[0]["forms"]), 12)
         self.assertIn("無人員對應", forms["62119"])                                   # 通知單列的線路，沒有人名，K3 不適用
         self.assertIn("待補", forms["62173"])
-        self.assertIn("鄭雅玲", forms["62173"])
+        self.assertNotIn("鄭雅玲", forms["62173"])                                    # 只在舊快照的人不列為可接受的寫法
 
 
 class TestPreviewExport(unittest.TestCase):

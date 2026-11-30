@@ -16,6 +16,8 @@ need：
   line       （hit／wrong／miss）答案要有登記表記的某一條電話，標籤和號碼要綁在一起（像姓名與分機）：標籤後面接的是別條或不在登記表的號碼判 wrong，沒寫判 miss（"line" 是該條的 key，如 "main_ext"）；電話只比數字（8 碼的電話比後 8 碼，前面的區碼 0 或 02
              有沒有寫都行，號碼中間的 - 或空白不影響；分機比 5 位數）
   form_link  答案要有登記表記的表單連結（"form"：表單編號）；"mention": "conditional" 時，答案沒提到這份表單就不適用
+聯絡人以現場資料為準（2026-11-30）：人和分機現場有列才算對，同一人的全名、簡稱、職稱寫法兩邊都收；只在舊快照的人或分機是舊資料，
+             寫出來算 wrong。登記表照舊保留快照，用來分辨「舊資料」和「查不到」。
 conditional  true：答案沒有提到該單位（任何別名）時，這個 keypoint 不適用、不計入
 
 不上網。
@@ -116,6 +118,36 @@ def name_strings(e: dict) -> set[str]:
     return {norm(n["value"]) for n in e["names"]}
 
 
+def _is_live(item: dict) -> bool:
+    return any(s["source"] == "live" for s in item["sources"])
+
+
+def current(e: dict) -> dict | None:
+    """一筆人員裡現在還有效的部分；整筆只在舊快照就回傳 None。名字寫法：同姓的名字在現場出現過就算現在的人（全名常只在快照）。
+    這個分機換人了（status changed）時，只在快照的職稱屬於舊人，一起拿掉。沒有姓名的列看職稱有沒有現場出處。"""
+    if not e["names"]:
+        return e if any(_is_live(t) for t in e["titles"]) else None
+    live = {n["value"][0] for n in e["names"] if _is_live(n)}
+    if not live:
+        return None
+    titles = [t for t in e["titles"] if _is_live(t)] if e.get("status") == "changed" else e["titles"]
+    return {**e, "names": [n for n in e["names"] if n["value"][0] in live], "titles": titles}
+
+
+def current_staff(o: dict) -> list[dict]:
+    return [c for c in (current(e) for e in o["staff"]) if c]
+
+
+def stale_strings(o: dict) -> list[str]:
+    """舊資料清單（給判斷者看）：「名字 分機」。"""
+    out = []
+    for e in o["staff"]:
+        now = current(e)
+        kept = name_strings(now) if now else set()
+        out += [f"{n} 分機 {e['ext'] or '無'}" for n in sorted(name_strings(e) - kept)]
+    return out
+
+
 def generated_strings(e: dict) -> set[str]:
     """可以和分機配成一對的所有寫法：記的名字、姓氏＋小姐／先生、職稱。"""
     out = name_strings(e)
@@ -151,7 +183,8 @@ def allowed_for_judge(reg: dict, okey: str) -> dict:
     o = office(reg, okey)
     return {
         "單位": o["name"],
-        "人員": [f"{'／'.join(sorted(name_strings(e))) or '（無姓名）'}（{'、'.join(sorted({norm(t['value']) for t in e['titles']}))}）分機 {e['ext'] or '無'}" for e in o["staff"]],
+        "人員": [f"{'／'.join(sorted(name_strings(e))) or '（無姓名）'}（{'、'.join(sorted({norm(t['value']) for t in e['titles']}))}）分機 {e['ext'] or '無'}" for e in current_staff(o)],
+        **({"舊資料（只在舊快照，寫出來算錯）": stale_strings(o)} if stale_strings(o) else {}),
         "代表線": [ln["value"] for ln in o["lines"]],
         "樓層": [f"{f['value']}（{'、'.join(f['units'])}）" for f in o["floors"]],
     }
@@ -195,7 +228,7 @@ def check_who(answer: str, reg: dict, okey: str) -> dict:
     a = norm(answer)
     owners = ext_owners(reg)
     hits, mismatches = [], []
-    for e in o["staff"]:
+    for e in current_staff(o):
         if not e["ext"]:
             continue
         for s in generated_strings(e):
@@ -213,9 +246,11 @@ def check_who(answer: str, reg: dict, okey: str) -> dict:
     for s, ext in _pairs(a, set(by_name)):
         holders = by_name[s]
         # 姓氏＋小姐／先生可能指任何一個單位的人（盧小姐可以是生僑組的盧誼甄，也可以是國合處的盧小姐）：只要有人用得到這個寫法且分機相符就不算錯
-        owners_of_string = {e["ext"] for _, e in everyone if s in generated_strings(e)}
+        owners_of_string = {c["ext"] for c in (current(e) for _, e in everyone) if c and s in generated_strings(c)}
         if ext not in owners_of_string and any(ok == okey for ok, _ in holders):
-            mismatches.append({"name": s, "said": ext, "expected": sorted({e["ext"] for _, e in holders})})
+            now = sorted({e["ext"] for _, e in holders if (c := current(e)) and s in name_strings(c)})
+            old = any(e["ext"] == ext for _, e in holders)             # 這一對在舊快照裡是對的：舊資料
+            mismatches.append({"name": s, "said": ext, "expected": now, **({"stale": True} if old else {})})
     rep = sorted(x for x in rep_exts(o) if re.search(rf"(?<!\d){x}(?!\d)", unicodedata.normalize("NFKC", answer or "")))
     rep += sorted(x for x in rep_phones(o) if _phone_in(answer, x))
     known = set(owners) | {x for oo in reg["offices"].values() for x in rep_exts(oo)}

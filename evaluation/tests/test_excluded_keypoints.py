@@ -116,7 +116,7 @@ class RealGoldTest(unittest.TestCase):
             self.assertTrue(e["reason"])
         others = [k for k in g["keypoints"] if k["id"] not in marked]
         self.assertTrue(others and all("excluded" not in k for k in others))
-        self.assertEqual(len(g["keypoints"]), 29)
+        self.assertEqual(len(g["keypoints"]), 30)                                      # 2026-11-30 加了一條聯絡人配對 keypoint
 
     def test_no_other_question_has_an_excluded_keypoint(self):
         for gp in sorted(helpers.EVAL.glob("*/gold.json")):

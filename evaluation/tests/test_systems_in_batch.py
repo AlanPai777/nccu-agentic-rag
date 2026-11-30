@@ -362,8 +362,20 @@ def at_commit(rel: str) -> bytes | None:
     return r.stdout if r.returncode == 0 else None
 
 
+def without_accepted_forms(jsonl: bytes) -> list[dict]:
+    """拿掉畫面上「哪些寫法算對」的清單：它照現在的規則列（2026-11-30 起不列只在舊快照的人），分數與判定不受它影響。"""
+    rows = [json.loads(x) for x in jsonl.decode("utf-8").splitlines()]
+    for row in rows:
+        gt = row.get("ground_truth") or {}
+        for k in gt.get("keypoints") or []:
+            k.pop("alternatives", None)
+        for seg in gt.get("answer") or []:
+            seg.pop("forms", None)
+    return rows
+
+
 class RealDataTest(unittest.TestCase):
-    def test_full_system_rows_of_batch06_are_unchanged_byte_for_byte(self):
+    def test_full_system_rows_of_batch06_are_unchanged(self):
         src = helpers.EVAL / "batches" / "batch06"
         if not (src / "cases_all.json").exists() or not (src / "dashboard_all.jsonl").exists():
             self.skipTest("batch06 is not in this checkout")
@@ -381,7 +393,7 @@ class RealDataTest(unittest.TestCase):
         out = root / "again.jsonl"
         with mock.patch.object(export_scores.registry_lib, "REGISTRY_JSON", root / "registry.json"):
             export_scores.export(src / "cases_all.json", out, root)
-        self.assertEqual(out.read_bytes(), (src / "dashboard_all.jsonl").read_bytes())
+        self.assertEqual(without_accepted_forms(out.read_bytes()), without_accepted_forms((src / "dashboard_all.jsonl").read_bytes()))
 
 
 if __name__ == "__main__":

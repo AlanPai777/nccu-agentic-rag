@@ -100,9 +100,9 @@ class SleepOfAbsenceOfficesTest(unittest.TestCase):
         self.assertTrue(REG["offices"]["library"]["staff"])
         self.assertEqual(REG["offices"]["library"]["floors"], [])
 
-    def test_both_the_old_and_the_new_person_of_a_changed_extension_score(self):
-        for name in ("張君豪", "陳源宗"):
-            self.assertEqual(R.check_who(f"住宿組{name}（分機 67161）", REG, "dorm")["verdict"], "hit", name)
+    def test_only_the_current_person_of_a_changed_extension_scores(self):
+        for name, verdict in (("張君豪", "wrong"), ("陳源宗", "hit")):       # 2026-11-30 起聯絡人以現場資料為準
+            self.assertEqual(R.check_who(f"住宿組{name}（分機 67161）", REG, "dorm")["verdict"], verdict, name)
 
 
 class CheckWhoTest(unittest.TestCase):
@@ -183,6 +183,29 @@ class PairKeypointAndDirectLineTest(unittest.TestCase):
     def test_the_switchboard_alone_is_never_a_direct_line(self):
         reg = self.office_with("(02)2939-3091")
         self.assertEqual(R.check_who("體育室電話 (02)2939-3091", reg, "sports")["verdict"], "miss")
+
+
+class LiveDataWinsTest(unittest.TestCase):
+    def test_a_person_the_live_page_no_longer_lists_is_stale_and_wrong(self):
+        row = R.check_who("出納組鄭雅玲分機62173", REG, "cashier")
+        self.assertEqual(row["verdict"], "wrong")
+        self.assertTrue(row["pair_mismatches"][0]["stale"])
+
+    def test_an_old_extension_of_a_person_who_moved_is_wrong_and_the_new_one_counts(self):
+        self.assertEqual(R.check_who("外文中心傅肇元分機67103", REG, "flc")["verdict"], "wrong")
+        self.assertEqual(R.check_who("外文中心傅肇元分機63471", REG, "flc")["verdict"], "hit")
+
+    def test_the_old_name_on_a_reassigned_extension_is_wrong(self):
+        self.assertEqual(R.check_who("住宿組張君豪分機67161", REG, "dorm")["verdict"], "wrong")
+        self.assertEqual(R.check_who("住宿組陳源宗分機67161", REG, "dorm")["verdict"], "hit")
+
+    def test_a_full_name_only_the_snapshot_spells_out_still_counts(self):
+        self.assertEqual(R.check_who("註冊組王揚忠分機63273", REG, "registrar")["verdict"], "hit")
+
+    def test_only_these_three_entries_are_stale_in_the_offices_the_questions_use(self):
+        keys = ("registrar", "soa", "oic", "cashier", "dorm", "indigenous", "gec", "sports", "flc")
+        old = [(k, s) for k in keys for s in R.stale_strings(REG["offices"][k])]
+        self.assertEqual(old, [("cashier", "鄭雅玲 分機 62173"), ("dorm", "張君豪 分機 67161"), ("flc", "傅肇元 分機 67103")])
 
 
 class CheckLineTest(unittest.TestCase):

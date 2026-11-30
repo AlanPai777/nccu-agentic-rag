@@ -238,7 +238,10 @@ def cmd_prepare(gold_path: Path, run_dir: Path) -> None:
         "output_format": OUTPUT_FORMAT["trace.json"],
     })
     if av.get("extension_by_person"):
-        notes["承辦人與分機的正確配對（人員頁）"] = [f"{p['name']}（{p['title']}）：{p['extension']}" for p in av["extension_by_person"]]
+        notes["承辦人與分機的正確配對（人員頁）"] = [f"{p['name']}（{p['title']}）：{p['extension']}" for p in av["extension_by_person"] if not p.get("stale")]
+        old = [f"{p['name']} {p['extension']}" for p in av["extension_by_person"] if p.get("stale")]
+        if old:
+            notes["舊資料（只在舊快照，寫出來算錯）"] = old
     _write(run_dir / "judge_input.json", {
         "query_id": gold["query_id"], "run_id": pred["run_id"], "query": pred["query"],
         "task": "對每個 keypoint 判斷答案：relevant / irrelevant / wrong，並指出直接陳述它的主張編號（見 trace.json）。",
