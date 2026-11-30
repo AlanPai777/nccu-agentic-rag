@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -160,11 +161,15 @@ def main() -> int:
          "references": refs("K18"), "acceptable_expressions": ["QP-M03-01-05"]},
         registry("K19", "離宿暨退還住宿保證金申請表的下載連結是 " + FORM_URL, {"need": "form_link", "form": "QP-M03-01-05", "mention": "always"}, "registry_form_link"),
         registry("K20", "住宿組在行政大樓三樓", {"office": "dorm", "need": "floor"}, "registry_floor"),
-        registry("K21", "答案要寫出住宿組的聯絡人：住宿組任何一位的姓名或職稱加分機", {"office": "dorm", "need": "who"}, "registry_who"),
+        registry("K21", "答案要寫出住宿組的聯絡人：住宿組任何一位的姓名或職稱加分機，或住宿組的代表線", {"office": "dorm", "need": "who"}, "registry_who"),
         registry("K22", "答案提到出納組時，要寫出出納組任何一位的姓名或職稱加分機，或出納組的代表線",
                  {"office": "cashier", "need": "who", "conditional": True}, "registry_who", required=False, applies_if="答案提到出納組"),
         registry("K23", "答案提到出納組時，要寫出出納組的樓層", {"office": "cashier", "need": "floor", "conditional": True}, "registry_floor",
                  required=False, applies_if="答案提到出納組"),
+    ]
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K24", "住宿組", "dorm", "K21"),
+        pair("K25", "出納組", "cashier", "K22", conditional=True),
     ]
     gold = {
         "query_id": "dorm_deposit",
@@ -200,6 +205,7 @@ def main() -> int:
             "【已知限制，見設計文件 F22】K10（7 日內）列必要，但只適用畢業、休學、退學、轉學的住宿生；一般搬離的答案不提 7 日，Completeness 會被扣。例：只寫一般流程的答案 K10 irrelevant，寫了「畢業生要在 7 日內」的答案 K10 relevant。",
             "【已知限制，見設計文件 F23】順序（K3）只有 Keypoint 判斷能抓，規則版無感；例：直接到住宿組、跳過宿舍服務台的答案，規則版 Accuracy 仍有 4/5。",
             "moltke 的表單連結現場回 302 轉登入頁（2026-11-13，curl，沒有跟隨），連結本身有效、看不到表單內容；表單內容以快照為準。記錄見 sources/live/live_check.md 與登記表。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"

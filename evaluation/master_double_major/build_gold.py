@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -154,8 +155,11 @@ def main() -> int:
         {"id": "K20", "text": "申請表是「碩、博士班學生修讀雙主修／輔系申請表」，表單編號 QP-T01-03-08", "required": True, "kind": "hard",
          "references": refs("K20"), "acceptable_expressions": ["QP-T01-03-08"]},
         registry("K21", "申請表的下載連結是 " + FORM_URL, {"need": "form_link", "form": "QP-T01-03-08", "mention": "always"}, "registry_form_link"),
-        registry("K22", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機", {"office": "registrar", "need": "who"}, "registry_who"),
+        registry("K22", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機，或註冊組的代表線", {"office": "registrar", "need": "who"}, "registry_who"),
         registry("K23", "註冊組在行政大樓四樓", {"office": "registrar", "need": "floor"}, "registry_floor"),
+    ]
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K24", "註冊組", "registrar", "K22"),
     ]
     gold = {
         "query_id": "master_double_major",
@@ -190,6 +194,7 @@ def main() -> int:
             "【留意】申請學系所這一站的表單欄位還有「准予修讀，適用規定：____學年度必修／輔系科目表」，這題沒收（只收「決定准予或不准修讀」，K3）；之後要補的話加成選擇性 keypoint。",
             "【留意】註冊組聯絡人與樓層（K22、K23）列為必要，是延續前面幾題；但這個流程的來源沒有指定哪一位承辦人，答案只寫流程、沒寫註冊組聯絡人，Completeness 會被扣（例：`wrong_order` 與 `skip_home` 的 K22、K23 都是 miss）。",
             "moltke 的表單連結現場回 302 轉登入頁（2026-11-13，curl，沒有跟隨），連結本身有效、看不到表單內容；表單內容以快照為準。記錄見 sources/live/live_check.md 與登記表。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"

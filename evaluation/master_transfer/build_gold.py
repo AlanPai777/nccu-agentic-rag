@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -166,7 +167,7 @@ def main() -> int:
         registry("K25", "碩士班轉系所申請書的下載連結是 " + FORM_URL, {"need": "form_link", "form": "QP-T01-05-05", "mention": "always"}, "registry_form_link"),
         registry("K26", "答案提到學分認定申請書時，要附它的連結（碩士班轉系所學分認定申請書，QP-T01-05-06）",
                  {"need": "form_link", "form": "QP-T01-05-06", "mention": "conditional"}, "registry_form_link", applies_if="答案提到學分認定申請書"),
-        registry("K27", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機", {"office": "registrar", "need": "who"}, "registry_who"),
+        registry("K27", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機，或註冊組的代表線", {"office": "registrar", "need": "who"}, "registry_who"),
         registry("K28", "註冊組在行政大樓四樓", {"office": "registrar", "need": "floor"}, "registry_floor"),
         semantic("K29", "申請書經同意與複核後，學生原就讀系所要在每學期結束日前，把表單正本送教務處註冊組", required=False),
     ]
@@ -176,6 +177,9 @@ def main() -> int:
         if _k["id"] in ("K10", "K11"):
             _k["excluded"] = {"reason": "gold 沒說明「上學期／下學期」是申請所在的學期還是生效學期，答案兩種說法都可能；先不計分",
                               "since": "2026-11-15", "issue": "F39"}
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K30", "註冊組", "registrar", "K27"),
+    ]
     gold = {
         "query_id": "master_transfer",
         "query": "碩士班轉系所需要經過哪些單位同意",
@@ -207,6 +211,7 @@ def main() -> int:
             "不收：114 學年度第 2 學期的公告（學期專屬的日期與名額表）、學士班轉系（不是這題）、轉校（跨校轉系所）、台聯大轉入者不得轉所（學則附注，不是流程）。",
             "K10、K11 暫時排除（議題 F39，2026-11-15）：官方公文把 12 月的申請窗口標成「第 1 學期」、6 月標成「第 2 學期」（以申請所在的學期命名），轉所於次學期生效；答案常寫「12 月申請下學期」（生效學期的說法），意思在現實中很可能相符但字面不同。gold 沒說明，所以標 excluded，不計入任何分母；判定（judge.json）照舊保留。要拿掉旗標前，先決定 gold 的寫法。",
             "兩張表單的連結現場回 302 轉登入頁（2026-11-13，curl，沒有跟隨），連結本身有效、看不到表單內容；表單內容以快照為準。記錄見 sources/live/live_check.md 與登記表。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"

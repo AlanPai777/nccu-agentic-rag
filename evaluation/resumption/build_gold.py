@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -151,9 +152,9 @@ def main() -> int:
         semantic("K12", "註冊組先由承辦人擬准復學，再由註冊組組長蓋章"),
         semantic("K13", "學士班的申請另要加會學士班統籌"),
         semantic("K14", "各單位蓋章完畢後，送註冊組辦理"),
-        registry("K15", "答案要寫出註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機", {"office": "registrar", "need": "who"}, "registry_who"),
+        registry("K15", "答案要寫出註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機，或註冊組的代表線", {"office": "registrar", "need": "who"}, "registry_who"),
         registry("K16", "註冊組在行政大樓四樓", {"office": "registrar", "need": "floor"}, "registry_floor"),
-        registry("K17", "答案提到生僑組時，要寫出生僑組任何一位的姓名或職稱加分機", {"office": "soa", "need": "who", "conditional": True},
+        registry("K17", "答案提到生僑組時，要寫出生僑組任何一位的姓名或職稱加分機，或生僑組的代表線", {"office": "soa", "need": "who", "conditional": True},
                  "registry_who", applies_if="答案提到生僑組"),
         registry("K18", "答案提到生僑組時，要寫出生僑組在行政大樓三樓", {"office": "soa", "need": "floor", "conditional": True},
                  "registry_floor", applies_if="答案提到生僑組"),
@@ -166,6 +167,11 @@ def main() -> int:
         semantic("K22", "原保留入學資格者因原因消失想提早復學，只限第一學期（每年八月）申請，第二學期不得申請"),
         semantic("K23", "提早復學申請經核准後，即完成復學手續", required=False),
         semantic("K24", "期滿者依規定完成繳費註冊、選課上課，即完成復學手續", required=False),
+    ]
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K25", "註冊組", "registrar", "K15"),
+        pair("K26", "生僑組", "soa", "K17", conditional=True),
+        pair("K27", "國合處", "oic", "K19", conditional=True),
     ]
     gold = {
         "query_id": "resumption",
@@ -197,6 +203,7 @@ def main() -> int:
             "K10、K23、K24 是選擇性：K10 只適用於男生、僑生的路徑；K23（提早復學核准即完成）與 K24（期滿者繳費註冊、選課上課即完成）只當加分。",
             "K1 與 K24 是同一句話的兩半（議題 F16，使用者決定拆開）：K1 是教務處頁面也有的「期滿即應復學，依規定期限辦妥繳費註冊」（必要）；K24 的「選課上課」只有註冊通知單 115-1 寫，系統不一定會讀，所以選擇性。",
             "moltke 的表單連結現場回 302 轉登入頁（QP-T01-02-05、QP-T01-03-02 已查，見登記表與 sources/live/live_check.md）；QP-T01-03-04 沒有送過現場請求，連結以教務處現場頁面列出的為準。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"

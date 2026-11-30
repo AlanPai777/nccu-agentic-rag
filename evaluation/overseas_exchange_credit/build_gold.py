@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -137,7 +138,7 @@ def main() -> int:
         return {"id": kid, "text": text, "required": required, "kind": "hard", "value_check": value_check, "registry": reg, **extra}
 
     def unit_contact(kid_who, kid_floor, key, name, floor_text=None):
-        out = [registry(kid_who, f"答案提到{name}時，要寫出{name}的聯絡人：{name}任何一位的姓名或職稱加分機",
+        out = [registry(kid_who, f"答案提到{name}時，要寫出{name}的聯絡人：{name}任何一位的姓名或職稱加分機，或{name}的代表線",
                         {"office": key, "need": "who", "conditional": True}, "registry_who", required=False, applies_if=f"答案提到{name}")]
         if floor_text:
             out.append(registry(kid_floor, floor_text, {"office": key, "need": "floor", "conditional": True}, "registry_floor",
@@ -165,11 +166,17 @@ def main() -> int:
         semantic("K17", "體育必修課程抵免以四門為限", required=False),
         semantic("K18", "向通識教育中心申請時，國外學校的成績證明要先到系所或國合處蓋「與正本相符」戳記", required=False),
         semantic("K19", "通識抵免的對象是一般通識課程，核心通識不得抵免", required=False),
-        registry("K20", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機", {"office": "registrar", "need": "who"}, "registry_who"),
+        registry("K20", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機，或註冊組的代表線", {"office": "registrar", "need": "who"}, "registry_who"),
         registry("K21", "註冊組在行政大樓四樓", {"office": "registrar", "need": "floor"}, "registry_floor"),
         *unit_contact("K22", "K23", "gec", "通識教育中心", "通識教育中心在行政大樓四樓（與教務處同層）"),
         *unit_contact("K24", "", "sports", "體育室"),
         *unit_contact("K25", "K26", "flc", "外文中心", "外文中心辦公室在國際大樓（五樓，或寫辦公室 360506 室）"),
+    ]
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K27", "註冊組", "registrar", "K20"),
+        pair("K28", "通識教育中心", "gec", "K22", conditional=True),
+        pair("K29", "體育室", "sports", "K24", conditional=True),
+        pair("K30", "外文中心", "flc", "K25", conditional=True),
     ]
     gold = {
         "query_id": "overseas_exchange_credit",
@@ -205,6 +212,7 @@ def main() -> int:
             "中文通識：辦法第 7 條寫由中文系審查，表單附註 3 寫赴大陸地區交換的學生經審查單位中文系簽核同意逐案審查（2013-10-18）；審查單位都是中文系，題目沒問中文通識，不收。",
             "不收：新生抵免、暑期交換、國內交換、雙聯學位（law91A 是雙聯學位的作業原則，不是抵免辦法）、中文通識、成績以 EX 字樣登錄（辦法第 7 條，使用者決定先不收）、逾期未辦理的處理（不抵免切結、成績總表註記）、抵免學分上限（博碩士二分之一、學士班三分之一）、學分班。",
             "moltke 的表單連結沒有送現場請求（其他題已驗證一律 302 轉登入頁）；連結以教務處現場頁面（2026-11-14）列出的為準，表單內容以快照為準。記錄見 sources/live/live_check.md 與登記表。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"

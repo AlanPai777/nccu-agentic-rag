@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -146,8 +147,11 @@ def main() -> int:
         semantic("K17", "台聯大學生跨校修讀的上限（含校內）是一個雙主修及二個輔系", required=False),
         semantic("K18", "作業期間：原則每年 5 月底公告、7 月受理申請、8 月下旬公布榜單", required=False),
         semantic("K19", "政大學生跨校修讀雙主修，不得以他校的雙主修學系畢業", required=False),
-        registry("K20", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機", {"office": "registrar", "need": "who"}, "registry_who"),
+        registry("K20", "答案要寫出教務處註冊組的聯絡人：註冊組任何一位的姓名或職稱加分機，或註冊組的代表線", {"office": "registrar", "need": "who"}, "registry_who"),
         registry("K21", "註冊組在行政大樓四樓", {"office": "registrar", "need": "floor"}, "registry_floor"),
+    ]
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K22", "註冊組", "registrar", "K20"),
     ]
     gold = {
         "query_id": "cross_school_double_major",
@@ -180,6 +184,7 @@ def main() -> int:
             "【注意】教務處另有一頁「跨校雙輔」，那是與國立臺北藝術大學合作的跨校輔系（註冊組彙整發函至北藝大審查），不是台聯大，這題不用。兩者的作業方式不同，不要混用。",
             "這題的依據都在專屬頁面與專屬表單與台聯大辦法（沒有用到 FAQ 那類大而雜的頁面）。",
             "moltke 的表單連結沒有送現場請求（其他題已驗證一律 302 轉登入頁）；連結以教務處專區頁的現場版本（2026-11-14）列出的為準，表單內容以快照為準。記錄見 sources/live/live_check.md 與登記表。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"

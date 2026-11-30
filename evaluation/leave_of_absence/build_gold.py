@@ -31,6 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "evaluation"))
 from gold_check import html_to_text  # noqa: E402
+from contact_keypoints import PAIR_NOTE, pair  # noqa: E402
 
 LIVE_DIR = HERE / "sources" / "live"
 SNAP_DIR = HERE / "sources" / "snapshot"
@@ -250,6 +251,14 @@ def main() -> int:
     ):
         keypoints += office_pair(*args)
 
+    keypoints += [          # 聯絡人配對 keypoint
+        pair("K61", "註冊組", "registrar", "K49"),
+        pair("K62", "出納組", "cashier", "K51", conditional=True),
+        pair("K63", "住宿組", "dorm", "K53", conditional=True),
+        pair("K64", "生僑組", "soa", "K55", conditional=True),
+        pair("K65", "原資中心", "indigenous", "K57", conditional=True),
+        pair("K66", "國合處", "oic", "K59", conditional=True),
+    ]
     gold = {
         "query_id": "leave_of_absence",
         "query": "如何辦理休學",
@@ -287,6 +296,7 @@ def main() -> int:
             "退費四個級距與 1/3、2/3 的算法用 semantic 判斷，不用規則：「1/3」「2/3」在時間點與比例裡都會出現，規則版會誤中。",
             "出納組舊人員頁（cashier.nccu.edu.tw）已搬到 nccuga.nccu.edu.tw（舊路徑 404），登記表以新頁面為現場來源（議題 F19）；代表線 62123（退費標準頁）與 62120（nccuga 頁尾）有現場依據。總務處 8 個新人員頁都存在 sources/live/ga_*（只有出納組與這題有關）。",
             "舊資料 evaluation/old_leave_of_absence/（56 個事實、9 站會簽）只當參考，沒有採用其中任何一條引句；這裡的引句全部重新從 output/ 與現場頁面取得。",
+            PAIR_NOTE,
         ],
     }
     out = HERE / "gold.json"
