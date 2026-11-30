@@ -1,5 +1,5 @@
 {
-  "note": "新版 gold（提交 19dd84e）的聯絡人配對 keypoint 補判與一條改判；判斷者：Claude Code，依設計會看 gold，判斷時知道是哪個系統。判法見 run-eval-question 的 judging-rules「聯絡人與配對 keypoint」。",
+  "note": "新版 gold（提交 19dd84e）的聯絡人配對 keypoint 補判與一條改判；判斷者：Claude Code，依設計會看 gold，判斷時知道是哪個系統。判法見 run-eval-question 的 judging-rules「聯絡人與配對 keypoint」。 ／ 2026-11-30 第 6 題圖書館七條 keypoint（K61–K67）合併成 K74、K75（使用者決定，看過 batch08、batch09 結果後改的）：拿掉舊判定、補判新兩條。K75 的號碼正確與否對照系統當時讀到的圖書館官網頁面（離校說明、圖書轉讓、場地借用）；這些服務專線沒有登記在登記表。判斷者：Claude Code，依設計會看 gold，判斷時知道是哪個系統。（rescored_pairing_gold 用的是本檔在提交 7595166 的版本。）",
   "keypoints": [
     {
       "question": "resumption",
@@ -891,6 +891,260 @@
       "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
       "in_context": false,
       "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K67",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K74",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給圖書館電話",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K75",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給圖書館一般電話，也沒有列錯號碼",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K67",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K74",
+      "verdict": "relevant",
+      "claims": [
+        "c20",
+        "c28",
+        "c29",
+        "c30",
+        "c26"
+      ],
+      "reason": "總圖 63222、商圖 84006、綜圖 50107、傳圖 67152、達賢圖 82377057（四樓服務櫃檯）；總圖與三分館分機是登記的一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K75",
+      "verdict": "relevant",
+      "claims": [
+        "c20",
+        "c22",
+        "c24",
+        "c25",
+        "c26",
+        "c27",
+        "c28",
+        "c29",
+        "c30"
+      ],
+      "reason": "列出的號碼都和圖書館官網頁面相符：離校諮詢四線、知識組織組 62611、資源徵集組 62613／62018、達賢四樓服務櫃檯 82377057／77057"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K67",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K74",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只給圖書資訊與檔案學研究所的分機 62952（附政大總機），不是圖書館電話",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K75",
+      "verdict": "wrong",
+      "claims": [
+        "c37"
+      ],
+      "reason": "把圖書資訊與檔案學研究所的分機 62952 寫成圖書館聯絡電話（別單位的號碼）",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
     }
   ]
 }

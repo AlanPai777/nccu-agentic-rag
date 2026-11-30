@@ -15,6 +15,9 @@ need：
   floor      答案在該單位名稱同一行或前後 40 字內寫出樓層（"unit" 可指定組別，如國際教育組）；寫了別的樓層算 wrong
   line       （hit／wrong／miss）答案要有登記表記的某一條電話，標籤和號碼要綁在一起（像姓名與分機）：標籤後面接的是別條或不在登記表的號碼判 wrong，沒寫判 miss（"line" 是該條的 key，如 "main_ext"）；電話只比數字（8 碼的電話比後 8 碼，前面的區碼 0 或 02
              有沒有寫都行，號碼中間的 - 或空白不影響；分機比 5 位數）
+  any_line   "lines" 列的電話裡至少一條答對就算 hit（比法同 line）；一條都沒對但有標籤配錯算 wrong，否則 miss
+  line_all   答案有給 "lines" 裡的電話，而且列出的該單位電話全部正確；別單位的號碼、號碼錯、名稱或用途配錯是 wrong；
+             沒給 "lines" 裡的電話又沒有錯號碼算沒提。只由階段 3 的 Keypoint 判斷（要寫 "kind": "semantic"），規則版不比對
   form_link  答案要有登記表記的表單連結（"form"：表單編號）；"mention": "conditional" 時，答案沒提到這份表單就不適用
 聯絡人以現場資料為準（2026-11-30）：人和分機現場有列才算對，同一人的全名、簡稱、職稱寫法兩邊都收；只在舊快照的人或分機是舊資料，
              寫出來算 wrong。登記表照舊保留快照，用來分辨「舊資料」和「查不到」。
@@ -34,7 +37,7 @@ REGISTRY_JSON = HERE / "registry.json"
 PAIR_WINDOW = 20      # 姓名（或職稱）與分機之間最多隔幾個字
 FLOOR_WINDOW = 40     # 單位名稱與樓層之間最多隔幾個字
 _EXT_RE = re.compile(r"(?<!\d)\d{5,6}(?!\d)")      # 分機 5 位數；營繕組技術人員是 6 位數
-NEEDS = ("who", "floor", "form_link", "line", "pair")
+NEEDS = ("who", "floor", "form_link", "line", "pair", "any_line", "line_all")
 SWITCHBOARD = "29393091"     # 政大總機：任何單位的直撥代表線都不算它
 
 
@@ -385,6 +388,19 @@ def check_line(answer: str, reg: dict, okey: str, key: str) -> dict:
     return {**base, "verdict": "miss"}
 
 
+def check_any_line(answer: str, reg: dict, okey: str, keys: list[str]) -> dict:
+    """keys 列的電話裡至少一條答對就算 hit；一條都沒對但有標籤配錯算 wrong。"""
+    rows = [check_line(answer, reg, okey, k) for k in keys]
+    base = {"office": okey, "lines": list(keys)}
+    hits = [r["line"] for r in rows if r["verdict"] == "hit"]
+    if hits:
+        return {**base, "matched_lines": hits, "verdict": "hit"}
+    wrong = sorted({n for r in rows for n in r.get("wrong_numbers", [])})
+    if wrong:
+        return {**base, "wrong_numbers": wrong, "verdict": "wrong"}
+    return {**base, "verdict": "miss"}
+
+
 def check_keypoint(kp: dict, answer: str, reg: dict) -> dict:
     """gold keypoint（含 registry 欄位）對一份答案的規則檢查；回傳 row，verdict 是 hit／miss／wrong／not_applicable。"""
     r = kp["registry"]
@@ -395,6 +411,10 @@ def check_keypoint(kp: dict, answer: str, reg: dict) -> dict:
         return {"office": r["office"], "verdict": "not_applicable", "note": "答案沒有提到這個單位，不適用，不計入"}
     if r["need"] == "pair":
         return {"office": r["office"], "verdict": "needs_llm", "note": "配對由階段 3 的 Keypoint 判斷，規則版不比對"}
+    if r["need"] == "line_all":
+        return {"office": r["office"], "verdict": "needs_llm", "note": "列出的電話是否全部正確由階段 3 的 Keypoint 判斷，規則版不比對"}
+    if r["need"] == "any_line":
+        return check_any_line(answer, reg, r["office"], r["lines"])
     if r["need"] == "who":
         return check_who(answer, reg, r["office"])
     if r["need"] == "line":
@@ -430,4 +450,11 @@ def validate_keypoint_refs(kp: dict, reg: dict) -> list[str]:
             problems.append(f"{kid}：need 是 pair 的 keypoint 要寫 kind semantic（規則版不比對配對）")
     if r["need"] == "line" and not any(ln.get("key") == r.get("line") for ln in o["lines"]):
         problems.append(f"{kid}：{r['office']} 沒有 key 為 {r.get('line')} 的電話")
+    if r["need"] in ("any_line", "line_all"):
+        keys = r.get("lines") or []
+        if not keys:
+            problems.append(f"{kid}：need 是 {r['need']} 要用 lines 列出至少一條電話的 key")
+        problems += [f"{kid}：{r['office']} 沒有 key 為 {x} 的電話" for x in keys if not any(ln.get("key") == x for ln in o["lines"])]
+        if r["need"] == "line_all" and kp.get("kind") != "semantic":
+            problems.append(f"{kid}：need 是 line_all 的 keypoint 要寫 kind semantic（規則版不比對）")
     return problems

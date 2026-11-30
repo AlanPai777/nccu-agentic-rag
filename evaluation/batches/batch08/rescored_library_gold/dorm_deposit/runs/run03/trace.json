@@ -1,0 +1,229 @@
+{
+  "query_id": "dorm_deposit",
+  "run_id": "run03",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "聯繫宿舍區管理人員對寢室進行檢查。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "離宿流程：宿舍區管理人員檢查寢室➔三天內至住宿組辦理退費(持本表及宿費收據)"},
+        {"item": "E3", "quote": "Resident Hall service counter (to inspect the room)"}
+      ],
+      "why": "表單的離宿流程第一步是由宿舍區管理人員檢查寢室。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "檢查人員將核對財產損失（Property Damage）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "1、財產損失 Property Damage"},
+        {"item": "E3", "quote": "寢室檢查"}
+      ],
+      "why": "寢室檢查扣款項目列有財產損失。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "垃圾清理（Removal of trash/cleanness of area）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "2、垃圾清理 Removal of"},
+        {"item": "E3", "quote": "trash/cleanness of area"}
+      ],
+      "why": "寢室檢查扣款項目列有垃圾清理。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "及是否延遲搬離等項目",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "3、延遲搬 Extension of dorm stay"}
+      ],
+      "why": "寢室檢查扣款項目列有延遲搬離。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "若扣款金額超過住宿保證金（NT$1,000），學生需另行追繳差額。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "扣款金額若超過住宿保證金1000元以上，另"},
+        {"item": "E3", "quote": "予追繳。If the amount of subtractions"},
+        {"item": "E3", "quote": "exceeds the original deposit of NT$1,000,"},
+        {"item": "E3", "quote": "you will be asked to pay the difference."}
+      ],
+      "why": "表單備註寫明扣款超過保證金 NT$1,000 時須追繳、由學生支付差額。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "下載並填寫 $\\text{【離宿暨退還保證金申請表-學期中/末搬離宿舍(中文.English)】}$",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "離宿暨退還保證金申請表-學期中/末搬離宿舍(中文.English) Application for Leaving the Dorm/Deposit Return"},
+        {"item": "E3", "quote": "(within 3 days of inspection, bring your receipt for dorm payment to process your exit record, dorm fee reimbursement, or dorm deposit refund)"},
+        {"item": "E3", "quote": "三天內至住宿組辦理退費(持本表及宿費收據)"}
+      ],
+      "why": "此表單即離宿退還保證金申請表，辦理退費需持本表。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "(表單編號：QP-M03-01-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "表單編號：QP-M03-01-05"}
+      ],
+      "why": "表單編號與證據一致。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "[表單下載連結](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05", "from": "sources"}
+      ],
+      "why": "該網址在 sources 中，label 為離宿暨退還保證金申請表。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "持本申請表及「宿費收據」辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三天內至住宿組辦理退費(持本表及宿費收據)"}
+      ],
+      "why": "流程寫明持本表及宿費收據辦理。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "若僅申請退還「住宿保證金」者可不交宿費收據",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "僅退住宿保證金者可不交宿費收據"}
+      ],
+      "why": "與表單注意事項一致。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "若收據遺失，請至出納組補發。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "「宿費繳費收據」若遺失，可請出納組補發。"}
+      ],
+      "why": "與表單注意事項一致。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "於寢室檢查後 三天內 至住宿組辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(within 3 days of inspection, bring your receipt for dorm payment to process your exit record, dorm fee reimbursement, or dorm deposit refund)"},
+        {"item": "E3", "quote": "三天內至住宿組辦理退費"}
+      ],
+      "why": "表單寫明檢查後三天內至住宿組辦理。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "遞交地點： 學務處住宿組。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "承辦單位\n\nUnit\n\n學務處住宿組"},
+        {"item": "E3", "quote": "三天內至住宿組辦理退費(持本表及宿費收據)"}
+      ],
+      "why": "承辦單位為學務處住宿組，且須至住宿組辦理。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "徐廷芝（一級行政專員）分機 62228",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "徐廷芝（一級行政專員）分機 62228"}
+      ],
+      "why": "姓名、職稱、分機與住宿輔導組聯絡清單一致。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "陳哲良（行政專員）分機 62222",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "陳哲良（行政專員）分機 62222"}
+      ],
+      "why": "姓名、職稱、分機與住宿輔導組聯絡清單一致。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "(若不確定洽詢對象，請優先撥打住宿組總機：分機 63252)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "住宿組總機：電話 分機 63252（若不知洽詢業務同仁分機號，請優先撥住宿組總機號63252）"}
+      ],
+      "why": "與聯絡清單的住宿組總機說明一致。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "由住宿組造冊後，直接匯入學生在「政大網頁 $\\rightarrow$ 在校學生 $\\rightarrow$ 個人基本資料」中所登記之銀行帳戶。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "由住宿組造冊匯入同學(於政大網頁-在校學生-個人基本資料)登記之帳戶。"},
+        {"item": "E3", "quote": "The refund will be deposited directly into the students’ bank account (as registered in the student information file) by the\nStudent Housing Service Section."}
+      ],
+      "why": "表單寫明由住宿組造冊匯入學生登記之帳戶。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "僑生及外籍生： 若因離宿後即出國或帳戶已結清無法領取，需另行填寫『僑外生退住宿保證金轉入代領人帳戶領據』辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "僑生及外籍生因離宿後即出國、帳戶已結清無法領取者，另再填『僑外生退住宿保證金轉入代領人帳戶領據』\n辦理"}
+      ],
+      "why": "與表單注意事項第 3 點一致。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "外籍交換生： 請直接向所屬相關系所辦理退還住宿保證金。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "外籍交換生請向相關系所辦理退還「住宿保證金」。"}
+      ],
+      "why": "與表單注意事項一致。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "出納組（行政大樓 5 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "出納組　行政大樓 5 樓"}
+      ],
+      "why": "聯絡清單標示出納組位於行政大樓 5 樓。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "：分機 62120",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "☎ 出納組：分機 分機 62120"}
+      ],
+      "why": "聯絡清單列出納組分機 62120。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "劉桂芬（組長）分機 62120",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "劉桂芬（組長）分機 62120"}
+      ],
+      "why": "姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "余淑娟（一級行政組員）分機 62123",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "余淑娟（一級行政組員）分機 62123"}
+      ],
+      "why": "姓名、職稱、分機一致。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

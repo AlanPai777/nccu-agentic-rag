@@ -1,0 +1,216 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "具雙主修身分者：上限為 31 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "具雙主修身分者學分修習上限提高為31學分",
+          "verified": true,
+          "start": 726,
+          "end": 746
+        }
+      ],
+      "why": "選課須知明列雙主修身分者上限為31學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        59,
+        77
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "具輔系身分者：上限為 28 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "具輔系身分者學分修習\n上限提高為28學分",
+          "verified": true,
+          "start": 747,
+          "end": 767
+        }
+      ],
+      "why": "選課須知明列輔系身分者上限為28學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        82,
+        99
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "無加修學系者：上限為 25 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "無加修學系者為25學分",
+          "verified": true,
+          "start": 768,
+          "end": 779
+        }
+      ],
+      "why": "選課須知明列無加修學系者為25學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        104,
+        121
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "若學生因課程規劃或選課需要，預計修習學分數超過上述規定之上限（或低於學則規定之最低學分），應於規定期限內上網提出「超減修習學分數」申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "3. 學士班學生如因課程規劃及選課需要，預計於本學期修習學分數超過或低於學則\n規定之學分上下限者，應於規定期限內上網提出「超減修習學分數」申請。",
+          "verified": true,
+          "start": 781,
+          "end": 853
+        }
+      ],
+      "why": "選課須知規定超過或低於學分上下限者應於期限內上網提出申請。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        135,
+        203
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "在初選階段，系統分發之總學分數不得大於上述之修習學分上限。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "(四) 初選",
+          "verified": true,
+          "start": 1211,
+          "end": 1217
+        },
+        {
+          "item": "E6",
+          "quote": "所有選上學分數不得大於學生修習學分上限(學士班學生，具雙主修身分者為 31 學\n分，具輔系身分者為28學分，無加修學系且無申請超修者為25學分；碩博士學生依\n各系所修業規定)。",
+          "verified": true,
+          "start": 1782,
+          "end": 1870
+        }
+      ],
+      "why": "初選的分發科目數規定中載明選上學分數不得大於修習學分上限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        219,
+        248
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "若有選課上限或超修申請之疑問，請洽教務處註冊組",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據未說明選課上限或超修申請的疑問應洽註冊組，聯絡清單也未列各單位職掌。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        264,
+        287
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "行政大樓 4 樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E7",
+          "quote": "註冊組　行政大樓 4 樓",
+          "verified": true,
+          "start": 500,
+          "end": 512
+        }
+      ],
+      "why": "聯絡清單標示註冊組位於行政大樓4樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        288,
+        296
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "王組長（組長）分機 63273",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E7",
+          "quote": "• 王組長（）分機 63273",
+          "verified": true,
+          "start": 720,
+          "end": 735
+        }
+      ],
+      "why": "註冊組清單列王組長分機63273，職稱欄空白但稱呼本身即含組長。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        303,
+        318
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "鄧編審（編審）分機 63277",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E7",
+          "quote": "• 鄧編審（）分機 63277",
+          "verified": true,
+          "start": 740,
+          "end": 755
+        }
+      ],
+      "why": "註冊組清單列鄧編審分機63277，職稱欄空白但稱呼本身即含編審。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        323,
+        338
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

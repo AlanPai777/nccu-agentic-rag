@@ -1,0 +1,226 @@
+{
+  "query_id": "dorm_deposit",
+  "run_id": "run04",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "請聯繫宿舍區管理人員對您的寢室進行檢查",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "離宿流程：宿舍區管理人員檢查寢室➔三天內至住宿組辦理退費(持本表及宿費收據)"}
+      ],
+      "why": "表單的離宿流程第一步即為宿舍區管理人員檢查寢室。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "管理人員將檢查財產損失、垃圾清理情形及是否延遲搬離",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "以下由宿舍管理人員填寫 The section below is for the dorm management."},
+        {"item": "E3", "quote": "1、財產損失 Property Damage"},
+        {"item": "E3", "quote": "2、垃圾清理 Removal of"},
+        {"item": "E3", "quote": "3、延遲搬 Extension of dorm stay"}
+      ],
+      "why": "管理人員填寫的寢室檢查欄列有財產損失、垃圾清理與延遲搬離項目。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "並於申請表之「寢室檢查」欄位簽名確認",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "| 寢室檢查 |"},
+        {"item": "E3", "quote": "檢查人員簽名： 管理人員 或舍顧"}
+      ],
+      "why": "申請表寢室檢查區塊有管理人員或舍顧的簽名欄。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "在寢室檢查完成後 3 天內，請至學務處住宿輔導組辦理退費",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "離宿流程：宿舍區管理人員檢查寢室➔三天內至住宿組辦理退費(持本表及宿費收據)"},
+        {"item": "E3", "quote": "(within 3 days of inspection, bring your receipt for dorm payment to process your exit record, dorm fee reimbursement, or dorm deposit refund)"},
+        {"item": "E2", "quote": "學務處住宿組"}
+      ],
+      "why": "表單載明檢查後三天內至住宿組辦理退費，承辦單位為學務處住宿組。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "填寫 $\\text{《離宿暨退還保證金申請表-學期中/末搬離宿舍》}$",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "get_form 取得表單 離宿暨退還保證金申請表-學期中/末搬離宿舍(中文.English) Application for Leaving the Dorm/Deposit Return"},
+        {"item": "E3", "quote": "持本表及宿費收據"}
+      ],
+      "why": "證據顯示辦理退費需持此離宿暨退還保證金申請表。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "[下載連結](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05", "from": "sources"}
+      ],
+      "why": "該網址在 sources 中的 label 即為此離宿暨退還保證金申請表。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "持上述申請表及 「宿費繳費收據」 辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三天內至住宿組辦理退費(持本表及宿費收據)"}
+      ],
+      "why": "表單載明持本表及宿費收據辦理。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "若僅申請退還「住宿保證金」者，可不交宿費收據",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "僅退住宿保證金者可不交宿費收據"}
+      ],
+      "why": "表單注意事項有相同規定。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "若宿費繳費收據遺失，請先至 出納組",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "「宿費繳費收據」若遺失，可請出納組補發。"}
+      ],
+      "why": "表單載明收據遺失可請出納組補發。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "（行政大樓 5 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "出納組　行政大樓 5 樓"}
+      ],
+      "why": "聯絡清單列出納組位於行政大樓 5 樓。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "辦理地點： 學務處住宿輔導組",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三天內至住宿組辦理退費"},
+        {"item": "E3", "quote": "致：住宿輔導組"},
+        {"item": "E2", "quote": "學務處住宿組"}
+      ],
+      "why": "退費在住宿輔導組辦理，隸屬學務處。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "趙紀綱（住宿組組長）分機 62500",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "趙紀綱（住宿組組長）分機 62500"}
+      ],
+      "why": "姓名、職稱、分機與聯絡清單一致。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "徐廷芝（一級行政專員）分機 62228",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "徐廷芝（一級行政專員）分機 62228"}
+      ],
+      "why": "姓名、職稱、分機與聯絡清單一致。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "住宿組將造冊匯款至學生於「政大網頁 $\\rightarrow$ 在校學生 $\\rightarrow$ 個人基本資料」中登記的銀行帳戶",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "由住宿組造冊匯入同學(於政大網頁-在校學生-個人基本資料)登記之帳戶。"}
+      ],
+      "why": "表單載明由住宿組造冊匯入登記帳戶。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "僑生及外籍生： 若因離宿即出國或帳戶結清無法領取，請另行填寫 $\\text{《僑外生退住宿保證金轉入代領人帳戶領據》}$ 辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "僑生及外籍生因離宿後即出國、帳戶已結清無法領取者，另再填『僑外生退住宿保證金轉入代領人帳戶領據』"}
+      ],
+      "why": "表單注意事項有相同的特殊處理方式。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "外籍交換生： 請直接向所屬之相關系所辦理退還住宿保證金",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "外籍交換生請向相關系所辦理退還「住宿保證金」。"}
+      ],
+      "why": "表單載明外籍交換生向相關系所辦理。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "住宿輔導組\n    *   趙紀綱（住宿組組長）分機 62500",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "趙紀綱（住宿組組長）分機 62500"},
+        {"item": "E4", "quote": "住宿輔導組\n    ☎ 住宿組總機"}
+      ],
+      "why": "聯絡清單住宿輔導組下列有此人、職稱與分機。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "徐廷芝（一級行政專員）分機 62228\n*",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "徐廷芝（一級行政專員）分機 62228"}
+      ],
+      "why": "聯絡資訊區塊中的姓名、職稱、分機與聯絡清單一致。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "地點：行政大樓 5 樓",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "出納組　行政大樓 5 樓"}
+      ],
+      "why": "聯絡清單列出納組位於行政大樓 5 樓。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "劉桂芬（組長）分機 62120",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "劉桂芬（組長）分機 62120"}
+      ],
+      "why": "姓名、職稱、分機與聯絡清單一致。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "余淑娟（一級行政組員）分機 62123",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "余淑娟（一級行政組員）分機 62123"}
+      ],
+      "why": "姓名、職稱、分機與聯絡清單一致。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "離宿暨退還保證金申請表-學期中/末搬離宿舍：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05", "from": "sources"}
+      ],
+      "why": "該網址在 sources 中的 label 即為此申請表。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "住宿組聯絡資訊：https://osa.nccu.edu.tw/tw/%E4%BD%8F%E5%AE%BF%E8%BC%94%E5%B0%8E%E7%B5%84/%E9%97%9C%E6%96%BC%E6%88%91%E5%80%91/%E6%88%90%E5%93%A1%E4%BB%8B%E7%B4%B9",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址雖出現在 E4 的 sources，但其 label 只是抓取標記（kind=contact，t= 參數指向出納組且被截斷），沒有顯示它是住宿組聯絡資訊頁。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

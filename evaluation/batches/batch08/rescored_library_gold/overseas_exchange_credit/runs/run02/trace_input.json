@@ -1,0 +1,132 @@
+{
+  "query_id": "overseas_exchange_credit",
+  "run_id": "run02",
+  "task": "回推：把 answer_text 拆成原子主張，為每個主張在 evidence_items 找出支持它的逐字原文；找不到就標 unsupported。",
+  "answer_text": "關於出國交換學分的抵免申請，若申請抵免之科目為「體育」、「一般通識課程」及「外文通識」，其審定單位分佈如下：\n\n*   體育科目：由就讀系所送請 體育室 審定。\n*   一般通識課程：由就讀系所送請 通識教育中心 審定。\n*   外文通識：由就讀系所送請 外文中心 審定。\n\n### 辦理流程手冊\n\n第一步：準備申請文件\n1.  下載並填寫【[國內/出國交換選課學分抵免申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)】（表單編號：QP-T01-04-05）。\n2.  填寫注意事項：\n    *   須出具交換大學修習之全部科目含學分數之正式成績單或成績證明書。\n    *   科目名稱需由就讀系所翻譯。\n    *   若申請抵免之科目為上述的體育、通識、外文通識，將由系所轉送至對應單位審定。\n    *   若為雙主修或輔系科目，須先送輔雙學系審查後，再送就讀學系。\n\n第二步：系所審核與轉送\n1.  將填妥的申請書與成績單送交就讀系所審查。\n2.  系所將根據科目性質（如體育、通識、外文通識等）送請相關單位審定。\n\n第三步：最終核辦\n1.  經審查「同意抵免」之科目，最後由教務處註冊組核定後，登錄於本校成績總表。\n2.  申請期限：\n    *   一般交換學生：於次學期三分之一基準日前向就讀系辦理。\n    *   專案簽准暑期交換學生：於出國當年 10 月 31 日前辦理。\n\n---\n\n### 相關單位聯絡資訊\n\n【通識教育中心】\n*   分機 67874（通識中心）\n*   電話：886-2-29393091\n\n【教務處註冊組】（行政大樓 4 樓）\n*   王組長（組長）分機 63273\n*   鄧編審（編審）分機 63277\n*   電話：886-2-29393091\n\n【教務處課務組】\n*   陳組長（組長）分機 63293\n*   于編審（編審）分機 63291\n*   電話：886-2-29393091\n\n*(註：體育室與外文中心之具體聯絡人資訊在目前對話歷史中未提供。)*",
+  "stripped_not_scored": {
+    "rationale": [
+      "——選擇原因：負責一般通識課程之抵免審定。",
+      "——選擇原因：負責最終核定與登錄成績。",
+      "——選擇原因：第一線處理註冊抵免業務之承辦人。",
+      "——選擇原因：負責課務管理與審核。",
+      "——選擇原因：處理課務相關抵免之承辦人。"
+    ],
+    "sources": "來源：\n*   [國內/出國交換選課學分抵免申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)\n*   [教務處人員名單](https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98)",
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：3 頁\n  - https://aca.nccu.edu.tw/zh/人員職掌-通識（11/29 20:36）\n  - https://aca.nccu.edu.tw/zh/人員職掌-課務（11/29 20:36）\n  - https://aca.nccu.edu.tw/zh/人員職掌-註冊（11/29 20:36）\n- 已與官網核對，內容無變動：1 頁\n  - https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05（11/29 20:36）",
+    "evidence_source_lines": [
+      "來源：https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98",
+      "來源：https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98",
+      "來源：https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%AA%B2%E5%8B%99",
+      "來源：https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%A8%BB%E5%86%8A"
+    ]
+  },
+  "evidence_items": [
+    {
+      "id": "E1",
+      "kind": "contact_list",
+      "tool": null,
+      "source_url": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98",
+          "label": "來源：https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98"
+        }
+      ],
+      "text": "[辦公室聯絡資訊，以下是內容中提及的全部 1 個辦公室（通識教育中心），未經相關性篩選——這是完整清單，不代表每一個都跟這題直接相關。是否每個都要寫進最終答案由你根據問題判斷，不要假設清單已經先篩過。]\n\n【各辦公室聯絡資訊】\n  通識教育中心\n    ☎ 聯絡我們：電話 886-2-29393091\n    ☎ 聯絡我們：傳真 886-2-29394044\n    ☎ 教務長室：分機 分機 62162\n    ☎ 註冊組：分機 分機 63279\n    ☎ 課務組：分機 分機 62185\n    ☎ 綜業組：分機 分機 67892\n    ☎ 通識中心：分機 分機 67874\n    ☎ 教發中心：分機 分機 62865\n    • 分機（）分機 62846\n    • 楊編審（）分機 62858\n    • 第二職代（）分機 63871\n    • 人事管理（）分機 62857\n    • 第二職代（）分機 62847\n    • 第二職代（）分機 62856\n    • 個資盤點（）分機 63872"
+    },
+    {
+      "id": "E2",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('出國交換學分抵免') 找到候選 [aca] 國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit\nURL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05\n(judge通過: 該頁面為專門針對『出國交換選課抵免學分』的申請書，與問題所述的抵免程序完全一致。)"
+    },
+    {
+      "id": "E3",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+      "sources": [
+        {
+          "url": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+          "label": "國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit"
+        }
+      ],
+      "text": "get_page 取得 8845 字，標題: 國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit，subdomain: aca\n\n[偵測到表單編號: QP-T01-04-05]\n\n全文：\n表單編號\n\nForm Code\n\nQP-T01-04-05 \n\n表單名稱\n\nForm Title\n\n國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit \n\n版本\n\nVersion\n\n5 \n\n簡易表單編號\n\nShortened Form Code\n\n \n\n修訂日期\n\nDate\n\n \n\n發行日期\n\nIssued Date\n\n \n\n修訂會議\n\nMeeting\n\n \n\n業務資訊網址\n\nWebsite\n\n表單描述\n\nForm Description\n\n國內/出國交換選課學分抵免時使用 \n\n表單關鍵字\n\nForm Keyword\n\n                    註冊組　\n                    切結不抵免　\n                    出國選課\n                     \n                  \n\n表單外部連結\n\n[https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05) \n\n檔案下載\n\nDownload File\n\n                    \n                      \n                      \n                      \t\n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                          \n                          \n                          *(pdf) [T01-04-05 政治大學學生出國國內交換選課抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05#)\n\n                          \n                          \n                        \n                        \n                      \n                      \n                    \n                      \n                      \n                      \t\n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                          \n                          \n                          *(odt) [T01-04-05 政治大學學生出國國內交換選課抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05#)\n\n                          \n                          \n                        \n                        \n                      \n                      \n                    \n                      \n                      \n                      \t\n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                          \n                          \n                          *(pdf) [T01-04-05-2 政治大學學生出國交換學分不抵免切結書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05#)\n\n                          \n                          \n                        \n                        \n                      \n                      \n                    \n                      \n                      \n                      \t\n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                          \n                        \n                        \n                        \n                        \n                      \n                      \t\n                        \n                        \n                        \n                        \n                        \n                        \n                        \n                          \n                          \n                          *(pdf) [Application Form for Overseas or Domestic Exchange Class Credit_T01-04-05E](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05#)\n\n                          \n                          \n                        \n                        \n                      \n                      \n                    \n                     \n                  \n\n承辦單位\n\nUnit\n\n教務處註冊組 \n\nCopyrightc 2026 National Chengchi University. All Rights Reserved."
+    },
+    {
+      "id": "E4",
+      "kind": "HumanMessage",
+      "tool": null,
+      "source_url": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+      "sources": [
+        {
+          "url": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+          "label": "國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit"
+        }
+      ],
+      "text": "[表單全文，系統偵測到表單編號後自動抓取，請直接引用其中的流程/站點/費用等細節]\n\nget_form 取得表單 國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit\n\n下載連結：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05\n\n全文：\n政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免。\n3.所修科目、學分數應否抵免列入畢業最低學分總數內計算，由就讀系所自行認定。惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定；雙主修、輔系科目請送輔雙學系先行審查後再送就讀學系，\n經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。「中文通識科目」抵免業於102年10月18日經審查單位中文系簽核奉\n准同意至大陸地區交換學生以逐案審查方式辦理。\n4.學分數之抵免，博碩士生以不超過畢業最低學分總數二分之一為限；學士班以不超過畢業最低學分總數三分之一為限。\n201909修訂8版\n\n|  | 學 號 |  |  | 姓 名 |  |  |  | 學系(研究所) |  |  |  |  |  | 身份別 |  |  |  |  |  | 出國/國內交換期間 |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  |  |  |  |  | 學系 研究所 |  |  |  |  |  | □學士班(本系生) □雙修生□輔系 □博士班□碩士班 |  |  |  |  |  | ____學年____學期至 ____學年____學期 |  |  |\n|  | 已修及格科目、學分 |  |  |  |  | 擬申請抵免本校科目 |  |  |  |  |  |  |  |  |  |  | 系所審查意見 |  |  |  |  |\n| 原科目名稱 |  |  | 學 分 |  |  | 科目名稱(中文/英文) |  |  |  | 學 |  | 修別 |  |  | 學 分 | 抵免學分審查 （請逐欄勾選意見並簽章） |  |  |  |  | 審核 |\n|  |  |  |  |  |  | (請由系所翻譯) |  |  |  | 年 |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  | 必/選/群 |  |  |  |  |  |  |  |  | 系所 |\n|  |  |  |  |  |  | 科目代碼 |  |  |  | / |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  | /通/輔/雙 |  |  |  |  |  |  |  |  | 簽章 |\n|  |  |  |  |  |  | (請由課務組填寫) |  |  |  | 期 |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  | (中文科目名稱) |  |  |  |  |  | □必修□選修□群 □中文通□外文通 □人文通□社會通 □自然通 □雙主修□輔系 |  |  |  |  | □同意抵免（計入畢業學分) □不准抵免 □同意但不計入畢業學分 （限研究生） |  |  |  |  |  |\n|  |  |  |  |  | (英文科目名稱) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  | (科目代號) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  | □必修□選修□群 □中文通□外文通 □人文通□社會通 □自然通 □雙主修□輔系 |  |  |  |  | □同意抵免(計入畢業學分) □不准抵免 □同意但不計入畢業學分 （限研究生） |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  | □必修□選修□群 □中文通□外文通 □人文通□社會通 □自然通 □雙主修□輔系 |  |  |  |  | □同意抵免(計入畢業學分) □不准抵免 □同意但不計入畢業學分 （限研究生） |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  | □必修□選修□群 □中文通□外文通 □人文通□社會通 □自然通 □雙主修□輔系 |  |  |  |  | □同意抵免(計入畢業學分) □不准抵免 □同意但不計入畢業學分 （限研究生） |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| 學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦。申請人簽名：_____________________ ◎出國/國內交換成績不抵免學分請下載不抵免切結書。 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |\n| 核准抵免 學分總數 |  | _____________學分 |  |  |  |  |  |  | 就讀系所 承 辦 人 簽 章 |  |  |  |  |  |  |  |  | 就讀系所 主管簽章 |  |  |  |\n| 課 務 組 |  |  |  |  |  |  |  |  | 註 冊 組 |  |  |  |  |  |  |  |  | 教務長 |  |  |  |\n\n| 學 |\n| --- |\n| 分 |\n\n| 學 |\n| --- |\n| 分 |\n\n| 抵免學分審查 |\n| --- |\n| （請逐欄勾選意見並簽章） |\n\n[表單其他決策/資訊項目，答案應涵蓋]\n- 學系 研究所：□學士班(本系生) □雙修生□輔系 □博士班□碩士班\n- (中文科目名稱)：□必修□選修□群 □中文通□外文通 □人文通□社會通 □自然通 □雙主修□輔系\n\n[偵測到辦公室: 通識教育中心, 課務組, 教務處, 註冊組]"
+    },
+    {
+      "id": "E5",
+      "kind": "contact_list",
+      "tool": null,
+      "source_url": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E9%80%9A%E8%AD%98",
+          "label": "來源：https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%A8%BB%E5%86%8A"
+        },
+        {
+          "url": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%AA%B2%E5%8B%99",
+          "label": "[live:src status=live_changed kind=contact checked=2026-11-29T20:36 snap=2026-08-25 tls=0 t=%E9%80%9A%E8%AD%98%E6%95%99%"
+        },
+        {
+          "url": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%A8%BB%E5%86%8A",
+          "label": "[live:src status=live_changed kind=contact checked=2026-11-29T20:36 snap=2026-08-25 tls=0 t=%E8%AA%B2%E5%8B%99%E7%B5%84%"
+        }
+      ],
+      "text": "[辦公室聯絡資訊，以下是內容中提及的全部 3 個辦公室（通識教育中心、課務組、註冊組），未經相關性篩選——這是完整清單，不代表每一個都跟這題直接相關。是否每個都要寫進最終答案由你根據問題判斷，不要假設清單已經先篩過。]\n\n【各辦公室聯絡資訊】\n  通識教育中心\n    ☎ 聯絡我們：電話 886-2-29393091\n    ☎ 聯絡我們：傳真 886-2-29394044\n    ☎ 教務長室：分機 分機 62162\n    ☎ 註冊組：分機 分機 63279\n    ☎ 課務組：分機 分機 62185\n    ☎ 綜業組：分機 分機 67892\n    ☎ 通識中心：分機 分機 67874\n    ☎ 教發中心：分機 分機 62865\n    • 分機（）分機 62846\n    • 楊編審（）分機 62858\n    • 第二職代（）分機 63871\n    • 人事管理（）分機 62857\n    • 第二職代（）分機 62847\n    • 第二職代（）分機 62856\n    • 個資盤點（）分機 63872\n\n  課務組\n    ☎ 教務處：電話 886-2-29393091\n    ☎ 教務處：傳真 886-2-29394044\n    ☎ 教務長室：分機 分機 62162\n    ☎ 註冊組：分機 分機 63279\n    ☎ 課務組：分機 分機 62185\n    ☎ 綜業組：分機 分機 67892\n    ☎ 通識中心：分機 分機 67874\n    ☎ 教發中心：分機 分機 62865\n    • 陳組長（）分機 63293\n    • 于編審（）分機 63291\n    • 林組員（）分機 62181\n    • 于編審（）分機 62184\n    • 林組員（）分機 63294\n    • 于編審（）分機 63292\n\n  註冊組　行政大樓 4 樓\n    ☎ 聯絡我們：電話 886-2-29393091\n    ☎ 聯絡我們：傳真 886-2-29394044\n    ☎ 教務長室：分機 分機 62162\n    ☎ 註冊組：分機 分機 63279\n    ☎ 課務組：分機 分機 62185\n    ☎ 綜業組：分機 分機 67892\n    ☎ 通識中心：分機 分機 67874\n    ☎ 教發中心：分機 分機 62865\n    • 王組長（）分機 63273\n    • 鄧編審（）分機 63277\n    • 鄧編審（）分機 63275\n    • 陳助教（）分機 63289\n    • 陳助教（）分機 63288\n    • 陳助教（）分機 63286"
+    }
+  ],
+  "output_file": "trace.json",
+  "output_format": {
+    "claims": [
+      {
+        "id": "c1",
+        "answer_span": "答案正文裡的一段逐字原文（這個主張對應的那一小段）",
+        "status": "supported | unsupported",
+        "evidence": [
+          {
+            "item": "E1",
+            "quote": "該證據項目裡的一段逐字原文"
+          },
+          {
+            "item": "E2",
+            "quote": "（網址主張才用）該項目 sources 裡的一個完整網址",
+            "from": "sources"
+          }
+        ],
+        "why": "一句話說明"
+      }
+    ],
+    "judge": {
+      "model": "",
+      "prompt_version": "",
+      "note": ""
+    },
+    "rules": [
+      "把答案拆成原子主張：一個主張只講一件事（總機與分機是兩件事、傳真是另一件）。",
+      "引言、標題、「如下」這類沒有事實內容的字句不要列成主張。",
+      "answer_span 必須逐字取自 answer_text；quote 必須逐字取自該證據項目的 text（網址主張例外，見最後一條）；程式會驗證，找不到會被退回。",
+      "status=supported 要附至少一段 evidence；找不到依據就寫 unsupported，evidence 留空陣列。",
+      "判斷『有沒有依據』只看 evidence_items 裡的文字，不用你自己知道的事。",
+      "把人與職稱、分機配成一對的主張，要證據把「同一個人」配「同樣的職稱與分機」才算 supported；姓名、職稱、分機任一項與證據不同（包含分機是證據裡另一個人的），就是 unsupported。",
+      "一個人的姓名、職稱、分機寫成同一個主張，不要把分機拆出去（拆出去的分機會失去它屬於誰的資訊）。",
+      "只出現在網址或連結位址裡的字，不算該單位職掌等內容的證據。",
+      "各主張的 answer_span 不得互相重疊（一個字最多屬於一個主張）；不要同時列出整句與其中一部分。",
+      "答案裡的網址主張（網址本身就是要說的內容，例如「下載連結：https://…」）可以引用證據項目的 sources：evidence 寫 {\"item\": \"E2\", \"quote\": \"<sources 裡的一個完整網址，逐字>\", \"from\": \"sources\"}。quote 必須等於 sources 裡的一個完整網址（不是網址的一部分），程式會驗證；這個網址對不對得上答案說的東西（例如是不是休學申請書的連結），要看該網址在 sources 裡的 label；網址路徑裡的字仍然不算其他主張的證據（規則 8）；網址不在 sources 裡就是 unsupported。"
+    ]
+  }
+}

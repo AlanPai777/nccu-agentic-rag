@@ -1,0 +1,240 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 61.1,
+  "query_id": "course_limit",
+  "query": "選課上限幾學分",
+  "run_id": "run03",
+  "label": "batch09",
+  "started_at": "2026-11-30T15:43:13+08:00",
+  "finished_at": "2026-11-30T15:44:14+08:00",
+  "system": "agent_tools",
+  "system_version": "ea628e9",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "根據本校學則與選課規定，選課學分上限規定如下：\n\n**1. 學士班學生**\n*   **第一至第三學年：** 每學期修習學分不得少於 12 學分，**不多於 25 學分**。\n*   **第四學年：** 每學期不得少於 10 學分，**不多於 25 學分**。\n*   **特殊情況（超修/減修）：** 若情況特殊經系主任核可，得於當學期申請超修或減修學分，**至多以 6 學分為限**。\n*   **運動成績績優學生：** 經申請認定符合標準者，每學期得減修學分，但至少應修習 3 學分。\n\n**2. 碩、博士班學生**\n*   每學期修習學分由**各系（所）自定**。\n\n**注意：** 若學生未依規定之學分範圍修習，違者所修科目之學分及成績均不計。\n\n來源：\n*   本校學則有關選課摘錄：https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84\n\n---\n【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容無變動：3 頁\n  - https://aca.nccu.edu.tw/zh/服務項目/選課/本校選課-整合（11/30 15:44）\n  - https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf（11/30 15:44）\n  - https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄（11/30 15:44）",
+  "answer_body": "根據本校學則與選課規定，選課學分上限規定如下：\n\n**1. 學士班學生**\n*   **第一至第三學年：** 每學期修習學分不得少於 12 學分，**不多於 25 學分**。\n*   **第四學年：** 每學期不得少於 10 學分，**不多於 25 學分**。\n*   **特殊情況（超修/減修）：** 若情況特殊經系主任核可，得於當學期申請超修或減修學分，**至多以 6 學分為限**。\n*   **運動成績績優學生：** 經申請認定符合標準者，每學期得減修學分，但至少應修習 3 學分。\n\n**2. 碩、博士班學生**\n*   每學期修習學分由**各系（所）自定**。\n\n**注意：** 若學生未依規定之學分範圍修習，違者所修科目之學分及成績均不計。\n\n來源：\n*   本校學則有關選課摘錄：https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84",
+  "stripped": {
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容無變動：3 頁\n  - https://aca.nccu.edu.tw/zh/服務項目/選課/本校選課-整合（11/30 15:44）\n  - https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf（11/30 15:44）\n  - https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄（11/30 15:44）",
+    "sources": "",
+    "rationale": []
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "HumanMessage",
+      "tool": null,
+      "text": "原始問題：選課上限幾學分\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('選課上限 學分') 找到5筆候選:\n1. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n2. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [law] download?file=666a6492dca3a3744bd578cb (score=20.0776)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=6841506bdca3a3437e8a06c4 (score=20.0776)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=6841506bdca3a3437e8a06c4\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "message_index": 4,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('選課規定 學分上限') 找到5筆候選:\n1. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n2. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [law] download?file=666a6492dca3a3744bd578cb (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=6841506bdca3a3437e8a06c4 (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=6841506bdca3a3437e8a06c4\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "message_index": 6,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('最高學分') 找到1筆，前3筆:\n1. [aca] 大學校院學士班學生就學期間服役彈性修業實施指引.pdf | URL: https://aca.nccu.edu.tw/db/upload/大學校院學士班學生就學期間服役彈性修業實施指引.pdf"
+    },
+    {
+      "message_index": 8,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('每學期 修課上限') 0筆結果"
+    },
+    {
+      "message_index": 10,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('修課上限') 找到20筆，前3筆:\n1. [aca] 961m.pdf | URL: https://aca.nccu.edu.tw/download/must/99/master/961m.pdf\n2. [aca] 961m.pdf | URL: https://aca.nccu.edu.tw/download/must/100/master/961m.pdf\n3. [aca] 961m.pdf | URL: https://aca.nccu.edu.tw/download/must/101/master/961m.pdf"
+    },
+    {
+      "message_index": 12,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('每學期最高修課學分') 0筆結果"
+    },
+    {
+      "message_index": 14,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('選課 須知') 找到5筆候選:\n1. [aca] 本校選課-整合 (score=13.719)\n   URL: https://aca.nccu.edu.tw/zh/服務項目/選課/本校選課-整合\n   本校選課\t\t\t\n\n.pdf)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n選課說明\n\n介紹本校選課各項資訊，包含選課系統環境、選課操作說明、選課規定解析等，幫助同學更加瞭解並學習如何選課。\n\n\n\n\n\n\n\n\n\n\n\n相關法規\n\n\n\n\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們\n2. [aca] 本校選課-整合 (score=13.719)\n   URL: https://aca.nccu.edu.tw/en/服務項目/選課/本校選課-整合\n   本校選課\t\t\t\n\n.pdf)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n選課說明\n\n介紹本校選課各項資訊，包含選課系統環境、選課操作說明、選課規定解析等，幫助同學更加瞭解並學習如何選課。\n\n\n\n\n\n\n\n\n\n\n\n相關法規\n\n\n\n\n\n116011台北市文山區指南路二段64號 行政大樓四樓 Contact Us\n3. [diplomacy] Detail?fid=1520&id=41904 (score=12.9595)\n   URL: https://diplomacy.nccu.edu.tw/PageDocAll/Detail?fid=1520&id=41904\n   \n\n\n\n日期：2026-07-15\n\n本選課須知將不定期更新，更新時間請見標題。\n\n相關選課日程及全校綜合選課須知請參照學校網站說明\n\n\n\n115學年度外交系學士班選課須知請參照附檔，選課前請務必詳閱，另幾點重要提醒如下：\n\n1. 閱讀完選課須知後，如仍有任何關於學士班選課或學分問題，可先利用115學年度外交學系選課智能助理 （測試版），若仍須確認請或於上班時間（請避開中午休息時間）電洽02-29\n4. [diplomacy] Detail?fid=1520&id=41904 (score=12.9195)\n   URL: https://diplomacy.nccu.edu.tw/PageDoc/Detail?fid=1520&id=41904\n   \n\n\n\n日期：2026-07-15\n\n本選課須知將不定期更新，更新時間請見標題。\n\n相關選課日程及全校綜合選課須知請參照學校網站說明\n\n\n\n115學年度外交系學士班選課須知請參照附檔，選課前請務必詳閱，另幾點重要提醒如下：\n\n1. 閱讀完選課須知後，如仍有任何關於學士班選課或學分問題，可先利用115學年度外交學系選課智能助理 （測試版），若仍須確認請或於上班時間（請避開中午休息時間）電洽02-29\n5. [mepa] 行管碩108年暑期課程選課須知-3 (score=12.4973)\n   URL: https://mepa.nccu.edu.tw/en/行管碩108年暑期課程選課須知-3\n   /wp-content/uploads/2021/11/MEPA_logo_06-06-1.png\n0\n0\n\nhanwei\n\n/wp-content/uploads/2021/11/MEPA_logo_06-06-1.png\n\nhanwei2020-02-16 15:18:412020-02-16 15:18:41行管碩108年暑期課程選課須知"
+    },
+    {
+      "message_index": 16,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 1625 字，標題: 本校選課-整合，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-30T15:44 snap=2026-08-19 tls=0 t=%E6%9C%AC%E6%A0%A1%E9%81%B8%E8%AA%B2-%E6%95%B4%E5%90%88 url=https://aca.nccu.edu.tw/zh/服務項目/選課/本校選課-整合]\n\n全文：\n本校選課\t\t\t\n\n[選課日程](https://aca.nccu.edu.tw/download/course/course_schedule(1151).pdf)\n\n[選課系統](https://selectcourse.nccu.edu.tw/regcourse/)\n\n[全校課程查詢](https://qrysub.nccu.edu.tw/)\n\n[擋修](https://aca.nccu.edu.tw/download/course/double%20book.pdf)\n\n[超減修](https://aca.nccu.edu.tw/download/flowProcess/file/register/register18.pdf)\n\n[各節次上課時間對照表](https://aca.nccu.edu.tw/zh/最新消息/課務組-2/5478-各節次上課時間對照表)\n\n[115選課說明](https://aca.nccu.edu.tw/download/course/115選課說明.pdf)\n\n[選課須知](https://aca.nccu.edu.tw/download/course/選課須知11407.pdf)\n\n[選課Q&A](https://aca.nccu.edu.tw/download/course/選課Q&A_11407.pdf)\n\n[體育及通識初選分發結果](https://aca.nccu.edu.tw/zh/未分類文章樣板/5547-體育及通識初選分發結果)\n\n選課說明\n\n介紹本校選課各項資訊，包含選課系統環境、選課操作說明、選課規定解析等，幫助同學更加瞭解並學習如何選課。\n\n[1-1修選課基本概念篇](https://aca.nccu.edu.tw/db/upload/1-1%E4%BF%AE%E9%81%B8%E8%AA%B2%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%AF%87.mp4)\n\n[1-2課程查詢系統操作篇](https://aca.nccu.edu.tw/db/upload/1-2%E8%AA%B2%E7%A8%8B%E6%9F%A5%E8%A9%A2%E7%B3%BB%E7%B5%B1%E6%93%8D%E4%BD%9C%E7%AF%87.mp4)\n\n[1-3選課_系統介紹篇](https://aca.nccu.edu.tw/db/upload/1-3%E9%81%B8%E8%AA%B2_%E7%B3%BB%E7%B5%B1%E4%BB%8B%E7%B4%B9%E7%AF%87.mp4)\n\n[1-4選課_初選篇](https://aca.nccu.edu.tw/db/upload/1-4%E9%81%B8%E8%AA%B2_%E5%88%9D%E9%81%B8%E7%AF%87.mp4)\n\n[1-5選課_加退選篇](https://aca.nccu.edu.tw/db/upload/1-5%E9%81%B8%E8%AA%B2_%E5%8A%A0%E9%80%80%E9%81%B8%E7%AF%87.mp4)\n\n相關法規\n\n[本校學則有關選課摘錄](https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84)\n\n[本校學生選課辦法](https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "message_index": 18,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 1369 字，標題: law04A.pdf，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-30T15:44 snap=2026-08-19 tls=0 t=law04A.pdf url=https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf]\n\n全文：\n國 立 政 治 大 學 學 生 選 課 辦 法\n民國88年6月14日本校87學年度第2學期教務會議通過\n民國90年6月13日本校89學年度第2學期教務會議修正通過\n民國91年6月3日本校90學年度第2學期教務會議修正通過\n民國92年3月31日本校91學年度第2學期教務會議修正通過\n民國93年12月27日本校93學年度第1學期第2次教務會議修正通過\n第5、8、9條條文\n民國98年6月8日本校97學年度第2學期第2次教務會議修正通過\n第1、2、4、5、6、7、8、11條條文\n民國101年6月4日本校100學年度第2學期第2次教務會議修正通過\n第2、5、6、7、8、9、10條條文\n民國101年7月30日政教字第1010019512號函發佈\n第一條 本辦法依國立政治大學（以下簡稱本校）學則第十四條第一項規定訂定之。\n第二條 本校學生選課，分初選、加退選、加簽暨退課三階段辦理。\n第三條 學生應依所屬院、系（所）規定之畢業學分及各類必修科目學分規劃選課，按\n年依序修習。\n第四條 學生選課日期、方式及科目分類等事項，教務處依實際需要於當學期另行公告\n第五條 學生於選課各階段結束後，應於規定日期內於選課系統查詢並確認結果。\n第六條 學生初選及加退選階段選課，依開課單位設定條件，於選課系統進行選課。學\n生完成初選後，所選科目有下列情形之一者，應於規定期間內辦理加退選：\n一、所選之科目有顛倒修習者。\n二、重複修習已及格之科目者。\n三、全學年科目未修上學期而先修下學期者。\n前項各款情形，如有特殊理由經各該系（所）認定者，不在此限。\n第七條 加簽暨退課階段，應依以下規定辦理：\n一、加簽程序：任課教師加簽，以遞補名單中之學生為優先。學生於課程開放\n加簽下，應列印「加簽單」經任課教師簽名同意後，至各開課單位辦理加選。\n加簽時如發生衝堂，須先經過退選課程任課老師及開課單位同意方可辦理退\n選。\n二、退課程序：學生得自「選課清單」列印「退課單」經任課教師簽名同意後，\n送教務處辦理退選。\n學生於本階段辦理「加簽暨退課」，學士班合計以五門課程為限；碩、博士班\n合計以三門課程為限。\n第八條 學生於三階段選課作業結束後一週內，如有非歸責於學生事由需辦理加退選課\n程者，應附相關證明文件及學生選課報告說明，經任課教師及開課單位同意，\n送請學生所屬系所簽辦，經教務長同意後辦理。\n第九條 學生因故無法繼續修習課程，得依以下規定辦理放棄修讀：\n\n一、學生申請放棄修讀已選修之課程，應填妥棄修課程申請書，經任課教師或\n授權開課單位主管同意後，送交教務處辦理。\n二、學生申請棄修課程，應於本校行事曆規定之期中考後二週內申辦完畢。\n三、放棄修讀課程每學期以一科為限，且於扣除放棄修讀之學分數後，總修讀\n學分數不得低於學則規定之最低學分數。\n第十條 學生放棄修讀之課程其成績登錄、學分計算及學分費繳交等依下列規定辦理：\n一、放棄修讀課程仍登載於該學期成績單及歷年成績表，惟成績欄註明「棄修」。\n二、放棄修讀課程之學分數不計入該學期修習學分總數。\n三、依規定應繳交學分費（學分學雜費）之課程，應於完成繳費後始得辦理棄\n修。\n第十一條 其他有關學生選課事項，於本辦法未規定時，依本校學則暨相關規定辦理。\n第十二條 本辦法經教務會議通過後，由校長發布施行，修正時亦同。"
+    },
+    {
+      "message_index": 20,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 2162 字，標題: 5546-本校學則有關選課摘錄，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-30T15:44 snap=2026-08-19 tls=0 t=5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84 url=https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄]\n\n全文：\n本校學則有關選課摘錄\t\t\t\n\n第十四條\n\n學生選修本校課程，依本校學生選課辦法及選課公告辦理。\n\n學生選修國內其他大學校院課程，依本校國內校際選課辦法辦理。\n\n學生出國選修課程，依本校學生出國選修課程實施辦法辦理。\n\n學生註冊但未於選課作業結束前完成選課，未逾第四十一條所定休學年限者即令休學，其餘則依第四十六條規定退學。\n\n第二項及第三項辦法另定之，並報教育部備查。外國學生選修本校課程，依本校外國學生入學辦法辦理。\n\n第一項至第四項應於規定期限內辦理，逾期不予受理。\n\n第十五條\n\n學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分，第四學年每學期不得少於十學分，不得多 於二十五學分，違者所修科目之學分及成績均不計。學生若因情 況特殊，經系主任核可者，得於當學期超修或減修學分。超減修 至多以六學分為限。碩、博士班學生每學期修習學分由各系（所) 自定。\n\n \n\n學生選課應按年循序就該系(所)規定必修科目表修習並依科目表採計畢業學分，科目內容有先後修習次序者，除經各該系(所)核准外，不得顛倒修習，違者該科目學分及成績均不計。\n\n \n\n必修科目表所列單學期科目，學生如修習全學年上、下學期課程，經學系同意得分開認列為必、選修畢業學分，其上學期科目學分若逾必修科目表規定學分上限，多出之學分不得採計。\n\n必修科目表之科目學分採計，各系(所)如有特殊規定，應明定於相關修業辦法或必修科目表特殊事項。\n\n \n\n碩、博士班學生經該系(所)核可，得分別修讀博、碩士班之科目，其修習科目學分及成績由該系所認定；但碩士班學生於升入博士班就讀時，該科目學分未列入原碩士班畢業最低學分數內者，得申請抵免學分。 \n\n學士班三、四年級學生經開課系(所)核可，得修習碩士班或碩、博士班合開之科目，修習成績達碩博士生及格標準且該學分未列入 畢業最低學分數內者，升入碩、博士班就讀時，得申請抵免學分。\n\n學士班學生經申請認定符合本校運動成績績優學生認定標準者，每學期得減修學分，但至少應修習三學分。\n\n第十六條\n\n同一上課時間不得修習二科以上之科目，違者移除時間衝堂科目。修習科目有以下情形之一者，為重複修習：\n\n一、歷年重複修習：前已修習及格科目，再次修習相同名稱科目 或經系所專案認定科目名稱不同但內容相同之科目。\n\n二、當學期重複修習：同一學期修習相同名稱科目或名稱不同但經系所專案認定內容相同之科目。\n\n重複修習科目未經系所主管核准，移除該科目。因轉系，或修讀輔系、雙主修、學分學程或其他特殊事由確需重複修習者或同一學期重複修習科目，申請恢復一門科目者，經系所主管核准，不在此限。\n\n修習已及格且重複修習之科目，經系(所)主管核准同意修習者，該科目不納入學生所屬系(所)學業成績及畢業學分計算為原則。\n\n第十九條\n\n碩、博士班學生修讀碩、博士班或學士班科目者、學士班學生修習須繳費科目者，應依各開課單位於本校各級學雜費收費基準表中所列標準繳交學分費。\n\n延畢之學士班學生補修或重修之課程應依各開課單位於本校各級學雜費收費基準表中所列標準繳交學雜費。\n\n學士班學生重複修習已及格科目第三次以上者，須加收學分費。\n\n全校學生應依規定繳交電腦及網路通訊使用費。使用外文中心之語言視聽設備之學生，應依規定繳交語言設備使用費。\n\n各項費用逾期未繳納者，該科成績以零分計算。學生於當學期休學截止日前經專案申請核准補繳者，除應繳納原規定各項費用外並加收滯納金。滯納金依逾期天數計算，每逾二日按原應繳費用總額百分之一收取，以收取應繳費用總額百分之十五為上限且不逾新臺幣二千元。\n\n第四十二條\n\n學生在學期間，有下列情形者，得於休學截止日前，申請保留學籍：\n\n 一、應徵召服兵役者。\n\n 二、本人、配偶或伴侶懷孕、曾懷孕或分娩者。\n\n 三、本人、配偶或伴侶撫育三歲以下子女者。\n\n前項之申請，須附相關證明文件，第一款保留學籍期限依法定役期辦理；第二款保留學籍以二學期為限；第三款保留學籍至子女滿三歲之學期為限。\n\n學生因第一項補辦休學學期回溯保留學籍之申請，限於申請時仍具本校在籍身分，學生已畢業、退學或學籍註銷不得申請。\n\n請准保留學籍學生，其保留學籍期間之修課紀錄予以刪除。\n\n第四十六條\n\n學生有下列情形之一者，應予退學或勒令退學：\n\n一、逾期未註冊且已逾休學年限者。\n\n二、修業期限屆滿，經依規定延長期限仍未修足所屬系(所)規定應修科目與學分者。\n\n三、碩、博士班學生在修業期限內未依所屬院、系、所規定完成碩、博士學位候選人資格考核者。\n\n四、碩、博士班學生學位考試在修業期限內未依所屬院、系、所規定通過者。\n\n五、註冊未選課且已逾休學年限者。但碩博班學生已修畢應修課程者及學士班已修畢學分之延畢生外語檢定標準未通過者，不在此限。\n\n六、依本學則其他有關規定應令退學者。\n\n七、依本校學生獎懲辦法勒令退學者。\n\n八、依本校研究生學位考試要點規定應令退學者。\n\n九、本校畢業生在學期間，修業情形有不實或舞弊情事，經所屬系所調查屬實，情節重大撤銷學位者。\n\n十、無前列各款事由而自動申請退學者。\n\n學生於退學當學期休學截止日前退學者，該學期修課紀錄予以刪除。\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 10,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [
+      {
+        "message_index": 1,
+        "name": "search_texts",
+        "args": {
+          "query": "選課上限 學分"
+        }
+      },
+      {
+        "message_index": 3,
+        "name": "search_texts",
+        "args": {
+          "query": "選課規定 學分上限"
+        }
+      },
+      {
+        "message_index": 5,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "最高學分"
+        }
+      },
+      {
+        "message_index": 7,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "每學期 修課上限"
+        }
+      },
+      {
+        "message_index": 9,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "修課上限"
+        }
+      },
+      {
+        "message_index": 11,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "每學期最高修課學分"
+        }
+      },
+      {
+        "message_index": 13,
+        "name": "search_texts",
+        "args": {
+          "query": "選課 須知"
+        }
+      },
+      {
+        "message_index": 15,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://aca.nccu.edu.tw/zh/服務項目/選課/本校選課-整合"
+        }
+      },
+      {
+        "message_index": 17,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf"
+        }
+      },
+      {
+        "message_index": 19,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84"
+        }
+      }
+    ],
+    "baseline": {
+      "system": "agent_tools",
+      "tool_rounds": 10,
+      "tool_calls": [
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "選課上限 學分"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "選課規定 學分上限"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "最高學分"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "每學期 修課上限"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "修課上限"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "每學期最高修課學分"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "選課 須知"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://aca.nccu.edu.tw/zh/服務項目/選課/本校選課-整合"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84"
+          }
+        }
+      ],
+      "stopped_by": "agent"
+    }
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "下載並填寫「政治大學學生出國國內交換選課抵免學分申請表」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "T01-04-05 政治大學學生出國國內交換選課抵免學分申請表",
+          "verified": true,
+          "start": 2521,
+          "end": 2552
+        },
+        {
+          "item": "E4",
+          "quote": "學生填妥以上資料後於申請人處簽名",
+          "verified": true,
+          "start": 2806,
+          "end": 2822
+        }
+      ],
+      "why": "證據列出同名申請表的下載檔，並要求學生填妥資料後簽名。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        57,
+        85
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "（表單編號：QP-T01-04-05）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "表單編號:QP-T01-04-05",
+          "verified": true,
+          "start": 251,
+          "end": 268
+        }
+      ],
+      "why": "表單全文載明該表單編號。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        85,
+        104
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "[表單下載連結](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit"
+        }
+      ],
+      "why": "該網址在 sources 中，label 為國內/出國交換選課學分抵免申請書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        111,
+        196
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "需出具於交換大學修習之全部科目含學分數之「正式成績單」或「成績證明書」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書",
+          "verified": true,
+          "start": 355,
+          "end": 386
+        }
+      ],
+      "why": "表單附註有相同的證明文件要求。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        207,
+        242
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "一般學生：於次學期三分之一基準日前向就讀系辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "於次學期三分之一基準日前向就讀系辦理學",
+          "verified": true,
+          "start": 387,
+          "end": 406
+        }
+      ],
+      "why": "附註載明一般情形的期限與受理單位，專案暑期交換另有規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        260,
+        284
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "專案簽准暑期交換學生：於出國當年 10 月 31 日前辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免。",
+          "verified": true,
+          "start": 413,
+          "end": 444
+        }
+      ],
+      "why": "附註有相同期限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        290,
+        320
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "將填妥的申請表與成績單送交就讀系所審查。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦。",
+          "verified": true,
+          "start": 2806,
+          "end": 2839
+        },
+        {
+          "item": "E4",
+          "quote": "應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學",
+          "verified": true,
+          "start": 355,
+          "end": 406
+        }
+      ],
+      "why": "證據要求填妥申請表送系所審查，並出具成績單向就讀系辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        337,
+        357
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "系所將認定科目是否抵免以及是否列入畢業最低學分總數內計算。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "所修科目、學分數應否抵免列入畢業最低學分總數內計算，由就讀系所自行認定。",
+          "verified": true,
+          "start": 447,
+          "end": 483
+        }
+      ],
+      "why": "附註載明由就讀系所自行認定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        357,
+        386
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "體育科目 $\\rightarrow$ 送請 體育室 審定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定",
+          "verified": true,
+          "start": 483,
+          "end": 539
+        }
+      ],
+      "why": "體育科目對應送體育室審定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        442,
+        471
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定",
+          "verified": true,
+          "start": 483,
+          "end": 539
+        }
+      ],
+      "why": "一般通識課程對應送通識教育中心審定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        474,
+        508
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "外文通識科目 $\\rightarrow$ 送請 外文中心 審定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定",
+          "verified": true,
+          "start": 483,
+          "end": 539
+        }
+      ],
+      "why": "外文通識對應送外文中心審定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        511,
+        543
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "中文通識科目若為至大陸地區交換，則由中文系逐案審查",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "「中文通識科目」抵免業於102年10月18日經審查單位中文系簽核奉\n准同意至大陸地區交換學生以逐案審查方式辦理。",
+          "verified": true,
+          "start": 596,
+          "end": 652
+        }
+      ],
+      "why": "附註載明審查單位為中文系，大陸地區交換生逐案審查。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        550,
+        575
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "經審查「同意抵免」之科目，將由教務處註冊組核定後，登錄於本校成績總表。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。",
+          "verified": true,
+          "start": 567,
+          "end": 596
+        },
+        {
+          "item": "E4",
+          "quote": "並送交各系所審查後由註冊組核辦。",
+          "verified": true,
+          "start": 2823,
+          "end": 2839
+        }
+      ],
+      "why": "證據寫教務處核定後登錄，並由註冊組核辦；把核定歸給註冊組是兩句合併的推讀。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        593,
+        628
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "通識教育中心（負責一般通識審定）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定",
+          "verified": true,
+          "start": 514,
+          "end": 539
+        },
+        {
+          "item": "E4",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、",
+          "verified": true,
+          "start": 483,
+          "end": 506
+        }
+      ],
+      "why": "一般通識課程由通識教育中心審定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        704,
+        720
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "聯絡電話：886-2-29393091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "通識教育中心\n    ☎ 聯絡我們：電話 886-2-29393091",
+          "verified": true,
+          "start": 116,
+          "end": 151
+        }
+      ],
+      "why": "通識教育中心項下列出該電話。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        723,
+        742
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "分機 67874（通識中心）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "☎ 通識中心：分機 分機 67874",
+          "verified": true,
+          "start": 274,
+          "end": 292
+        }
+      ],
+      "why": "聯絡清單列出通識中心分機 67874。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        743,
+        757
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "教務處註冊組（負責最終核辦與登錄）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "並送交各系所審查後由註冊組核辦。",
+          "verified": true,
+          "start": 2823,
+          "end": 2839
+        },
+        {
+          "item": "E4",
+          "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。",
+          "verified": true,
+          "start": 567,
+          "end": 596
+        }
+      ],
+      "why": "註冊組於系所審查後核辦，核定後登錄成績總表；證據未明寫登錄者是註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        762,
+        779
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "地點：行政大樓 4 樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "註冊組　行政大樓 4 樓",
+          "verified": true,
+          "start": 471,
+          "end": 483
+        }
+      ],
+      "why": "聯絡清單註明註冊組位於行政大樓 4 樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        782,
+        793
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "王組長 分機 63273",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "• 王組長（）分機 63273",
+          "verified": true,
+          "start": 681,
+          "end": 696
+        }
+      ],
+      "why": "註冊組項下有王組長與該分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        796,
+        808
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "鄧編審 分機 63277",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "• 鄧編審（）分機 63277",
+          "verified": true,
+          "start": 701,
+          "end": 716
+        }
+      ],
+      "why": "註冊組項下有鄧編審與該分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        811,
+        823
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "教務處課務組（涉及科目代碼填寫",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "(請由課務組填寫)",
+          "verified": true,
+          "start": 1600,
+          "end": 1609
+        },
+        {
+          "item": "E4",
+          "quote": "科目代碼",
+          "verified": true,
+          "start": 1451,
+          "end": 1455
+        }
+      ],
+      "why": "申請表的科目代碼欄註明請由課務組填寫。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        828,
+        843
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "與核對）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只寫科目代碼由課務組填寫及課務組簽章欄，沒有提到課務組核對科目代碼。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        843,
+        847
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c23",
+      "answer_span": "陳組長 分機 63293",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "• 陳組長（）分機 63293",
+          "verified": true,
+          "start": 999,
+          "end": 1014
+        }
+      ],
+      "why": "課務組項下有陳組長與該分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        850,
+        862
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c24",
+      "answer_span": "于編審 分機 63291",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "• 于編審（）分機 63291",
+          "verified": true,
+          "start": 1019,
+          "end": 1034
+        }
+      ],
+      "why": "課務組項下有于編審與該分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        865,
+        877
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

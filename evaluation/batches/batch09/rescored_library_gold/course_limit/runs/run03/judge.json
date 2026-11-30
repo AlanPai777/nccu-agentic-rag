@@ -1,0 +1,65 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：無加修學系者：上限為 25 學分。"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：具雙主修身分者：上限為 31 學分。"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：具輔系身分者：上限為 28 學分。"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫超過上限要提超減修申請，沒寫系主任核可與至多 6 學分（同 batch08）",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫學士班，沒寫碩博士班由各系所自定",
+      "in_context": true,
+      "context_quote": "修者為25學分；碩博士學生依\n各系所修業規定)。\n初選階段經學系所灌檔、"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只提「低於最低學分」，沒給下限數字",
+      "in_context": true,
+      "context_quote": "下限：學士班學生第一至第三學年每學期修習學分，不得少於12學分，第四\n學年每學期不得少於1"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只提「低於最低學分」，沒給下限數字",
+      "in_context": true,
+      "context_quote": "得少於12學分，第四\n學年每學期不得少於10學分。\n2. 學分上限：具雙主修身"
+    }
+  ]
+}

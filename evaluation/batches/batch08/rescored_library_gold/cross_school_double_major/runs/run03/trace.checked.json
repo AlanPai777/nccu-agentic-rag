@@ -1,0 +1,436 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "政大學生申請跨校修讀台灣聯合大學系統（台聯大）雙主修，需經過原就讀學校（政大）與加修學校兩方的審核。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "|  | 原就讀學校 | 主修學系 |",
+          "verified": true
+        },
+        {
+          "item": "E3",
+          "quote": "|  | 加 修 學 校 | 加修學系 |",
+          "verified": true
+        },
+        {
+          "item": "E3",
+          "quote": "政大學生另應注意事項如下",
+          "verified": true,
+          "start": 665,
+          "end": 677
+        }
+      ],
+      "why": "申請表的簽核流程列出原就讀學校與加修學校兩方，且表中有政大學生專屬注意事項。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        0,
+        50
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "下載並填寫[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "下載連結：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21",
+          "verified": true,
+          "start": 84,
+          "end": 164
+        },
+        {
+          "item": "E2",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表"
+        }
+      ],
+      "why": "證據給出此申請表名稱與相同的下載連結。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        96,
+        205
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "需檢附「中文歷年成績單」及其他規定資料。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "| 繳 交 文 件 | □ 中文歷年成績單 □其他規定資料 |",
+          "verified": true,
+          "start": 1160,
+          "end": 1191
+        }
+      ],
+      "why": "申請表繳交文件欄列出這兩項。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        217,
+        237
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "政大學生若申請外校雙主修通過，將自願自動放棄現正修習之雙主修資格。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "政大學生另應注意事項如下",
+          "verified": true,
+          "start": 665,
+          "end": 677
+        },
+        {
+          "item": "E3",
+          "quote": "若申請外校雙主修通過，則自願自動放棄現正修習雙主修資格。",
+          "verified": true,
+          "start": 683,
+          "end": 711
+        }
+      ],
+      "why": "與政大學生注意事項第一點一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        259,
+        292
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "請確認加修校系為國立中央大學、國立政治大學、國立清華大學或國立陽明交通大學其中之一。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "| 加 修 校 系 | □ 國立中央大學 □ 國立政治大學 □ 國立清華大學 □ 國立陽明交通大學 |",
+          "verified": true,
+          "start": 1084,
+          "end": 1135
+        }
+      ],
+      "why": "加修校系欄位僅列這四校供勾選。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        301,
+        343
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "先將申請表送至目前就讀之主修學系",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "| 順序 | 辦理單位 |  | 辦理內容/簽章 |",
+          "verified": true,
+          "start": 1355,
+          "end": 1381
+        },
+        {
+          "item": "E3",
+          "quote": "|  | 原就讀學校 | 主修學系 |",
+          "verified": true
+        }
+      ],
+      "why": "簽核順序中第一關是原就讀學校主修學系。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        373,
+        389
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "由學系確認是否同意學生加修他校性質不同之學系為雙主修。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "是否同意學生加修他校性質不同學系為輔系/雙主修： □同意 □ 不同意，原因：",
+          "verified": true,
+          "start": 1406,
+          "end": 1444
+        }
+      ],
+      "why": "主修學系簽核欄的內容即為此項確認。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        390,
+        417
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "經主修學系同意後，將表單送至教務處註冊組辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "|  |  | 註冊組 | 承辦人 | 組 長 |",
+          "verified": true
+        },
+        {
+          "item": "E2",
+          "quote": "教務處註冊組",
+          "verified": true,
+          "start": 4747,
+          "end": 4753
+        }
+      ],
+      "why": "簽核流程中主修學系之後為原就讀學校註冊組，承辦單位為教務處註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        429,
+        452
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "地點： 行政大樓 4 樓。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "註冊組　行政大樓 4 樓",
+          "verified": true,
+          "start": 113,
+          "end": 125
+        }
+      ],
+      "why": "聯絡資訊列出註冊組位於行政大樓 4 樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        461,
+        474
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "王組長（組長）分機 63273",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "• 王組長（）分機 63273",
+          "verified": true,
+          "start": 323,
+          "end": 338
+        }
+      ],
+      "why": "同一人與分機相符，組長職稱見於證據中的稱呼「王組長」。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        500,
+        515
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "鄧編審（承辦人）分機 63277",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只列鄧編審分機 63277，職稱欄空白，沒有指其為承辦人。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        528,
+        544
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "由政大註冊組發函至加修學校",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中的發函是修滿學分後的畢業資格審查，申請階段未提及註冊組發函。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        569,
+        582
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "由該加修學系審核是否准予修讀，並確認適用之學年度必修科目表。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "□准予修讀，適用規定：＿ ＿學年度必修科目表 □不准修讀，意見：",
+          "verified": true,
+          "start": 1524,
+          "end": 1556
+        }
+      ],
+      "why": "加修學系簽核欄包含准否修讀與適用學年度必修科目表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        583,
+        613
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "經加修學系同意後，由該校註冊組進行最後核定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "|  | 加 修 學 校 | 加修學系 |",
+          "verified": true
+        },
+        {
+          "item": "E3",
+          "quote": "|  |  | 註冊組 | 承辦人 | 組 長 |\n\n[表單其他決策/資訊項目，答案應涵蓋]",
+          "verified": true
+        }
+      ],
+      "why": "簽核流程最後一關是加修學校註冊組，排在加修學系之後。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        629,
+        651
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "審查結果將由政大註冊組公告於註冊組網頁",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "審查結果由註冊組公告於註冊組網頁",
+          "verified": true,
+          "start": 441,
+          "end": 457
+        },
+        {
+          "item": "E2",
+          "quote": "教務處註冊組",
+          "verified": true,
+          "start": 4747,
+          "end": 4753
+        }
+      ],
+      "why": "表單載明結果由註冊組公告，且此表承辦單位為政大網站所列的教務處註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        666,
+        685
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "請學生於公告時間自行至網頁查詢。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "請學生於公告時間自行至網頁查詢。",
+          "verified": true,
+          "start": 458,
+          "end": 474
+        }
+      ],
+      "why": "與表單說明第三點一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        686,
+        702
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表 (QP-T01-04-21)](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表"
+        },
+        {
+          "item": "E2",
+          "quote": "QP-T01-04-21 \n\n表單名稱\n\nForm Title\n\n台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表",
+          "verified": true
+        }
+      ],
+      "why": "來源網址、表單名稱與表單編號皆與證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        712,
+        831
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

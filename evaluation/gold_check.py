@@ -92,7 +92,7 @@ def _fixed_corpus(gold: dict, reg: dict | None) -> str:
                     parts += [f["url"], f["id"]]
                 elif spec["need"] == "floor":
                     parts += [a for f in registry_lib.office(reg, spec["office"])["floors"] for a in f["accepted"]]
-                elif spec["need"] == "line":
+                elif spec["need"] in ("line", "any_line", "line_all"):
                     parts += [ln["value"] for ln in registry_lib.office(reg, spec["office"])["lines"]]
             except (KeyError, StopIteration):
                 pass
@@ -121,6 +121,9 @@ def _coverage(gold: dict, reg: dict | None, segs: list[dict]) -> list[str]:
                 elif spec["need"] == "line":
                     ln = next(x for x in registry_lib.office(reg, spec["office"])["lines"] if x.get("key") == spec.get("key"))
                     ok = re.sub(r"\D", "", ln["value"])[-8:] in digits
+                elif spec["need"] == "any_line":
+                    values = [x["value"] for x in registry_lib.office(reg, spec["office"])["lines"] if x.get("key") in spec["lines"]]
+                    ok = any(re.sub(r"\D", "", v)[-8:] in digits for v in values)
                 else:
                     continue
             except (KeyError, StopIteration):

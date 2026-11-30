@@ -1,7 +1,7 @@
 """
 evaluation/leave_and_library_phone/part_scores.py
 
-複合題把兩部分分開看：A（休學流程，K1–K60，匯入第 5 題）與 B（圖書館電話，K61 起）各自的 Completeness／Wrong／Irrelevant
+複合題把兩部分分開看：A（休學流程，匯入第 5 題）與 B（圖書館電話，K74、K75）各自的 Completeness／Wrong／Irrelevant
 （每個 keypoint 一個 part 欄位）。讀 gold.json 與一個 run 資料夾的 judge.json，不上網、不呼叫 LLM。分母是該部分全部 keypoint（只扣 excluded），不適用的算沒提到，與 stage3 相同。
 
 用法（專案根目錄）：

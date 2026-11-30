@@ -97,6 +97,21 @@ class RescoreTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore_batch.rescore(self.batch, "again", eval_root=self.root)
 
+    def test_a_judge_supplement_with_a_null_verdict_drops_the_judgement_of_a_removed_keypoint(self):
+        self.supplement()
+        self.judge_supplement({"id": "K1", "replaces": "relevant", "verdict": None})
+        before = self.snapshot()
+        rescore_batch.rescore(self.batch, "again", eval_root=self.root)
+        self.assertEqual({k: self.snapshot()[k] for k in before}, before)
+        judge = helpers.read(self.batch / "again" / "cashier_contact" / "runs" / "run01" / "judge.json")
+        self.assertNotIn("K1", [k["id"] for k in judge["keypoints"]])
+
+    def test_dropping_a_judgement_that_is_not_there_stops(self):
+        self.supplement()
+        self.judge_supplement({"id": "K99", "replaces": None, "verdict": None})
+        with self.assertRaises(ValueError):
+            rescore_batch.rescore(self.batch, "again", eval_root=self.root)
+
     def test_an_existing_folder_is_not_overwritten(self):
         (self.batch / "again").mkdir()
         with self.assertRaises(FileExistsError):

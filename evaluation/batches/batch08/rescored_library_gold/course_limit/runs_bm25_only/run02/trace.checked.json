@@ -1,0 +1,197 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "法律學系博士班（113-115學年度入學）：\n    每學期選課上限為 10學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕",
+          "verified": true,
+          "start": 51,
+          "end": 84
+        },
+        {
+          "item": "E2",
+          "quote": "博士班研究生每學期選課 上限為10學分",
+          "verified": true,
+          "start": 479,
+          "end": 498
+        },
+        {
+          "item": "E3",
+          "quote": "法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕",
+          "verified": true,
+          "start": 51,
+          "end": 84
+        },
+        {
+          "item": "E3",
+          "quote": "博士班研究生每學期選課 上限為10學分",
+          "verified": true,
+          "start": 478,
+          "end": 497
+        },
+        {
+          "item": "E4",
+          "quote": "法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕",
+          "verified": true,
+          "start": 51,
+          "end": 84
+        },
+        {
+          "item": "E4",
+          "quote": "博士班研究生每學期選課 上限為10學分",
+          "verified": true,
+          "start": 478,
+          "end": 497
+        }
+      ],
+      "why": "113、114、115 學年度入學適用的法律學系博士班一覽表都載明每學期選課上限為 10 學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        62,
+        102
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "且選課須經指導教授同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "選課須經指導教授同意",
+          "verified": true,
+          "start": 499,
+          "end": 509
+        },
+        {
+          "item": "E3",
+          "quote": "選課須經指導教授同意",
+          "verified": true,
+          "start": 498,
+          "end": 508
+        },
+        {
+          "item": "E4",
+          "quote": "選課須經指導教授同意",
+          "verified": true,
+          "start": 498,
+          "end": 508
+        }
+      ],
+      "why": "三個學年度的一覽表都載明博士班研究生選課須經指導教授同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        103,
+        114
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "若您非上述對象，建議您至學生資訊系統查詢個人選課限制",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只提到可在學生資訊系統查詢是否通過免修大學英文，沒有說可查詢個人選課限制。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        117,
+        143
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "或聯絡您所屬系所辦公室確認該學期之選課上限",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中沒有任何文字提到可向所屬系所辦公室確認選課上限。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        144,
+        165
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "法律學系博士班專業必修科目一覽表：https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "651d.pdf"
+        },
+        {
+          "item": "E2",
+          "quote": "法律學系【博士班】專業必修科目一覽表",
+          "verified": true,
+          "start": 51,
+          "end": 69
+        }
+      ],
+      "why": "該網址列在 E2 的 sources（label 為檔名 651d.pdf），其內文標題即法律學系博士班專業必修科目一覽表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        176,
+        247
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "外文中心 FAQ：https://flc.nccu.edu.tw/zh_tw/course/FAQ",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "https://flc.nccu.edu.tw/zh_tw/course/FAQ",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "FAQ"
+        },
+        {
+          "item": "E1",
+          "quote": "選課常見問題（113年8月修訂）\n\n外文中心服務時間",
+          "verified": true,
+          "start": 67,
+          "end": 93
+        }
+      ],
+      "why": "該網址列在 E1 的 sources（label 為 FAQ），內文為外文中心的選課常見問題頁。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        252,
+        301
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

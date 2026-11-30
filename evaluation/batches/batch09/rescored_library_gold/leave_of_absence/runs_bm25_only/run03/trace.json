@@ -1,0 +1,275 @@
+{
+  "query_id": "leave_of_absence",
+  "run_id": "run03",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "若您因特殊事故需辦理休學",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學生因特殊事故得申請休學、延長休學或退學"}
+      ],
+      "why": "證據寫明學生因特殊事故得申請休學。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "填寫「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "填寫休學申請單"}
+      ],
+      "why": "作業流程列出填寫休學申請單。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "[辦理學生申請休(復)學作業流程.pdf](https://tailit.nccu.edu.tw/upload/36/download_file/1231/%E8%BE%A6%E7%90%86%E5%AD%B8%E7%94%9F%E7%94%B3%E8%AB%8B%E4%BC%91%28%E5%BE%A9%29%E5%AD%B8%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.pdf)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf", "from": "sources"}
+      ],
+      "why": "此網址（百分比編碼形式）即 E3 的來源網址，label 與連結名稱相符。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "申請程序應先經所屬學系(所)同意",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "申請之程序應先經學系所同意"}
+      ],
+      "why": "FAQ 寫明申請程序應先經學系所同意。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "並完成會簽核章",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "至會簽單位登記核章（詳申請單）"}
+      ],
+      "why": "作業流程要求至會簽單位登記核章。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "攜帶以下資料至教務處註冊組",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "送教務處註冊組辦理"}
+      ],
+      "why": "作業流程指明攜帶資料送教務處註冊組辦理。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "（行政大樓四樓）辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"}
+      ],
+      "why": "教務處網站繳費註冊頁的頁尾地址為行政大樓四樓（為教務處頁尾地址，未單獨寫註冊組樓層）。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "已完成會簽的「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "至會簽單位登記核章（詳申請單）"},
+        {"item": "E3", "quote": "請攜帶 1.休學申請單"}
+      ],
+      "why": "流程為申請單先至會簽單位核章，再攜帶休學申請單送件。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "學生證（查驗後當場發還）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "2.學生證（查驗後當場發還）"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "若需郵寄休學證明書，請隨件檢附貼足郵資之回郵信封。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "註冊組領取休學證明書或於申請"},
+        {"item": "E3", "quote": "時檢附貼足郵資回郵信封乙個"}
+      ],
+      "why": "證據寫可領取休學證明書或於申請時檢附貼足郵資回郵信封。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "送件後三天後，可至註冊組領取休學證明書。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "送教務處註冊組辦理。三天後可至\n註冊組領取休學證明書"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "【聯絡資訊】\n教務處註冊組（行政大樓四樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "業務單位：教務處註冊組"},
+        {"item": "E4", "quote": "116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"}
+      ],
+      "why": "業務單位為教務處註冊組，教務處頁尾地址為行政大樓四樓。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "註冊組各系所服務櫃台（承辦人）分機 63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "承辦人員：註冊組各系所服務櫃台"},
+        {"item": "E3", "quote": "聯絡電話：02-29393091 轉63279"}
+      ],
+      "why": "承辦人員與分機 63279 與證據一致。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "當學期已註冊者： 必須在學校年度行事曆所訂之期末考試前一天提出申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "每學期休學截止日為學校年度行事曆所訂期末考試前一天"},
+        {"item": "E3", "quote": "一、當學期已註冊者：行事曆訂定之休學截止日前提出申請"}
+      ],
+      "why": "已註冊者須於休學截止日前申請，截止日為期末考試前一天。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "逾期不予受理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "行事曆訂定之休學截止日前提出申請，逾期\n不予受理"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "當學期未註冊者： 若未逾休學年限，將直接以「令休學」處理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "二、當學期未註冊，未逾第四十一條所定休學年限者即令休學。"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "新生/轉學生： 入學第一學期於繳費註冊截止日前辦理者免繳費",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "截止日後申請者須先繳費後始得辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "休學期限最高為二學年",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "休學期限為二學年"}
+      ],
+      "why": "證據寫休學期限為二學年。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "學生可一次申請 1 至 4 學期。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "學生可一次申請1學期至4學期"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "若二學年額度用完，因重病或特殊事故經專案簽請校長同意者，得延長 1 學期或 1 學年",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "若於2學年休學額度均已用完，因重病或特殊事故經專案簽請校長同意，得多延長休學1學期或1學年"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "（以一次為限）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據僅寫「申請延長休學以一次為原則」，答案改成「以一次為限」的絕對限制，證據未支持。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "學期間辦理休學後，將由學務處生僑組依標準辦理退費。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "學生學期間辦理休退學後，本校學務處生僑組會依標準進行退費"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "核准休學後，該期間之修課紀錄將予以刪除。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "請准休學學生，其休學期間之修課紀錄予以刪除"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c25",
+      "answer_span": "休學期間可繼續使用學校電子郵件，直到學籍狀態註銷為止。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "休學期間可以繼續使用電子郵件功能，直到學籍狀態註銷為止。"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c26",
+      "answer_span": "https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30", "from": "sources"}
+      ],
+      "why": "來源網址存在於 E1 的 sources。"
+    },
+    {
+      "id": "c27",
+      "answer_span": "*   https://tailit.nccu.edu.tw/upload/36/download_file/1231/%E8%BE%A6%E7%90%86%E5%AD%B8%E7%94%9F%E7%94%B3%E8%AB%8B%E4%BC%91%28%E5%BE%A9%29%E5%AD%B8%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.pdf",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf", "from": "sources"}
+      ],
+      "why": "來源網址（百分比編碼形式）即 E3 的來源網址。"
+    },
+    {
+      "id": "c28",
+      "answer_span": "https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw", "from": "sources"}
+      ],
+      "why": "來源網址存在於 E2 的 sources。"
+    },
+    {
+      "id": "c29",
+      "answer_span": "https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊", "from": "sources"}
+      ],
+      "why": "來源網址存在於 E4 的 sources。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

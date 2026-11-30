@@ -185,6 +185,40 @@ class PairKeypointAndDirectLineTest(unittest.TestCase):
         self.assertEqual(R.check_who("體育室電話 (02)2939-3091", reg, "sports")["verdict"], "miss")
 
 
+class LibraryPhoneKeypointTest(unittest.TestCase):
+    LINES = ["main_ext", "direct", "zonghe_ext", "shang_ext", "chuan_ext", "daxian"]
+    ANY = {"id": "K1", "text": "t", "kind": "hard", "value_check": "registry_any_line",
+           "registry": {"office": "library", "need": "any_line", "lines": LINES}}
+    ALL = {"id": "K2", "text": "t", "kind": "semantic", "value_check": "registry_line_all",
+           "registry": {"office": "library", "need": "line_all", "lines": LINES}}
+
+    def verdict(self, answer):
+        return R.check_keypoint(self.ANY, answer, REG)["verdict"]
+
+    def test_one_general_line_is_enough_however_it_is_written(self):
+        for a in ("總圖：分機 63222", "(02)2939-3091 分機 63222", "圖書館電話 02-2938-7878", "達賢圖書館 (02)8237-7017", "商圖 84006"):
+            self.assertEqual(self.verdict(a), "hit", a)
+
+    def test_the_switchboard_or_another_units_extension_is_not_a_library_line(self):
+        for a in ("圖書館電話 (02)2939-3091", "圖書館電話：(02) 2939-3091 分機 62952"):
+            self.assertEqual(self.verdict(a), "miss", a)
+
+    def test_a_branch_paired_with_the_wrong_number_is_wrong(self):
+        self.assertEqual(self.verdict("綜圖：分機 63222"), "wrong")
+
+    def test_whether_every_listed_number_is_right_is_left_to_the_judge(self):
+        self.assertEqual(R.check_keypoint(self.ALL, "總圖 63222", REG)["verdict"], "needs_llm")
+
+    def test_references_are_validated(self):
+        self.assertEqual(R.validate_keypoint_refs(self.ANY, REG), [])
+        self.assertEqual(R.validate_keypoint_refs(self.ALL, REG), [])
+        self.assertTrue(any("semantic" in p for p in R.validate_keypoint_refs({**self.ALL, "kind": "hard"}, REG)))
+        bad = {**self.ANY, "registry": {**self.ANY["registry"], "lines": ["nope"]}}
+        self.assertTrue(any("沒有 key" in p for p in R.validate_keypoint_refs(bad, REG)))
+        empty = {**self.ANY, "registry": {**self.ANY["registry"], "lines": []}}
+        self.assertTrue(R.validate_keypoint_refs(empty, REG))
+
+
 class LiveDataWinsTest(unittest.TestCase):
     def test_a_person_the_live_page_no_longer_lists_is_stale_and_wrong(self):
         row = R.check_who("出納組鄭雅玲分機62173", REG, "cashier")

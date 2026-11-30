@@ -1,0 +1,216 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "台聯大：國立中央大學、國立政治大學、國立清華大學、國立陽明交通大學",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "台灣聯合大學系統(國立中央大學, 國立政治大學, 國立清華大學, 國立陽明交通大學)學士班學生跨校修讀輔系/雙主修申請表"}
+      ],
+      "why": "E1 的表單描述列出台聯大的這四所學校。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "根據「台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表」之簽核流程，申請需經過以下單位審核",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E1 的台聯大申請表頁面沒有任何簽核流程；唯一的簽核流程出自 E3 的臺北藝術大學輔系申請表。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "原就讀學校（政大）主修學系：首先由學生就讀之主修學系審核是否同意學生申請跨校修讀。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "主修學系同意的關卡只見於 E3 的北藝大輔系申請表，沒有台聯大的依據。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "原就讀學校（政大）教務處註冊組：經主修學系同意後，由註冊組進行初步審核。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E1 只列承辦單位為註冊組，未說在主修學系同意後進行初步審核；該順序出自北藝大表單。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "加修學校（友校）加修學系：申請件送至目標學校之加修學系，審核是否准予修讀及適用之必修科目表。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "加修學系准駁與必修科目表只見於 E3 的北藝大輔系申請表。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "加修學校（友校）註冊組：最後由加修學校之註冊組完成核定程序。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "加修學校註冊組簽章欄只見於北藝大表單，沒有台聯大流程的依據。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "下載並填寫[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表]",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表"},
+        {"item": "E1", "quote": "*(pdf) [台聯大跨校修讀輔雙申請表]"}
+      ],
+      "why": "E1 是該申請表的表單頁並提供檔案下載。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "(https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21", "from": "sources"}
+      ],
+      "why": "sources 中該網址的 label 即此台聯大申請表。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "確認申請的學系性質與原修讀學系不同。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "不同性質學系的限制出自 E3 北藝大跨校輔系說明，不是台聯大的規定。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "若已修讀兩個輔系且申請通過，須自願放棄其中一個校內輔系資格。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此注意事項出自 E3 北藝大跨校輔系申請表，沒有台聯大的依據。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "同一年度若超額申請（同時申請北藝大及校內輔系且超過兩個學系），註冊組將逕行撤銷跨校申請件。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E3 的原規定是「先後申請」且只撤銷北藝大跨校輔系申請件，答案改為「同時申請」並套用為台聯大申請表的注意項目。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "將填妥的申請表持至主修學系辦公室取得同意簽章。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "台聯大表單頁未提主修學系簽章，僅北藝大表單有主修學系同意欄。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "表單送至教務處註冊組辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "承辦單位\n\nUnit\n\n教務處註冊組"}
+      ],
+      "why": "E1 載明此台聯大申請表的承辦單位為教務處註冊組。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "地點：行政大樓四樓。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "行政大樓四樓教務處註冊組外走廊繳費機"}
+      ],
+      "why": "E2 顯示教務處註冊組位於行政大樓四樓。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "聯絡人：註冊組分機 63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "註冊組分機 63279"}
+      ],
+      "why": "E2 頁尾列出註冊組分機 63279。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "由政大教務處註冊組將申請資料送請友校審查。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E2 的「送請友校審查」是台聯大全時選讀申請，不是輔系雙主修，也未指明由註冊組送件。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "申請結果將公告於教務處網頁，學生需自行至網頁查詢。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此公告方式出自 E3 北藝大輔系申請表說明，沒有台聯大的依據。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "修滿規定學分後，填寫畢業資格審查表並附上中文歷年成績單",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此畢業審查文件要求出自 E3 北藝大輔系說明，沒有台聯大的依據。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "依程序審核後送至註冊組，由註冊組發函至友校審查",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此送件與發函程序出自 E3 北藝大輔系說明，沒有台聯大的依據。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "憑此於畢業時製發證書",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此發證規定出自 E3 北藝大輔系說明，沒有台聯大的依據。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "教務處註冊組（行政大樓四樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "行政大樓四樓教務處註冊組外走廊繳費機"}
+      ],
+      "why": "E2 顯示教務處註冊組位於行政大樓四樓。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "分機：63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "註冊組分機 63279"}
+      ],
+      "why": "E2 頁尾列出註冊組分機 63279。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "負責受理台聯大跨校修讀申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表"},
+        {"item": "E1", "quote": "承辦單位\n\nUnit\n\n教務處註冊組"}
+      ],
+      "why": "E1 載明台聯大跨校修讀輔系雙主修申請表的承辦單位為教務處註冊組。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "彙整資料送審及公告結果之第一線窗口",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "沒有證據說註冊組為台聯大輔系雙主修彙整送審並公告結果。"
+    },
+    {
+      "id": "c25",
+      "answer_span": "台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21", "from": "sources"}
+      ],
+      "why": "sources 中該網址的 label 與答案所列表單名稱一致。"
+    },
+    {
+      "id": "c26",
+      "answer_span": "政大教務處常用連結：https://aca.nccu.edu.tw/en/component/content/category/80-常用連結?Itemid=1071&start=40",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "https://aca.nccu.edu.tw/en/component/content/category/80-常用連結?Itemid=1071&start=40", "from": "sources"},
+        {"item": "E2", "quote": "教務處聯絡信箱: mainshow@nccu.edu.tw"}
+      ],
+      "why": "sources 中該網址標為常用連結頁，頁面內容顯示屬教務處。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

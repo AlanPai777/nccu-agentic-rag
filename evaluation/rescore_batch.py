@@ -8,7 +8,7 @@ evaluation/rescore_batch.py — 指標規則改版後，把一個批次用現在
 原本的 run 資料夾與批次檔案一個都不改。<批次>/in_context_supplement.json 若存在，補判的 in_context 併進 judge.json 的複本；
 每一筆都要對得上一個 run 裡判 not_applicable、原本沒有 in_context 的 keypoint，否則停下。
 <批次>/judge_supplement.json 若存在（gold 改版後的補判與改判），同樣併進複本：每一筆的 "replaces" 是 null 表示原本沒有判過的新 keypoint，
-是判定值表示改判（原判定要和它相同）；對不上就停下。批次只有 cases.json／dashboard.jsonl（沒有 _all）時用那兩個檔。
+是判定值表示改判（原判定要和它相同）；"verdict" 是 null 表示把這筆拿掉（gold 刪掉或合併的 keypoint，"replaces" 同樣要對得上）；對不上就停下。批次只有 cases.json／dashboard.jsonl（沒有 _all）時用那兩個檔。
 人與子代理的判定照舊沿用；規則版逐條的判定若和原分數不同（登記表、gold 或程式改過），會列出來。
 <name> 已經存在就停下，不覆寫。
 """
@@ -121,7 +121,11 @@ def rescore(batch_dir: Path, name: str, eval_root: Path = EVAL) -> dict:
             at = next((i for i, k in enumerate(judge["keypoints"]) if k["id"] == e["id"]), None)
             if (at is None) != (e["replaces"] is None) or (at is not None and judge["keypoints"][at]["verdict"] != e["replaces"]):
                 raise ValueError(f"{q} {system} {e['id']}：judge_supplement 的 replaces 和原判定對不上")
-            if at is None:
+            if e["verdict"] is None:
+                if at is None:
+                    raise ValueError(f"{q} {system} {e['id']}：要拿掉的判定不存在")
+                del judge["keypoints"][at]
+            elif at is None:
                 judge["keypoints"].append(new)
             else:
                 judge["keypoints"][at] = new

@@ -1,0 +1,433 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "本校各系所可能提供不同的申請表單",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "國立政治大學歷史學系研究生簽准休學申請表",
+          "verified": true,
+          "start": 174,
+          "end": 194
+        },
+        {
+          "item": "E3",
+          "quote": "休學或畢業離校申請書",
+          "verified": true,
+          "start": 1477,
+          "end": 1487
+        },
+        {
+          "item": "E4",
+          "quote": "休學保留學籍申請書",
+          "verified": true,
+          "start": 554,
+          "end": 563
+        }
+      ],
+      "why": "證據顯示不同系所頁面列出名稱不同的休學相關申請表單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        44,
+        60
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "請至本校「表單服務系統」，輸入關鍵字「休學」查詢並下載教務處註冊組之最新版表單。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中的表單服務系統指示只出現在「碩博士班學位考試成績報告單」上，沒有說休學表單可由此查詢下載。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        97,
+        137
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "部分系所有提供專屬表單",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "國立政治大學歷史學系研究生簽准休學申請表",
+          "verified": true,
+          "start": 174,
+          "end": 194
+        }
+      ],
+      "why": "歷史學系有自己的研究生休學申請表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        149,
+        160
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "歷史學系（研究生）： [簽准休學申請表(申請延長休學者適用).pdf]",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "簽准休學申請表(申請延長休學者適用).pdf",
+          "verified": true,
+          "start": 44,
+          "end": 66
+        },
+        {
+          "item": "E3",
+          "quote": "國立政治大學歷史學系研究生簽准休學申請表",
+          "verified": true,
+          "start": 174,
+          "end": 194
+        }
+      ],
+      "why": "證據列出歷史學系研究生的這份簽准休學申請表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        170,
+        205
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "(https://history.nccu.edu.tw/upload/24/download_file/2619/%E7%B3%8B%E6%88%B8%E4%BF%81%E5%AD%A6%E7%94%B3%E8%A3%81%E8%A1%A8(%E7%94%B3%E8%A1%8C%E5%84%A1%E9%95%B7%E4%BF%81%E8%80%85%E9%80%89%E7%94%B3%E7%94%A3).pdf)",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址不在任何證據項目的 sources 裡，且編碼後的檔名與證據中的網址檔名不同。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        205,
+        414
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "(https://tailit.nccu.edu.tw/PageDownload?fid=2762)",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址只出現在搜尋結果文字中，不在任何證據項目的 sources 裡，依網址主張規則判為無依據。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        440,
+        490
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "查找「休學保留學籍申請書」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "休學保留學籍申請書",
+          "verified": true,
+          "start": 554,
+          "end": 563
+        },
+        {
+          "item": "E4",
+          "quote": "國立政治大學 台灣文學研究所",
+          "verified": true,
+          "start": 568,
+          "end": 582
+        }
+      ],
+      "why": "台灣文學研究所的下載頁面列有休學保留學籍申請書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        490,
+        503
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "根據教務處註冊組之作業流程",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "辦理學生申請休(復)學作業流程\n業務單位：教務處註冊組",
+          "verified": true,
+          "start": 167,
+          "end": 194
+        }
+      ],
+      "why": "該作業流程文件標明業務單位為教務處註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        522,
+        535
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "下載並填寫「休學申請書」",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中的作業流程片段沒有提到要下載填寫名為「休學申請書」的表單。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        562,
+        574
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "當學期已註冊者：須在校訂行事曆規定之「休學截止日」前提出申請，逾期不予受理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期已註冊者：行事曆訂定之休學截止日前提出申請，逾期\n不予受理。",
+          "verified": true,
+          "start": 258,
+          "end": 291
+        }
+      ],
+      "why": "與作業流程文字一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        590,
+        628
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "當學期未註冊者：若未逾規定休學年限，將直接令休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期未註冊，未逾第四十一條所定休學年限者即令休學。",
+          "verified": true
+        }
+      ],
+      "why": "與作業流程文字一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        635,
+        660
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "（行政大樓四樓）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "行政大樓四樓只出現在教務處網站頁尾地址，證據沒有明說註冊組位於該處。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        693,
+        701
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "各系所服務櫃台辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 195,
+          "end": 210
+        }
+      ],
+      "why": "作業流程指出由註冊組各系所服務櫃台承辦。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        701,
+        710
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "註冊組（分機 63279）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 4034,
+          "end": 4045
+        },
+        {
+          "item": "E4",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 225,
+          "end": 248
+        }
+      ],
+      "why": "兩處證據都給出註冊組分機 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        726,
+        739
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "負責受理休學申請之第一線窗口",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "業務單位：教務處註冊組\n承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 183,
+          "end": 210
+        }
+      ],
+      "why": "休學作業流程的業務單位與承辦窗口為註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        741,
+        755
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "休學期間屆滿欲復學時，請自行至本校「學雜（分）費繳費專區」列印繳費通知單",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳\n費通知單",
+          "verified": true,
+          "start": 323,
+          "end": 355
+        }
+      ],
+      "why": "與作業流程文字一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        775,
+        811
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "完成繳費後即視為完成復學註冊",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "繳費後即完成復學註冊",
+          "verified": true,
+          "start": 356,
+          "end": 366
+        }
+      ],
+      "why": "作業流程指出繳費後即完成復學註冊。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        812,
+        826
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "教務處註冊組法規資料庫：https://aca.nccu.edu.tw/zh/法規-表單/教務處法規資料庫/註冊組-1",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "https://aca.nccu.edu.tw/zh/法規-表單/教務處法規資料庫/註冊組-1",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "註冊組-1"
+        }
+      ],
+      "why": "網址與 E8 sources 中標籤為「註冊組-1」的完整網址一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        835,
+        894
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "台灣文學研究所休復學流程：https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址只出現在搜尋結果文字中，不在任何證據項目的 sources 裡，依網址主張規則判為無依據。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        897,
+        985
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

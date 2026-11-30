@@ -81,6 +81,12 @@ def registry_alternatives(spec: dict, reg: dict) -> dict | None:
         if need == "form_link":
             f = next(x for x in reg["forms"] if x["id"] == spec["form"])
             return {"summary": f"form {f['id']} link", "items": [f["url"]]}
+        if need in ("any_line", "line_all"):
+            o = registry_lib.office(reg, spec["office"])
+            items = [f"{ln['kind']}  {ln['value']}" for ln in o["lines"] if ln.get("key") in spec["lines"]]
+            if need == "line_all":
+                return {"summary": f"every {o['name']} number the answer lists must be correct, with at least one of these lines", "items": items}
+            return {"summary": f"any one of these {len(items)} lines of {o['name']}", "items": items}
         if need == "line":
             o = registry_lib.office(reg, spec["office"])
             ln = next(x for x in o["lines"] if x.get("key") == spec.get("key"))

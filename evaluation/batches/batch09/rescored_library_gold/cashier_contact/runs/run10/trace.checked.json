@@ -1,0 +1,125 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "出納組位於行政大樓 5 樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "出納組　行政大樓 5 樓",
+          "verified": true,
+          "start": 113,
+          "end": 125
+        }
+      ],
+      "why": "聯絡清單在出納組名稱後直接標示行政大樓 5 樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        0,
+        13
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "總務處電話：(02)2939-3091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "☎ 總務處 (頁尾)：電話 (02)2939-3091",
+          "verified": true,
+          "start": 171,
+          "end": 198
+        }
+      ],
+      "why": "清單列出總務處（頁尾）電話為同一號碼。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        28,
+        47
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "出納組分機：62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "☎ 出納組：分機 分機 62120",
+          "verified": true,
+          "start": 270,
+          "end": 287
+        }
+      ],
+      "why": "清單列出出納組分機 62120（同一清單的標頭行另標分機 62123）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        52,
+        63
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "劉桂芬（組長）分機 62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "• 劉桂芬（組長）分機 62120",
+          "verified": true,
+          "start": 380,
+          "end": 397
+        }
+      ],
+      "why": "姓名、職稱與分機與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        80,
+        95
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "吳慧玲（一級行政組員）分機 62121",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "• 吳慧玲（一級行政組員）分機 62121",
+          "verified": true,
+          "start": 638,
+          "end": 659
+        }
+      ],
+      "why": "姓名、職稱與分機與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        100,
+        119
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}
