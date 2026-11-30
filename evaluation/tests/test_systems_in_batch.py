@@ -352,13 +352,35 @@ class RerunSystemsTest(unittest.TestCase):
         self.assertFalse((self.bd / "cases_all.json").exists())                           # rebuilt at export, not edited here
 
 
+# 前三批（batch06～08）用的 gold 與登記表在這個版本。之後 gold 改版（加聯絡人配對 keypoint 等），舊批次不再用新版重新匯出，
+# 比對時從 git 取當時的檔案，只檢查匯出程式本身有沒有改變舊批次的結果。
+OLD_GOLD_COMMIT = "54c6b98"
+
+
+def at_commit(rel: str) -> bytes | None:
+    r = subprocess.run(["git", "show", f"{OLD_GOLD_COMMIT}:evaluation/{rel}"], cwd=helpers.EVAL.parent, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
 class RealDataTest(unittest.TestCase):
     def test_full_system_rows_of_batch06_are_unchanged_byte_for_byte(self):
         src = helpers.EVAL / "batches" / "batch06"
         if not (src / "cases_all.json").exists() or not (src / "dashboard_all.jsonl").exists():
             self.skipTest("batch06 is not in this checkout")
-        out = tmpdir(self) / "again.jsonl"
-        export_scores.export(src / "cases_all.json", out, helpers.EVAL)
+        old_registry = at_commit("registry/registry.json")
+        if old_registry is None:
+            self.skipTest(f"commit {OLD_GOLD_COMMIT} is not in this checkout")
+        root = tmpdir(self)
+        spec = json.loads((src / "cases_all.json").read_text(encoding="utf-8"))
+        for case in spec["cases"]:
+            question = root / case["question"]
+            shutil.copytree(helpers.EVAL / case["question"] / case["dir"], question / case["dir"],
+                            ignore=shutil.ignore_patterns("live_cache"))
+            (question / "gold.json").write_bytes(at_commit(f"{case['question']}/gold.json"))
+        (root / "registry.json").write_bytes(old_registry)
+        out = root / "again.jsonl"
+        with mock.patch.object(export_scores.registry_lib, "REGISTRY_JSON", root / "registry.json"):
+            export_scores.export(src / "cases_all.json", out, root)
         self.assertEqual(out.read_bytes(), (src / "dashboard_all.jsonl").read_bytes())
 
 

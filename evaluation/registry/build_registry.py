@@ -94,7 +94,22 @@ def snapshot_from_index(url: str, out_name: str) -> tuple[dict, str, str]:
             rel = f"sources/snapshot/{out_name}"
             (HERE / rel).write_text(f"# url: {d['url']}\n# fetched_at: {d['fetched_at']}\n# 來源：output/office_contacts_index.jsonl\n\n{d['text']}\n", encoding="utf-8")
             return d, rel, d["fetched_at"][:10]
+    kept = saved_snapshot(url, out_name)
+    if kept:
+        return kept
     raise SystemExit(f"索引裡找不到：{url}")
+
+
+def saved_snapshot(url: str, out_name: str) -> tuple[dict, str, str] | None:
+    """索引已經沒有這個網址（頁面搬家後索引改記新網址）：沿用先前存下的快照複本，不改寫它。複本記的網址不同就不用。"""
+    rel = f"sources/snapshot/{out_name}"
+    if not (HERE / rel).exists():
+        return None
+    head, _, body = (HERE / rel).read_text(encoding="utf-8").partition("\n\n")
+    meta = dict(line[2:].split(": ", 1) for line in head.split("\n") if line.startswith("# ") and ": " in line)
+    if unquote(meta.get("url", "")) != unquote(url) or "fetched_at" not in meta:
+        return None
+    return {"url": meta["url"], "fetched_at": meta["fetched_at"], "text": body.removesuffix("\n")}, rel, meta["fetched_at"][:10]
 
 
 def snapshot_from_corpus(subdomain: str, url: str, out_name: str) -> tuple[dict, str]:
@@ -510,10 +525,18 @@ def parse_ga_live(text: str) -> list[dict]:
     return rows
 
 
+REGISTRY = HERE / "registry.json"
+
+
 def index_line(url: str) -> int:
     for n, line in enumerate(INDEX.open(encoding="utf-8"), 1):
         if unquote(json.loads(line).get("url", "")) == unquote(url):
             return n
+    if REGISTRY.exists():                      # 索引已經沒有這個網址：沿用登記表上次記的行號
+        for o in json.loads(REGISTRY.read_text(encoding="utf-8"))["offices"].values():
+            w = o.get("where_to_find", [])
+            if any(unquote(x.get("url", "")) == unquote(url) for x in w):
+                return next((x["line"] for x in w if "line" in x), 0)
     return 0
 
 
@@ -685,7 +708,11 @@ def build_gec(problems: Problems) -> dict:
         src("snapshot", news_rel, "corpus", news_quote, problems, what + "樓層"),
         src("live", "sources/live/gec_news_5318.html", "2026-11-14", news_quote, problems, what + "樓層")) if x]
     floors = [{"value": "行政大樓四樓", "accepted": ["行政大樓四樓", "四樓", "4樓"], "units": ["通識教育中心"], "sources": floor_sources}]
-    return {"name": "通識教育中心", "aliases": ["通識教育中心", "通識中心"], "parent": "教務處", "floors": floors, "lines": [], "staff": staff,
+    line_quote = "通識中心分機 67874"
+    lines = [{"kind": "中心代表分機", "value": "02-29393091轉67874", "sources": [x for x in (
+        src("live", live_rel, l_asof, line_quote, problems, what + "代表線"),
+        src("live", "sources/live/gec_news_5318.html", "2026-11-14", line_quote, problems, what + "代表線")) if x]}]
+    return {"name": "通識教育中心", "aliases": ["通識教育中心", "通識中心"], "parent": "教務處", "floors": floors, "lines": lines, "staff": staff,
             "note": "教務處二級單位（gecenter.nccu.edu.tw/about：隸屬於教務處之二級行政單位）。人員頁與註冊組同一頁面格式；樓層出處有二：人員頁頁尾（教務處地址，與教務處同層）與明寫「教務處通識教育中心（行政大樓4樓）」的新聞頁"}
 
 
@@ -707,7 +734,10 @@ def build_sports(problems: Problems) -> dict:
     if len(snap_rows) != len(live_rows):
         problems.add(f"{what}：快照 {len(snap_rows)} 筆，現場 {len(live_rows)} 筆，筆數不同")
     staff = merge_people(problems, what, snap_rows, live_rows, snap_rel, snap_asof, live_rel, l_asof)
-    return {"name": "體育室", "aliases": ["體育室"], "parent": "", "floors": [], "lines": [], "staff": staff,
+    lines = [{"kind": "頁尾電話（體育室）", "value": "(02)2939-6808", "sources": [x for x in (
+        src("snapshot", snap_rel, snap_asof, "專線02-29396808", problems, what + "代表線"),
+        src("live", live_rel, l_asof, "電話：(02)2939-6808", problems, what + "代表線")) if x]}]
+    return {"name": "體育室", "aliases": ["體育室"], "parent": "", "floors": [], "lines": lines, "staff": staff,
             "note": "全部登錄（21 人，一個分機可有多人）；與抵免相關的是體育教學組（洪鈺釗、吳鴻傑），其餘為活動組、場館、籃球隊人員。頁面沒有樓層"}
 
 
@@ -737,9 +767,13 @@ def build_flc(problems: Problems) -> dict:
     floors = [
         {"value": "國際大樓五樓", "accepted": ["國際大樓五樓", "國際大樓5樓", "五樓", "5樓"], "units": ["外文中心"], "sources": both("中心辦公室位於位於國際大樓(圖上A37) 5樓")},
         {"value": "國際大樓360506室", "accepted": ["360506", "國際大樓360506室"], "units": ["外文中心"], "sources": both("國際大樓360506室")},
+        building_floor(problems, what, "國際大樓360507室", ["360507", "國際大樓360507室"], ["外文中心"],
+                       [("live", live_rel, l_asof, "國際大樓5樓360507室")]),
     ]
-    return {"name": "外文中心", "aliases": ["外文中心", "外國語文學院外文中心"], "parent": "", "floors": floors, "lines": [], "staff": staff,
-            "note": "頁面兩處說法並存：中心主任的辦公室寫「國際大樓360506室」，交通位置寫「辦公室位於國際大樓 5 樓，大樓正門口位於 3 樓」。兩者都收，答案不必選哪一個；正門的 3 樓不是辦公室樓層，不收。快照與現場之間推廣教育的分機由 67103 變 63471，現場另多雙語計畫廖芳君專員"}
+    lines = [{"kind": "頁尾電話（外文中心）", "value": "(02)2939-3091轉63007", "sources": [x for x in (
+        src("live", live_rel, l_asof, "(02)2939-3091轉63007", problems, what + "代表線"),) if x]}]
+    return {"name": "外文中心", "aliases": ["外文中心", "外國語文學院外文中心"], "parent": "", "floors": floors, "lines": lines, "staff": staff,
+            "note": "頁尾地址寫「國際大樓5樓360507室」（2026-11-30 收入）。頁面兩處說法並存：中心主任的辦公室寫「國際大樓360506室」，交通位置寫「辦公室位於國際大樓 5 樓，大樓正門口位於 3 樓」。兩者都收，答案不必選哪一個；正門的 3 樓不是辦公室樓層，不收。快照與現場之間推廣教育的分機由 67103 變 63471，現場另多雙語計畫廖芳君專員"}
 
 
 OFFICES = {"registrar": build_registrar, "soa": build_soa, "oic": build_oic,
