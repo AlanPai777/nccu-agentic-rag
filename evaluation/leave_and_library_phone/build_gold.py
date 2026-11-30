@@ -77,11 +77,13 @@ def main() -> int:
     }
     out = HERE / "gold.json"
     import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parents[1])); import reference_answer; reference_answer.attach(gold, Path(__file__).resolve().parent)  # 畫面用的完整參考答案（reference_answer.txt）
-    out.write_text(json.dumps(gold, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    problems = gold_check.validate_gold(out)
+    draft = HERE / "gold.draft.json"                  # 先寫暫存檔，檢查通過才取代 gold.json；失敗時原本的檔案不動
+    draft.write_text(json.dumps(gold, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    problems = gold_check.validate_gold(draft)
     if problems:
-        out.unlink()
+        draft.unlink()
         raise SystemExit("gold 驗證失敗，沒有寫檔：\n  - " + "\n  - ".join(problems))
+    draft.replace(out)
     print(f"已寫入 {out.relative_to(ROOT)}（{len(a)} 個匯入第 5 題 + {len(b)} 個圖書館電話，共 {len(a) + len(b)}；{sum(1 for k in a + b if k.get('registry'))} 個引用登記表）")
     return 0
 
