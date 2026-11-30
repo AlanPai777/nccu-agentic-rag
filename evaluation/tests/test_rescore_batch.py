@@ -78,6 +78,25 @@ class RescoreTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             rescore_batch.rescore(self.batch, "again", eval_root=self.root)
 
+    def judge_supplement(self, *entries):
+        base = {"question": "cashier_contact", "system": "full", "run_id": PRED["run_id"]}
+        helpers.write(self.batch / "judge_supplement.json", {"keypoints": [{**base, **e} for e in entries]})
+
+    def test_a_judge_supplement_replaces_a_verdict_in_the_copy_only(self):
+        self.supplement()
+        self.judge_supplement({"id": "K1", "replaces": "relevant", "verdict": "wrong", "claims": ["c1"], "reason": "改判",
+                               "in_context": False, "context_reason": "沒有"})
+        before = self.snapshot()
+        r = rescore_batch.rescore(self.batch, "again", eval_root=self.root)
+        self.assertEqual({k: self.snapshot()[k] for k in before}, before)
+        s = helpers.read(self.batch / "again" / "cashier_contact" / "runs" / "run01" / "scores.json")
+        self.assertEqual((s["keypoint"]["wrong"], r["judge_supplement"]), (1, 1))
+
+    def test_a_judge_supplement_that_does_not_match_the_old_verdict_stops(self):
+        self.judge_supplement({"id": "K1", "replaces": "wrong", "verdict": "relevant", "claims": [], "reason": "x"})
+        with self.assertRaises(ValueError):
+            rescore_batch.rescore(self.batch, "again", eval_root=self.root)
+
     def test_an_existing_folder_is_not_overwritten(self):
         (self.batch / "again").mkdir()
         with self.assertRaises(FileExistsError):

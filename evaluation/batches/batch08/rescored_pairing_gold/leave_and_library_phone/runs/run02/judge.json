@@ -1,0 +1,599 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：期末考試以前辦理、逾期不受理"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：一次一學期至二學年"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：累計二學年"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫特殊事故延長",
+      "in_context": true,
+      "context_quote": "得專案報請校長核准"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫延長以一次為原則",
+      "in_context": true,
+      "context_quote": "申請延長休學以一次為原則"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫修課紀錄刪除",
+      "in_context": true,
+      "context_quote": "休學期間之修課紀錄予以刪除"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：未成年須法定代理人簽章"
+    },
+    {
+      "id": "K8",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫轉系所資格取消",
+      "in_context": true,
+      "context_quote": "取消其轉系(所)核准資格"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：表單名稱加連結（編號在網址）"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：moltke 下載連結"
+    },
+    {
+      "id": "K11",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "帶身分證件寫在非本人親辦之下，沒有寫本人親辦要帶",
+      "in_context": true,
+      "context_quote": "本人攜帶學生證或身分證件正本"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：非本人親辦附委託書及被委託人身分證正本"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：委託書連結"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：依序辦理蓋章"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：系所簽章"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案：總圖或分館借還書櫃檯"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c13",
+        "c14"
+      ],
+      "reason": "答案：出納組確認學生帳戶"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：住宿組限住宿生"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案：僑生、港澳生、陸生"
+    },
+    {
+      "id": "K20",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "會簽清單只列生僑組，沒有寫原住民族籍學生到原資中心",
+      "in_context": true,
+      "context_quote": "(5)生僑組/原資中心"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：國合處限國際學生"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫註冊組受理，沒有寫擬准予休學及學年學期",
+      "in_context": true,
+      "context_quote": "擬准予□休學□保留學籍"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c29"
+      ],
+      "reason": "答案：註冊組組長核准"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c30"
+      ],
+      "reason": "答案：教務長批示"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c27"
+      ],
+      "reason": "答案：會簽後送註冊組"
+    },
+    {
+      "id": "K26",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫住宿生辦理退離宿，沒有寫 7 日內",
+      "in_context": true,
+      "context_quote": "住宿生應於發生日起7日內"
+    },
+    {
+      "id": "K27",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "其外僑居留證將由移民署註銷"
+    },
+    {
+      "id": "K28",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "手續後10日內離境"
+    },
+    {
+      "id": "K29",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "台灣獎學金受獎人獎學金將自休學/保留學籍生效日之隔月開始停發"
+    },
+    {
+      "id": "K30",
+      "verdict": "relevant",
+      "claims": [
+        "c33"
+      ],
+      "reason": "答案：三個工作天後親領"
+    },
+    {
+      "id": "K31",
+      "verdict": "relevant",
+      "claims": [
+        "c34"
+      ],
+      "reason": "答案：附回郵信封郵寄"
+    },
+    {
+      "id": "K32",
+      "verdict": "relevant",
+      "claims": [
+        "c35"
+      ],
+      "reason": "答案：不領取者 iNCCU 查詢"
+    },
+    {
+      "id": "K33",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K34",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K35",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K36",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K37",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K38",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "退費相關事宜由學務處生僑組承辦"
+    },
+    {
+      "id": "K39",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K40",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到住宿組，沒有寫退宿申請表、檢查寢室後退費",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K41",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K42",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "申請前可洽學務處生僑組申請各種濟助措施"
+    },
+    {
+      "id": "K43",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "可與學務處身心健康中心討論相關醫療資源"
+    },
+    {
+      "id": "K44",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "電話:8237-7419"
+    },
+    {
+      "id": "K45",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "臨櫃繳交平安保險費"
+    },
+    {
+      "id": "K46",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "當學期繳費註冊截止日前:申請休學或保留學籍,免繳註冊相關費用"
+    },
+    {
+      "id": "K47",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "申請休學或保留學籍,須繳費後始得辦理"
+    },
+    {
+      "id": "K48",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "當學年度入學新生即令註銷學籍"
+    },
+    {
+      "id": "K49",
+      "verdict": "relevant",
+      "claims": [
+        "c31"
+      ],
+      "reason": "答案：王組長 63273"
+    },
+    {
+      "id": "K50",
+      "verdict": "relevant",
+      "claims": [
+        "c27"
+      ],
+      "reason": "答案：註冊組行政大樓 4 樓"
+    },
+    {
+      "id": "K51",
+      "verdict": "relevant",
+      "claims": [
+        "c15",
+        "c16"
+      ],
+      "reason": "答案：劉桂芬、余淑娟"
+    },
+    {
+      "id": "K52",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案：出納組 5 樓"
+    },
+    {
+      "id": "K53",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案：趙紀綱 62500"
+    },
+    {
+      "id": "K54",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "答案：住宿組 3 樓"
+    },
+    {
+      "id": "K55",
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "答案：盧翠婷 63010"
+    },
+    {
+      "id": "K56",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "答案：生僑組 3 樓"
+    },
+    {
+      "id": "K57",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到原資中心，條件不成立",
+      "in_context": true,
+      "context_quote": "分機62200"
+    },
+    {
+      "id": "K58",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到原資中心，條件不成立",
+      "in_context": true,
+      "context_quote": "(5)生僑組/原資中心"
+    },
+    {
+      "id": "K59",
+      "verdict": "relevant",
+      "claims": [
+        "c25",
+        "c26"
+      ],
+      "reason": "答案：盧小姐 62833、凌小姐 62510"
+    },
+    {
+      "id": "K60",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：國合處 8 樓"
+    },
+    {
+      "id": "K61",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "給的是圖資所分機 62952，不是總圖借還書分機 63222",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K62",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫典藏閱覽組直撥",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K63",
+      "verdict": "relevant",
+      "claims": [
+        "c36"
+      ],
+      "reason": "答案：圖書館電話寫 (02)2939-3091，與政大總機一致（依 batch07／batch06 先例；其後接的分機 62952 是圖資所，不是圖書館）"
+    },
+    {
+      "id": "K64",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫綜圖分機",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K65",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫商圖分機",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K66",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫傳圖分機",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K67",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫達賢圖電話",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K68",
+      "verdict": "relevant",
+      "claims": [
+        "c31"
+      ],
+      "reason": "王組長 63273 相符"
+    },
+    {
+      "id": "K69",
+      "verdict": "relevant",
+      "claims": [
+        "c15",
+        "c16"
+      ],
+      "reason": "劉桂芬 62120、余淑娟 62123 相符"
+    },
+    {
+      "id": "K70",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "趙紀綱 62500 相符"
+    },
+    {
+      "id": "K71",
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "盧翠婷 63010 相符"
+    },
+    {
+      "id": "K72",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": true,
+      "context_quote": "rce Center\n\n姓名\n\n蔡炎龍  YEN-LUNG TSAI\n\n分機\n\n62200",
+      "context_reason": "系統讀到該單位的正確配對：蔡炎龍 62200"
+    },
+    {
+      "id": "K73",
+      "verdict": "relevant",
+      "claims": [
+        "c25",
+        "c26"
+      ],
+      "reason": "盧小姐 62833、凌小姐 62510 相符"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

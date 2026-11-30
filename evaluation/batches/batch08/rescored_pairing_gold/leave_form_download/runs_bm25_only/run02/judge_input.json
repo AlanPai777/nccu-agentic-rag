@@ -1,0 +1,94 @@
+{
+  "query_id": "leave_form_download",
+  "run_id": "run02",
+  "query": "休學申請表在哪裡下載",
+  "task": "對每個 keypoint 判斷答案：relevant / irrelevant / wrong，並指出直接陳述它的主張編號（見 trace.json）。",
+  "answer_text": "關於休學申請表的下載及辦理資訊，根據目前提供的資料回覆如下：\n\n1. 表單下載位置\n目前對話歷史中未提供一般學生的「休學申請表」直接下載連結。\n*   建議查詢方式：您可以前往本校[表單服務系統](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)輸入關鍵字「休學」進行查詢與下載。\n\n2. 辦理注意事項\n*   新生休學：新生務必先完成「學歷驗證」後方得辦理休學。\n*   費用說明：\n    *   於入學第一學期行事曆所訂之繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用。\n    *   於繳費註冊截止日後申請者，須先繳費後始得辦理。\n*   住宿手續：已分配宿舍床位者，須另向住宿組辦理退宿手續。\n*   修業年限：辦理休學之學期不計入修業期限計算。\n\n3. 諮詢窗口\n若對休學申請流程有任何疑問，請洽詢教務處註冊組：\n*   地點：行政大樓四樓\n*   聯絡電話：02-29393091 轉 63279（註冊組）",
+  "gold_content": "休學申請書的名稱是「休學/保留學籍申請書」，表單編號 QP-T01-03-02，下載連結：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02",
+  "keypoints": [
+    {
+      "id": "K1",
+      "text": "休學申請書的表單編號是 QP-T01-03-02"
+    },
+    {
+      "id": "K2",
+      "text": "休學申請書的下載連結是 https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02"
+    }
+  ],
+  "context_items": [
+    {
+      "index": 1,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 1860,
+      "title": "get_page 取得 1627 字，標題: AdmissionsBusiness，subdomain: ba"
+    },
+    {
+      "index": 2,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 16712,
+      "title": "get_page 取得 16444 字，標題: 單篇文章錨點?start=104，subdomain: aca"
+    },
+    {
+      "index": 3,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 1359,
+      "title": "get_page 取得 937 字，標題: 「edi不ng」友善校園迷因梗圖-徵選活動-獎金等你拿！，subdomain"
+    },
+    {
+      "index": 4,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 1540,
+      "title": "get_page 取得 1342 字，標題: master7，subdomain: ib"
+    },
+    {
+      "index": 5,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "kind": null,
+      "chars": 2389,
+      "title": "get_page 取得 2168 字，標題: 入學通知-3，subdomain: aca"
+    }
+  ],
+  "context_note": "系統讀到的文字在 prediction.json 的 context[index-1].text（只列出文字長度與標題）。判斷 in_context 時用搜尋找關鍵字，不必整份讀。規則見 output_format.rules 的最後三條。",
+  "notes": {},
+  "output_file": "judge.json",
+  "output_format": {
+    "keypoints": [
+      {
+        "id": "K1",
+        "verdict": "relevant | irrelevant | wrong | not_applicable",
+        "claims": [
+          "c1"
+        ],
+        "reason": "一句話說明",
+        "in_context": "true | false（只在需要時填，見最後三條規則）",
+        "context_quote": "（in_context=true 時）從系統讀到的文字裡原樣抄出的一小段，證明那個事實在裡面",
+        "context_reason": "一句話說明為什麼判讀到／沒讀到"
+      }
+    ],
+    "judge": {
+      "model": "",
+      "prompt_version": "",
+      "note": ""
+    },
+    "rules": [
+      "relevant：答案裡有與這個 keypoint 相關且一致的陳述（不必每個細節都一樣，最重要的資訊一致即可）。",
+      "irrelevant：答案沒有提到，或只說資訊不足。",
+      "wrong：答案對這個 keypoint 給了具體但不同的內容。",
+      "not_applicable：只用在有適用條件的 keypoint（text 寫「答案若…」）。答案沒有滿足條件（例如根本沒列承辦人）時判 not_applicable；分數上算沒提到（仍在分母）。滿足條件才判 relevant、irrelevant 或 wrong。",
+      "claims 列出 trace.json 裡直接陳述這個 keypoint 的主張編號；沒提到就留空陣列。同一個主張可以同時連到多個 keypoint。",
+      "每個 keypoint 都要有一筆。",
+      "in_context（系統有沒有讀到這個 keypoint 要的事實）：由你判斷「事實」有沒有在系統讀到的文字裡，不是比對字句；寫法不同、版面不同都不影響，要看意思，而且事實要歸在對的單位或人（例如分機要是出納組的，不是別的單位的）。系統讀到的文字在 prediction.json 的 context（judge_input 的 context_items 列出每一項）。",
+      "什麼時候要填 in_context：verdict 是 relevant、而且它連到的主張有依據（supported）時不用填（程式直接算讀到）；其餘（irrelevant、wrong、not_applicable，或 relevant 但沒有依據）一定要填。not_applicable 的 keypoint 問的是它描述的事實有沒有讀到（例如條件是「答案提到出納組」，就看有沒有讀到出納組的聯絡人與分機）。",
+      "in_context=true 一定要附 context_quote：從系統讀到的文字（context_items 裡的某一項）原樣抄一小段（20～60 字以內），程式會驗證它真的在系統讀到的文字裡；驗證失敗會被當成沒讀到。in_context=false 不用附引文，寫 context_reason 說明找過什麼、沒找到。"
+    ]
+  }
+}

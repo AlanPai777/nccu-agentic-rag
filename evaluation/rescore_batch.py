@@ -7,6 +7,8 @@ evaluation/rescore_batch.py — 指標規則改版後，把一個批次用現在
 <批次>/<name>/<題目>/<runs…>/<run>/，在複本上跑階段 2 與階段 3 算分，最後匯出 <name>/dashboard_all.jsonl。
 原本的 run 資料夾與批次檔案一個都不改。<批次>/in_context_supplement.json 若存在，補判的 in_context 併進 judge.json 的複本；
 每一筆都要對得上一個 run 裡判 not_applicable、原本沒有 in_context 的 keypoint，否則停下。
+<批次>/judge_supplement.json 若存在（gold 改版後的補判與改判），同樣併進複本：每一筆的 "replaces" 是 null 表示原本沒有判過的新 keypoint，
+是判定值表示改判（原判定要和它相同）；對不上就停下。批次只有 cases.json／dashboard.jsonl（沒有 _all）時用那兩個檔。
 人與子代理的判定照舊沿用；規則版逐條的判定若和原分數不同（登記表、gold 或程式改過），會列出來。
 <name> 已經存在就停下，不覆寫。
 """
@@ -70,10 +72,14 @@ def rescore(batch_dir: Path, name: str, eval_root: Path = EVAL) -> dict:
     from export_scores import export                       # 匯入放在這裡：只有算完才需要
 
     cases_path = batch_dir / "cases_all.json"
+    if not cases_path.exists():
+        cases_path = batch_dir / "cases.json"
     cases = _read(cases_path)
     cases = cases["cases"] if isinstance(cases, dict) else cases
     sup_path = batch_dir / "in_context_supplement.json"
     supplement = _read(sup_path)["keypoints"] if sup_path.exists() else []
+    judge_path = batch_dir / "judge_supplement.json"
+    judged = _read(judge_path)["keypoints"] if judge_path.exists() else []
     out = batch_dir / name
     if out.exists():
         raise FileExistsError(f"{out} 已經存在，不覆寫")
@@ -81,6 +87,9 @@ def rescore(batch_dir: Path, name: str, eval_root: Path = EVAL) -> dict:
     unused = {(e["question"], e["system"], e["run_id"], e["id"]): e for e in supplement}
     if len(unused) != len(supplement):
         raise ValueError("in_context_supplement.json 有重複的項目")
+    unjudged = {(e["question"], e["system"], e["run_id"], e["id"]): e for e in judged}
+    if len(unjudged) != len(judged):
+        raise ValueError("judge_supplement.json 有重複的項目")
     rule_changes, warnings = [], []
     for c in cases:
         system = c.get("system", FULL)
@@ -106,6 +115,17 @@ def rescore(batch_dir: Path, name: str, eval_root: Path = EVAL) -> dict:
                 raise ValueError(f"{q} {system} {k['id']}：補判只給判 not_applicable 且沒有 in_context 的 keypoint")
             k.update({f: e[f] for f in ("in_context", "context_quote", "context_reason") if f in e})
             added += 1
+        for key in [k for k in unjudged if k[:3] == (q, system, run_id)]:
+            e = unjudged.pop(key)
+            new = {f: e[f] for f in ("id", "verdict", "claims", "reason", "in_context", "context_quote", "context_reason") if f in e}
+            at = next((i for i, k in enumerate(judge["keypoints"]) if k["id"] == e["id"]), None)
+            if (at is None) != (e["replaces"] is None) or (at is not None and judge["keypoints"][at]["verdict"] != e["replaces"]):
+                raise ValueError(f"{q} {system} {e['id']}：judge_supplement 的 replaces 和原判定對不上")
+            if at is None:
+                judge["keypoints"].append(new)
+            else:
+                judge["keypoints"][at] = new
+            added += 1
         if added:
             _write(run / "judge.json", judge)
         _run("score_programmatic.py", gold, run / "prediction.json")
@@ -119,12 +139,16 @@ def rescore(batch_dir: Path, name: str, eval_root: Path = EVAL) -> dict:
             rule_changes += [f"Q{c['id']} {system} {k}：{before.get(k)} → {v}" for k, v in after.items() if before.get(k) != v]
     if unused:
         raise ValueError(f"補判裡有 {len(unused)} 筆對不上任何 run：{sorted(unused)[:5]}")
+    if unjudged:
+        raise ValueError(f"judge_supplement 有 {len(unjudged)} 筆對不上任何 run：{sorted(unjudged)[:5]}")
 
     rows = export(cases_path, out / "dashboard_all.jsonl", root=out)
     new = averages(rows)
     old_path = batch_dir / "dashboard_all.jsonl"
+    if not old_path.exists():
+        old_path = batch_dir / "dashboard.jsonl"
     old = averages([json.loads(x) for x in old_path.read_text(encoding="utf-8").splitlines() if x.strip()]) if old_path.exists() else {}
-    report = {"metrics_version": score_programmatic.METRICS_VERSION, "runs": len(rows), "supplement": len(supplement),
+    report = {"metrics_version": score_programmatic.METRICS_VERSION, "runs": len(rows), "supplement": len(supplement), "judge_supplement": len(judged),
               "rule_changes": rule_changes, "warnings": warnings, "new": new, "old": old}
     _write_readme(out / "README.md", batch_dir, name, report)
     return report
@@ -138,9 +162,11 @@ def _write_readme(path: Path, batch_dir: Path, name: str, r: dict) -> None:
     systems = [s for s in label if s in r["new"]]
     L = [f"# {batch_dir.name} 重算（{name}）", "",
          f"重算日期：{datetime.date.today().isoformat()}", "",
-         f"指標版本 `{r['metrics_version']}`。同一批系統答案與判定，只有計分方式不同；`{batch_dir.name}` 原本的檔案沒有改。", "",
-         f"- run：{r['runs']} 個（`{batch_dir.name}/cases_all.json`）",
+         f"指標版本 `{r['metrics_version']}`。同一批系統答案，" + ("用目前的 gold 與登記表，併入補判與改判後重算" if r["judge_supplement"] else "判定照舊，只有計分方式不同")
+         + f"；`{batch_dir.name}` 原本的檔案沒有改。", "",
+         f"- run：{r['runs']} 個",
          f"- 補判的 in_context：{r['supplement']} 筆（`{batch_dir.name}/in_context_supplement.json`）",
+         *([f"- 補判與改判的 keypoint：{r['judge_supplement']} 筆（`{batch_dir.name}/judge_supplement.json`）"] if r["judge_supplement"] else []),
          "- 這個資料夾裡的 gold.json、prediction.json、trace*.json、judge*.json 是複本（judge.json 併入補判，judge_input.json 是當時給判斷者的原樣）",
          f"- 重現：`python evaluation/rescore_batch.py evaluation/batches/{batch_dir.name} --name <新的資料夾名>`",
          "- 儀表板載入 `dashboard_all.jsonl`", "",
@@ -148,7 +174,7 @@ def _write_readme(path: Path, batch_dir: Path, name: str, r: dict) -> None:
          "| 指標 | " + " | ".join(label[s] for s in systems) + " |", "|---|" + "---|" * len(systems)]
     for k in (r["new"][systems[0]] if systems else []):
         L.append(f"| {k} | " + " | ".join(f"{f(r['old'].get(s, {}).get(k))} → {f(r['new'][s][k])}" for s in systems) + " |")
-    L += ["", "沒有數值的題目不計入該指標的平均（Keypoint Precision 在沒講到任何事實時沒有數值）。原版本的分母與新版本不同，兩欄不能當成系統變好或變差。", "",
+    L += ["", "沒有數值的題目不計入該指標的平均（Keypoint Precision 在沒講到任何事實時沒有數值）。兩欄的分母或判定規則不同，不能當成系統變好或變差。", "",
           f"## 規則版逐條判定與原分數不同的（{len(r['rule_changes'])}）", ""] + ([f"- {x}" for x in r["rule_changes"]] or ["無"])
     L += ["", f"## 算分警告（{len(r['warnings'])}）", ""] + ([f"- {x}" for x in r["warnings"]] or ["無"])
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -161,7 +187,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     r = rescore(a.batch_dir.resolve(), a.name)
     print((a.batch_dir.resolve() / a.name / "README.md").read_text(encoding="utf-8"))
-    print(f"完成：{r['runs']} 個 run，補判 {r['supplement']} 筆，警告 {len(r['warnings'])}，規則判定變動 {len(r['rule_changes'])}")
+    print(f"完成：{r['runs']} 個 run，補判 {r['supplement']}＋{r['judge_supplement']} 筆，警告 {len(r['warnings'])}，規則判定變動 {len(r['rule_changes'])}")
     return 0
 
 

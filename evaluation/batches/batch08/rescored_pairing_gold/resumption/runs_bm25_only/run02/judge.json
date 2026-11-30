@@ -1,0 +1,232 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "reason": "答案寫休學期滿者繳費註冊，並依規定期限辦妥註冊"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案寫欲復學之當學期加退選結束前提出"
+    },
+    {
+      "id": "K3",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案只寫表單名稱，沒有編號，連結網址也不帶編號",
+      "in_context": true,
+      "context_quote": "表單編號：QP-T01-03-04\n保存年限：1年"
+    },
+    {
+      "id": "K4",
+      "verdict": "wrong",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案給的下載連結是 thinker 網站的 PDF，不是 moltke 連結",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有 moltke 的下載連結"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫本人親辦要帶學生證或身分證件正本",
+      "in_context": true,
+      "context_quote": "親自申請者，免填委託書，請出示身分證明文件正本"
+    },
+    {
+      "id": "K6",
+      "verdict": "wrong",
+      "claims": [
+        "c5",
+        "c6"
+      ],
+      "reason": "答案寫檢附委託人與代辦人身分證明文件影本，gold 是被委託人身分證件正本",
+      "in_context": false,
+      "context_reason": "讀到的是委託書表格（影本黏貼處與親自申請者出示正本），沒有「非本人親辦附被委託人正本」"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到委託書，沒有附各項證明文件申辦委託書的連結",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有 QP-T01-02-05 的連結"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案寫至原系（所）辦公室會簽核章"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案寫男生及僑生至生僑組核章"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案寫繳交歸屬證書、體位證書正本或退伍令影本"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案寫國際學生至國合處核章"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫註冊組承辦人擬准、組長蓋章",
+      "in_context": true,
+      "context_quote": "註 冊 組 承 辦 人 | 擬 准予 學年第 學期復學。 學士班請加會學士班統籌； |  |  |  |  | 註 冊 組 組 長"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫學士班加會學士班統籌",
+      "in_context": true,
+      "context_quote": "學士班請加會學士班統籌"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案寫蓋章完成後送教務處註冊組"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案給註冊組各系所服務櫃台分機 63279（登記表代表線）"
+    },
+    {
+      "id": "K16",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫註冊組樓層",
+      "in_context": false,
+      "context_reason": "搜尋四樓／4 樓：讀到的文字沒有註冊組樓層"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到生僑組，沒有寫聯絡人",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有生僑組人員與分機"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案寫行政大樓三樓生僑組"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到國合處，沒有寫聯絡人或代表線",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有國合處人員或代表線"
+    },
+    {
+      "id": "K20",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到國合處，沒有寫樓層",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有國合處樓層"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案寫復學後應依規定期限辦理註冊"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫原保留入學資格者限第一學期申請",
+      "in_context": true,
+      "context_quote": "限於第一學期申請 （每年八月），第二學期不得申請入學"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案寫申請經核准後即完成復學手續"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案寫完成繳費後即完成復學註冊手續（沒寫選課上課，完成手續的重點一致）"
+    },
+    {
+      "id": "K25",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "id": "K26",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "id": "K27",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}
