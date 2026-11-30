@@ -32,6 +32,7 @@ evaluation/stage3.py
   有依據的主張比例  有證據支持的主張 ÷ 全部主張（單獨一個數，沒有 R 與 F1；唯一管 gold 沒列的敘述）
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -541,6 +542,7 @@ def cmd_score(gold_path: Path, run_dir: Path) -> dict:
         "funnel": funnel,
         "disagreements": disagreements,
         "warnings": warnings,
+        "inputs": {"gold_sha256": hashlib.sha256(gold_path.read_bytes()).hexdigest()},      # 匯出時比對：分數是不是用現在的 gold 算的
     }
     _write(run_dir / "scores.json", scores)
 

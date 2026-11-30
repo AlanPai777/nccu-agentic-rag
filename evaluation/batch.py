@@ -14,7 +14,7 @@ evaluation/batch.py
                                                                        B3（現有系統）不重跑，匯出時從 batch06 的 cases_all.json 引用它的 run
   python evaluation/batch.py rerun  batchNN --only 7,8 --reason "…" [--systems agent_tools] [--run]   把這批裡某幾題再跑一次（新的 run，舊的保留）；沒有 --run 只是預演
   python evaluation/batch.py status batchNN                             每題做到哪一步（只看檔案，離線）
-  python evaluation/batch.py export batchNN                             dashboard.jsonl 與 report.md（離線）
+  python evaluation/batch.py export batchNN                             dashboard.jsonl 與 report.md（離線；run 算分時的 gold 和現在不同就停下，--allow-gold-mismatch 放行）
 
 安全規則（寫死在程式裡，不靠記得）：
   * run 沒有 --run 一律是預演。--run 會呼叫 ollama，而且預設 live 開、會對 nccu.edu.tw 送請求，
@@ -627,7 +627,7 @@ def referenced_cases(manifest: dict, batches: Path = BATCHES, root: Path = EVAL)
     return [{**c, "system": esys(c), "from_batch": ref} for c in src["cases"]]
 
 
-def cmd_export(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=print) -> int:
+def cmd_export(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=print, allow_gold_mismatch: bool = False) -> int:
     from dashboard import export_scores
     bdir = batches / batch_id
     m = _read(bdir / "manifest.json")
@@ -636,17 +636,23 @@ def cmd_export(batch_id: str, root: Path = EVAL, batches: Path = BATCHES, say=pr
         return 2
     cases = cases_from_manifest(m, root)
     refs = referenced_cases(m, batches, root)
+    existing = [] if refs else (_read(bdir / "cases_all.json") or {}).get("cases", [])
+    try:                                          # 寫任何檔案之前先確認每個 run 的分數是用現在的 gold 算的
+        export_scores.check_gold(refs + cases["cases"] + existing, root, allow_gold_mismatch, say)
+    except export_scores.GoldMismatchError as e:
+        say(str(e))
+        return 2
     if refs:
         ref = m["references"]["batch"]
         _write(bdir / "cases_all.json", {"note": f"{batch_id} 這批跑的系統（{'、'.join(manifest_systems(m))}），加上 {ref} 的案例（現有系統 B3 的 run，不重跑，也不複製；run 仍在各題的 runs/）；匯出時重組",
                                           "cases": refs + cases["cases"]})
     cpath = bdir / "cases.json"
     _write(cpath, cases)
-    rows = export_scores.export(cpath, bdir / "dashboard.jsonl", root)
+    rows = export_scores.export(cpath, bdir / "dashboard.jsonl", root, allow_gold_mismatch, say=lambda s: None)   # 上面已經檢查並說明過
     rep = write_report(bdir, m, root)
     say(f"→ {bdir / 'dashboard.jsonl'}（{len(rows)} 題）\n→ {rep}")
     if (bdir / "cases_all.json").exists():
-        all_rows = export_scores.export(bdir / "cases_all.json", bdir / "dashboard_all.jsonl", root)
+        all_rows = export_scores.export(bdir / "cases_all.json", bdir / "dashboard_all.jsonl", root, allow_gold_mismatch, say=lambda s: None)
         say(f"→ {bdir / 'dashboard_all.jsonl'}（{len(all_rows)} 列，含別批補進來的 run）")
     have = {ekey(c) for c in cases["cases"]}
     missing = [(q, sy) for sy in manifest_systems(m) for q in load_questions(root=root) if (q["question"], sy) not in have]
@@ -745,13 +751,15 @@ def main(argv=None) -> int:
     rr.add_argument("--label", default="")
     rr.add_argument("--run", action="store_true", help="真的跑（呼叫 ollama；這批 live 開時也會連 nccu.edu.tw）。沒有這個旗標只是預演")
     sub.add_parser("status").add_argument("batch")
-    sub.add_parser("export").add_argument("batch")
+    ex = sub.add_parser("export")
+    ex.add_argument("batch")
+    ex.add_argument("--allow-gold-mismatch", action="store_true", help="run 算分時的 gold 和現在不同時仍然匯出（舊分數會配上現在的 keypoint）")
     a = ap.parse_args(argv)
 
     if a.cmd == "status":
         return cmd_status(a.batch)
     if a.cmd == "export":
-        return cmd_export(a.batch)
+        return cmd_export(a.batch, allow_gold_mismatch=a.allow_gold_mismatch)
     if a.cmd == "rerun":
         return cmd_rerun(a)
 

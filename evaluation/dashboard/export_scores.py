@@ -27,6 +27,7 @@ evaluation/dashboard/export_scores.py
   routing          {expected: gold 的 query_type, router: 系統當次判斷的類型（prediction 的 trace.query_type）}
 """
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -278,8 +279,43 @@ def build_row(entry: dict, root: Path = EVAL) -> dict:
     return row
 
 
-def export(cases_path: Path, out_path: Path, root: Path = EVAL) -> list[dict]:
+class GoldMismatchError(ValueError):
+    """run 算分時的 gold 和現在的 gold 不同：匯出會把舊分數配上新的 keypoint。"""
+
+
+def check_gold(cases: list[dict], root: Path = EVAL, allow_mismatch: bool = False, say=None) -> None:
+    """比對每個 run 算分時記下的 gold 指紋（inputs.gold_sha256）和現在的 gold.json。
+    以算出最後分數的 scores.json 為準；它沒有這個欄位時（2026-11-30 以前算的分數、只做過離線計分的 run）退回看 scores.stage2.json。
+    不一致就丟 GoldMismatchError（allow_mismatch 時只警告）；有分數但沒有指紋的舊 run 無法確認，只警告。沒有分數的 run（逾時、出錯）不檢查。"""
+    say = say or (lambda s: print(s, file=sys.stderr))
+    differ, unknown = [], []
+    for c in cases:
+        qdir = root / c["question"]
+        case, gold = qdir / c["dir"], qdir / "gold.json"
+        final, stage2 = _read(case / "scores.json"), _read(case / "scores.stage2.json")
+        if not gold.exists() or (final is None and stage2 is None):
+            continue
+        recorded = next((h for s in (final, stage2) if (h := ((s or {}).get("inputs") or {}).get("gold_sha256"))), None)
+        name = f"{c['question']}/{c['dir']}"
+        if not recorded:
+            unknown.append(name)
+        elif recorded != hashlib.sha256(gold.read_bytes()).hexdigest():
+            differ.append(name)
+    differ, unknown = sorted(set(differ)), sorted(set(unknown))
+    if unknown:
+        say(f"警告：{len(unknown)} 個 run 沒有記錄算分時的 gold 指紋，無法確認分數和現在的 gold 一致（例如 {unknown[0]}）")
+    if not differ:
+        return
+    text = f"{len(differ)} 個 run 算分時的 gold 和現在的 gold.json 不同：\n  - " + "\n  - ".join(differ)
+    if allow_mismatch:
+        say("警告（--allow-gold-mismatch，照常匯出，舊分數會配上現在的 keypoint）：" + text)
+        return
+    raise GoldMismatchError(text + "\n沒有寫出任何檔案。要現行數字請用 rescore_batch.py 另算；確定要匯出舊分數加 --allow-gold-mismatch。")
+
+
+def export(cases_path: Path, out_path: Path, root: Path = EVAL, allow_gold_mismatch: bool = False, say=None) -> list[dict]:
     spec = json.loads(cases_path.read_text(encoding="utf-8"))
+    check_gold(spec["cases"], root, allow_gold_mismatch, say)
     rows = [build_row(e, root) for e in spec["cases"]]
     ids = [(r["query"]["query_id"], r.get("system", FULL)) for r in rows]
     if len(set(ids)) != len(ids):
@@ -294,8 +330,13 @@ def main() -> int:
     ap.add_argument("--cases", type=Path, default=DEFAULT_CASES)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--root", type=Path, default=EVAL, help="放題目資料夾的目錄（重算過的批次用它自己的資料夾）")
+    ap.add_argument("--allow-gold-mismatch", action="store_true", help="run 算分時的 gold 和現在不同時仍然匯出")
     a = ap.parse_args()
-    rows = export(a.cases, a.out, root=a.root.resolve())
+    try:
+        rows = export(a.cases, a.out, root=a.root.resolve(), allow_gold_mismatch=a.allow_gold_mismatch)
+    except GoldMismatchError as e:
+        print(e)
+        return 2
     for r in rows:
         k = r["keypoint"]
         print(f"Q{r['query']['query_id']:<2d} {r['query']['short']:<10s} {r['source']:<12s} {r['case']:<12s} "
