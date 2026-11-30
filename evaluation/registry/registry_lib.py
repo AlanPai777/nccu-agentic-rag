@@ -9,7 +9,9 @@ gold 的 keypoint 這樣引用：
    "registry": {"office": "oic", "need": "who", "conditional": true}}
 need：
   who        答案要有該單位任何一位的「姓名或職稱 + 分機」（姓名接受登記表記的任何寫法，姓氏＋小姐／先生也算），
-             或該單位的代表線；姓名與分機對不上算 wrong
+             或該單位的代表線（分機，或 8 碼的直撥電話）；姓名與分機對不上算 wrong
+  pair       答案列出的該單位承辦人（姓名或職稱 + 分機）全部配對正確；任一組錯是 wrong，只給代表線或沒列算沒提。
+             只由階段 3 的 Keypoint 判斷（keypoint 要寫 "kind": "semantic"），規則版不比對
   floor      答案在該單位名稱同一行或前後 40 字內寫出樓層（"unit" 可指定組別，如國際教育組）；寫了別的樓層算 wrong
   line       （hit／wrong／miss）答案要有登記表記的某一條電話，標籤和號碼要綁在一起（像姓名與分機）：標籤後面接的是別條或不在登記表的號碼判 wrong，沒寫判 miss（"line" 是該條的 key，如 "main_ext"）；電話只比數字（8 碼的電話比後 8 碼，前面的區碼 0 或 02
              有沒有寫都行，號碼中間的 - 或空白不影響；分機比 5 位數）
@@ -30,7 +32,8 @@ REGISTRY_JSON = HERE / "registry.json"
 PAIR_WINDOW = 20      # 姓名（或職稱）與分機之間最多隔幾個字
 FLOOR_WINDOW = 40     # 單位名稱與樓層之間最多隔幾個字
 _EXT_RE = re.compile(r"(?<!\d)\d{5,6}(?!\d)")      # 分機 5 位數；營繕組技術人員是 6 位數
-NEEDS = ("who", "floor", "form_link", "line")
+NEEDS = ("who", "floor", "form_link", "line", "pair")
+SWITCHBOARD = "29393091"     # 政大總機：任何單位的直撥代表線都不算它
 
 
 def norm(s: str) -> str:
@@ -154,6 +157,24 @@ def allowed_for_judge(reg: dict, okey: str) -> dict:
     }
 
 
+def rep_phones(o: dict) -> set[str]:
+    """代表線裡的直撥電話（取後 8 碼，如「(02)2939-6808」→29396808）；結尾是分機的線歸 rep_exts，總機不算。"""
+    out = set()
+    for ln in o["lines"]:
+        if re.search(r"(?<!\d)\d{5}$", norm(ln["value"])):
+            continue
+        d = re.sub(r"\D", "", norm(ln["value"]))
+        if len(d) >= 8 and d[-8:] != SWITCHBOARD:
+            out.add(d[-8:])
+    return out
+
+
+def _phone_in(answer: str, core: str) -> bool:
+    """答案有沒有寫出這支 8 碼電話：號碼中間的 -、空白、括號不影響，前面的區碼 886-2、02、2 有沒有寫都行。"""
+    t = re.sub(r"(?<=\d)[-\s()]+(?=\d)", "", unicodedata.normalize("NFKC", answer or ""))
+    return re.search(rf"(?<!\d)(?:886|0)?2?{core}(?!\d)", t) is not None
+
+
 # --- 比對 --------------------------------------------------------------------
 def mentions_office(answer: str, o: dict) -> bool:
     a = norm(answer)
@@ -196,6 +217,7 @@ def check_who(answer: str, reg: dict, okey: str) -> dict:
         if ext not in owners_of_string and any(ok == okey for ok, _ in holders):
             mismatches.append({"name": s, "said": ext, "expected": sorted({e["ext"] for _, e in holders})})
     rep = sorted(x for x in rep_exts(o) if re.search(rf"(?<!\d){x}(?!\d)", unicodedata.normalize("NFKC", answer or "")))
+    rep += sorted(x for x in rep_phones(o) if _phone_in(answer, x))
     known = set(owners) | {x for oo in reg["offices"].values() for x in rep_exts(oo)}
     unknown = sorted({x for x in _EXT_RE.findall(unicodedata.normalize("NFKC", answer or "")) if x not in known})
     row = {"office": okey, "matched": hits[:5], "representative_line": rep, "pair_mismatches": mismatches}
@@ -336,6 +358,8 @@ def check_keypoint(kp: dict, answer: str, reg: dict) -> dict:
     o = office(reg, r["office"])
     if r.get("conditional") and not mentions_office(answer, o):
         return {"office": r["office"], "verdict": "not_applicable", "note": "答案沒有提到這個單位，不適用，不計入"}
+    if r["need"] == "pair":
+        return {"office": r["office"], "verdict": "needs_llm", "note": "配對由階段 3 的 Keypoint 判斷，規則版不比對"}
     if r["need"] == "who":
         return check_who(answer, reg, r["office"])
     if r["need"] == "line":
@@ -364,6 +388,11 @@ def validate_keypoint_refs(kp: dict, reg: dict) -> list[str]:
             problems.append(f"{kid}：{r['office']} 沒有組別 {r['unit']} 的樓層")
     if r["need"] == "who" and not (o["staff"] or o["lines"]):
         problems.append(f"{kid}：{r['office']} 沒有人員或代表線")
+    if r["need"] == "pair":
+        if not o["staff"]:
+            problems.append(f"{kid}：{r['office']} 沒有人員名冊")
+        if kp.get("kind") != "semantic":
+            problems.append(f"{kid}：need 是 pair 的 keypoint 要寫 kind semantic（規則版不比對配對）")
     if r["need"] == "line" and not any(ln.get("key") == r.get("line") for ln in o["lines"]):
         problems.append(f"{kid}：{r['office']} 沒有 key 為 {r.get('line')} 的電話")
     return problems

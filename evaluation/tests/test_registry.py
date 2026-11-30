@@ -156,6 +156,35 @@ class TransferFormsTest(unittest.TestCase):
         self.assertEqual(R.check_form_link("原系所與轉入系所主管都要同意", REG, "QP-T01-05-06", "conditional")["verdict"], "not_applicable")
 
 
+class PairKeypointAndDirectLineTest(unittest.TestCase):
+    PAIR = {"id": "K99", "text": "t", "kind": "semantic", "value_check": "registry_pair",
+            "registry": {"office": "registrar", "need": "pair"}}
+
+    def office_with(self, *values):
+        reg = copy.deepcopy(REG)
+        reg["offices"]["sports"]["lines"] = [{"value": v} for v in values]
+        return reg
+
+    def test_a_pairing_keypoint_is_valid_only_as_semantic(self):
+        self.assertEqual(R.validate_keypoint_refs(self.PAIR, REG), [])
+        self.assertTrue(any("semantic" in p for p in R.validate_keypoint_refs({**self.PAIR, "kind": "hard"}, REG)))
+
+    def test_a_pairing_keypoint_is_left_to_the_judge(self):
+        self.assertEqual(R.check_keypoint(self.PAIR, "註冊組王組長分機63273", REG)["verdict"], "needs_llm")
+        rows = accuracy({"keypoints": [self.PAIR]}, "註冊組王組長分機63273", [])
+        self.assertEqual(rows[0]["hard_keypoints"], 0)
+
+    def test_a_direct_line_counts_as_the_representative_line_however_it_is_written(self):
+        reg = self.office_with("(02)2939-6808")
+        for answer in ("體育室電話 (02)2939-6808", "體育室：02-29396808", "體育室 886-2-2939-6808", "體育室 2939 6808"):
+            self.assertEqual(R.check_who(answer, reg, "sports")["verdict"], "hit", answer)
+        self.assertEqual(R.check_who("體育室電話 (02)2939-6809", reg, "sports")["verdict"], "miss")
+
+    def test_the_switchboard_alone_is_never_a_direct_line(self):
+        reg = self.office_with("(02)2939-3091")
+        self.assertEqual(R.check_who("體育室電話 (02)2939-3091", reg, "sports")["verdict"], "miss")
+
+
 class CheckLineTest(unittest.TestCase):
     def hit(self, answer, key):
         return R.check_line(answer, REG, "library", key)["verdict"] == "hit"

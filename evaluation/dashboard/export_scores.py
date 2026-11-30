@@ -66,10 +66,12 @@ def registry_alternatives(spec: dict, reg: dict) -> dict | None:
     """登記表型 keypoint 的「替代寫法」：答案寫哪些都算對（聯絡人、樓層、連結、代表線）。"""
     need = spec.get("need")
     try:
-        if need == "who":
+        if need in ("who", "pair"):
             o = registry_lib.office(reg, spec["office"])
             items = [_staff_item(e) for e in o["staff"]]
             example = next((i for i, e in enumerate(o["staff"]) if e.get("status") == "both"), 0)    # 代表組：現場與快照都有的人員優先
+            if need == "pair":
+                return {"summary": f"every {o['name']} person the answer lists must match one of {len(items)} registered staff", "items": items}
             return {"summary": f"any one of {len(items)} registered staff of {o['name']}, with the matching extension", "items": items, "example": example}
         if need == "floor":
             o = registry_lib.office(reg, spec["office"])
