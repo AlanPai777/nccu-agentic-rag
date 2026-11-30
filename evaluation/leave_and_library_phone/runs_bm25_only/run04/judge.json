@@ -1,0 +1,557 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：每學期休學截止日為學校年度行事曆所訂之「期末考試前一天」"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：一次可申請 1 至 4 學期"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：期限為二學年"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "重病或特殊事故經專案簽請校長同意，得多延長休學1學期或1學"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K8",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K9",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K10",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K11",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：申請休學之程序應先經所屬學系（所）同意"
+    },
+    {
+      "id": "K16",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "圖書館只寫在聯絡資訊段落與休學借書證，沒寫成休學要辦的一站",
+      "in_context": true,
+      "context_quote": "暑期）第 學期退學 |  |  |  |  |  |  |\n| 圖書館 蓋 章 |  | 【中正圖書館典閱組】 |  |  |  |  |  |  |  |  |  |  |\n| 簽 辦 意"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K20",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K21",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫擬准予休學及學年學期",
+      "in_context": true,
+      "context_quote": "組】 |  |  |  |  |  |  |  |  |  |  |\n| 簽 辦 意 見 |  | □ □ 擬准予 休學 學年（暑期） 退學 退費標"
+    },
+    {
+      "id": "K23",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K24",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c4",
+        "c5"
+      ],
+      "reason": "答案：申請休學之程序應先經所屬學系（所）同意 / 請向教務處註冊組辦理"
+    },
+    {
+      "id": "K26",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K27",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K28",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K29",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K30",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K31",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K32",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K33",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K34",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K35",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K36",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K37",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K38",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：辦理休學後，請洽學務處生僑組依標準辦理學費退費"
+    },
+    {
+      "id": "K39",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K40",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K41",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K42",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K43",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K44",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K45",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K46",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K47",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K48",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K49",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：分機 63279"
+    },
+    {
+      "id": "K50",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：教務處註冊組（行政大樓四樓）",
+      "in_context": true,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現",
+      "context_quote": "指南路二段64號 行政大樓四樓 Contact Us\n\n【頁尾聯"
+    },
+    {
+      "id": "K51",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K52",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K53",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K54",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K55",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到生僑組但沒寫聯絡方式",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K56",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到生僑組但沒寫樓層",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K57",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K58",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K59",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K60",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K68",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只給代表線，沒有列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K69",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K70",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K71",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到生僑組但沒有列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K72",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K73",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K74",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案說沒有提供圖書館電話",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K75",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有給圖書館一般電話，也沒有列錯號碼",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

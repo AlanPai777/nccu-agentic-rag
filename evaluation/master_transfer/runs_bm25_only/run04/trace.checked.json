@@ -1,0 +1,528 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "原肄業所（原就讀系所）： 須經由原就讀系所主管同意。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "經原肆業所及擬轉入所雙方主管同意",
+          "verified": true,
+          "start": 1151,
+          "end": 1167
+        },
+        {
+          "item": "E1",
+          "quote": "經原\n肄業所及擬轉入所雙方主管同意",
+          "verified": true,
+          "start": 478,
+          "end": 495
+        }
+      ],
+      "why": "證據明載需經原肄業所主管同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        29,
+        55
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "擬轉入所： 須經由欲轉入之系所主管同意。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "經原肄業所及擬轉入所雙方主管同意，申請轉所",
+          "verified": true,
+          "start": 910,
+          "end": 931
+        }
+      ],
+      "why": "證據明載需經擬轉入所主管同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        60,
+        80
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "教務處： 經上述雙方主管同意後，送交教務處複核。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "經原肆業所及擬轉入所雙方主管同意，送教務處複核後",
+          "verified": true,
+          "start": 1151,
+          "end": 1175
+        }
+      ],
+      "why": "證據載明雙方主管同意後送教務處複核。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        85,
+        109
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "教務處註冊組： 最後由原就讀系所將表單正本送至註冊組，據以處理學籍後續事宜。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "學生原就讀系所應於每學期結束日前將表單正本送教務處註冊組據以處理學籍等後續事宜。",
+          "verified": true,
+          "start": 1176,
+          "end": 1216
+        }
+      ],
+      "why": "證據載明原就讀系所將表單正本送註冊組處理學籍後續事宜。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        114,
+        152
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "填寫[碩士班轉系所申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-05)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "學生填具「轉系所申請書」，於規定期間內提出申請",
+          "verified": true,
+          "start": 1127,
+          "end": 1150
+        },
+        {
+          "item": "E5",
+          "quote": "[碩士班轉系所申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-05)",
+          "verified": true,
+          "start": 1975,
+          "end": 2063
+        }
+      ],
+      "why": "證據要求填具轉系所申請書，頁面文字中同名表單的連結與答案一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        192,
+        282
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "碩士班學生須於修業第二學年開始前申請",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "碩士班（含在職專班）學生於修業第二學年開始前，經原肄業所及擬轉入所雙方主管同意，申請轉所",
+          "verified": true,
+          "start": 887,
+          "end": 931
+        }
+      ],
+      "why": "證據載明須於修業第二學年開始前申請。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        296,
+        314
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "一生僅限一次",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "申請轉所，並以一次為限。",
+          "verified": true,
+          "start": 927,
+          "end": 939
+        }
+      ],
+      "why": "證據載明申請轉所以一次為限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        316,
+        322
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "一般研究所學生與在職專班學生不得互轉",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "一般研究所學生與在職專班學生不得互轉",
+          "verified": true,
+          "start": 939,
+          "end": 957
+        }
+      ],
+      "why": "與證據原文一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        323,
+        341
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "將申請書提交至原就讀系所及擬轉入系所，取得雙方主管同意簽署。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "請學生參照系所是否同意轉出（轉入）及開放名額向系所遞交轉所申請表。",
+          "verified": true,
+          "start": 1086,
+          "end": 1119
+        },
+        {
+          "item": "E5",
+          "quote": "經原肆業所及擬轉入所雙方主管同意",
+          "verified": true,
+          "start": 1151,
+          "end": 1167
+        }
+      ],
+      "why": "證據載明向系所遞交申請表並經雙方主管同意（「簽署」一詞證據未明寫）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        369,
+        399
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "將經雙方同意之申請書送至教務處複核。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "經原肄業所及擬轉入所雙方主管同意，送教\n務處複核後",
+          "verified": true,
+          "start": 640,
+          "end": 665
+        }
+      ],
+      "why": "證據載明經雙方同意後送教務處複核。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        425,
+        443
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "複核完成後，由原就讀系所於每學期結束日前，將表單正本送至教務處註冊組辦理學籍變更。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "送教務處複核後，學生原就讀系所應於每學期結束日前將表單正本送教務處註冊組據以處理學籍等後續事宜。",
+          "verified": true,
+          "start": 1168,
+          "end": 1216
+        }
+      ],
+      "why": "證據載明複核後原就讀系所於學期結束日前送註冊組處理學籍事宜。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        452,
+        493
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "地點：行政大樓四樓",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "「行政大樓四樓」只出現在教務處網頁頁尾地址，證據未說明這是註冊組的地點。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        526,
+        535
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "承辦人：蔡侑町（分機 63278）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據僅將蔡侑町（#63278）列為教務處函的「聯絡人」，未稱其為承辦人，也未說其屬於註冊組。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        548,
+        565
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "註冊組分機：63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 2334,
+          "end": 2345
+        }
+      ],
+      "why": "與證據原文一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        578,
+        589
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "於轉所生效當學期開課日起二週內，填寫[碩士轉系所學分認定申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-06)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "學生應於轉所生效當學期開課日起二週內填寫「學分認定申請書」",
+          "verified": true,
+          "start": 1233,
+          "end": 1262
+        },
+        {
+          "item": "E5",
+          "quote": "[碩士轉系所學分認定申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-06)",
+          "verified": true,
+          "start": 2065,
+          "end": 2156
+        }
+      ],
+      "why": "期限與表單均有依據，頁面文字中同名表單的連結與答案一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        624,
+        733
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "並附上成績單",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "並附成績單",
+          "verified": true,
+          "start": 1262,
+          "end": 1267
+        }
+      ],
+      "why": "證據載明須附成績單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        733,
+        739
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "送至轉入系所辦理學分認定審核。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "送轉入系所辦理學分認定審核。",
+          "verified": true,
+          "start": 1268,
+          "end": 1282
+        }
+      ],
+      "why": "與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        754,
+        769
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "每學年 12月1日至12月31日 及 6月1日至6月30日。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "碩士班轉所申請為每學年12月1日至12月31日及6月1日至6月30日開放一年級學生提出申請",
+          "verified": true,
+          "start": 1040,
+          "end": 1085
+        }
+      ],
+      "why": "與證據所列申請時間一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        789,
+        819
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "申請轉所當學期不得休學",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "學生申請轉所當學期不得休學",
+          "verified": true,
+          "start": 1292,
+          "end": 1305
+        }
+      ],
+      "why": "與證據原文一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        830,
+        841
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "若核准後辦理休學，轉所自始無效且不得再申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "若於申請核准後，辦理休學者，其轉所自始無效，且不得再申請轉所。",
+          "verified": true,
+          "start": 1306,
+          "end": 1337
+        }
+      ],
+      "why": "與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        842,
+        864
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "新學籍於次學期生效。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新（系所）學籍於次學期生效。",
+          "verified": true,
+          "start": 1535,
+          "end": 1549
+        }
+      ],
+      "why": "與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        875,
+        885
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "學生證請於次學期開學日起至教務處註冊組系所櫃檯更新名條。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "學生證請於次學期開學日起至教務處註冊組系所櫃檯處理更新名條。",
+          "verified": true,
+          "start": 1553,
+          "end": 1583
+        }
+      ],
+      "why": "與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        885,
+        913
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

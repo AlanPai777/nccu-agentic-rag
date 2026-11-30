@@ -1,0 +1,207 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：所屬學系(所)：審核是否同意所屬學生申請修讀"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：於申請截止日前，將申請表及相關申請資料之紙本送達申請學系(所)"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案：申請學系(所)：審核是否准予修讀"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c15",
+        "c17"
+      ],
+      "reason": "答案：教務處註冊組：最終審查基本資格 / 維護資料"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c11",
+        "c12",
+        "c15"
+      ],
+      "reason": "答案：碩士班申請雙主修或輔系之審核流程，需依序經過所屬學系(所)、申請學系(所)以及教 / 所屬學系(所)：審核是否同意所屬學生申請修讀 / 申請學系(所)：審核是否准予修讀 / 教務處註冊組：最終審查基本資格"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "□不同意，原因： |  |  |\n|  | 承辦人 |  | 單位主管 |\n| 申請學系(所) | □准予修讀，"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "人 |  | 單位主管 |\n| 教務處註冊組 | 承辦人 | (審查基本資格及維護資料) | 組長"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：各學系所審核完畢後，會於單位網頁公告核准修讀名單，請申請人自行前往查詢"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案：若名單送交教務處後，經查不符基本資格者，將取消錄取"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c4"
+      ],
+      "reason": "答案：申請人需為碩士班學生 / 碩士在職專班學生不開放申請"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：申請時間為註冊在學第二學期起至第四學期止"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：請先至教務處網頁查看目前開放碩、博士班申請雙主修/輔系的教學單位"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：於申請截止日前，將申請表及相關申請資料之紙本送達申請學系(所)"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：限申請一個同級雙主修及一個同級或向下一級（學士班）輔系"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "寫限一個同級雙主修及一個同級或向下一級（學士班）輔系，內容即碩士班可申請的組合"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案：若同時申請同一學系為雙主修及輔系，經審查符合雙主修資格者，將以雙主修錄取"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫簽名確認知悉修業規定，沒寫重新申請即放棄原資格且不得回復",
+      "in_context": true,
+      "context_quote": "定修讀，視同自願放棄原有之雙主修或輔系資格，且不得再申請回復。 申請人簽名：_____________________ 申請日期：______年"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：填寫 [國立政治大學碩、博士班學生修讀雙主修輔系申請表] / https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫註冊組聯絡方式",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K23",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K24",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

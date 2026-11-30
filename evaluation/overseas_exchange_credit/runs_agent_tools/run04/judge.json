@@ -1,0 +1,258 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：填寫 [國內/出國交換選課抵免學分申請表](https://moltke.ncc"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：填寫 [國內/出國交換選課抵免學分申請表](https://moltke.ncc"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c17",
+        "c22"
+      ],
+      "reason": "答案：持經審查通過之文件及申請表，逕至就讀系所辦公室送件申請 / 就讀系所辦公室： 負責最終收件"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：國外大學正式成績單正本乙份"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：交換學校之課程大綱（須含每週教學內容、教師姓名、學年期、學分數"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：於申請出國選課學年期之次學期三分之一基準日前辦理"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c12",
+        "c14"
+      ],
+      "reason": "答案：若擬申請抵免的科目涉及體育、通識、外文通識，必須在送交系所辦公室前先行送審 / 一般通識、 / 體育 $\\rightarrow$ 送至「體育相關開課單位」審查"
+    },
+    {
+      "id": "K8",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "體育只寫送「體育相關開課單位」，沒寫體育室",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c12",
+        "c20"
+      ],
+      "reason": "答案：一般通識、 / 通識教育中心： 負責一般通識"
+    },
+    {
+      "id": "K10",
+      "verdict": "wrong",
+      "claims": [
+        "c13"
+      ],
+      "reason": "外文通識寫成送通識教育中心審查，gold 是外文中心",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：與專業課程審查"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫送註冊組複查",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "分抵免申請，將於成績總表註記「出國選課期間未符修課"
+    },
+    {
+      "id": "K15",
+      "verdict": "wrong",
+      "claims": [
+        "c1",
+        "c17"
+      ],
+      "reason": "順序題：流程是先送審查單位→系所收件，沒有註冊組複查、教務長核定與登錄（順序少站判 wrong，同前批）",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K16",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "寫申請人先送對應單位審查，沒有寫由就讀系所送請審定（同前批）",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：或至系所/國合處加蓋「與正本相符」戳記之影本"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：核心與書院通識不可認抵"
+    },
+    {
+      "id": "K20",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K21",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到通識教育中心但沒寫聯絡方式",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K23",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到通識教育中心但沒寫樓層",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K24",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "提到體育室但沒寫聯絡人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K25",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "提到外文中心但沒寫聯絡人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K26",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "提到外文中心但沒寫它在國際大樓",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K27",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列註冊組承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K28",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到通識教育中心但沒列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K29",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "提到體育室但沒列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K30",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "提到外文中心但沒列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

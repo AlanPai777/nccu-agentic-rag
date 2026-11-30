@@ -1,0 +1,187 @@
+{
+  "query_id": "course_limit",
+  "run_id": "run04",
+  "task": "回推：把 answer_text 拆成原子主張，為每個主張在 evidence_items 找出支持它的逐字原文；找不到就標 unsupported。",
+  "answer_text": "關於選課學分上限的規定如下：\n\n### 1. 學士班學生（一般學期）\n根據本校學則第十五條，學士班每學期的修習學分限制如下：\n*   第一至第三學年： 每學期不得少於 12 學分，不得多於 25 學分。\n*   第四學年： 每學期不得少於 10 學分，不得多於 25 學分。\n*   特殊情況： 若因情況特殊經系主任核可，得申請超修或減修學分，超減修至多以 6 學分為限。\n*   運動成績績優學生： 經申請認定符合標準者，每學期得減修學分，但至少應修習 3 學分。\n\n### 2. 碩、博士班學生\n碩、博士班學生每學期的修習學分由各系（所）自定。\n\n### 3. 暑期校際選課（以 2025 年公告為例）\n在學學士班學生及準大一新生選修校際暑期通識課程之規定如下：\n*   總額上限： 兩個學院合計以選修 6 學分為上限。\n*   特定計畫上限：\n    *   SOS！暑期線上學院：每人選課上限為 4 學分。\n    *   全國夏季學院：每人選課上限為 3 門課。\n*   注意： 碩博士班學生修習此類課程之學分成績不予採計，亦不登載於學業成績總表。\n\n相關諮詢窗口：\n*   教務處註冊組： 分機 63279（負責選課規定與學分認定）\n*   通識教育中心： 張小姐（分機 63871）\n\n來源：\n*   本校學則有關選課摘錄：https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄\n*   2025年暑期校際選課公告：https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+  "stripped_not_scored": {
+    "rationale": [
+      "——選擇原因：負責暑期校際選課之相關疑問洽詢。"
+    ],
+    "sources": "",
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 從官網取得：1 頁\n  - https://aca.nccu.edu.tw/zh/註冊組/選課訊息#myModal66c44fb6e8c5f（11/30 22:10）\n- 已與官網核對，內容無變動：3 頁\n  - https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告（11/30 22:10）\n  - https://mis2.nccu.edu.tw/zh_tw/Announcement/administration/14/113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962（11/30 22:10）\n  - https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄（11/30 22:10）",
+    "evidence_source_lines": []
+  },
+  "evidence_items": [
+    {
+      "id": "E1",
+      "kind": "HumanMessage",
+      "tool": null,
+      "source_url": null,
+      "sources": [],
+      "text": "原始問題：選課上限幾學分\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "id": "E2",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('選課上限 學分') 找到5筆候選:\n1. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n2. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=20.0776)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [law] download?file=666a6492dca3a3744bd578cb (score=20.0776)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=6841506bdca3a3437e8a06c4 (score=20.0776)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=6841506bdca3a3437e8a06c4\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "id": "E3",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('選課 額度 上限 學分 規定') 找到5筆候選:\n1. [gecenter] general-knowledge (score=24.8629)\n   URL: https://gecenter.nccu.edu.tw/faculty-zone/course-subsidy/general-knowledge\n   課程補助  \n\n      一般通識    \n\n通識教育中心為鼓勵教師教授並精進通識課程、拓深學生視野，並提昇對生命教育與人文關懷、永續發展目標（SDGs）之關注與社會參與能力，提供課程經費補助。\n\n \n\n一、補助原則\n\n（一）課程屬性符合生命教育、人文關懷、永續發展目標（SDGs）、社會參與之相關議題之課程，每學期每門課補助演講活動費4,500元。\n\n（二）課程屬性符合（一）之相關議題且選課人數\n2. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=666a6492dca3a3744bd578cb (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "id": "E4",
+      "kind": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "source_url": null,
+      "sources": [],
+      "text": "grep_texts('選課上限') 找到20筆，前3筆:\n1. [aca] 5310-2024年暑期校際選課公告 | URL: https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5310-2024年暑期校際選課公告\n2. [aca] 5574-2025年暑期校際選課公告 | URL: https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告\n3. [aca] 5212-112年校際暑期通識課程選課資訊 | URL: https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5212-112年校際暑期通識課程選課資訊"
+    },
+    {
+      "id": "E5",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+          "label": "5574-2025年暑期校際選課公告"
+        }
+      ],
+      "text": "get_page 取得 2872 字，標題: 5574-2025年暑期校際選課公告，subdomain: aca\n\n全文：\n2025年暑期校際選課公告\t\t\t\n\n2025年校際暑期通識課程報名對象為在學學士班學生及準大一新生。\n\n壹、2025年SOS！暑期線上學院Summer Online School計畫\n\n 報名選課系統自04/25（五）09:00至06/25（三）23:59開放，請逕行申請個人帳號始得選課。\n\n 報名選課系統：[https://www.ewant.org/local/enterprise/collegepage.php?id=5](https://www.ewant.org/local/enterprise/collegepage.php?id=5)\n\n 報名流程與說明：[https://www.ewant.org/local/enterprise/coursespage.php?id=114](https://www.ewant.org/local/enterprise/coursespage.php?id=114)\n\n 認抵資訊查詢（經本校認抵之課程方可承認學分）：每人選課上限為4學分[https://www.ewant.org/local/enterprise/generalcourse.php?id=124](https://www.ewant.org/local/enterprise/generalcourse.php?id=124)\n\n 貳、2025年全國夏季學院\n\n 一律採線上報名方式，選課期間才能註冊帳號。\n\n線上報名選課期間：05/14 (三) 10:00 至各課程開課前兩週\n\n請至夏季學院官網查詢認抵資訊（點選國立政治大學，經本校認抵之課程方可承認學分）：每人選課上限為3門課：[https://www.n2.org.tw/enter/reconized_list/start](https://www.n2.org.tw/enter/reconized_list/start)\n\n 注意事項：\n\n選課前請注意是否為本校認抵之課程、認抵學分數、排除之系所。\n\n本校在學學士班學生選修校際暑期通識課程准用「國立政治大學國內校際選課辦法」第三點之規定每學期（暑期）兩個學院合計以選修六學分為上限。\n\n本校準大一新生選修得認抵之通識課程，請於正式入學後，於10月30日(四)下午5:00前主動向通識教育中心申請辦理學分抵免，此屬專案專簽處理，逾時不受理。\n\n本校在學學士班學生選修得認抵之通識課程，登錄為本校暑期課程，於收到成績後，登載在學業成績總表。\n\n本校碩博士班學生修習各類課程，學分成績不予採計，亦不登載學業成績總表。\n\n相關疑問，請來電通識教育中心張小姐（分機63871，Email：Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它）洽詢。\n\n \n\nOpen to current undergraduate students and incoming freshmen.\n\nI.2025 SOS! Summer Online School\n\nCourse Selection Period: April 25 (Fri.) 09:00 – June 25 (Wed.) 23:59\n\nCourse Selection Website:\n\n[https://www.ewant.org/local/enterprise/collegepage.php?id=5](https://www.ewant.org/local/enterprise/collegepage.php?id=5)\n\nCourse Selection Instructions:\n\n[https://www.ewant.org/local/enterprise/coursespage.php?id=114](https://www.ewant.org/local/enterprise/coursespage.php?id=114)\n\nCredit Transfer Information (only NCCU-approved courses can be transferred; up to 4 credits allowed):\n\n[https://www.ewant.org/local/enterprise/generalcourse.php?id=124](https://www.ewant.org/local/enterprise/generalcourse.php?id=124)\n\nⅡ.2025 Summer College\n\nCourse Selection Period:\n\nMay 14 (Wed.) 10:00 – Two weeks before the start date of each course\n\n(Note: The system will be open only during this period.)\n\nCredit Transfer Information: Click “National Chengchi University”on the website to view NCCU-approved courses. Students may enroll in up to 3 courses.\n\nReminders:\n\n   Please review the course credits, eligibility, and transferability before making your selection.\n\n   Undergraduate students and incoming freshmen may transfer up to 6 credits in total.\n\n   The deadline for incoming freshmen to apply for credit transfer is by 5:00 PM, Thursday, October 30, 2025.\n\n   Transferable courses will be recorded as summer courses on transcripts.\n\n   Credits and grades for graduate students will not be counted or recorded on transcripts..\n\n   For further information, please contact Ms. Chang at the Center of General Education.\n\n \n\n (ext.63871 Email：Email住址會使用灌水程式保護機制。你需要啟動Javascript才能觀看它)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "id": "E6",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('每學期 選課上限 學分') 找到5筆候選:\n1. [law] download?file=5df08e961d41c8022b00080d (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5df08e961d41c8022b00080d\n   法律學系【博士班】專業必修科目一覽表\n〔105學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n2. [law] download?file=5df08e961d41c8022b00080b (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5df08e961d41c8022b00080b\n   法律學系【博士班】專業必修科目一覽表\n〔107學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n3. [law] download?file=60f63adfdca3a31da0001bc1 (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=60f63adfdca3a31da0001bc1\n   法律學系【博士班】專業必修科目一覽表\n〔110學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n4. [law] download?file=5ee8764edca3a32d47000170 (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5ee8764edca3a32d47000170\n   法律學系【博士班】專業必修科目一覽表\n〔109學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |  \n5. [law] download?file=5df08e961d41c8022b00080c (score=27.1943)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=5df08e961d41c8022b00080c\n   法律學系【博士班】專業必修科目一覽表\n〔106學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 無必修科目 |  |  |  |  |"
+    },
+    {
+      "id": "E7",
+      "kind": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "source_url": null,
+      "sources": [],
+      "text": "grep_texts('選課 額度') 0筆結果"
+    },
+    {
+      "id": "E8",
+      "kind": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "source_url": null,
+      "sources": [],
+      "text": "grep_texts('最高學分') 找到1筆，前3筆:\n1. [aca] 大學校院學士班學生就學期間服役彈性修業實施指引.pdf | URL: https://aca.nccu.edu.tw/db/upload/大學校院學士班學生就學期間服役彈性修業實施指引.pdf"
+    },
+    {
+      "id": "E9",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('選課 規定 學分上限') 找到5筆候選:\n1. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n2. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/114/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n3. [aca] 651d.pdf (score=24.149)\n   URL: https://aca.nccu.edu.tw/download/must/113/phd/651d.pdf\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n4. [law] download?file=666a6492dca3a3744bd578cb (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb\n   法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |\n5. [law] download?file=6841506bdca3a3437e8a06c4 (score=24.149)\n   URL: https://law.nccu.edu.tw/xhr/archive/download?file=6841506bdca3a3437e8a06c4\n   法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第二學年 |  | 備註 （先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  |\n| 法學整合研究與論文研討 | 必 | 1 |"
+    },
+    {
+      "id": "E10",
+      "kind": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "source_url": null,
+      "sources": [],
+      "text": "grep_texts('選課 限制') 0筆結果"
+    },
+    {
+      "id": "E11",
+      "kind": "ToolMessage",
+      "tool": "search_texts",
+      "source_url": null,
+      "sources": [],
+      "text": "search_texts('選課 手冊') 找到5筆候選:\n1. [mis2] 113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962 (score=13.9916)\n   URL: https://mis2.nccu.edu.tw/zh_tw/Announcement/administration/14/113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962\n   113級大學部新生手冊，必修課選課須知，113/08/23(五)線上茶會迎新資訊\n\n 2024-08-20\n\n林行政專員\n\n同學，你好：\n\n歡迎加入政大資管系，接下來的大學生活多采多姿，不過各位剛入學會遇到第一件很重要的事情→選課(第一階段初選時間：08/20~08/22、第二階段初選時間：08/26~08/28、加退選時間：09/09~09/16)。\n\n附件是113學年度學士班必修科目一覽表\n2. [aca] 752d.pdf (score=13.9517)\n   URL: https://aca.nccu.edu.tw/download/must/99/phd/752d.pdf\n   心理 研究所【博士班】專業必修科目一覽表\n〔99 學年度入學學生適用〕\n辦公室電話： 63551 分機\n990803\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第 二學年 |  | 備註 (先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 | \n3. [aca] 752d.pdf (score=13.9517)\n   URL: https://aca.nccu.edu.tw/download/must/100/phd/752d.pdf\n   心理 研究所【博士班】專業必修科目一覽表\n〔100 學年度入學學生適用〕\n辦公室電話： 63551 分機\n1000727\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第 二學年 |  | 備註 (先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 \n4. [aca] 752d.pdf (score=13.9517)\n   URL: https://aca.nccu.edu.tw/download/must/101/phd/752d.pdf\n   心理學系【博士班】專業必修科目一覽表\n〔101學年度入學學生適用〕\n辦公室電話： 分機 63551\n1010730\n\n| 科目名稱 | 必 群 | 規定 學分 | 第一學年 |  | 第 二學年 |  | 備註 (先修科目或學群等之說明） |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n|  |  |  | 上 | 下 | 上 | 下 |  \n5. [edu] Detail?fid=3109&id=20679 (score=13.7356)\n   URL: https://edu.nccu.edu.tw/PageDoc/Detail?fid=3109&id=20679\n   \n\n日期：2023-05-16\n\n本校自 111 學年度起取消每學年課程手冊校定編製作業。相關資訊請參考本所選課規定。 \n\n相關檔案\n\n)\n\n電話：02-29393091#66081、66082 傳真：02-29387470 MAIL：eap@nccu.edu.tw | RulingDigital 地址：11605 台北市文山區指南路2段64號國立政治大學教育行政與政策研究所 Vis"
+    },
+    {
+      "id": "E12",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://mis2.nccu.edu.tw/zh_tw/Announcement/administration/14/113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962",
+      "sources": [
+        {
+          "url": "https://mis2.nccu.edu.tw/zh_tw/Announcement/administration/14/113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962",
+          "label": "113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962"
+        }
+      ],
+      "text": "get_page 取得 1649 字，標題: 113級大學部新生手冊-必修課選課須知-113-08-23-五-線上茶會迎新資訊-45289962，subdomain: mis2\n\n全文：\n113級大學部新生手冊，必修課選課須知，113/08/23(五)線上茶會迎新資訊\n\n 2024-08-20\n\n林行政專員\n\n[大學部](https://mis2.nccu.edu.tw/zh_tw/Announcement/administration/14?tags%5B%5D=562a26e11d41c82a76000026)\n\n同學，你好：\n\n歡迎加入政大資管系，接下來的大學生活多采多姿，不過各位剛入學會遇到第一件很重要的事情→選課(第一階段初選時間：08/20~08/22、第二階段初選時間：08/26~08/28、加退選時間：09/09~09/16)。\n\n附件是113學年度學士班必修科目一覽表，請同學詳閱。其中，必修科目是否會灌檔？或要自行選課加入選課清單？以下整理必修科目資訊，提供給各位參考，幫助各位快速釐清：\n\n113級新生手冊如附件，請下載詳閱，內容包含113/08/23(五)晚上7點「大學部系學會線上茶會迎新」，線上茶會迎新會提供許多有用的資訊非常重要，歡迎各位參加喔 !!!\n\n線上茶會網址：[https://meet.google.com/hsc-hjfi-nvu](https://meet.google.com/hsc-hjfi-nvu)\n\n113/08/23(五)晚上7點開始\n\n本校教務處註冊組113選課說明：[選課訊息 (nccu.edu.tw)](https://aca.nccu.edu.tw/zh/%E8%A8%BB%E5%86%8A%E7%B5%84/%E9%81%B8%E8%AA%B2%E8%A8%8A%E6%81%AF#myModal66c44fb6e8c5f)\n\n \n\n 處理方式\n\n科目名稱\n\n開課學期\n\n備註\n\n灌檔\n\n經濟學\n\n一上\n\n \n\n微積分\n\n一下\n\n一上若有相同課號也可自行選課先修(課號：000712XXX)\n\n初級會計學(一)\n\n一上\n\n \n\n初級會計學(二)\n\n一下\n\n \n\n商事法\n\n二下\n\n二上若有相同課號也可自行選課先修(課號：000604XXX)\n\n資訊系統專案設計\n\n三上、三下、四上\n\n專案需連續修三學期。\n\n企業倫理與社會責任\n\n四上\n\n \n\n自行選課\n\n計算機概論\n\n一上\n\n因上課時間、授課語言不同，所以這些必修不會灌檔，同學要自行選課。\n\n程式設計一\n\n一上\n\n初級會計學(二)\n\n一下\n\n程式設計二\n\n一下\n\n系統分析與設計\n\n二上\n\n統計學（一）\n\n二上\n\n資料結構\n\n二上\n\n資訊管理\n\n二上\n\n資料庫管理\n\n二下\n\n管理科學\n\n二下\n\n企業資料通訊\n\n三上\n\n作業系統\n\n網頁程式設計\n\n三上\n\n三下\n\n群修課程，兩門課選一門課。\n\n管理學\n\n大一~大四修皆可\n\n須為本院開課，外院開設之管理學不列入必修學分\n\n學士班必修科目表下載： [https://moltke.nccu.edu.tw/tsreqsub_SSO/tsreqsub.jsp](https://moltke.nccu.edu.tw/tsreqsub_SSO/tsreqsub.jsp)\n\n祝各位選課順利，開始美好的大學生活！\n\n資管系系辦通知 0820\n\n[113學士班必修科目表.pdf](https://mis2.nccu.edu.tw/xhr/announcements/file/66c42268311fc8a3bf3edb0a/113%E5%AD%B8%E5%A3%AB%E7%8F%AD%E5%BF%85%E4%BF%AE%E7%A7%91%E7%9B%AE%E8%A1%A8.pdf)\n[113資管系迎新手冊.pdf](https://mis2.nccu.edu.tw/xhr/announcements/file/66c42268311fc8a3bf3edb0c/113%E8%B3%87%E7%AE%A1%E7%B3%BB%E8%BF%8E%E6%96%B0%E6%89%8B%E5%86%8A.pdf)"
+    },
+    {
+      "id": "E13",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://aca.nccu.edu.tw/zh/%E8%A8%BB%E5%86%8A%E7%B5%84/%E9%81%B8%E8%AA%B2%E8%A8%8A%E6%81%AF#myModal66c44fb6e8c5f",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/%E8%A8%BB%E5%86%8A%E7%B5%84/%E9%81%B8%E8%AA%B2%E8%A8%8A%E6%81%AF#myModal66c44fb6e8c5f",
+          "label": ""
+        }
+      ],
+      "text": "get_page 取得 1776 字，標題: ，subdomain: \n\n全文：\n本校選課\t\t\t\n\n[選課日程](https://aca.nccu.edu.tw/download/course/course_schedule(1151).pdf)\n\n[選課系統](https://selectcourse.nccu.edu.tw/regcourse/)\n\n[全校課程查詢](https://qrysub.nccu.edu.tw/)\n\n[擋修](https://aca.nccu.edu.tw/download/course/double%20book.pdf)\n\n[超減修](https://aca.nccu.edu.tw/download/flowProcess/file/register/register18.pdf)\n\n[各節次上課時間對照表](https://aca.nccu.edu.tw/zh/最新消息/課務組-2/5478-各節次上課時間對照表)\n\n[115選課說明](https://aca.nccu.edu.tw/download/course/115選課說明.pdf)\n\n[選課須知](https://aca.nccu.edu.tw/download/course/選課須知11407.pdf)\n\n[選課Q&A](https://aca.nccu.edu.tw/download/course/選課Q&A_11407.pdf)\n\n[體育及通識初選分發結果](https://aca.nccu.edu.tw/zh/未分類文章樣板/5547-體育及通識初選分發結果)\n\n選課說明\n\n介紹本校選課各項資訊，包含選課系統環境、選課操作說明、選課規定解析等，幫助同學更加瞭解並學習如何選課。\n\n[1-1修選課基本概念篇](https://aca.nccu.edu.tw/db/upload/1-1%E4%BF%AE%E9%81%B8%E8%AA%B2%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%AF%87.mp4)\n\n[1-2課程查詢系統操作篇](https://aca.nccu.edu.tw/db/upload/1-2%E8%AA%B2%E7%A8%8B%E6%9F%A5%E8%A9%A2%E7%B3%BB%E7%B5%B1%E6%93%8D%E4%BD%9C%E7%AF%87.mp4)\n\n[1-3選課_系統介紹篇](https://aca.nccu.edu.tw/db/upload/1-3%E9%81%B8%E8%AA%B2_%E7%B3%BB%E7%B5%B1%E4%BB%8B%E7%B4%B9%E7%AF%87.mp4)\n\n[1-4選課_初選篇](https://aca.nccu.edu.tw/db/upload/1-4%E9%81%B8%E8%AA%B2_%E5%88%9D%E9%81%B8%E7%AF%87.mp4)\n\n[1-5選課_加退選篇](https://aca.nccu.edu.tw/db/upload/1-5%E9%81%B8%E8%AA%B2_%E5%8A%A0%E9%80%80%E9%81%B8%E7%AF%87.mp4)\n\n相關法規\n\n[本校學則有關選課摘錄](https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84)\n\n[本校學生選課辦法](https://aca.nccu.edu.tw/download/rulesdata/law04A.pdf)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們\n\n【頁尾聯絡資訊】\n電話 886-2-29393091 傳真 886-2-29394044 教務長室分機 62162 註冊組分機 63279 課務組分機 62185 綜業組分機 67892 通識中心分機 67874 教發中心分機 62865 教務處聯絡信箱: mainshow@nccu.edu.tw"
+    },
+    {
+      "id": "E14",
+      "kind": "ToolMessage",
+      "tool": "get_page_tool",
+      "source_url": "https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+      "sources": [
+        {
+          "url": "https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+          "label": "5546-本校學則有關選課摘錄"
+        }
+      ],
+      "text": "get_page 取得 2162 字，標題: 5546-本校學則有關選課摘錄，subdomain: aca\n\n全文：\n本校學則有關選課摘錄\t\t\t\n\n第十四條\n\n學生選修本校課程，依本校學生選課辦法及選課公告辦理。\n\n學生選修國內其他大學校院課程，依本校國內校際選課辦法辦理。\n\n學生出國選修課程，依本校學生出國選修課程實施辦法辦理。\n\n學生註冊但未於選課作業結束前完成選課，未逾第四十一條所定休學年限者即令休學，其餘則依第四十六條規定退學。\n\n第二項及第三項辦法另定之，並報教育部備查。外國學生選修本校課程，依本校外國學生入學辦法辦理。\n\n第一項至第四項應於規定期限內辦理，逾期不予受理。\n\n第十五條\n\n學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分，第四學年每學期不得少於十學分，不得多 於二十五學分，違者所修科目之學分及成績均不計。學生若因情 況特殊，經系主任核可者，得於當學期超修或減修學分。超減修 至多以六學分為限。碩、博士班學生每學期修習學分由各系（所) 自定。\n\n \n\n學生選課應按年循序就該系(所)規定必修科目表修習並依科目表採計畢業學分，科目內容有先後修習次序者，除經各該系(所)核准外，不得顛倒修習，違者該科目學分及成績均不計。\n\n \n\n必修科目表所列單學期科目，學生如修習全學年上、下學期課程，經學系同意得分開認列為必、選修畢業學分，其上學期科目學分若逾必修科目表規定學分上限，多出之學分不得採計。\n\n必修科目表之科目學分採計，各系(所)如有特殊規定，應明定於相關修業辦法或必修科目表特殊事項。\n\n \n\n碩、博士班學生經該系(所)核可，得分別修讀博、碩士班之科目，其修習科目學分及成績由該系所認定；但碩士班學生於升入博士班就讀時，該科目學分未列入原碩士班畢業最低學分數內者，得申請抵免學分。 \n\n學士班三、四年級學生經開課系(所)核可，得修習碩士班或碩、博士班合開之科目，修習成績達碩博士生及格標準且該學分未列入 畢業最低學分數內者，升入碩、博士班就讀時，得申請抵免學分。\n\n學士班學生經申請認定符合本校運動成績績優學生認定標準者，每學期得減修學分，但至少應修習三學分。\n\n第十六條\n\n同一上課時間不得修習二科以上之科目，違者移除時間衝堂科目。修習科目有以下情形之一者，為重複修習：\n\n一、歷年重複修習：前已修習及格科目，再次修習相同名稱科目 或經系所專案認定科目名稱不同但內容相同之科目。\n\n二、當學期重複修習：同一學期修習相同名稱科目或名稱不同但經系所專案認定內容相同之科目。\n\n重複修習科目未經系所主管核准，移除該科目。因轉系，或修讀輔系、雙主修、學分學程或其他特殊事由確需重複修習者或同一學期重複修習科目，申請恢復一門科目者，經系所主管核准，不在此限。\n\n修習已及格且重複修習之科目，經系(所)主管核准同意修習者，該科目不納入學生所屬系(所)學業成績及畢業學分計算為原則。\n\n第十九條\n\n碩、博士班學生修讀碩、博士班或學士班科目者、學士班學生修習須繳費科目者，應依各開課單位於本校各級學雜費收費基準表中所列標準繳交學分費。\n\n延畢之學士班學生補修或重修之課程應依各開課單位於本校各級學雜費收費基準表中所列標準繳交學雜費。\n\n學士班學生重複修習已及格科目第三次以上者，須加收學分費。\n\n全校學生應依規定繳交電腦及網路通訊使用費。使用外文中心之語言視聽設備之學生，應依規定繳交語言設備使用費。\n\n各項費用逾期未繳納者，該科成績以零分計算。學生於當學期休學截止日前經專案申請核准補繳者，除應繳納原規定各項費用外並加收滯納金。滯納金依逾期天數計算，每逾二日按原應繳費用總額百分之一收取，以收取應繳費用總額百分之十五為上限且不逾新臺幣二千元。\n\n第四十二條\n\n學生在學期間，有下列情形者，得於休學截止日前，申請保留學籍：\n\n 一、應徵召服兵役者。\n\n 二、本人、配偶或伴侶懷孕、曾懷孕或分娩者。\n\n 三、本人、配偶或伴侶撫育三歲以下子女者。\n\n前項之申請，須附相關證明文件，第一款保留學籍期限依法定役期辦理；第二款保留學籍以二學期為限；第三款保留學籍至子女滿三歲之學期為限。\n\n學生因第一項補辦休學學期回溯保留學籍之申請，限於申請時仍具本校在籍身分，學生已畢業、退學或學籍註銷不得申請。\n\n請准保留學籍學生，其保留學籍期間之修課紀錄予以刪除。\n\n第四十六條\n\n學生有下列情形之一者，應予退學或勒令退學：\n\n一、逾期未註冊且已逾休學年限者。\n\n二、修業期限屆滿，經依規定延長期限仍未修足所屬系(所)規定應修科目與學分者。\n\n三、碩、博士班學生在修業期限內未依所屬院、系、所規定完成碩、博士學位候選人資格考核者。\n\n四、碩、博士班學生學位考試在修業期限內未依所屬院、系、所規定通過者。\n\n五、註冊未選課且已逾休學年限者。但碩博班學生已修畢應修課程者及學士班已修畢學分之延畢生外語檢定標準未通過者，不在此限。\n\n六、依本學則其他有關規定應令退學者。\n\n七、依本校學生獎懲辦法勒令退學者。\n\n八、依本校研究生學位考試要點規定應令退學者。\n\n九、本校畢業生在學期間，修業情形有不實或舞弊情事，經所屬系所調查屬實，情節重大撤銷學位者。\n\n十、無前列各款事由而自動申請退學者。\n\n學生於退學當學期休學截止日前退學者，該學期修課紀錄予以刪除。\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    }
+  ],
+  "output_file": "trace.json",
+  "output_format": {
+    "claims": [
+      {
+        "id": "c1",
+        "answer_span": "答案正文裡的一段逐字原文（這個主張對應的那一小段）",
+        "status": "supported | unsupported",
+        "evidence": [
+          {
+            "item": "E1",
+            "quote": "該證據項目裡的一段逐字原文"
+          },
+          {
+            "item": "E2",
+            "quote": "（網址主張才用）該項目 sources 裡的一個完整網址",
+            "from": "sources"
+          }
+        ],
+        "why": "一句話說明"
+      }
+    ],
+    "judge": {
+      "model": "",
+      "prompt_version": "",
+      "note": ""
+    },
+    "rules": [
+      "把答案拆成原子主張：一個主張只講一件事（總機與分機是兩件事、傳真是另一件）。",
+      "引言、標題、「如下」這類沒有事實內容的字句不要列成主張。",
+      "answer_span 必須逐字取自 answer_text；quote 必須逐字取自該證據項目的 text（網址主張例外，見最後一條）；程式會驗證，找不到會被退回。",
+      "status=supported 要附至少一段 evidence；找不到依據就寫 unsupported，evidence 留空陣列。",
+      "判斷『有沒有依據』只看 evidence_items 裡的文字，不用你自己知道的事。",
+      "把人與職稱、分機配成一對的主張，要證據把「同一個人」配「同樣的職稱與分機」才算 supported；姓名、職稱、分機任一項與證據不同（包含分機是證據裡另一個人的），就是 unsupported。",
+      "一個人的姓名、職稱、分機寫成同一個主張，不要把分機拆出去（拆出去的分機會失去它屬於誰的資訊）。",
+      "只出現在網址或連結位址裡的字，不算該單位職掌等內容的證據。",
+      "各主張的 answer_span 不得互相重疊（一個字最多屬於一個主張）；不要同時列出整句與其中一部分。",
+      "答案裡的網址主張（網址本身就是要說的內容，例如「下載連結：https://…」）可以引用證據項目的 sources：evidence 寫 {\"item\": \"E2\", \"quote\": \"<sources 裡的一個完整網址，逐字>\", \"from\": \"sources\"}。quote 必須等於 sources 裡的一個完整網址（不是網址的一部分），程式會驗證；這個網址對不對得上答案說的東西（例如是不是休學申請書的連結），要看該網址在 sources 裡的 label；網址路徑裡的字仍然不算其他主張的證據（規則 8）；網址不在 sources 裡就是 unsupported。"
+    ]
+  }
+}

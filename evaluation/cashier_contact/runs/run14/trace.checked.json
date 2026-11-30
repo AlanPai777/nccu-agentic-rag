@@ -1,0 +1,117 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "辦公地點：行政大樓 5 樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "行政大樓 5 樓",
+          "verified": true,
+          "start": 117,
+          "end": 125
+        }
+      ],
+      "why": "聯絡清單中出納組一列直接標示地點為行政大樓 5 樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        21,
+        34
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "校外電話：(02) 2939-3091",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據雖有 (02)2939-3091，但明確標為「（頁尾，整個網站）」的電話，並未說它是出納組的校外電話。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        39,
+        58
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "出納組分機：62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "☎ 出納組：分機 分機 62120",
+          "verified": true,
+          "start": 272,
+          "end": 289
+        }
+      ],
+      "why": "證據列出出納組分機為 62120（同一清單的出納組標題列另寫分機 62123）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        63,
+        74
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "劉桂芬（組長）分機 62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "劉桂芬（組長）分機 62120",
+          "verified": true,
+          "start": 384,
+          "end": 399
+        }
+      ],
+      "why": "姓名、職稱與分機和證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        94,
+        109
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "余淑娟（一級行政組員）分機 62123",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "余淑娟（一級行政組員）分機 62123",
+          "verified": true,
+          "start": 686,
+          "end": 705
+        }
+      ],
+      "why": "姓名、職稱與分機和證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        118,
+        137
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

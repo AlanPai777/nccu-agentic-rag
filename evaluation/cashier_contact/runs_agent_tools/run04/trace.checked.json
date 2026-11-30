@@ -1,0 +1,125 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "電話：(02)2939-3091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "電話：總務處出納組 (02)2939-3091",
+          "verified": true,
+          "start": 841,
+          "end": 864
+        }
+      ],
+      "why": "E2 的出納組網頁內容把 (02)2939-3091 列為總務處出納組的電話。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        20,
+        36
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "分機 62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "電話：總務處出納組 (02)2939-3091分機62120",
+          "verified": true,
+          "start": 841,
+          "end": 871
+        }
+      ],
+      "why": "E2 在總務處出納組的電話後列出分機62120。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        37,
+        45
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "傳真：(02)2939-4784",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "傳真：(02)2939-4784",
+          "verified": true,
+          "start": 872,
+          "end": 888
+        }
+      ],
+      "why": "E2 同一段聯絡資訊列出此傳真號碼。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        50,
+        66
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "電子郵件：nccuga@nccu.edu.tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "EMail：nccuga@nccu.edu.tw",
+          "verified": true,
+          "start": 889,
+          "end": 913
+        }
+      ],
+      "why": "E2 出納組網頁的同一段聯絡資訊列出此電子郵件。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        71,
+        94
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "地點：行政大樓五樓 160512 室",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "行政大樓五樓160512室",
+          "verified": true,
+          "start": 826,
+          "end": 839
+        }
+      ],
+      "why": "E2 同一段聯絡資訊在地址後註明行政大樓五樓160512室。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        99,
+        117
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

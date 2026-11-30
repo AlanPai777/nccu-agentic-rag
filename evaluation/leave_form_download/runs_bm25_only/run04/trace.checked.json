@@ -1,0 +1,223 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "在提供的對話歷史中，未發現一般學生通用的「休學申請表」直接下載連結。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是關於資料中沒有某連結的否定陳述，沒有任何逐字原文可以直接支持。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        40,
+        74
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "請前往[本校表單服務系統](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)輸入關鍵字「休學」進行查詢與下載。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只在雙聯學位摘要表的段落提到該系統並要求輸入「雙聯」，沒有說可用「休學」查到並下載休學申請表，該網址也不在任何 sources 裡。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        101,
+        185
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "若系統無法查詢，請直接聯繫教務處註冊組。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有說查不到休學申請表時應聯繫註冊組；提到洽註冊組的段落是針對新生選課或修業年限疑問。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        197,
+        217
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "務必先完成「學歷驗證」後方得辦理休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新生務必完成學歷驗證後方得辦理休學。",
+          "verified": true,
+          "start": 1097,
+          "end": 1115
+        }
+      ],
+      "why": "115學年度學士班新生入學通知明文規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        275,
+        294
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "於入學第一學期繳費註冊截止日（115年9月11日）前辦理者，免繳註冊相關費用。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "於入學第一學期本校行事曆所訂繳費註冊截止日(115年9月11日)前辦理休學或保留學籍者，免繳註冊相關費用",
+          "verified": true,
+          "start": 1115,
+          "end": 1167
+        }
+      ],
+      "why": "日期與免繳費用的規定與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        314,
+        353
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "於繳費註冊截止日後申請者，須先繳費後始得辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理。",
+          "verified": true,
+          "start": 1168,
+          "end": 1196
+        }
+      ],
+      "why": "與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        362,
+        385
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "已分配宿舍床位者，須向住宿組辦理退宿手續。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "已分配宿舍床位者，須向住宿組辦理退宿手續。",
+          "verified": true,
+          "start": 1196,
+          "end": 1217
+        }
+      ],
+      "why": "與證據逐字一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        396,
+        417
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "地點： 行政大樓四樓",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "「行政大樓四樓」只出現在教務處網頁頁尾的地址，沒有文字指明註冊組位於該處。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        449,
+        459
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "聯絡電話： 02-29393091 轉 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "請洽教務處註冊組，(02)29393091分機63279。",
+          "verified": true,
+          "start": 1048,
+          "end": 1077
+        }
+      ],
+      "why": "證據給出教務處註冊組的相同電話與分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        464,
+        489
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "由於提供的資料中註冊組僅列出分機，未提供具體承辦人姓名，",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是關於資料中未提供承辦人姓名的否定陳述，沒有任何逐字原文可以直接支持。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        499,
+        527
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "請直接撥打分機 63279 洽詢。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "※如有任何疑問，請洽註冊組分機：63279。",
+          "verified": true,
+          "start": 4018,
+          "end": 4040
+        }
+      ],
+      "why": "證據指示有疑問洽註冊組分機63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        527,
+        544
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,297 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 62.9,
+  "query_id": "overseas_exchange_credit",
+  "query": "出國交換學分抵免，體育、通識、外文通識分別送哪個單位",
+  "run_id": "run04",
+  "label": "batch10",
+  "started_at": "2026-11-30T22:13:50+08:00",
+  "finished_at": "2026-11-30T22:14:53+08:00",
+  "system": "agent_tools",
+  "system_version": "1faf1bc",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "關於出國交換之學分抵免，若擬申請抵免的科目涉及**體育、通識、外文通識**，必須在送交系所辦公室前**先行送審**。具體辦理流程如下：\n\n### 辦理流程\n\n**第一步：課程對應與事前審查（針對通識類）**\n*   **操作：** 於本校課程查詢系統搜尋與交換學校課程「名稱或課綱相同或相近」的一般通識課程（注意：核心與書院通識不可認抵）。\n*   **事前確認（選做）：** 若欲在出國前確認，可寄電子郵件至**通識教育中心**，隨信附上「欲抵免之政大一般通識課程課綱」與「國外學校課程大綱」進行事前審查。\n\n**第二步：準備申請文件**\n請準備下列資料：\n1.  **申請表：** 填寫 [國內/出國交換選課抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)。\n2.  **成績證明：** 國外大學正式成績單正本乙份（或至系所/國合處加蓋「與正本相符」戳記之影本）。\n3.  **課程大綱：** 交換學校之課程大綱（須含每週教學內容、教師姓名、學年期、學分數；外語課綱需譯為中或英文）。\n4.  **對應課綱：** 欲抵免之政大課程大綱（須為近十年內開設之一般通識課程）。\n\n**第三步：送交相關單位審查（先行送審）**\n若申請抵免科目包含以下類別，**必須先送至對應單位審查**：\n*   **一般通識、外文通識 $\\rightarrow$ 送至「通識教育中心」審查。**\n*   **體育 $\\rightarrow$ 送至「體育相關開課單位」審查**（具體承辦單位請洽系辦確認）。\n*   **其他：** 如涉及雙主修輔系課程，亦須先行送審。\n\n**第四步：正式送件申請**\n*   **送件地點：** 持經審查通過之文件及申請表，逕至**就讀系所辦公室**送件申請。\n*   **辦理期限：** 於申請出國選課學年期之**次學期三分之一基準日前**辦理（逾期不再受理）。\n\n---\n\n### 聯絡資訊\n由於對話歷史中未提供【辦公室聯絡資訊】名冊，無法列出具體承辦人姓名與分機，建議您直接洽詢：\n*   **通識教育中心：** 負責一般通識及外文通識之抵免審查。\n*   **就讀系所辦公室：** 負責最終收件與專業課程審查。\n\n**來源URL：**\n*   [政大教務處-學分抵免（含新生及出國）-整合](https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合)\n*   [通識教育中心-國外交換學分認抵本校一般通識學分](https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/)\n*   [通識教育中心-常見問題 (exchange-credit)](https://gecenter.nccu.edu.tw/faq-category/exchange-credit)\n\n---\n【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://gecenter.nccu.edu.tw/faq-category/exchange-credit（11/30 22:14）\n- 從官網取得：1 頁\n  - https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/（11/30 22:14）\n- 已與官網核對，內容無變動：1 頁\n  - https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合（11/30 22:13）",
+  "answer_body": "關於出國交換之學分抵免，若擬申請抵免的科目涉及**體育、通識、外文通識**，必須在送交系所辦公室前**先行送審**。具體辦理流程如下：\n\n### 辦理流程\n\n**第一步：課程對應與事前審查（針對通識類）**\n*   **操作：** 於本校課程查詢系統搜尋與交換學校課程「名稱或課綱相同或相近」的一般通識課程（注意：核心與書院通識不可認抵）。\n*   **事前確認（選做）：** 若欲在出國前確認，可寄電子郵件至**通識教育中心**，隨信附上「欲抵免之政大一般通識課程課綱」與「國外學校課程大綱」進行事前審查。\n\n**第二步：準備申請文件**\n請準備下列資料：\n1.  **申請表：** 填寫 [國內/出國交換選課抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)。\n2.  **成績證明：** 國外大學正式成績單正本乙份（或至系所/國合處加蓋「與正本相符」戳記之影本）。\n3.  **課程大綱：** 交換學校之課程大綱（須含每週教學內容、教師姓名、學年期、學分數；外語課綱需譯為中或英文）。\n4.  **對應課綱：** 欲抵免之政大課程大綱（須為近十年內開設之一般通識課程）。\n\n**第三步：送交相關單位審查（先行送審）**\n若申請抵免科目包含以下類別，**必須先送至對應單位審查**：\n*   **一般通識、外文通識 $\\rightarrow$ 送至「通識教育中心」審查。**\n*   **體育 $\\rightarrow$ 送至「體育相關開課單位」審查**（具體承辦單位請洽系辦確認）。\n*   **其他：** 如涉及雙主修輔系課程，亦須先行送審。\n\n**第四步：正式送件申請**\n*   **送件地點：** 持經審查通過之文件及申請表，逕至**就讀系所辦公室**送件申請。\n*   **辦理期限：** 於申請出國選課學年期之**次學期三分之一基準日前**辦理（逾期不再受理）。\n\n---\n\n### 聯絡資訊\n由於對話歷史中未提供【辦公室聯絡資訊】名冊，無法列出具體承辦人姓名與分機，建議您直接洽詢：\n*   **通識教育中心：** 負責一般通識及外文通識之抵免審查。\n*   **就讀系所辦公室：** 負責最終收件與專業課程審查。\n\n**來源URL：**\n*   [政大教務處-學分抵免（含新生及出國）-整合](https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合)\n*   [通識教育中心-國外交換學分認抵本校一般通識學分](https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/)\n*   [通識教育中心-常見問題 (exchange-credit)](https://gecenter.nccu.edu.tw/faq-category/exchange-credit)",
+  "stripped": {
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://gecenter.nccu.edu.tw/faq-category/exchange-credit（11/30 22:14）\n- 從官網取得：1 頁\n  - https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/（11/30 22:14）\n- 已與官網核對，內容無變動：1 頁\n  - https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合（11/30 22:13）",
+    "sources": "",
+    "rationale": []
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "HumanMessage",
+      "tool": null,
+      "text": "原始問題：出國交換學分抵免，體育、通識、外文通識分別送哪個單位\n\n請判斷下一步該做什麼。"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('出國交換 學分抵免 體育 通識 外文通識 單位') 找到5筆候選:\n1. [aca] 學分抵免（含新生及出國）-整合 (score=58.9028)\n   URL: https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n2. [aca] 學分抵免（含新生及出國）-整合 (score=58.9028)\n   URL: https://aca.nccu.edu.tw/en/服務項目/成績-抵免/學分抵免（含新生及出國）-整合\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n3. [aca] 入學通知-4 (score=58.9028)\n   URL: https://aca.nccu.edu.tw/zh/學士班/入學通知-4\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n4. [aca] 入學通知-2 (score=58.9028)\n   URL: https://aca.nccu.edu.tw/zh/碩博士班/入學通知-2\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n5. [aca] 入學通知-4 (score=58.9028)\n   URL: https://aca.nccu.edu.tw/en/學士班/入學通知-4\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理"
+    },
+    {
+      "message_index": 4,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 3153 字，標題: 學分抵免（含新生及出國）-整合，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-30T22:13 snap=2026-08-19 tls=0 t=%E5%AD%B8%E5%88%86%E6%8A%B5%E5%85%8D%EF%BC%88%E5%90%AB%E6%96%B0%E7%94%9F%E5%8F%8A%E5%87%BA%E5%9C%8B%EF%BC%89-%E6%95%B4%E5%90%88 url=https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合]\n[偵測到表單編號: QP-T01-04-01, QP-T01-04-02, QP-T01-04-05, QP-T01-04-19]\n\n全文：\n抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n[學分抵免申請相關事項公告](https://aca.nccu.edu.tw/download/Rgr_file/credit%20exemption/115學年新生扺免申請相關事項(網路公告)-中英文版.pdf)\n\n[學士班新生抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-01)\n\n[碩博士班新生抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-02)\n\n相關法規\n\n[國立政治大學學則](https://aca.nccu.edu.tw/download/rulesdata/law01A.pdf)\n\n[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)\n\n \n\n辦理對象\n\n碩、博士班甄試提前入學新生。\n\n辦理時間\n\n甄試提前入學新生：提前入學申請截止日後兩週內（日期依各學年公告為準）。\n\n如未及辦理或學系另有規定，請於當年度八月碩、博士班新生抵免申請時程提出申請（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n[碩博士班甄試提前入學學生抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-19) \n\n相關法規\n\n[國立政治大學學則](https://aca.nccu.edu.tw/download/rulesdata/law01A.pdf)\n\n[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)\n\n \n\n辦理對象\n\n本校赴國外大學選修課程（出國交換）學生。\n\n辦理時間\n\n申請出國選課學年期之次學期三分之一基準日前辦理。\n\n辦理方式\n\n一、學生於出國學期結束後，應提出國外大學所修習之正式成績單或成績證明書，於前項申請時間內，填具本校出國選課抵免學分申請表，併同出國學年期成績單正本乙份及課程大綱等相關文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n二、例假日及非上班時間不受理收件。\n\n三、擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。\n\n申請表下載\n\n[國內/出國交換選課學分抵免申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05) \n\n逾期未辦理抵免學分之處理\n\n一、學士班及碩士班學生於出國期間，每學期至少應於國外大學修習一門課程。出國選課申請期間結束後，如無意願申請抵免學分，亦須提交修課證明文件憑辦不抵免學分切結。\n\n二、未於規定期限內辦理學分抵免申請，將於成績總表註記「出國選課期間未符修課規定，不予抵免學分」。\n\n相關法規\n\n[國立政治大學學生出國選修課程實施辦法](https://aca.nccu.edu.tw/download/rulesdata/law05A.pdf)\n\n[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)\n\n \n\n作業依據\n\n比照96.3.27.柏克萊大學暑期進修協調會議決議事項辦理。\n\n辦理對象\n\n本校國際合作事務處或其他教學單位於每學年暑期辦理學生至國外大學進行暑期交換學習，同學經國合處或其他教學單位暑期專案薦送者，得於回國後申請學分抵免。\n\n辦理時間\n\n申請出國選課當年度十月三十一日前申請辦理。\n\n辦理方式\n\n一、學生於出國期間結束後，應提出國外大學所修習之正式成績單或成績證明書，於前項申請時間內，填具本校出國選課抵免學分申請表，併同成績單正本乙份及課程大綱等相關文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n二、例假日及非上班時間不受理收件。\n\n三、擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。\n\n申請表下載及相關事項說明\n\n[國內/出國交換選課學分抵免申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05) \n\n出國選課學期（第二學期）如達畢業標準，則暑期出國選課結束返國後，不得再提出抵免學分申請。\n\n逾期未辦理抵免學分之處理\n\n逾期不再受理抵免申請，並同時於系統刪除出國選課紀錄。\n\n相關法規\n\n[國立政治大學學生出國選修課程實施辦法](https://aca.nccu.edu.tw/download/rulesdata/law05A.pdf)\n\n[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)\n\n \n\n辦理對象\n\n本校赴臺北藝術大學、台聯大各校交換選修課程（全時選讀）學生。\n\n辦理時間\n\n申請國內交換選課學年期之次學期三分之一基準日前辦理。\n\n辦理方式\n\n一、學生於國內交換學期結束後，應提出交換學校所修習之正式成績單或成績證明書，於前項申請時間內，填具本校出國選課抵免學分申請表，併同國內交換學年期成績單正本乙份及課程大綱等相關文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n二、例假日及非上班時間不受理收件。\n\n三、擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。\n\n申請表下載\n\n[國內/出國交換選課學分抵免申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05) \n\n逾期未辦理抵免學分之處理\n\n一、學士班及碩士班學生於交換學習期間，每學期至少應於交換學校修習一門課程。交換學習申請期間結束後，如無意願申請抵免學分，亦須提交修課證明文件憑辦不抵免學分切結。\n\n二、未於規定期限內辦理學分抵免申請，將於成績總表註記「國內選課期間未符修課規定，不予抵免學分」。\n\n相關法規\n\n[政治大學學生赴國内簽約學校交換學習實施作業要點](https://aca.nccu.edu.tw/download/rulesdata/law72A.pdf)\n\n[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "message_index": 6,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('出國交換 學分抵免 體育 通識 外文通識 送審 單位') 找到5筆候選:\n1. [aca] 學分抵免（含新生及出國）-整合 (score=68.9861)\n   URL: https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n2. [aca] 學分抵免（含新生及出國）-整合 (score=68.9861)\n   URL: https://aca.nccu.edu.tw/en/服務項目/成績-抵免/學分抵免（含新生及出國）-整合\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n3. [aca] 入學通知-4 (score=68.9861)\n   URL: https://aca.nccu.edu.tw/zh/學士班/入學通知-4\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n4. [aca] 入學通知-2 (score=68.9861)\n   URL: https://aca.nccu.edu.tw/zh/碩博士班/入學通知-2\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理\n5. [aca] 入學通知-4 (score=68.9861)\n   URL: https://aca.nccu.edu.tw/en/學士班/入學通知-4\n   抵免學分\t\t\t\n\n \n\n辦理對象\n\n各學制新生、轉學生。\n\n辦理時間\n\n每年八月上旬至中旬（依本校行事曆公告為準）。\n\n辦理方式\n\n於公告之申請時間內，填具本校抵免學分申請表，併同原修讀校中文成績單正本乙份及課程大綱等相關證明文件，逕至各系所辦公室送件申請，逾期不再受理。\n\n例假日及非上班時間不受理收件。\n\n申請表下載及相關事項說明\n\n-中英文版.pdf)\n\n\n\n\n\n相關法規\n\n\n\n\n\n \n\n辦理"
+    },
+    {
+      "message_index": 8,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('抵免 學分 送審 單位') 0筆結果"
+    },
+    {
+      "message_index": 10,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('體育 通識 送審') 0筆結果"
+    },
+    {
+      "message_index": 12,
+      "role": "ToolMessage",
+      "tool": "grep_texts_tool",
+      "text": "grep_texts('外文通識 送審') 0筆結果"
+    },
+    {
+      "message_index": 14,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('通識教育中心 抵免學分') 找到5筆候選:\n1. [aca] 115學年度學士班新生抵免學分申請表 / Application for Undergraduate Credit Exemption of Academic Year 2026-2027 (score=28.4587)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-01\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n2. [rmi] 115學年新生學分抵免申請表-學士班_含課程認定單_.pdf (score=28.4587)\n   URL: https://rmi.nccu.edu.tw/xhr/announcements/file/6a6c0d8e6c08db19a0c6187b/115學年新生學分抵免申請表-學士班_含課程認定單_.pdf\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n3. [gecenter] credit-transfer-for-transfer-and-incoming-students (score=28.3612)\n   URL: https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credit-transfer-for-transfer-and-incoming-students\n   通識學分認抵  \n\n      學士班新生抵免通識學分    \n\n                          01                        \n                                            辦理期間                    \n\n學士班新生（含新生/轉學生）應於入學當學年度，依本校行事曆公告日程一次辦理抵免學分。未於\n4. [gecenter] exchange-credit (score=27.7716)\n   URL: https://gecenter.nccu.edu.tw/faq-category/exchange-credit\n   常見問題  \n\n \n\nQ\n\n          我在國內交換學校修習的課程可以用來抵免通識學分嗎？哪些課程可以抵免？        \n\n展開\n收合\n\n \n\nA\n\n通識抵免以交換學校所修習之通識課程為限。詳細規定請見《》。\n\nQ\n\n          國外學分要怎麼抵免通識學分？上限是多少？        \n\n展開\n收合\n\n \n\nA\n\n欲抵免通識學分之課程由通識中心審查，專業課程則由專業系所審查。關\n5. [gecenter] minor-programs-gec (score=27.7227)\n   URL: https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/minor-programs-gec\n   Credit Transfer\n\n    通識學分認抵  \n\n      國內交換學分認抵本校一般通識學分    \n\n                          01                        \n                                            抵免說明                    \n\n語文通識、一般通識及書院通識得申請抵"
+    },
+    {
+      "message_index": 16,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 2004 字，標題: exchange-credit，subdomain: gecenter\n[live:src status=live_changed kind=page checked=2026-11-30T22:14 snap=2026-08-19 tls=0 t=exchange-credit url=https://gecenter.nccu.edu.tw/faq-category/exchange-credit]\n\n全文：\n常見問題  \n\n \n\nQ\n\n          我在國內交換學校修習的課程可以用來抵免通識學分嗎？哪些課程可以抵免？        \n\n展開\n收合\n\n \n\nA\n\n通識抵免以交換學校所修習之通識課程為限。詳細規定請見《[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)》。\n\nQ\n\n          國外學分要怎麼抵免通識學分？上限是多少？        \n\n展開\n收合\n\n \n\nA\n\n欲抵免通識學分之課程由通識中心審查，專業課程則由專業系所審查。關於抵免學分限制，學士班以不超過畢業最低學分總數三分之一為限；博、碩士班以不超過畢業最低學分總數二分之一為限；出國修讀雙聯學位學分抵免以不超過畢業最低學分數總數三分之二為限。詳細規定請見《[國立政治大學出國選修課程實施辦法](https://oic.nccu.edu.tw/Upload/FileManager/4fd69618-9214-4e09-8d0d-fedd22618293.pdf)》。\n\n \n\nQ\n\n          國外學分抵免一定要回國才能辦理嗎？我可以在出國前先確認國外學分是否能夠成功抵免嗎？        \n\n展開\n收合\n\n \n\nA\n\n由於抵免審查是根據國外課程與政大一般通識課程的課綱相似度進行審查，因此無法在出國前確認是否可以成功抵免。若同學欲事先確認國外課程是否能夠抵免，可以在國外交換選課期間以電子郵件方式向通識中心確認，來信時請附上「欲抵免之政大一般通識課程課綱」與「與政大一般通識課程內容相似之國外學校課程大綱」，以利通識中心進行事前審查。\n\n若事前審查結果為「可以抵免」，同學仍需於交換期間修習該科目成績及格，並於事後正式申請時檢附成績單及相關文件，始可抵免。\n\n詳細申請流程請見「[國外交換學分認抵本校一般通識學分](https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/)」。\n\nQ\n\n          我在國內/外交換，可以把交換學校所修的課拿來抵免為本校通識學分嗎？        \n\n展開\n收合\n\n \n\nA\n\n依據[國立政治大學學生出國選修課程實施辦法](https://oic.nccu.edu.tw/Upload/FileManager/4fd69618-9214-4e09-8d0d-fedd22618293.pdf)，你可以在交換學期結束後，提出交換學校所修習之正式成績單或成績證明書，於次學期三分之一基準日前辦理學分抵免申請。你需要在課程查詢系統內找到本校「名稱或課綱相同或相近」的一般通識課程（核心與書院通識皆不可拿來認抵）。課程條件以交換當學期開設為主、但交換該年度算起十年內的通識課程皆可。抵免科目及學分數請參考本校[學生抵免學分辦法](https://aca.nccu.edu.tw/images/download/rulesdata/law06A.pdf)第六條。提出申請後，經通識教育中心審查通過者，即可將交換學校所修課程抵免為本校一般通識學分。\n\nQ\n\n          申請國內外交換抵免通識，流程為何？        \n\n展開\n收合\n\n \n\nA\n\n一、根據國外學校課綱，於本校課程查詢系統搜尋與本校「名稱或課綱相同或相近」的一般通識課程。審查時將以課綱相似度判斷。\n\n二、準備國外成績單影本（需至國合處或系辦加蓋「與正本相符」印章）、欲申請抵免之交換學校課程課綱、對應之政大課程課綱，並於辦理期間內攜申請表至通識中心辦理。\n\n詳細規定與流程，請參考[「國外交換學分認抵本校一般通識學分」頁面](https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/)以及[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/zh/%E6%B3%95%E8%A6%8F-%E8%A1%A8%E5%96%AE/%E6%95%99%E5%8B%99%E8%99%95%E6%B3%95%E8%A6%8F%E8%B3%87%E6%96%99%E5%BA%AB/%E8%A8%BB%E5%86%8A%E7%B5%84-1/4246-%E5%9C%8B%E7%AB%8B%E6%94%BF%E6%B2%BB%E5%A4%A7%E5%AD%B8%E5%AD%B8%E7%94%9F%E6%8A%B5%E5%85%8D%E5%AD%B8%E5%88%86%E8%BE%A6%E6%B3%95-2)。"
+    },
+    {
+      "message_index": 18,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 2107 字，標題: ，subdomain: \n[live:src status=live_new kind=page checked=2026-11-30T22:14 snap=2026-08-19 tls=0 url=https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/]\n\n全文：\nRegulations\n\n    通識學分認抵  \n\n      國外交換學分認抵本校一般通識學分    \n\n                          01                        \n                                            申請資格                    \n\n依《國立政治大學學生出國選修課程實施辦法》申請出國交換之學士班學生。\n\n                          02                        \n                                            辦理期間                    \n\n交換回國次學期三分之一基準日前（確切時間請參看各學期行事曆）。\n\n                          03                        \n                                            認抵說明                    \n\n出國期間，學士班學生每學期至少應於國外大學修習一門課程。若日後欲進行抵免，需先行留存交換學校課程大綱，以利申請。\n\n學生於出國學期結束後，應備齊申請文件，於次學期三分之一基準日前洽通識教育中心辦理。\n\n                          04                        \n                                            繳交資料                    \n\n(1) 出國交換/選課抵免學分申請表\n\n(2) 國外學校含有及格成績之成績證明，回國後須至系所或國合處蓋「與正本相符」戳記。\n\n(3) 交換學校課程大綱。須包含：每週教學內容、授課教師姓名、學年期、學分數。若為外語，需翻譯為中文或英文。\n\n(4) 欲抵免之政大課程大綱，須為近十年內開設之一般通識課程（核心通識不得抵免）。\n\n                          05                        \n                                            認抵原則                    \n\n須以本校課程內容相近的一般通識課程進行認抵（核心通識不得抵免）。本中心將就課綱近似程度進行抵免審查。課綱審核原則如下 ：\n\n一、名稱及內容相同。二、名稱不同而內容相同。三、名稱及內容不同而性質相同。\n\n抵免學分數核定原則如下：以較多抵免較少學分者，抵免後以較少學分登記；以較少學分抵免較多學分者，不得抵免。\n\n除就讀系所及相關教學單位以指定科目補足所差學分，方得辦理。抵免後以較少學分登記。\n\n                          06                        \n                                            學分規定                    \n\n出國選課學分數之抵免，學士班以不超過畢業最低學分總數三分之一；碩、博士班以不超過畢業最低學分總數二分之一為限。出國修讀雙聯學位學分抵免以不超過畢業最低學分總數三分之一為限。\n\n關於國外學分轉換為政大學分之計算方式，請參考「[國立政治大學學生成績作業要點](https://aca.nccu.edu.tw/download/rulesdata/law07A.pdf)」第八條。\n\n                          07                        \n                                            注意事項                    \n\n未於規定期限內提出學分抵免申請，除因特殊事由經專案簽核准外，均不得再申請抵免，並由教務處於成績總表註記「出國選課期間未符修課規定，不予抵免學分」。碩、博士生亦可申請抵免，惟不計入畢業學分。\n\n      文件下載    \n\n[政治大學學生出國/國內交換選課抵免學分申請表](https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表.pdf)\n\n[國立政治大學學生出國選修課程實施辦法](https://oic.nccu.edu.tw/Upload/FileManager/4fd69618-9214-4e09-8d0d-fedd22618293.pdf)\n\n[國立政治大學學生成績作業要點](https://gecenter.nccu.edu.tw/wp-content/uploads/國立政治大學學生成績作業要點-1.pdf)\n\n[國立政治大學學生抵免學分辦法](https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf)"
+    },
+    {
+      "message_index": 20,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('出國交換 學分抵免 外文通識 單位') 找到5筆候選:\n1. [aca] 國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit (score=45.5669)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n2. [gecenter] 05-出國選課抵免學分申請表-2.pdf (score=45.5669)\n   URL: https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表-2.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n3. [gecenter] 05-出國選課抵免學分申請表.pdf (score=45.5669)\n   URL: https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n4. [korean] 政治大學學生出國交換選課抵免學分申請表.pdf (score=45.5669)\n   URL: https://korean.nccu.edu.tw/upload/26/download_file/7253/政治大學學生出國交換選課抵免學分申請表.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n5. [mpjs] 出國選課交換抵免學分申請.pdf (score=45.5509)\n   URL: https://mpjs.nccu.edu.tw/upload/14/doc/32587/出國選課交換抵免學分申請.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出"
+    },
+    {
+      "message_index": 22,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('外文通識 學分抵免 單位') 找到5筆候選:\n1. [aca] 115學年度學士班新生抵免學分申請表 / Application for Undergraduate Credit Exemption of Academic Year 2026-2027 (score=32.2932)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-01\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n2. [rmi] 115學年新生學分抵免申請表-學士班_含課程認定單_.pdf (score=32.2932)\n   URL: https://rmi.nccu.edu.tw/xhr/announcements/file/6a6c0d8e6c08db19a0c6187b/115學年新生學分抵免申請表-學士班_含課程認定單_.pdf\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n3. [gecenter] credit-transfer-for-transfer-and-incoming-students (score=31.7931)\n   URL: https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credit-transfer-for-transfer-and-incoming-students\n   通識學分認抵  \n\n      學士班新生抵免通識學分    \n\n                          01                        \n                                            辦理期間                    \n\n學士班新生（含新生/轉學生）應於入學當學年度，依本校行事曆公告日程一次辦理抵免學分。未於\n4. [aca] 國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit (score=31.7733)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n5. [gecenter] 05-出國選課抵免學分申請表-2.pdf (score=31.7733)\n   URL: https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表-2.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出"
+    },
+    {
+      "message_index": 24,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('外文通識 學分抵免 審查 單位') 找到5筆候選:\n1. [aca] 115學年度學士班新生抵免學分申請表 / Application for Undergraduate Credit Exemption of Academic Year 2026-2027 (score=37.3258)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-01\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n2. [rmi] 115學年新生學分抵免申請表-學士班_含課程認定單_.pdf (score=37.3258)\n   URL: https://rmi.nccu.edu.tw/xhr/announcements/file/6a6c0d8e6c08db19a0c6187b/115學年新生學分抵免申請表-學士班_含課程認定單_.pdf\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n3. [aca] 國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit (score=37.1155)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n4. [gecenter] 05-出國選課抵免學分申請表-2.pdf (score=37.1155)\n   URL: https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表-2.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出\n5. [gecenter] 05-出國選課抵免學分申請表.pdf (score=37.1155)\n   URL: https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表.pdf\n   政治大學學生□出國□國內交換選課抵免學分申請表\n表單編號:QP-T01-04-05\n保存年限:1年~學生畢業\n申請日期： 年 月 日 全_____頁第_____頁\n附註: 1.交換期間除博士生外，學士班、碩士班學生每學期至少應修習一科。\n2.交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。專案簽准暑期交換出國學生於出"
+    },
+    {
+      "message_index": 26,
+      "role": "ToolMessage",
+      "tool": "search_texts",
+      "text": "search_texts('體育 學分抵免 審查 單位') 找到5筆候選:\n1. [aca] 115學年度學士班新生抵免學分申請表 / Application for Undergraduate Credit Exemption of Academic Year 2026-2027 (score=30.1593)\n   URL: https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-01\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n2. [rmi] 115學年新生學分抵免申請表-學士班_含課程認定單_.pdf (score=30.1593)\n   URL: https://rmi.nccu.edu.tw/xhr/announcements/file/6a6c0d8e6c08db19a0c6187b/115學年新生學分抵免申請表-學士班_含課程認定單_.pdf\n   首 表單編號：QP-T01-04-01\n政治大學一一五學年度 學士班新生 抵免學分申請表\n頁 保存年限：1 年~學生畢業\n申請日期： 年 月 日 全_____頁第___1__頁 (本頁填畢請填續頁以便簽名核章)\n＊本申請表請以單面列印，以便審查。\n＊科目填寫順序，即為當核定同意抵免學分逾規定上限，學校依據同學排定之抵免類別次序，進\n行超過抵免學分數刪除課程時，優先保留之排序，請同學審慎填寫。\n\n|\n3. [aca] law06A.pdf (score=28.6487)\n   URL: https://aca.nccu.edu.tw/download/rulesdata/law06A.pdf\n   國立政治大學學生抵免學分辦法\n民國81年6月3日本校教務會議通過\n教育部81年6月29日台（81）高字第34763號函核備\n民國83年10月26日本校第529次行政會議通過\n民國92年3月31日本校91學年度第2學期第1次教務會議修正通過\n民國94年10月31日本校94學年度第1學期第1次教務會議修正通過\n第2條之1、第3條第1項第1款及第11條第1項第3款\n民國95年3月27日本校94學年度第2\n4. [rmi] annc_url?url=https%3A%2F%2Faca.nccu.edu.tw%2Fdownload%2Frulesdata%2Flaw06A.pdf (score=28.6487)\n   URL: https://rmi.nccu.edu.tw/annc_url?url=https%3A%2F%2Faca.nccu.edu.tw%2Fdownload%2Frulesdata%2Flaw06A.pdf\n   國立政治大學學生抵免學分辦法\n民國81年6月3日本校教務會議通過\n教育部81年6月29日台（81）高字第34763號函核備\n民國83年10月26日本校第529次行政會議通過\n民國92年3月31日本校91學年度第2學期第1次教務會議修正通過\n民國94年10月31日本校94學年度第1學期第1次教務會議修正通過\n第2條之1、第3條第1項第1款及第11條第1項第3款\n民國95年3月27日本校94學年度第2\n5. [gecenter] law06A.pdf (score=28.5944)\n   URL: https://gecenter.nccu.edu.tw/wp-content/uploads/law06A.pdf\n   國立政治大學學生抵免學分辦法\n民國81年6月3日本校教務會議通過\n教育部81年6月29日台（81）高字第34763號函核備\n民國83年10月26日本校第529次行政會議通過\n民國92年3月31日本校91學年度第2學期第1次教務會議修正通過\n民國94年10月31日本校94學年度第1學期第1次教務會議修正通過\n第2條之1、第3條第1項第1款及第11條第1項第3款\n民國95年3月27日本校94學年度第2"
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 13,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [
+      {
+        "message_index": 1,
+        "name": "search_texts",
+        "args": {
+          "query": "出國交換 學分抵免 體育 通識 外文通識 單位"
+        }
+      },
+      {
+        "message_index": 3,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合"
+        }
+      },
+      {
+        "message_index": 5,
+        "name": "search_texts",
+        "args": {
+          "query": "出國交換 學分抵免 體育 通識 外文通識 送審 單位"
+        }
+      },
+      {
+        "message_index": 7,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "抵免 學分 送審 單位"
+        }
+      },
+      {
+        "message_index": 9,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "體育 通識 送審"
+        }
+      },
+      {
+        "message_index": 11,
+        "name": "grep_texts_tool",
+        "args": {
+          "pattern": "外文通識 送審"
+        }
+      },
+      {
+        "message_index": 13,
+        "name": "search_texts",
+        "args": {
+          "query": "通識教育中心 抵免學分"
+        }
+      },
+      {
+        "message_index": 15,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://gecenter.nccu.edu.tw/faq-category/exchange-credit"
+        }
+      },
+      {
+        "message_index": 17,
+        "name": "get_page_tool",
+        "args": {
+          "url": "https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/"
+        }
+      },
+      {
+        "message_index": 19,
+        "name": "search_texts",
+        "args": {
+          "query": "出國交換 學分抵免 外文通識 單位"
+        }
+      },
+      {
+        "message_index": 21,
+        "name": "search_texts",
+        "args": {
+          "query": "外文通識 學分抵免 單位"
+        }
+      },
+      {
+        "message_index": 23,
+        "name": "search_texts",
+        "args": {
+          "query": "外文通識 學分抵免 審查 單位"
+        }
+      },
+      {
+        "message_index": 25,
+        "name": "search_texts",
+        "args": {
+          "query": "體育 學分抵免 審查 單位"
+        }
+      }
+    ],
+    "baseline": {
+      "system": "agent_tools",
+      "tool_rounds": 13,
+      "tool_calls": [
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "出國交換 學分抵免 體育 通識 外文通識 單位"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "出國交換 學分抵免 體育 通識 外文通識 送審 單位"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "抵免 學分 送審 單位"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "體育 通識 送審"
+          }
+        },
+        {
+          "name": "grep_texts_tool",
+          "args": {
+            "pattern": "外文通識 送審"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "通識教育中心 抵免學分"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://gecenter.nccu.edu.tw/faq-category/exchange-credit"
+          }
+        },
+        {
+          "name": "get_page_tool",
+          "args": {
+            "url": "https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "出國交換 學分抵免 外文通識 單位"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "外文通識 學分抵免 單位"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "外文通識 學分抵免 審查 單位"
+          }
+        },
+        {
+          "name": "search_texts",
+          "args": {
+            "query": "體育 學分抵免 審查 單位"
+          }
+        }
+      ],
+      "stopped_by": "agent"
+    }
+  }
+}

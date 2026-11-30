@@ -1,0 +1,91 @@
+{
+  "query_id": "cashier_contact",
+  "run_id": "run04",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前查到的資料中並未直接列出「出納組」的聯絡電話號碼",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是「資料中沒有」的否定主張，證據裡沒有任何逐字原文如此陳述；通讀各證據項目也未見出納組的電話號碼，故與證據不矛盾，但無可引的依據。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "在《114 年度會計業務協調會 Q&A 彙整表》中多次提及出納組",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "114 年度會計業務協調會 Q&A 彙整表"
+        },
+        {
+          "item": "E1",
+          "quote": "常需補件或與 出納組電話確認細節"
+        },
+        {
+          "item": "E1",
+          "quote": "請參考出納組網頁 「下載專區」/「法令規章」/「所得"
+        },
+        {
+          "item": "E1",
+          "quote": "請先會辦出納組確認"
+        },
+        {
+          "item": "E1",
+          "quote": "出納組擬將本項需求併入相關專案 規劃"
+        }
+      ],
+      "why": "該彙整表內有多處提到出納組。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "關於審查費、圖片費之確認",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "惟近期於核銷各項計畫之「審查 費」、「圖片費」時，常需補件或與 出納組電話確認細節"
+        }
+      ],
+      "why": "文件提到核銷審查費、圖片費時常需與出納組電話確認細節。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "所得扣繳類別說明",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "有關所得扣繳類別係屬 50(薪資)或 9B(執行業務)，請參考出納組網頁 「下載專區」/「法令規章」/「所得"
+        }
+      ],
+      "why": "文件在所得扣繳類別的說明中提及出納組網頁。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "該文件中並未提供其具體電話分機",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是否定主張，文件沒有逐字原文陳述未提供分機；通讀 E1 也未見出納組分機，故與證據不矛盾，但無可引的依據。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "若您需要聯繫出納組，建議您可以先聯繫總務處",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有說聯繫出納組可先找總務處；E1 僅在總務處的說明欄中提到出納組。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "透過校內分機簿查詢",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中沒有提到校內分機簿或可用它查詢出納組電話。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}
