@@ -236,7 +236,19 @@ def _registry() -> dict:
     return _REG
 
 
+_TEX_WRAP = re.compile(r"\\(?:text|mathrm|textbf|mathbf)\{([^{}]*)\}")
+_TEX_SYMBOL = re.compile(r"\\(?:le|leq|ge|geq|rightarrow|to)(?![A-Za-z])")
+
+
+def strip_math(text: str) -> str:
+    """答案裡的數學符號寫法（「$31$ 學分」「$\\le 25$ 學分」「$\\text{…}$」）拿掉，只留內容。只給規則版 Accuracy 比對用（F40）：
+    引文驗證、ROUGE、回推讀到的文字都不經過這裡。"""
+    text = _TEX_WRAP.sub(r"\1", text or "")
+    return _TEX_SYMBOL.sub(" ", text).replace("$", "")
+
+
 def accuracy(gold: dict, answer: str, context: list[dict]) -> tuple[dict, list[dict]]:
+    answer = strip_math(answer)
     ans_norm = norm(answer)
     av = gold.get("allowed_values", {})
     allowed = {e["value"] for e in av.get("extension", [])}

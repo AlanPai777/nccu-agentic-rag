@@ -5,13 +5,35 @@ K1 總機、K2 任一允許分機（只檢查分機值）、K3 條件式（答�
 import unittest
 
 import helpers
-from score_programmatic import accuracy, check_pairs
+from score_programmatic import accuracy, check_pairs, strip_math
 
 
 def verdicts(answer: str) -> dict:
     gold = helpers.read(helpers.GOLD)
     summary, per_kp = accuracy(gold, answer, [])
     return {k["id"]: k["verdict"] for k in per_kp}, summary, {k["id"]: k for k in per_kp}
+
+
+class MathNotationTest(unittest.TestCase):
+    """F40：答案用數學符號寫數字時，規則版要認得出內容；錯的數字照樣不命中。"""
+    GOLD = {"keypoints": [{"id": "K1", "kind": "hard", "text": "t", "acceptable_expressions": ["25學分"]},
+                          {"id": "K2", "kind": "hard", "text": "t", "acceptable_expressions": ["31學分"]}]}
+
+    def verdicts(self, answer):
+        return [r["verdict"] for r in accuracy(self.GOLD, answer, [])[1]]
+
+    def test_numbers_written_as_math_are_matched(self):
+        self.assertEqual(self.verdicts("每學期 $\\le 25$ 學分；雙主修 $31$ 學分"), ["hit", "hit"])
+        self.assertEqual(self.verdicts("每學期 $\\leq$ 25 學分；$\\text{31 學分}$"), ["hit", "hit"])
+
+    def test_a_wrong_number_written_as_math_is_still_not_matched(self):
+        self.assertEqual(self.verdicts("每學期 $\\le 26$ 學分；雙主修 $30$ 學分"), ["miss", "miss"])
+
+    def test_text_without_math_is_judged_as_before(self):
+        self.assertEqual(self.verdicts("每學期 25 學分"), ["hit", "miss"])
+
+    def test_only_the_symbols_are_removed(self):
+        self.assertEqual(strip_math("$\\text{《申請表》}$ A $\\rightarrow$ B \\total 費用 100"), "《申請表》 A   B \\total 費用 100")
 
 
 class RuleAccuracyTest(unittest.TestCase):
