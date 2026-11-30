@@ -203,6 +203,11 @@ class LibraryPhoneKeypointTest(unittest.TestCase):
         for a in ("圖書館電話 (02)2939-3091", "圖書館電話：(02) 2939-3091 分機 62952"):
             self.assertEqual(self.verdict(a), "miss", a)
 
+    def test_either_official_dah_hsian_number_is_right_and_a_third_one_is_not(self):
+        for a in ("達賢圖書館： (02) 8237-7000", "達賢圖 (02)8237-7017", "達賢圖書館 02-82377000"):
+            self.assertEqual(self.verdict(a), "hit", a)
+        self.assertEqual(self.verdict("達賢圖書館 (02)8237-7001"), "wrong")
+
     def test_a_branch_paired_with_the_wrong_number_is_wrong(self):
         self.assertEqual(self.verdict("綜圖：分機 63222"), "wrong")
 

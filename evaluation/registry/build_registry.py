@@ -637,10 +637,14 @@ def build_library(problems: Problems) -> dict:
     _, aca_rel = snapshot_from_corpus("aca", ACA_LIB_URL, "aca_library_resource.txt")
     _, stat_rel = snapshot_from_corpus("stat", STAT_PHONES_URL, "stat_admin_phones.txt")
 
-    def line(key, kind, value, quotes, labels=()):
-        """quotes: [(來源種類, 檔案, as_of, 引句)]；labels：答案裡提到這條電話時會出現的字眼（比對電話寫錯時用，見 registry_lib.check_line）"""
-        return {"key": key, "kind": kind, "value": value, "labels": list(labels),
-                "sources": [x for x in (src(k, r, a, q, problems, what + "電話 " + value) for k, r, a, q in quotes) if x]}
+    def line(key, kind, value, quotes, labels=(), accepted=()):
+        """quotes: [(來源種類, 檔案, as_of, 引句)]；labels：答案裡提到這條電話時會出現的字眼（比對電話寫錯時用，見 registry_lib.check_line）；
+        accepted：這條線有一個以上的官方號碼時，答哪一個都算對（電話寫後 8 碼，要包含 value 的那一個）"""
+        out = {"key": key, "kind": kind, "value": value, "labels": list(labels),
+               "sources": [x for x in (src(k, r, a, q, problems, what + "電話 " + value) for k, r, a, q in quotes) if x]}
+        if accepted:
+            out["accepted"] = list(accepted)
+        return out
 
     head = "總圖 63222，綜圖 50107，商圖 84006，傳圖 67152"
     both = lambda q: [("snapshot", c_snap, c_asof, q), ("live", c_live, c_live_asof, q)]      # noqa: E731
@@ -655,7 +659,11 @@ def build_library(problems: Problems) -> dict:
         line("zonghe_ext", "綜圖校內分機", "50107", both(head) + [("snapshot", aca_rel, "corpus", "綜圖 (02)2939-3091轉分機50107")], ["綜圖"]),
         line("shang_ext", "商圖校內分機", "84006", both(head) + [("snapshot", aca_rel, "corpus", "商圖 (02)2939-3091轉分機84006")], ["商圖"]),
         line("chuan_ext", "傳圖校內分機", "67152", both(head) + [("snapshot", aca_rel, "corpus", "傳圖 (02)2939-3091轉分機67152")], ["傳圖"]),
-        line("daxian", "達賢圖", "(02)82377017", both("達賢圖：(02)82377017"), ["達賢"]),
+        # 聯絡資訊頁有兩個達賢圖號碼：表格寫 82377017，同一頁頁尾寫「達賢圖書館 電話 (02)8237-7000」（統計系電話表同）。
+        # 頁尾那一個當初漏收（2026-11-30 使用者決定補上，兩個都算對）
+        line("daxian", "達賢圖（聯絡表 (02)8237-7017；聯絡資訊頁頁尾的達賢圖書館電話 (02)8237-7000 也算）", "(02)82377017",
+             both("達賢圖：(02)82377017") + [("live", c_live, c_live_asof, "(02)8237-7000"), ("snapshot", stat_rel, "corpus", "達賢圖書館 | (02)8237-7000")],
+             ["達賢"], accepted=["82377017", "82377000"]),
     ]
     return {"name": "圖書館典藏閱覽組", "aliases": ["圖書館", "典藏閱覽組", "總圖或分館借還書櫃檯"], "parent": "圖書館", "floors": [], "lines": lines, "staff": staff,
             "note": "申請書只寫「總圖或分館借還書櫃檯」，沒有樓層；人員只記典藏閱覽組（流通業務）；電話線來自各組聯絡資訊頁"}

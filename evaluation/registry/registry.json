@@ -11234,7 +11234,7 @@
         },
         {
           "key": "daxian",
-          "kind": "達賢圖",
+          "kind": "達賢圖（聯絡表 (02)8237-7017；聯絡資訊頁頁尾的達賢圖書館電話 (02)8237-7000 也算）",
           "value": "(02)82377017",
           "labels": [
             "達賢"
@@ -11251,7 +11251,23 @@
               "asof": "2026-11-13",
               "file": "sources/live/lib_contact_units.rendered.html",
               "quote": "達賢圖：(02)82377017"
+            },
+            {
+              "source": "live",
+              "asof": "2026-11-13",
+              "file": "sources/live/lib_contact_units.rendered.html",
+              "quote": "(02)8237-7000"
+            },
+            {
+              "source": "snapshot",
+              "asof": "corpus",
+              "file": "sources/snapshot/stat_admin_phones.txt",
+              "quote": "達賢圖書館 | (02)8237-7000"
             }
+          ],
+          "accepted": [
+            "82377017",
+            "82377000"
           ]
         }
       ],
