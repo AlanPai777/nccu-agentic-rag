@@ -74,15 +74,15 @@ plan_node — rag/router.py's 2-layer classifier (keyword → LLM fallback).
                                        ▼
                                synthesis_node ◀──────────────╮
                                        │                       │
-                               self_eval_node ──(retry, no    │
-                                       │          hard cap)───╯
+                               self_eval_node ──(retry, at    │
+                                       │          most twice)──╯
                                       END
 ```
 
 **Notable design choices:**
 - **RESOURCE/CONTACT are first-class routes from `plan_node`, not just mid-loop side effects.** A query classified RESOURCE/CONTACT skips the initial tool-loop pass entirely and goes straight to `resource_node`/`contact_node` — the same two nodes also reachable mid-loop via deterministic marker detection on tool output, and chained (resource → contact) when a fetched form's own text mentions an office. All three entry paths funnel back into the loop afterward.
 - **No hardcoded office/form lists.** Office detection (`_detect_offices()`) and form extraction work against whatever the retrieved content actually contains, not a fixed list tied to one procedure (e.g. leave-of-absence).
-- **`self_eval_node` runs on every path**, including ones routed directly — a smooth routing path doesn't guarantee a correct answer. Two-stage: a free deterministic checklist gate first, LLM judgment only if that passes. No hard retry cap, just a generous turn-count ceiling as a safety net.
+- **`self_eval_node` runs on every path**, including ones routed directly — a smooth routing path doesn't guarantee a correct answer. Two-stage: a free deterministic checklist gate first, LLM judgment only if that passes. One question gets at most three answers (`_MAX_ANSWERS`): after two rejections the third is used without being judged. A turn-count ceiling stays as a second guard. Pages that were tried and could not be read are listed to the judge separately, so an answer that says they were not read is not sent back for it.
 - **No parametric fallback.** If retrieval genuinely finds nothing, the system says so — it does not answer from the LLM's own training knowledge. NCCU-specific institutional detail (which office handles what, current phone extensions, form IDs) is exactly the kind of long-tail fact no LLM's training data reliably has right.
 
 ## Recent announcements and events
@@ -108,9 +108,11 @@ live check off   plan_node ─▶ recent_node ─▶ synthesis_node ─▶ END  
   which read the site only and never the database. There is no search, form lookup or office lookup. The model decides whether to open
   an item or look for older pages. The loop stops after 20 turns or on repeated calls.
 - **Answering rules** are appended to the synthesis prompt only when such a message is present, so other questions keep their prompt.
-- **Further questions** are appended to the answer by program, one for each registered unit that was not read, for example
-  圖書館最近有什麼新公告. Each is a whole question. The system does not carry anything over from the previous question. The command line
-  shows them. They are not streamed to the front end.
+- **The items are written as Markdown by the program** for the answer to copy: a heading per list with a link to the full list, then one
+  line per item, date first and the title as the link.
+- **Further questions** are made by program, one for each registered unit that was not read, for example 圖書館最近有什麼新公告, at
+  most three (`SUGGESTIONS_SHOWN`) in registry order. Each is a whole question. The system does not carry anything over from the previous
+  question. The command line shows them at the end of the answer, and the server sends them to the front end as a `suggestions` event.
 - **`self_eval_node`** sends a rejected recent answer back to the recent loop. Without the live check the answer is not judged.
 - **In a compound question** the recent part goes through the same loop. If the whole answer is rejected, the retry uses the general loop.
 
@@ -177,6 +179,7 @@ section is the distilled current-state summary.
   already-streamed (often correct) final answer and leaving the frontend
   blank with "已停止生成" even though the backend had produced a good
   answer — full investigation trail in `debug.md` (repo root, untracked).
+  Since the cap of three answers, the unjudged third answer leaves `self_eval_note` empty, so no `reset` follows it.
 
 ## Live check against nccu.edu.tw (Phase J)
 
@@ -212,7 +215,7 @@ contact_node ──▶ contacts.fetch_contact_pages ┤          side cache rag/
 - **Rendering in a browser.** Whether a static (httpx) result is enough is decided in `rag/live/escalate.py::fetch_with_escalation`, which both `get_page` (`hook.apply_page`, so `extract_links` too) and the staff pages (`contacts.process_page`) use. It fetches statically, runs the checks the caller passes in, and renders the page once in Chromium only if a check asks for it. Condition A looks at the fetch alone and applies to every page: an empty result, a Cloudflare challenge or a 403 is rendered, while a timeout, 429, 5xx, 404, a redirect off the allowlist and a certificate failure are not, because a heavier visit to a host that is struggling only makes it worse. Condition B compares with the snapshot, and what it compares depends on how that snapshot was made. A staff snapshot was rendered in a browser, so a static page whose similarity falls below `LIVE_STATIC_SIMILARITY_MIN` is missing what the browser showed. Any other snapshot was fetched statically, so it cannot contain what only a browser shows, and only a drop in length (static text under `LIVE_ESCALATE_BELOW_RATIO` of the snapshot's) reveals a page that has since turned into one needing JavaScript. Condition C, no contact could be parsed, belongs to staff pages. The result then goes to `resolve`, which has no length guard: a short result after a render may be a page that really became short. Forms are not rendered. `LIVE_BROWSER=off` keeps the browser from starting, and a page that would have been rendered falls back to the snapshot.
 - **One extractor.** Live HTML goes through the same `rag/preprocess.py::extract_html_bytes` as the corpus, so differences between live and snapshot are meant to be real changes. Known exceptions are recorded in the plan (a contact-index snapshot whose page structure differed from today's; staff emails that a site writes with JavaScript are decoded by `_decode_script_emails_in_soup`).
 - **Progress events** (`"custom"` stream, `rag/live/events.py`): `{"type":"step","kind":"group",…}` opens one block per tool action (`search`, `grep`, `page`, `links`, `form`, `contacts`), `{"type":"step","kind":"row",…}` adds or updates a page row inside it (pending → done, with state, label, check time, cached age). Worker threads must be started with `events.submit_with_context` (a copy of the node's context), otherwise the stream writer fails while streaming and succeeds silently under `invoke`.
-- **Server additions** (`server.py`): `GET /config` (`live_available`, `snapshot_date`), `/ask?live=on|off`, a `meta` event at the start, `slow` notices (120 s / 300 s, once each, only before answer text appears), and a `sources` event sent after the graph ends, so a `self_eval` retry cannot leave a stale list. The status side channel now says only what the action blocks cannot (question type, narrowed site, what a page mentioned).
+- **Server additions** (`server.py`): `GET /config` (`live_available`, `snapshot_date`), `/ask?live=on|off`, a `meta` event at the start, `slow` notices (120 s / 300 s, once each, only before answer text appears), and a `sources` event sent after the graph ends, so a `self_eval` retry cannot leave a stale list. After `sources`, a question about recent news also gets a `suggestions` event. A page row that ends with nothing to read has the state `failed` (讀取失敗). The sources list groups by site, and the activity registration pages on `moltke` form a group of their own (活動網), apart from the school forms on the same host. The status side channel now says only what the action blocks cannot (question type, narrowed site, what a page mentioned).
 - **Frontend** (`CourseLangChain-frontend`, `useChat.ts`, `ProgressList.vue`, `SourcesModal.vue`, `LiveSwitch.vue`): a collapsible timeline of notes and action blocks, a sources pill and modal grouped by site, the "查現場" switch, the waiting notice.
 - **Parent units** (`rag/agentic/logic/parent_offices.py`): a unit whose index page is a site's home page (教務處, 學生事務處) has no staff there, so `contact_node` reads its sibling staff pages instead, in `docs/contact.csv` order, three at a time (`PARENT_BATCH_SIZE`, the user's choice), stopping at the first batch with parsed contacts; the parent's own page and then `KNOWN_CONTACTS` come last. This happens only when the parent is named in the user's question: on the direct CONTACT route the question is scanned on every turn, and a parent that appears only in page text is skipped. Stray spaces inside a unit name are removed (between Chinese characters only) before the detector's substring checks. Checked against the real site for 教務處 and 學生事務處 (single sample); multi-turn, compound questions and other hosts are not verified.
 - **Not done**: a "waiting" row state for pages queued behind the same host's rate limit (they show "讀取中…"), a marker for `extract_links` (it goes through `apply_page` but writes no ledger line), model-written narration of the steps (the lines are assembled by code).

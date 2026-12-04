@@ -63,24 +63,20 @@ curl -N "http://localhost:8001/ask?question=如何辦理休學&session_id=test1"
 You should see a stream of `data: {"type":"status",...}` lines followed by
 `data: {"data":"..."}` token chunks, ending in `data: {"data":"SPECIAL_END_TOKEN"}`.
 
-`server.py` allows exactly one browser origin via CORS, set by `ASSISTANT_FRONTEND_ORIGIN`
-(**default `http://localhost:3001`**). The frontend is a deliberately different origin from
-this server (not a same-origin `/api` proxy setup), so a mismatch means the browser silently
-blocks the response even though the server logs `200 OK`; the frontend shows
-"連線中斷" / an `EventSource` error. `pnpm dev` serves on port 3000 unless something else
-(e.g. a local Langfuse, which also defaults to 3000) holds it, so when the frontend runs on
-3000 set the variable explicitly:
+`CourseLangChain-frontend` reaches this server through the same origin: it calls `/assistant-api/...`, and in development Vite's proxy
+(`vite.config.ts`) forwards that to `http://localhost:8001` with the prefix removed. In production nginx does the same. No CORS setting is
+needed for this. Run the server, then `pnpm dev` in the frontend:
 
 ```bash
-ASSISTANT_FRONTEND_ORIGIN=http://localhost:3000 python server.py
+python server.py
 ```
 
 If Langfuse is not running, also set `LANGFUSE_TRACING_ENABLED=false`; otherwise the server
 keeps retrying span exports and fills the terminal with "Failed to export span batch".
 
-On the frontend side, point `CourseLangChain-frontend/.env`'s `VITE_ASSISTANT_API_BASE`
-at this server's address, then `pnpm build` (this value is compiled into the JS bundle,
-not read at runtime — changing it after a build requires rebuilding and redeploying).
+To call this server from another origin instead, build the frontend with `VITE_ASSISTANT_API_BASE` set to this server's address (the value
+is compiled into the bundle, so a change needs a rebuild) and set `ASSISTANT_FRONTEND_ORIGIN` to the frontend's origin
+(**default `http://localhost:3001`**). A mismatch shows as `200 OK` in the server log and "連線中斷" in the browser.
 
 Multi-turn state (`session_id` → LangGraph `thread_id`) lives in an in-memory
 checkpointer — restarting `server.py` loses all active conversations. There is no
@@ -106,7 +102,7 @@ the environment variable counts.
 
 ```bash
 # Frontend decides per question (its switch defaults to on, so the first question checks the site):
-ASSISTANT_FRONTEND_ORIGIN=http://localhost:3000 LANGFUSE_TRACING_ENABLED=false python server.py
+LANGFUSE_TRACING_ENABLED=false python server.py
 
 # Safe look at the UI with real answers and no request to nccu.edu.tw:
 LIVE_FETCH=off python server.py
@@ -155,10 +151,11 @@ list pages, and any page the model then opens. See [architecture.md](architectur
 
 **Looking at the live UI without any network or LLM.** `scripts/replay_sse.py`
 is a stand-in for `server.py` that replays one **fictional** run through the real event code
-(same endpoints and event shapes, same default port 8001):
+(same endpoints and event shapes, same default port 8001). A question that contains 公告 gets a made-up announcement answer with source
+groups and suggestion buttons instead:
 
 ```bash
-ASSISTANT_FRONTEND_ORIGIN=http://localhost:3000 python scripts/replay_sse.py
+python scripts/replay_sse.py
 #   --speed 5            five times faster        --port N       another port
 #   ?live=on | ?live=off the same question with the site checked / answered from the database
 #   &scenario=slow       adds the 120 s / 300 s waiting notices;  &scenario=error  ends in an error
