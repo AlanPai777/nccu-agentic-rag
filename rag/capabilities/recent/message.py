@@ -42,11 +42,10 @@ ANSWER_RULES = """【近期公告與活動】對話歷史裡有開頭為「[近�
 
 甲. 近期的公告與活動只能取自這個區塊，以及這次用讀頁工具讀到的列表分頁與內頁。
     搜尋工具查到的其他內容是舊資料，不可當作近期公告或活動。
-乙. 依清單分段，段落標題用清單名稱（例如校首頁、教務處、活動網）。
+乙. 依清單分段，段落標題用清單名稱：照抄區塊裡以「#### 」開頭的那一行（含「看完整列表」連結）。
     只列和問題有關的類別：問公告列公告，問活動列活動，問消息或更新兩者都列。
-丙. 每則寫日期、標題、連結，活動再加時間與地點。標題照原文，不要改寫。
-    「（網站置頂）」這類標示寫在連結前面，連結後面不要接任何文字。
-    期間內的優先，筆數多時挑重點列。
+丙. 每一則照抄區塊裡以「- 」開頭的那一行，活動連同下面縮排的那一行。日期、標題、網址都不要改寫，
+    不要改成「・」或其他格式，不要把網址另外寫出來。期間內的優先，筆數多時挑重點列。
 丁. 標「（網站置頂）」的要寫明是置頂。標「不在問的期間內」的要和期間內的分開，
     明說它不是那段期間的。區塊寫「沒有指定期間」時，不分期間內外，置頂項目只標置頂。
 戊. 不要計算或宣稱總數，不要寫「沒有其他」「沒有更多」。
@@ -54,19 +53,28 @@ ANSWER_RULES = """【近期公告與活動】對話歷史裡有開頭為「[近�
 己. 區塊寫「必須告知同學」的內容一定要寫進答案，並附該單位的列表頁連結。
     「未查到」的單位要說沒有查到，不能說沒有公告。
     「沒有查」是這次沒有去讀，「沒有查到」是讀了但沒有成功，兩者不可互換。
-庚. 結尾寫一行「更多公告請見：」列出相關單位的列表頁連結，並說明其他單位沒有查。
-    這部分的來源用這一行即可。
+庚. 結尾只寫一行「其他單位沒有查。」，不要另外列「更多公告請見」或網址清單。
+    這部分的來源用段落標題的連結即可。
 辛. 這部分不需要步驟、承辦人或表單。
 壬. 公告清單的日期是發布日。標題或內頁沒有寫明舉辦日期時，不可說活動在那一天舉行。
 癸. 讀過分頁時，寫明查到哪一天。讀到最舊的一頁沒有早於要找的日期時，要講明之後的分頁可能還有。
 
 寫法範例（內容是虛構的，只示範有指定期間時的格式，不可抄進答案）：
-【某清單甲】
-・（日期） ○○○ <連結>
-【某清單乙】問的期間內沒有項目。以下是最近的（不是那段期間的）：
-・（日期） ○○○（置頂） <連結>
-【某清單丙】這次沒有查到，不代表沒有更新，請看 <列表頁連結>
-更多公告請見：<列表頁連結>。其他單位沒有查。"""
+#### 某清單甲　[看完整列表](列表網址)
+
+- 01/02　[○○○](公告網址)
+
+#### 某清單乙　[看完整列表](列表網址)
+
+問的期間內沒有項目。以下是最近的（不是那段期間的）：
+
+- 01/01　（網站置頂）[○○○](公告網址)
+
+#### 某清單丙　[看完整列表](列表網址)
+
+這次沒有查到，不代表沒有更新。
+
+其他單位沒有查。"""
 
 
 def has_recent_message(messages: list) -> bool:
@@ -98,19 +106,50 @@ def _opening(today: date, window: Window | None) -> list[str]:
     ]
 
 
-def _item_line(item: Item, selection: Selection) -> str:
+def _day(day: date, today: date) -> str:
+    return f"{day:%m/%d}" if day.year == today.year else f"{day:%Y/%m/%d}"
+
+
+def _balanced(text: str, opening: str, closing: str) -> bool:
+    depth = 0
+    for ch in text:
+        depth += (ch == opening) - (ch == closing)
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def _markdown_link(title: str, url: str) -> str:
+    """A link the front end can render. Brackets or parentheses that do not pair up would end the link early, so only then are they
+    escaped, which keeps the ordinary title and address as they are."""
+    if not _balanced(title, "[", "]"):
+        title = title.replace("[", "\\[").replace("]", "\\]")
+    if not _balanced(url, "(", ")"):
+        url = url.replace("(", "%28").replace(")", "%29")
+    return f"[{title}]({url})"
+
+
+def _heading(unit: str, url: str) -> str:
+    return f"#### {_clean(unit)}　{_markdown_link('看完整列表', _link(url))}"
+
+
+def _item_line(item: Item, selection: Selection, today: date) -> str:
+    """One item as the markdown the answer should show, so the model only has to copy it. The date comes first: the front end tells a
+    list of recent items from other lists by that."""
     outside = item in selection.pinned_extra and selection.coverage != "latest"
     if item.pinned:
         label = PINNED_OUTSIDE if outside else PINNED
     else:
         label = ADDED if item in selection.added else ""
+    link = _markdown_link(_clean(item.title), _link(item.url))
+    unit = _clean(item.unit) if item.kind != "event" and item.unit else ""
+    parts = [_day(item.date, today)] + ([unit] if unit else []) + [label + link]
+    line = "- " + "　".join(parts)
     if item.kind == "event":
-        parts = [item.date.isoformat(), _clean(item.title)]
-        parts += [f"{name}：{_clean(value)}" for name, value in (("類型", item.category), ("時間", item.time), ("地點", item.place)) if value]
-    else:
-        parts = [item.date.isoformat()] + ([_clean(item.unit)] if item.unit else []) + [_clean(item.title)]
-    # The link ends the line. A page that turns addresses into links would take any words written right after one as part of the address.
-    return "  " + "　".join(parts + ([label] if label else []) + [_link(item.url)])
+        facts = [f"{name}：{_clean(value)}" for name, value in (("類型", item.category), ("時間", item.time), ("地點", item.place)) if value]
+        if facts:
+            line += "\n  - " + "　".join(facts)
+    return line
 
 
 def _coverage_lines(result: C.PageResult, selection: Selection, window: Window | None) -> list[str]:
@@ -161,10 +200,10 @@ def _block(result: C.PageResult, window: Window | None, today: date) -> list[str
     page = result.page
     heading = f"{_clean(page.unit)}（{_KIND_NAMES[page.kind]}）　列表頁：{_link(page.list_url)}"
     if not result.ok:
-        return [heading, f"未查到：{_failure_reason(result)}。", "必須告知同學：這個單位沒有查到，不代表沒有更新，請附上列表頁連結。"]
+        return [heading, _heading(page.unit, page.list_url), f"未查到：{_failure_reason(result)}。", "必須告知同學：這個單位沒有查到，不代表沒有更新，請附上列表頁連結。"]
     selection = organize(result.items, window, page.kind, today=today)
-    items = [_item_line(item, selection) for item in selection.shown()]
-    return [marker(result), heading] + _coverage_lines(result, selection, window) + items
+    items = [_item_line(item, selection, today) for item in selection.shown()]
+    return [marker(result), heading, _heading(page.unit, page.list_url)] + _coverage_lines(result, selection, window) + items
 
 
 def _office_line(office: str, results: list[C.PageResult]) -> str:

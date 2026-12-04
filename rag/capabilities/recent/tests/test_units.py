@@ -128,6 +128,12 @@ class ServerEventTest(unittest.TestCase):
 
         return asyncio.run(run())
 
+    def test_a_link_survives_odd_titles_and_addresses(self):
+        self.assertEqual(message._markdown_link("【徵才】甲 [重要] (外補)", "https://x/a(1)"), "[【徵才】甲 [重要] (外補)](https://x/a(1))")
+        self.assertEqual(message._markdown_link("甲]乙", "https://x/a)"), "[甲\\]乙](https://x/a%29)")
+        self.assertEqual(message._day(date(2025, 10, 13), date(2026, 12, 4)), "2025/10/13")
+        self.assertEqual(message._day(date(2026, 1, 2), date(2026, 12, 4)), "01/02")
+
     def test_the_server_sends_the_questions_after_a_recent_answer_only(self):
         listed = HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")
         [event] = self.sent([listed])
@@ -166,11 +172,10 @@ class SuggestionTest(unittest.TestCase):
     def test_the_link_ends_every_item_line(self):
         items = items_of("圖書館", "lib_news")
         listed = organize(items, None, "announcement", today=date(2026, 11, 27))
-        lines = [message._item_line(item, listed) for item in listed.shown()]
-        self.assertTrue(any("（網站置頂）" in line for line in lines))
+        lines = [message._item_line(item, listed, date(2026, 11, 27)) for item in listed.shown()]
+        self.assertTrue(any("（網站置頂）[" in line for line in lines))
         for line in lines:
-            self.assertRegex(line, r"　https://\S+$")
-            self.assertNotIn("（網站置頂）", line.rsplit("　", 1)[1])
+            self.assertRegex(line, r"^- (\d{4}/)?\d\d/\d\d　.*\]\(https://\S+\)$")
 
     def test_the_answer_ends_with_them_by_program(self):
         listed = HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")

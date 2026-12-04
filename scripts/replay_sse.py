@@ -7,7 +7,7 @@ to nccu.edu.tw. Same endpoints and event shapes as server.py (GET /config, GET /
     python scripts/replay_sse.py --speed 5       # five times faster
     # /ask?question=...&live=on     a live run (pending rows, changes, one page that fell back to the database, a cached page)
     # /ask?question=...&live=off    the same question answered from the database (every row "使用資料庫")
-    # a question that has 公告 in it also gets the "suggestions" event, the further questions drawn as buttons
+    # a question that has 公告 in it gets a made-up list of announcements and the "suggestions" event, the questions drawn as buttons
     # add &scenario=slow            adds the 120 s / 300 s waiting notices (shown immediately), &scenario=error ends in an error payload
 
 The events are produced by the REAL code (rag/live/events.py group/row, rag/live/sources.py build_sources), with only the clock and the pages made up,
@@ -39,6 +39,18 @@ ANSWER = ("休學申請書（QP-T01-03-02）可在校務表單服務下載，填
           "國際學生另請聯絡**國際合作事務處**。\n\n聯絡人：註冊組 分機 63273、出納組 分機 62123、國合處 分機 63019。")
 ACA = "https://aca.nccu.edu.tw/zh/服務項目/學籍/休學-保留學籍-退學-提早復學"
 FORM = "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail="
+
+# A made-up answer about recent news, in the format the real one is asked to copy. It also holds a bold run that Markdown alone does not
+# recognise and a name in backquotes, to look at how the front end shows them.
+_ITEM = "https://www.nccu.edu.tw/p/406-1000-{n},r206.php?Lang=zh-tw"
+RECENT_ANSWER = "\n".join(
+    ["以下是虛構的近期公告。請至**示意單位（行政大樓 4 樓）**的櫃台，或登入 `iNCCU愛政大` 查看。", "",
+     "#### 校首頁　[看完整列表](https://www.nccu.edu.tw/p/403-1000-206-1.php?Lang=zh-tw)", ""]
+    + [f"- 12/0{9 - n}　{'（網站置頂）' if n == 2 else ''}[【示意】第 {n} 則公告的標題，長一點看看換行的樣子]({_ITEM.format(n=n)})" for n in range(1, 8)]
+    + ["", "#### 活動網　[看完整列表](https://moltke.nccu.edu.tw/Registration/registration.do?action=conferenceList)", ""]
+    + [line for n in range(1, 6) for line in (f"- 12/1{n}　[【示意】第 {n} 場活動](https://moltke.nccu.edu.tw/x{n})",
+                                              "  - 類型：演講座談　時間：12:00-14:00　地點：示意教室")]
+    + ["", "其他單位沒有查。"])
 
 # (office, url, state, minutes ago it was checked, extras)
 CONTACT_PAGES = [
@@ -153,7 +165,7 @@ async def replay(question: str, live: bool, scenario: str, speed: float):
         yield sse({"data": "抱歉，系統發生錯誤，暫時無法處理您的要求。（ReplayError）", "error": "scenario=error"})
         yield sse({"data": "SPECIAL_END_TOKEN"})
         return
-    text = NOTICE + ANSWER
+    text = NOTICE + (RECENT_ANSWER if "公告" in question else ANSWER)
     for i in range(0, len(text), 3):
         await asyncio.sleep(0.03 / speed)
         yield sse({"data": text[i:i + 3]})
