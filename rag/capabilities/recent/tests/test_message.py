@@ -110,9 +110,9 @@ class ItemLinesTest(unittest.TestCase):
         lines = [l for l in part.split("\n") if l.startswith("  ")]
         self.assertEqual(len(lines), 3)
         self.assertEqual(lines[0], "  2026-11-25　資訊科學系　【徵才】資訊系張家銘老師誠徵計畫兼任助理數名　https://www.nccu.edu.tw/p/406-1000-24590,r206.php?Lang=zh-tw")
-        self.assertTrue(lines[1].endswith(message.ADDED))
+        self.assertIn(f"{message.ADDED}　https://", lines[1])          # the label stands before the link, which ends the line
         self.assertIn("2026-11-16", lines[2])
-        self.assertTrue(lines[2].endswith(message.PINNED_OUTSIDE))
+        self.assertIn(f"{message.PINNED_OUTSIDE}　https://", lines[2])
 
     def test_a_pinned_row_in_a_question_without_a_period_is_only_marked_pinned(self):
         part = block(ask("最近有什麼公告"), "校首頁")

@@ -14,6 +14,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from rag.agentic.nodes import synthesis
 from rag.capabilities.recent import message, node, registry
+from rag.capabilities.recent.organize import organize
 from rag.capabilities.recent.parse import PARSERS, Item, _leading_older_rows
 from rag.capabilities.recent.tests.test_node import Base
 from rag.router import QueryType, _keyword_route
@@ -111,6 +112,29 @@ class NodeTest(Base):
         self.assertIn("指名「學務處」，這次只查了登錄的 課外活動組、身心健康中心", text)
 
 
+class ServerEventTest(unittest.TestCase):
+    def sent(self, messages):
+        import asyncio
+
+        import server
+
+        async def run():
+            queue = asyncio.Queue()
+            graph = mock.Mock()
+            graph.aget_state = mock.AsyncMock(return_value=mock.Mock(values={"messages": messages}))
+            with mock.patch.object(server, "_graph", graph):
+                await server._put_suggestions({}, queue)
+            return [queue.get_nowait() for _ in range(queue.qsize())]
+
+        return asyncio.run(run())
+
+    def test_the_server_sends_the_questions_after_a_recent_answer_only(self):
+        listed = HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")
+        [event] = self.sent([listed])
+        self.assertEqual((event["type"], event["items"][0]), ("suggestions", "總務處最近有什麼新公告"))
+        self.assertEqual(self.sent([HumanMessage("如何辦理休學")]), [])
+
+
 class SuggestionTest(unittest.TestCase):
     def offered(self, *units):
         heads = "\n".join(f"{BY_UNIT[u].unit}（公告，日期是發布日）　列表頁：{message._link(BY_UNIT[u].list_url)}" for u in units)
@@ -131,6 +155,22 @@ class SuggestionTest(unittest.TestCase):
     def test_nothing_is_offered_when_no_list_was_read(self):
         self.assertEqual(message.suggestions([HumanMessage(message.live_off(date(2026, 11, 27)))], PAGES), "")
         self.assertEqual(message.suggestions([HumanMessage("如何辦理休學")], PAGES), "")
+
+    def test_the_lines_are_the_same_questions_as_the_list(self):
+        listed = [HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")]
+        questions = message.suggested_questions(listed, PAGES)
+        self.assertEqual(len(questions), 4)
+        self.assertEqual([x.removeprefix("・") for x in message.suggestions(listed, PAGES).splitlines() if x.startswith("・")], questions)
+        self.assertEqual(message.suggested_questions([HumanMessage("如何辦理休學")], PAGES), [])
+
+    def test_the_link_ends_every_item_line(self):
+        items = items_of("圖書館", "lib_news")
+        listed = organize(items, None, "announcement", today=date(2026, 11, 27))
+        lines = [message._item_line(item, listed) for item in listed.shown()]
+        self.assertTrue(any("（網站置頂）" in line for line in lines))
+        for line in lines:
+            self.assertRegex(line, r"　https://\S+$")
+            self.assertNotIn("（網站置頂）", line.rsplit("　", 1)[1])
 
     def test_the_answer_ends_with_them_by_program(self):
         listed = HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")

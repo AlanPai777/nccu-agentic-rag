@@ -7,6 +7,7 @@ to nccu.edu.tw. Same endpoints and event shapes as server.py (GET /config, GET /
     python scripts/replay_sse.py --speed 5       # five times faster
     # /ask?question=...&live=on     a live run (pending rows, changes, one page that fell back to the database, a cached page)
     # /ask?question=...&live=off    the same question answered from the database (every row "使用資料庫")
+    # a question that has 公告 in it also gets the "suggestions" event, the further questions drawn as buttons
     # add &scenario=slow            adds the 120 s / 300 s waiting notices (shown immediately), &scenario=error ends in an error payload
 
 The events are produced by the REAL code (rag/live/events.py group/row, rag/live/sources.py build_sources), with only the clock and the pages made up,
@@ -158,6 +159,8 @@ async def replay(question: str, live: bool, scenario: str, speed: float):
         yield sse({"data": text[i:i + 3]})
     await asyncio.sleep(0.2 / speed)
     yield sse(build_sources(msgs, live))
+    if "公告" in question:       # server.py sends this only after a question about recent news; the units here are examples
+        yield sse({"type": "suggestions", "items": [f"{unit}最近有什麼新公告" for unit in ("總務處", "學務處", "圖書館", "電算中心")]})
     yield sse({"data": "SPECIAL_END_TOKEN"})
 
 

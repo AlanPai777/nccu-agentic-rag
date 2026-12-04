@@ -31,6 +31,8 @@ from langfuse import observe
 from agentic_rag import build_graph, initial_state
 from rag.agentic.compaction import compact_previous_turn
 from rag.agentic.nodes.self_eval import _SELF_EVAL_MAX_TURN
+from rag.capabilities.recent import registry as recent_registry
+from rag.capabilities.recent.message import suggested_questions
 from rag.live import config as live_config
 from rag.live.sources import build_sources
 
@@ -219,6 +221,18 @@ async def _put_sources(config: dict, queue: asyncio.Queue) -> None:
         log.warning("sources event not sent: %s: %s", type(e).__name__, e)
 
 
+async def _put_suggestions(config: dict, queue: asyncio.Queue) -> None:
+    """The further questions of a recent answer, for the front end to draw as buttons. The answer's own text of them is appended by the
+    program after the model finished, so it is never streamed. Nothing is sent when no list page was read."""
+    try:
+        values = (await _graph.aget_state(config)).values
+        items = suggested_questions(values.get("messages") or [], recent_registry.load())
+        if items:
+            await queue.put({"type": "suggestions", "items": items})
+    except Exception as e:  # noqa: BLE001
+        log.warning("suggestions event not sent: %s: %s", type(e).__name__, e)
+
+
 @observe(name="server.pump")
 async def _pump(
     question: str, subdomain_hint: str | None, session_id: str | None, config: dict, queue: asyncio.Queue,
@@ -287,6 +301,7 @@ async def _pump(
                     if text:
                         await queue.put({"type": "status", "text": text})
         await _put_sources(config, queue)
+        await _put_suggestions(config, queue)
     except Exception as e:  # noqa: BLE001 -- formatted for the user by _generate
         await queue.put(e)
     finally:

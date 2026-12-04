@@ -45,6 +45,7 @@ ANSWER_RULES = """【近期公告與活動】對話歷史裡有開頭為「[近�
 乙. 依清單分段，段落標題用清單名稱（例如校首頁、教務處、活動網）。
     只列和問題有關的類別：問公告列公告，問活動列活動，問消息或更新兩者都列。
 丙. 每則寫日期、標題、連結，活動再加時間與地點。標題照原文，不要改寫。
+    「（網站置頂）」這類標示寫在連結前面，連結後面不要接任何文字。
     期間內的優先，筆數多時挑重點列。
 丁. 標「（網站置頂）」的要寫明是置頂。標「不在問的期間內」的要和期間內的分開，
     明說它不是那段期間的。區塊寫「沒有指定期間」時，不分期間內外，置頂項目只標置頂。
@@ -108,7 +109,8 @@ def _item_line(item: Item, selection: Selection) -> str:
         parts += [f"{name}：{_clean(value)}" for name, value in (("類型", item.category), ("時間", item.time), ("地點", item.place)) if value]
     else:
         parts = [item.date.isoformat()] + ([_clean(item.unit)] if item.unit else []) + [_clean(item.title)]
-    return "  " + "　".join(parts + [_link(item.url)]) + label
+    # The link ends the line. A page that turns addresses into links would take any words written right after one as part of the address.
+    return "  " + "　".join(parts + ([label] if label else []) + [_link(item.url)])
 
 
 def _coverage_lines(result: C.PageResult, selection: Selection, window: Window | None) -> list[str]:
@@ -179,21 +181,27 @@ def compose(results: list[C.PageResult], window: Window | None, today: date, off
     return "\n".join(lines)
 
 
-def suggestions(messages: list, pages: list[registry.Page]) -> str:
+def suggested_questions(messages: list, pages: list[registry.Page]) -> list[str]:
     """Further questions to offer after an answer: one for each unit of the registry that the recent lists of this conversation did not
     read. A unit that belongs to an office is offered under the office's name. Each is a whole question, so asking it needs nothing from
     this one, and it is worded so that the keyword layer of the router takes it as recent. Empty when no list page was read."""
     heads = [str(m.content) for m in messages if isinstance(m, HumanMessage) and str(m.content).startswith(HEADER)]
     read = [p for p in pages if any(f"列表頁：{_link(p.list_url)}" in text for text in heads)]
     if not read:
-        return ""
+        return []
     name = lambda page: registry.office_name(page) or page.unit
     done = {name(p) for p in read}
     # units that are read without being named come last, so the ones a reader has not met come first
     others = [name(p) for p in sorted(pages, key=lambda p: p.preset) if p.aliases and name(p) not in done]
-    if not others:
+    return [f"{unit}最近有什麼新公告" for unit in dict.fromkeys(others)]
+
+
+def suggestions(messages: list, pages: list[registry.Page]) -> str:
+    """The same questions as lines of text for the end of an answer, or "" when there are none."""
+    questions = suggested_questions(messages, pages)
+    if not questions:
         return ""
-    return "\n\n如果想知道更多，可以查看：\n" + "\n".join(f"・{unit}最近有什麼新公告" for unit in dict.fromkeys(others))
+    return "\n\n如果想知道更多，可以查看：\n" + "\n".join(f"・{q}" for q in questions)
 
 
 def live_off(today: date) -> str:
