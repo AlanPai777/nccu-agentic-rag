@@ -18,6 +18,9 @@ from rag.capabilities.recent.organize import organize
 from rag.capabilities.recent.parse import PARSERS, Item, _leading_older_rows
 from rag.capabilities.recent.tests.test_node import Base
 from rag.router import QueryType, _keyword_route
+from langchain_core.messages import ToolMessage
+from rag.live import ledger
+from rag.live.sources import build_sources
 
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 PAGES = registry.load()
@@ -133,6 +136,15 @@ class ServerEventTest(unittest.TestCase):
         self.assertEqual(message._markdown_link("甲]乙", "https://x/a)"), "[甲\\]乙](https://x/a%29)")
         self.assertEqual(message._day(date(2025, 10, 13), date(2026, 12, 4)), "2025/10/13")
         self.assertEqual(message._day(date(2026, 1, 2), date(2026, 12, 4)), "01/02")
+
+    def test_the_activity_pages_are_a_site_apart_from_the_forms(self):
+        urls = ("https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02",
+                "https://moltke.nccu.edu.tw/Registration/registration.do?action=conferenceList")
+        msgs = [ToolMessage(content="get_page 取得 1 字\n" + ledger.make_marker(u, "snapshot", "", "2026-01-01", title="t", kind="page") + "\n\n…",
+                            tool_call_id=str(i)) for i, u in enumerate(urls)]
+        groups = build_sources(msgs, False)["groups"]
+        self.assertEqual([(g["host"], g["name"]) for g in groups],
+                         [("moltke.nccu.edu.tw", "校務表單服務"), ("moltke.nccu.edu.tw", "活動網")])
 
     def test_the_server_sends_the_questions_after_a_recent_answer_only(self):
         listed = HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")
