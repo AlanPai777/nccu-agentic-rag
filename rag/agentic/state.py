@@ -34,6 +34,7 @@ class AgentState(TypedDict):
                                                      # ChatOllama.bind_tools() expect
     answer:         str | None  # final answer, written by synthesis_node
     self_eval_note: str | None  # the output of self_eval's Stage 1 or Stage 2
+    eval_rejects: int           # how many answers self_eval has rejected for this question, reset every turn
     today:          str         # YYYY-MM-DD in
                                  # Asia/Taipei, refilled every turn by initial_state() via
                                  # rag/live/clock.py. It is the reference date that "今天", "10/14" and "本週"

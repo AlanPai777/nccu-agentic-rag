@@ -100,7 +100,7 @@ def multi_sub_query_node(state: AgentState) -> dict:
             result = loop_graph.invoke({
                 "query": clause, "subdomain_hint": None, "query_type": qt.value,
                 "turn": 0, "rewritten": "", "stuck_turns": 0, "messages": [],
-                "answer": None, "self_eval_note": None,
+                "answer": None, "self_eval_note": None, "eval_rejects": 0,
                 # the asker's choices for this question hold for every part of it: whether to check the site, and what day it is
                 "today": state.get("today"), "live": state.get("live"),
             })

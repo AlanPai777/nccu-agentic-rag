@@ -52,6 +52,8 @@ def read_page(url: str, state: dict, detect: bool = True, database: bool = True)
         t0 = time.monotonic()
         p = apply_page(url, snapshot, live)
         if "error" in p:
+            if rid:                 # without this the front end shows the row as still being read
+                g.row("done", rid=rid, url=url, title=title, state=events.FAILED, seconds=time.monotonic() - t0)
             return f"get_page 失敗: {p['error']}"
         g.row("done", rid=rid, url=p.get("url") or url, title=p.get("title") or title, state=p.get("live_state") or "snapshot",
               marker=p.get("live_marker"), seconds=time.monotonic() - t0)

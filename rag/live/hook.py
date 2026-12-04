@@ -114,6 +114,7 @@ def apply_page(url: str, snapshot_page: dict, live: bool | None = None, render=N
     res = R.resolve(snap_text, lv)
 
     if not snap_found and res.state == R.SNAPSHOT_FALLBACK:
+        log.warning("live fetch failed %s: %s %s", fetch_url, lv.error, lv.detail)      # the only record of why this page was not read
         return snapshot_page                           # not in the corpus and not reachable live: plain "not found"
     page = dict(snapshot_page) if snap_found else {"url": lv.final_url or target, "title": "", "subdomain": ""}
     page["text"] = sanitize(res.text)

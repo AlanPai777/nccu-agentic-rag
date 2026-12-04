@@ -77,7 +77,7 @@ def initial_state(query: str, subdomain_hint: str | None = None, live: bool | No
     return {
         "query": query, "subdomain_hint": subdomain_hint, "query_type": None, "turn": 0, "rewritten": "",
         "stuck_turns": 0, "messages": [], "answer": None, "self_eval_note": None,
-        "today": today_taipei(), "live": live,
+        "eval_rejects": 0, "today": today_taipei(), "live": live,
     }
 
 
