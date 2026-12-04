@@ -177,7 +177,7 @@ async def replay(question: str, live: bool, scenario: str, speed: float):
         msgs.append(ToolMessage(content="get_page 取得 100 字\n" + m + "\n\n全文：\n…", tool_call_id=str(len(msgs))))
     yield sse(build_sources(msgs, live))
     if "公告" in question:       # server.py sends this only after a question about recent news; the units here are examples
-        yield sse({"type": "suggestions", "items": [f"{unit}最近有什麼新公告" for unit in ("總務處", "學務處", "圖書館", "電算中心")]})
+        yield sse({"type": "suggestions", "items": [f"{unit}最近有什麼新公告" for unit in ("總務處", "學務處", "圖書館")]})
     yield sse({"data": "SPECIAL_END_TOKEN"})
 
 

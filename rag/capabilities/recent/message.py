@@ -220,6 +220,9 @@ def compose(results: list[C.PageResult], window: Window | None, today: date, off
     return "\n".join(lines)
 
 
+SUGGESTIONS_SHOWN = 3      # more buttons than this make the choice harder, the units left out come up once these have been read
+
+
 def suggested_questions(messages: list, pages: list[registry.Page]) -> list[str]:
     """Further questions to offer after an answer: one for each unit of the registry that the recent lists of this conversation did not
     read. A unit that belongs to an office is offered under the office's name. Each is a whole question, so asking it needs nothing from
@@ -232,7 +235,7 @@ def suggested_questions(messages: list, pages: list[registry.Page]) -> list[str]
     done = {name(p) for p in read}
     # units that are read without being named come last, so the ones a reader has not met come first
     others = [name(p) for p in sorted(pages, key=lambda p: p.preset) if p.aliases and name(p) not in done]
-    return [f"{unit}最近有什麼新公告" for unit in dict.fromkeys(others)]
+    return [f"{unit}最近有什麼新公告" for unit in dict.fromkeys(others)][:SUGGESTIONS_SHOWN]
 
 
 def suggestions(messages: list, pages: list[registry.Page]) -> str:

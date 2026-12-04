@@ -160,9 +160,9 @@ class SuggestionTest(unittest.TestCase):
         return [line.removeprefix("・").removesuffix("最近有什麼新公告") for line in text.splitlines() if line.startswith("・")]
 
     def test_the_units_that_were_not_read_are_offered(self):
-        self.assertEqual(self.offered("校首頁", "教務處", "活動網"), ["總務處", "學務處", "圖書館", "電算中心"])
-        self.assertEqual(self.offered("圖書館"), ["總務處", "學務處", "電算中心", "教務處"])
-        self.assertEqual(self.offered("課外活動組", "身心健康中心"), ["總務處", "圖書館", "電算中心", "教務處"])
+        self.assertEqual(self.offered("校首頁", "教務處", "活動網"), ["總務處", "學務處", "圖書館"])
+        self.assertEqual(self.offered("圖書館"), ["總務處", "學務處", "電算中心"])
+        self.assertEqual(self.offered("課外活動組", "身心健康中心"), ["總務處", "圖書館", "電算中心"])
 
     def test_every_offered_question_is_taken_as_recent_and_names_an_unread_unit(self):
         for name in self.offered("圖書館") + self.offered("總務處"):
@@ -177,7 +177,7 @@ class SuggestionTest(unittest.TestCase):
     def test_the_lines_are_the_same_questions_as_the_list(self):
         listed = [HumanMessage(f"{message.HEADER}\n圖書館（公告）　列表頁：{message._link(BY_UNIT['圖書館'].list_url)}")]
         questions = message.suggested_questions(listed, PAGES)
-        self.assertEqual(len(questions), 4)
+        self.assertEqual(len(questions), message.SUGGESTIONS_SHOWN)          # four units are unread, three are offered
         self.assertEqual([x.removeprefix("・") for x in message.suggestions(listed, PAGES).splitlines() if x.startswith("・")], questions)
         self.assertEqual(message.suggested_questions([HumanMessage("如何辦理休學")], PAGES), [])
 
