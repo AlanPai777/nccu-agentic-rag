@@ -23,7 +23,7 @@ import time
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from langchain_core.messages import AIMessageChunk
 from langgraph.checkpoint.memory import InMemorySaver
 from langfuse import observe
@@ -33,6 +33,7 @@ from rag.agentic.compaction import compact_previous_turn
 from rag.agentic.nodes.self_eval import _SELF_EVAL_MAX_TURN
 from rag.capabilities.recent import registry as recent_registry
 from rag.capabilities.recent.message import suggested_questions
+from rag import readiness
 from rag.live import config as live_config
 from rag.live.sources import build_sources
 
@@ -351,6 +352,20 @@ async def get_config():
     """What the front end needs before the first question: whether its "查現場" switch can work at all (the operator's LIVE_FETCH=off kill
     switch greys it out) and the date of the snapshot ("資料庫") the answers fall back on."""
     return {"live_available": _live_available(), "snapshot_date": live_config.SNAPSHOT_ASOF}
+
+
+@app.get("/health")
+def health():
+    """The process is up. Checks nothing else, so it answers while the index is missing."""
+    return {"status": "ok"}
+
+
+@app.get("/ready")
+def ready():
+    """Whether questions can be answered: the page index is there, readable, a whole build and the corpus is present (rag/readiness.py).
+    200 when every check passes, 503 with the failed checks and what to do otherwise. Reads local files only, sends no request and calls no model."""
+    result = readiness.report(extra_info={"live_available": _live_available()})
+    return JSONResponse(result, status_code=200 if result["ready"] else 503)
 
 
 @app.get("/ask")
