@@ -39,10 +39,14 @@ _SUBDOMAIN_DESC = {
 _ollama = ollama_settings()
 OLLAMA_MODEL, OLLAMA_HOST, OLLAMA_API_KEY = _ollama.model, _ollama.host, _ollama.api_key
 
-_llm = ChatOllama(
-    model=OLLAMA_MODEL, base_url=OLLAMA_HOST,
-    client_kwargs={"headers": {"Authorization": f"Bearer {OLLAMA_API_KEY}"}},
-)
+
+
+def _build_llm(settings) -> ChatOllama:
+    """The chat model for these settings. No key means no Authorization header (rag/settings.py)."""
+    return ChatOllama(model=settings.model, base_url=settings.host, client_kwargs={"headers": settings.headers})
+
+
+_llm = _build_llm(_ollama)
 _llm_with_tools = _llm.bind_tools(TOOLS)
 
 _AGENT_SYSTEM = """你是政大學務問答系統的搜尋agent，任務是找到能回答使用者問題所需的頁面內容。**你不負責撰寫最終答案**——決定不再需要任何工具之後，系統會另外用你已經找到的全部內容生成最終答案，你這一輪的文字回覆不會被使用，不需要在意寫得像不像答案。

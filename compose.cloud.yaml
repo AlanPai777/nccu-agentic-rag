@@ -1,0 +1,18 @@
+# The hosted Ollama service (ollama.com), the one the evaluation used. Needs OLLAMA_API_KEY in .env.
+#
+#   docker compose -f compose.yaml -f compose.cloud.yaml up -d        or        make up CLOUD=1
+#
+# The key stays in .env, where a key belongs. Compose gives it to the container as a secret FILE (/run/secrets/ollama_api_key), not as an
+# environment variable, so "docker compose config" and "docker inspect" do not show it. The program reads the file named by OLLAMA_API_KEY_FILE.
+# Without OLLAMA_API_KEY defined, compose stops with: environment variable "OLLAMA_API_KEY" required by secret ... is not set.
+services:
+  assistant:
+    secrets: [ollama_api_key]
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-https://ollama.com}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b-cloud}
+      OLLAMA_API_KEY_FILE: /run/secrets/ollama_api_key
+
+secrets:
+  ollama_api_key:
+    environment: OLLAMA_API_KEY

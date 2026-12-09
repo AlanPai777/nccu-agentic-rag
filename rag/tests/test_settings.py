@@ -103,5 +103,38 @@ class KeyFileTest(unittest.TestCase):
         self.assertNotIn(self.KEY, str(got))
 
 
+
+class HeadersTest(unittest.TestCase):
+    """No key, no Authorization header: "Bearer " with nothing after it is refused by httpx before the request leaves (LocalProtocolError), which made
+    every model call fail with a local Ollama. The keys here are made up. The ollama package adds a header itself from the OLLAMA_API_KEY variable when
+    none is given, so these tests run without that variable."""
+
+    def test_a_key_gives_the_header_and_no_key_or_only_spaces_gives_none(self):
+        self.assertEqual(settings.OllamaSettings("h", "m", "k-123").headers, {"Authorization": "Bearer k-123"})
+        self.assertEqual(settings.OllamaSettings("h", "m", "").headers, {})
+        self.assertEqual(settings.OllamaSettings("h", "m", "   ").headers, {})
+
+    def test_the_header_is_not_in_the_text_of_the_settings_object(self):
+        s = settings.OllamaSettings("h", "m", "k-123")
+        self.assertNotIn("k-123", repr(s))
+
+    def test_the_chat_model_of_the_graph_sends_no_header_without_a_key(self):
+        from rag.agentic.nodes import loop
+        with mock.patch.dict(os.environ, {}, clear=True):
+            without = loop._build_llm(settings.OllamaSettings("http://127.0.0.1:11434", "m", ""))
+            with_key = loop._build_llm(settings.OllamaSettings("http://127.0.0.1:11434", "m", "k-123"))
+        self.assertNotIn("authorization", without._client._client.headers)
+        self.assertEqual(with_key._client._client.headers["authorization"], "Bearer k-123")
+
+    def test_the_plain_client_passes_the_same_headers(self):
+        from rag import llm_client
+        for key, expected in (("", {}), ("k-123", {"Authorization": "Bearer k-123"})):
+            with mock.patch.object(llm_client, "_ollama", settings.OllamaSettings("http://127.0.0.1:11434", "m", key)), \
+                 mock.patch("ollama.Client", side_effect=RuntimeError("stop here")) as client:
+                with self.assertRaises(RuntimeError):
+                    llm_client._ollama_chat([], [], 10)
+            self.assertEqual(client.call_args.kwargs["headers"], expected)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -106,7 +106,10 @@ class DockerIgnoreTest(unittest.TestCase):
 
 class ComposeTest(unittest.TestCase):
     def load(self, name):
-        return yaml.safe_load((ROOT / name).read_text(encoding="utf-8"))
+        class Loader(yaml.SafeLoader):          # compose's "!reset" tag (drop what the base file set) is not plain YAML
+            pass
+        Loader.add_constructor("!reset", lambda loader, node: None)
+        return yaml.load((ROOT / name).read_text(encoding="utf-8"), Loader=Loader)
 
     def test_the_assistant_opens_no_port_on_the_host_by_default(self):
         self.assertNotIn("ports", self.load("compose.yaml")["services"]["assistant"])
@@ -138,28 +141,46 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual(svc["ollama-pull"]["profiles"], ["local-model"])
         self.assertNotIn("depends_on", svc["assistant"])            # the hosted service needs no local Ollama
 
-    def test_the_key_is_a_secret_file_and_not_an_environment_variable(self):
-        """An environment variable shows in docker compose config and docker inspect, a secret file's content does not."""
+    def test_the_base_file_needs_no_key_and_passes_none(self):
+        """A local model needs no key. A secret in the base file would make compose stop for everyone who has no OLLAMA_API_KEY."""
         c = self.load("compose.yaml")
-        env = c["services"]["assistant"]["environment"]
-        self.assertNotIn("OLLAMA_API_KEY", env)
-        self.assertEqual(env["OLLAMA_API_KEY_FILE"], "/run/secrets/ollama_api_key")
-        self.assertEqual(c["services"]["assistant"]["secrets"], ["ollama_api_key"])
-        self.assertIn("ollama_api_key", c["secrets"])
-        self.assertEqual(env["OLLAMA_HOST"], "${OLLAMA_HOST:-http://ollama:11434}")
+        self.assertNotIn("secrets", c)
+        self.assertNotIn("secrets", c["services"]["assistant"])
+        self.assertNotIn("OLLAMA_API_KEY_FILE", c["services"]["assistant"]["environment"])
+        self.assertEqual(c["services"]["assistant"]["environment"]["OLLAMA_HOST"], "${OLLAMA_HOST:-http://ollama:11434}")
 
-    def test_no_service_gets_the_key_through_the_environment(self):
-        for name, svc in self.load("compose.yaml")["services"].items():
-            self.assertNotIn("OLLAMA_API_KEY", svc.get("environment", {}), name)
+    def test_the_cloud_file_takes_the_key_from_the_env_file_as_a_secret_file(self):
+        """The key stays where a key belongs (.env). An environment variable would show in docker compose config and docker inspect, a secret file's
+        content does not."""
+        c = self.load("compose.cloud.yaml")
+        self.assertEqual(c["secrets"]["ollama_api_key"], {"environment": "OLLAMA_API_KEY"})
+        svc = c["services"]["assistant"]
+        self.assertEqual(svc["secrets"], ["ollama_api_key"])
+        self.assertEqual(svc["environment"]["OLLAMA_API_KEY_FILE"], "/run/secrets/ollama_api_key")
+        self.assertEqual(svc["environment"]["OLLAMA_HOST"], "${OLLAMA_HOST:-https://ollama.com}")
+        self.assertTrue(svc["environment"]["OLLAMA_MODEL"].endswith("-cloud}"))
 
-    def test_the_secrets_folder_is_kept_out_of_git_and_out_of_the_image(self):
+    def test_no_compose_file_gives_the_key_to_a_container_as_an_environment_variable(self):
+        for name in ("compose.yaml", "compose.cloud.yaml", "compose.dev.yaml", "compose.gpu.yaml", "compose.hostnet.yaml"):
+            for svc_name, svc in (self.load(name).get("services") or {}).items():
+                self.assertNotIn("OLLAMA_API_KEY", svc.get("environment") or {}, f"{name}: {svc_name}")
+
+    def test_the_secrets_folder_stays_out_of_git_and_out_of_the_image(self):
         self.assertIn("secrets/", (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines())
         self.assertIn("secrets", (ROOT / ".dockerignore").read_text(encoding="utf-8").splitlines())
 
-    def test_make_init_creates_the_empty_key_file_with_mode_600(self):
+    def test_make_up_cloud_adds_the_cloud_file_and_make_init_makes_no_key_file(self):
         mk = (ROOT / "Makefile").read_text(encoding="utf-8")
-        self.assertIn("secrets/ollama_api_key", mk)
-        self.assertIn("chmod 600", mk)
+        self.assertIn("$(if $(CLOUD),-f compose.cloud.yaml)", mk)
+        self.assertNotIn("ollama_api_key", mk)
+
+    def test_the_host_network_file_is_for_tests_and_listens_on_the_loopback_only(self):
+        """Sharing the host's network would otherwise open the server on every interface of the host."""
+        svc = self.load("compose.hostnet.yaml")["services"]["assistant"]
+        self.assertEqual(svc["network_mode"], "host")
+        cmd = svc["command"]
+        self.assertEqual(cmd[cmd.index("--host") + 1], "127.0.0.1")
+        self.assertIn("TEST ONLY", (ROOT / "compose.hostnet.yaml").read_text(encoding="utf-8"))
 
     def test_the_gpu_file_only_touches_ollama(self):
         self.assertEqual(list(self.load("compose.gpu.yaml")["services"]), ["ollama"])

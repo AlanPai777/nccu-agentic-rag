@@ -46,6 +46,13 @@ class OllamaSettings:
     model: str
     api_key: str = field(repr=False)        # never in repr(), so a log line or a traceback that prints the object does not print the key
 
+    @property
+    def headers(self) -> dict[str, str]:
+        """The request header that carries the key, or none at all when there is no key. A local Ollama needs no key, and the header
+        "Authorization: Bearer " with nothing after it is refused by httpx before the request is sent ("Illegal header value")."""
+        key = self.api_key.strip()
+        return {"Authorization": f"Bearer {key}"} if key else {}
+
 
 def ollama_settings() -> OllamaSettings:
     """The model server. Pointing `OLLAMA_HOST` at a local server needs the model name of that server as well: the hosted service names the same

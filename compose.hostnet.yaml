@@ -1,0 +1,11 @@
+# TEST ONLY. Lets the container reach an Ollama that listens on this host's loopback (127.0.0.1:11434), which a container on its own network cannot.
+# The container shares the host's network, so it has no isolation: nothing here is for a deployment. The server is told to listen on 127.0.0.1 only,
+# otherwise it would listen on every interface of the host.
+#
+#   OLLAMA_HOST=http://127.0.0.1:11434 OLLAMA_MODEL=llama3.1:8b LIVE_FETCH=off \
+#     docker compose -f compose.yaml -f compose.hostnet.yaml up -d
+services:
+  assistant:
+    network_mode: host
+    networks: !reset null
+    command: ["uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8001"]

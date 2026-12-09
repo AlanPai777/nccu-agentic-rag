@@ -125,7 +125,7 @@ def _ollama_chat(
 
     client = Client(
         host=OLLAMA_HOST,
-        headers={"Authorization": f"Bearer {OLLAMA_API_KEY}"},
+        headers=_ollama.headers,
     )
     # Ollama 用 num_predict 控制輸出長度。
     # 本地 Ollama：-1 = 無限制（模型遇到 EOS 自行停止）

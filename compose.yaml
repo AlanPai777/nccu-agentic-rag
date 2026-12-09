@@ -18,13 +18,11 @@ services:
     environment:
       NCCU_FTS_DB: /data/index/${INDEX_FILE:-nccu-pages.fts5.sqlite}
       LIVE_CACHE_DIR: /data/cache
-      # The model server. Default is the local Ollama of this file (profile local-model). For the hosted service set in .env
-      #   OLLAMA_HOST=https://ollama.com  OLLAMA_MODEL=gemma4:31b-cloud
-      # and put the key in the file secrets/ollama_api_key. The key is NOT an environment variable here: a variable would show in
-      # "docker compose config" and "docker inspect", a secret file's content does not.
+      # The model server. Default is the local Ollama of this file (profile local-model), which needs no key. For the hosted service add
+      # compose.cloud.yaml (make up CLOUD=1): it takes the key from OLLAMA_API_KEY in .env and hands it to the container as a secret file.
+      # No service here gets the key as an environment variable, which would show in "docker compose config" and "docker inspect".
       OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
-      OLLAMA_API_KEY_FILE: /run/secrets/ollama_api_key
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LANGFUSE_TRACING_ENABLED: ${LANGFUSE_TRACING_ENABLED:-false}
@@ -34,7 +32,6 @@ services:
       - ${DATA_DIR:-./data}/cache:/data/cache
       - ${OUTPUT_DIR:-./output}:/app/output:ro
     networks: [rag]
-    secrets: [ollama_api_key]
     healthcheck:
       # urlopen raises on 503, so the check fails until /ready passes
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/ready', timeout=5)"]
@@ -87,12 +84,6 @@ networks:
   rag:
     # A fixed name, so that another compose project can join it with "external: true".
     name: nccu-rag
-
-secrets:
-  ollama_api_key:
-    # An empty file is fine for a local model. "make init" creates it (mode 600). The container user must be able to read it: it runs as
-    # APP_UID, which is your own user id by default.
-    file: ${OLLAMA_API_KEY_PATH:-./secrets/ollama_api_key}
 
 volumes:
   ollama-models:
