@@ -309,6 +309,15 @@ async def _pump(
         await queue.put(_STREAM_DONE)
 
 
+def _error_event(exc: Exception) -> dict:
+    """The event for a failure while answering. The front end treats a payload with `error` as an error report and shows that text under "technical
+    details", so the field stays, but it holds only the exception's class name: the exception's own text can name a host, an address or a file path
+    and anyone can read it in the browser. The full text and the traceback go to the server log."""
+    log.error("answering failed: %s", exc, exc_info=exc)
+    name = type(exc).__name__
+    return {"data": f"抱歉，系統發生錯誤，暫時無法處理您的要求。（{name}）", "error": f"{name}（詳細內容記錄在伺服器日誌）"}
+
+
 async def _generate(question: str, subdomain_hint: str | None, session_id: str | None, live: bool | None = None):
     config = _thread_config(session_id)
     queue: asyncio.Queue = asyncio.Queue()
@@ -335,8 +344,7 @@ async def _generate(question: str, subdomain_hint: str | None, session_id: str |
             if item is _STREAM_DONE:
                 break
             if isinstance(item, Exception):
-                msg = f"抱歉，系統發生錯誤，暫時無法處理您的要求。（{type(item).__name__}）"
-                yield f"data: {json.dumps({'data': msg, 'error': str(item)})}\n\n"
+                yield f"data: {json.dumps(_error_event(item))}\n\n"
                 continue
             yield f"data: {json.dumps(item)}\n\n"
     finally:
