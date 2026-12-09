@@ -57,8 +57,10 @@ import sqlite3
 from functools import lru_cache
 from pathlib import Path
 
+from rag.settings import fts_db_path
+
 _CONTACTS_INDEX_PATH = Path(__file__).parent.parent / "output" / "office_contacts_index.jsonl"
-_FTS_DB_PATH = Path(__file__).parent / "fts_proto3.db"
+_FTS_DB_PATH = fts_db_path()
 
 
 @lru_cache(maxsize=1)

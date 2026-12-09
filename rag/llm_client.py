@@ -15,6 +15,8 @@ import uuid
 from dotenv import load_dotenv
 from langfuse import observe, get_client
 
+from rag.settings import ollama_settings
+
 load_dotenv()
 
 # ── Provider selection ────────────────────────────────────────────────────────
@@ -23,9 +25,8 @@ PROVIDER = os.environ.get("LLM_PROVIDER", "ollama")
 # ── Ollama cloud ──────────────────────────────────────────────────────────────
 # Auth: ollama signin  OR  export OLLAMA_API_KEY=...
 # Docs: https://ollama.com → Settings → API Keys
-OLLAMA_HOST    = os.environ.get("OLLAMA_HOST",  "https://ollama.com")
-OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY", "")
-OLLAMA_MODEL   = os.environ.get("OLLAMA_MODEL", "gemma4:31b-cloud")
+_ollama = ollama_settings()
+OLLAMA_HOST, OLLAMA_API_KEY, OLLAMA_MODEL = _ollama.host, _ollama.api_key, _ollama.model
 
 # ── OpenRouter ────────────────────────────────────────────────────────────────
 # Docs: https://openrouter.ai

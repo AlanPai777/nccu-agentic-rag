@@ -1,0 +1,54 @@
+"""
+rag/settings.py
+Where the program reads the settings that differ from one machine to another: the path of the page index and the model server.
+
+They come from environment variables (a `.env` file is read too), so that the same code runs on a developer's computer, in a container and on a server
+without editing files. The defaults are the values the program has always used. Each function reads the environment when it is called, so a test can
+change a variable and see the effect.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ROOT = Path(__file__).resolve().parent.parent
+
+# The index that search_texts and the domain router read. It is a copy built outside the repository's tracked files, so it has a fixed name here.
+DEFAULT_FTS_DB = ROOT / "rag" / "fts_proto3.db"
+
+# The values the model client used before they were gathered here: the hosted Ollama service and the model it serves under this name.
+DEFAULT_OLLAMA_HOST = "https://ollama.com"
+DEFAULT_OLLAMA_MODEL = "gemma4:31b-cloud"
+
+
+def fts_db_path() -> Path:
+    """The page index. `NCCU_FTS_DB` replaces the default, and a relative path is taken from the repository root, as the search tool always did.
+    The result is absolute, so it no longer matters which directory the program is started from."""
+    raw = os.environ.get("NCCU_FTS_DB", "").strip()
+    if not raw:
+        return DEFAULT_FTS_DB
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
+@dataclass(frozen=True)
+class OllamaSettings:
+    host: str
+    model: str
+    api_key: str
+
+
+def ollama_settings() -> OllamaSettings:
+    """The model server. Pointing `OLLAMA_HOST` at a local server needs the model name of that server as well: the hosted service names the same
+    model with a `-cloud` suffix. An empty `OLLAMA_API_KEY` is how a local server is used, since it asks for no key."""
+    return OllamaSettings(
+        host=os.environ.get("OLLAMA_HOST", DEFAULT_OLLAMA_HOST),
+        model=os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL),
+        api_key=os.environ.get("OLLAMA_API_KEY", ""),
+    )

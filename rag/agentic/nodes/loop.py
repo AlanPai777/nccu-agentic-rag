@@ -8,7 +8,6 @@ shows every turn and the loop is a genuine graph structure and not a black-box f
 from __future__ import annotations
 
 import json
-import os
 
 from dotenv import load_dotenv
 
@@ -19,6 +18,7 @@ from langchain_ollama import ChatOllama
 from langfuse import observe, get_client
 
 from rag.domain_router import _layer1_match, layer2_candidates, is_ambiguous
+from rag.settings import ollama_settings
 from rag.agentic.state import AgentState
 from rag.agentic.logic.rewrite import _rewrite_query, _render_messages
 from rag.agentic.logic.form_extraction import _FORM_MARKER_RE
@@ -36,9 +36,8 @@ _SUBDOMAIN_DESC = {
     "cashier": "出納組：負責繳費/退費",
 }
 
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "gemma4:31b-cloud")
-OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "https://ollama.com")
-OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY", "")
+_ollama = ollama_settings()
+OLLAMA_MODEL, OLLAMA_HOST, OLLAMA_API_KEY = _ollama.model, _ollama.host, _ollama.api_key
 
 _llm = ChatOllama(
     model=OLLAMA_MODEL, base_url=OLLAMA_HOST,
