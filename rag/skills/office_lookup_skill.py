@@ -19,6 +19,7 @@ Data sources (in priority order):
   4. KNOWN_FLOORS fallback for floors absent from crawled data (moltke-verified)
 """
 
+import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -27,6 +28,7 @@ from urllib.parse import urlparse
 
 from rag.agent_tools import grep_texts, get_page
 from rag.llm_client import simple_chat
+from rag.preprocess import FOOTER_CONTACT_MARK
 
 # Floor info from moltke QP-T01-03-02 + osa refund page.
 # Floors for 生僑組 and 原資中心 are not present in crawled HTML;
@@ -89,8 +91,9 @@ _TITLE_WORDS = {
 # 62221）"-style deputy REFERENCES embedded in someone else's own entry —
 # without it, the deputy mention (which appears earlier in the text) wins the
 # de-dup race against that person's own real, fuller entry.
-_EXT_LABELED_RE  = re.compile(r'(?<!（)(?:校內)?分機\s*[：:]?\s*\n*\s*(\d{4,5})(?!\s*）)')
-_NAME_LABELED_RE  = re.compile(r'姓\s*名\s*\n*\s*([一-鿿]{2,6})')
+_EXT_LABELED_RE  = re.compile(r'(?<!（)(?:校內)?分機\s*[：:]?\s*\n*\s*(\d{4,8})(?!\d)(?!\s*）)')    # the value as the page writes it: 營繕組's technicians have six digits (472013), 應物所 lists its 8-digit line (82377518); without (?!\d) both were cut to five digits
+_NAME_LABELED_RE  = re.compile(r'姓\s*名\s*\n*\s*([一-鿿\U00020000-\U0002FFFF]{2,6})')      # plane-2 hanzi too: 王𥣞媗 (cashier)
+_PLACEHOLDER_NAMES = ('待補', '待聘')      # a vacant post is not a person
 _TITLE_LABELED_RE = re.compile(r'職\s*稱\s*\n*\s*([^\n]{2,20})')
 _EMAIL_RE         = re.compile(r'([\w.+-]+@nccu\.edu\.tw)')
 
@@ -150,6 +153,13 @@ _PURE_NAME_LINE_RE = re.compile(r'^\s*\[?([一-鿿]{2,4})\]?(?:\(https?://[^)]*\
 _EXT_BARE_RE        = re.compile(r'(?<!\()(?<!\d)(\d{5})(?!\d)(?!\))')
 
 
+def _is_unit_extension(text: str, m: "re.Match") -> bool:
+    """True for an extension written as a unit's line, "出納組分機 62120" / "總務長室分機 62093": the character just before 分機 is a hanzi that is not
+    the 內 of 校內分機. A person's card writes 校內分機 or a bare 分機 after a label or a line break, so those are not affected."""
+    prev = text[m.start() - 1] if m.start() > 0 else ""
+    return bool(prev) and "一" <= prev <= "鿿" and not text[m.start():].startswith("校內")
+
+
 def _parse_labeled(text: str) -> tuple[list[dict], bool]:
     """Returns (contacts, used_fallback) — used_fallback is True if ANY entry
     had to fall back to _NAME_TITLE_RE's "name immediately before a known
@@ -167,11 +177,18 @@ def _parse_labeled(text: str) -> tuple[list[dict], bool]:
         ext = m.group(1)
         if ext in seen:
             continue
+        if _is_unit_extension(text, m):
+            continue      # a footer line such as "出納組分機 62120": a unit's extension, never a person's. Checked first: a card with no numeric extension just before
+                          # the footer would otherwise lend its name to the footer's number (文書組 → 郭新祥 62093)
         block_start = ext_matches[i - 1].end() if i > 0 else max(0, m.start() - 300)
         block = text[block_start:m.start()].rstrip()
-        name_match = _NAME_LABELED_RE.search(block)
+        # 2026-11-15: the label NEAREST the extension is this card's own. A block starts at the previous extension, so when earlier cards have no
+        # numeric extension (a vacant "姓名 待補" card shows "—"), their labels sit in this block too; taking the first one picked the vacant card's
+        # placeholder and dropped the real person after it (環安組's 潘宥芯, 62897).
+        labeled = _NAME_LABELED_RE.findall(block)
+        name_match = labeled[-1] if labeled else None
         if name_match:
-            name = name_match.group(1)
+            name = name_match
         else:
             # Search the WHOLE block, not just its tail — the name+title pair
             # sits right before the extension in cashier's format ("...代理人
@@ -184,11 +201,11 @@ def _parse_labeled(text: str) -> tuple[list[dict], bool]:
             nt_match = _NAME_TITLE_RE.search(block)
             name = nt_match.group(1) if nt_match else ""
             used_fallback = True
-        if not name:
+        if not name or name.startswith(_PLACEHOLDER_NAMES):
             continue
         seen.add(ext)
-        title_match = _TITLE_LABELED_RE.search(block)
-        duty = title_match.group(1).strip() if title_match else ""
+        titles = _TITLE_LABELED_RE.findall(block)
+        duty = titles[-1].strip() if titles else ""      # nearest to the extension, like the name
         block_end = ext_matches[i + 1].start() if i + 1 < len(ext_matches) else m.end() + 200
         email_match = _EMAIL_RE.search(text[m.end():block_end])
         contacts.append({
@@ -405,6 +422,7 @@ def parse_office_contacts(text: str) -> list[dict]:
     contact.csv discussion); an office this can't parse falls all the way
     back to KNOWN_CONTACTS via dynamic_contacts_for_office(), not to a guess.
     """
+    text = text.split(FOOTER_CONTACT_MARK)[0]      # the footer contact block (unit lines such as "出納組分機 62120") is not a roster; see preprocess.py
     contacts, used_fallback = _parse_labeled(text)
     if contacts and used_fallback:
         # At least one name came from the unreliable title-adjacent guess —
@@ -661,6 +679,134 @@ def _extract_phones_near(text: str, office: str) -> list[str]:
     return list(dict.fromkeys(phones))
 
 
+# 2026-11-09 (phase K, plan/phase_k_contact_footer_survey.md): the unit's own telephone line(s) -- the number to dial, the
+# switchboard, a direct line, the fax, a hotline -- used to be lost: contact_node's list only carried per-person extensions. A
+# rule that reads "the last 電話： label" was tried first and was wrong in both directions (it took the 駐警隊 number out of the
+# 學務處 footer for 生僑組, and on a roster page it took the LAST PERSON's extension). The survey of all 434 staff pages found
+# ten-plus label styles (總機 / 總機電話 / 政大總機 / 聯絡電話： / 電話 without a colon / 直撥 / 專線 / 客服專線 / Tel: / tel: links /
+# "總機 63016" with only an extension), the lines anywhere on the page (footer, header block, a paragraph before the roster),
+# conditions ("學士班 …、研究所 …", "撥打分機將自動轉接值班手機") and numbers that are not NCCU's switchboard. Whose number it is
+# is written only in the words next to it, so the page text is read by an LLM, like _llm_extract_contacts() does for the roster.
+_UNIT_CONTACT_PROMPT = """以下是政大某個單位的網頁文字（超長的頁面只附上開頭與結尾，兩段之間用「｜｜」隔開）。
+請找出這個單位或網站「本身」的聯絡電話，並交代每個號碼屬於誰。
+
+規則：
+- 只列單位或網站層級的電話：總機、電話、直撥、專線、客服專線、傳真、校內分機（單位分機）等。
+- 個人名單上的欄位（某位老師、某位職員的姓名、職稱、信箱旁邊的電話）不要列，那些由別的程式處理。
+- 郵遞區號（例如 11605、116011）、年份、樓層、室號、瀏覽人次都不是電話或分機，不要列。
+- 號碼與分機必須逐字照抄原文，不可以自己補區碼、改格式、猜測或推算；原文沒有的就留空字串。
+- 「屬於誰」一定要根據號碼前後的文字寫：例如「總務處出納組」「學務處（頁尾，整個網站）」「駐警隊」「研究部」「大學部」「生僑組」「學士班事務」。同一段文字裡出現別的單位的號碼（例如緊急通聯的駐警隊），也要列，並寫出它自己的單位，不可以算在這個單位頭上。
+- 傳真也要列，label 寫「傳真」。
+- 原文附帶的條件、說明、轉接規則、辦公時間，逐字放進 note；沒有就留空字串。
+- 只有分機、沒有完整號碼（例如「總機 63016」「分機：77060」）也要列，number 留空字串，ext 填分機。
+- 如果片段裡沒有任何單位層級的電話，回傳空陣列 []。
+
+網頁文字：
+{text}
+
+只回傳一個JSON陣列，不要有其他文字，格式如下：
+[{{"applies_to": "...", "label": "...", "number": "...", "ext": "...", "note": "..."}}, ...]"""
+
+# 2026-11-09: does this page say anything about a telephone? Only the answer decides whether the LLM is called at all (53-64 of
+# the 434 staff pages say nothing: a faculty profile, a news front page); the page itself is never cut by it. A miss costs a
+# phone line, a false alarm costs one call, so it is wide: any phone wording or an extension marker followed by digits, or
+# a number shaped like a telephone number once URLs are taken out (a project id inside a link such as ".../x-2-91355761" looks
+# like "區碼 2 + 8 位數" and is not one).
+_PHONE_CUE_RE = re.compile(
+    r"電\s*話|總機|TEL|Tel\b|tel:|Phone|分機|ext\.?|Ext\.?|EXT|直撥|專線|客服|傳真|Fax|FAX|(?:#|＃|轉)\s*\d{3,6}")
+_URL_RE = re.compile(r"\]\(https?://[^)]*\)|https?://\S+|mailto:\S+")
+_PHONE_SHAPE_RE = re.compile(
+    r"(?<!\d)(?:\+?886[-\s]?0?2|\(?0?2\)?)[-\s]*\d{4}\s?-?\s?\d{4}(?!\d)|(?<!\d)2939\s?-?\s?3091(?!\d)|(?<!\d)29393091(?!\d)")
+_WHOLE_PAGE_MAX = 15000          # same ceiling _llm_extract_contacts() uses; only 2 of 434 staff pages are longer
+_HEAD_TAIL = _WHOLE_PAGE_MAX // 2
+_unit_contacts_cache: dict[str, list[dict]] = {}
+
+
+def _has_phone_cue(text: str) -> bool:
+    return bool(_PHONE_CUE_RE.search(text) or _PHONE_SHAPE_RE.search(_URL_RE.sub(" ", text)))
+
+
+def _head_tail(text: str) -> str:
+    """A page longer than _WHOLE_PAGE_MAX: its first and last _HEAD_TAIL characters (a unit's contact block sits at the top
+    or the bottom of a page, not in the middle of a publication list), joined by "｜｜"."""
+    return text[:_HEAD_TAIL] + "｜｜" + text[-_HEAD_TAIL:]
+
+
+def _digits(s: str) -> str:
+    return re.sub(r"\D", "", s or "")
+
+
+def _is_postal_code(text: str, ext: str) -> bool:
+    """A digit string the page writes as a postal code ("11605 臺北市文山區…", "地址：116011 …"), not as an extension. A first
+    version required an extension marker (分機/#/轉) in front of every extension; that threw away the real lists
+    ("院辦公室： 67076 ｜新聞系：67431", the 圖書館 table "(02)2938-7878 63222") and was dropped."""
+    e = re.escape(ext)
+    return bool(re.search(e + r"\s*(?:台|臺)?(?:北市|北縣|灣)", text) or re.search(r"(?:地址|郵遞區號|聯絡地址)\s*[:：]?\s*\(?" + e, text))
+
+
+def _json_objects(raw: str) -> list:
+    """The JSON array in an LLM reply. The reply may be wrapped in a ```json fence, or cut off by the token limit (a page with
+    thirty lines: 圖書館各組聯絡資訊); then the objects that are complete are still taken, one by one."""
+    try:
+        v = json.loads(raw[raw.index("["): raw.rindex("]") + 1])
+        if isinstance(v, list):
+            return v
+    except Exception:                                     # noqa: BLE001
+        pass
+    out = []
+    for m in re.finditer(r"\{[^{}]*\}", raw):
+        try:
+            out.append(json.loads(m.group()))
+        except json.JSONDecodeError:
+            pass
+    return out
+
+
+def llm_unit_contacts(text: str) -> list[dict]:
+    """[{applies_to, label, number, ext, note}] -- the unit's own telephone lines, read from the page text by an LLM.
+    Every number and extension it returns must appear in the page text (digits only); one that does not is dropped, so
+    an invented number cannot reach the answer. A failed call or an unparsable reply returns [] (the roster list is
+    unaffected). Cached per page text for the life of the process."""
+    # The footer contact block is kept in the text (its 總機, fax and unit extensions are exactly what this reads), but the line that marks it
+    # (rag.preprocess.FOOTER_CONTACT_MARK) is a note for the parser and compare(), not page content: left in, the LLM took it for the owner of the
+    # lines ("☎ 【頁尾聯絡資訊】：電話 (02)2939-3091", Q1 run05).
+    text = (text or "").replace(FOOTER_CONTACT_MARK, "")
+    # 2026-11-09: the page goes to the LLM whole (up to _WHOLE_PAGE_MAX), and only when it says something about a telephone.
+    # An earlier version narrowed every page to regex-picked "stretches that could hold a phone"; checked against all 434
+    # staff pages that dropped phone data on 50 of them (a 4,500-character cap on 4,000-6,000 character rosters, and a hint rule
+    # that never saw a bare "#62062"), and on 圖書館典藏閱覽組 the fragments, cut loose from the names around them, were read as
+    # unit lines (12 personal extensions) where the whole page gives none. A longer page keeps its head and tail.
+    if not _has_phone_cue(text):
+        return []
+    payload = text if len(text) <= _WHOLE_PAGE_MAX else _head_tail(text)
+    key = hashlib.sha1(payload.encode("utf-8")).hexdigest()
+    if key in _unit_contacts_cache:
+        return _unit_contacts_cache[key]
+    try:
+        raw = simple_chat(messages=[{"role": "user", "content": _UNIT_CONTACT_PROMPT.format(text=payload)}], max_tokens=4000)
+    except Exception:                                     # noqa: BLE001 -- an addition, never a dependency
+        return []
+    items = _json_objects(raw)
+    page_digits = _digits(text)
+    out: list[dict] = []
+    for item in items if isinstance(items, list) else []:
+        if not isinstance(item, dict):
+            continue
+        d = {k: str(item.get(k) or "").strip() for k in ("applies_to", "label", "number", "ext", "note")}
+        if not (d["number"] or d["ext"]):
+            continue
+        if any(v and _digits(v) not in page_digits for v in (d["number"], d["ext"])):
+            continue                                       # not in the page: dropped
+        if d["ext"] and any(_is_postal_code(text, e) for e in re.findall(r"\d{3,6}", d["ext"])):
+            d["ext"] = ""                                  # a postal code taken for an extension; the rest of the entry stays
+            if not d["number"]:
+                continue
+        if d not in out:
+            out.append(d)
+    _unit_contacts_cache[key] = out
+    return out
+
+
 def _page_mentions_office(text: str, office: str) -> bool:
     """Check if page text mentions the office by name or any alias."""
     return office in text or any(a in text for a in OFFICE_ALIASES.get(office, []))
@@ -720,7 +866,19 @@ class OfficeLookupSkill:
         if not contacts:
             contacts = KNOWN_CONTACTS.get(office, [])
             from_known = bool(contacts)
+        # 2026-11-09: the unit's own telephone lines read from the same page text the contacts were parsed from (the live
+        # text when the live check supplied one), so a changed page is followed too. See llm_unit_contacts().
+        unit_contacts: list[dict] = []
+        if not from_known:
+            live_texts = live.texts if live else None
+            for rec in index_records_for_office(office):
+                url = rec.get("url")
+                text = live_texts[url] if live_texts is not None and url in live_texts else rec.get("text", "")
+                for d in llm_unit_contacts(text):
+                    if d not in unit_contacts:
+                        unit_contacts.append(d)
         entry: dict = {
+            "unit_contacts": unit_contacts,
             "contacts_source": "known_contacts" if from_known else "page",   # Phase J: lets the answer say it is fixed data
             "office":    office,
             "floor":     KNOWN_FLOORS.get(office),
@@ -729,11 +887,14 @@ class OfficeLookupSkill:
             # 2026-09-01: seed page_url from the dynamic index's own URL
             # (always present per-record, confirmed) so a catalog-full-name
             # office _find_pages() below has no entry for (e.g. "教務長室")
-            # still gets a citable source. _find_pages() below overrides
-            # this with its own (curated, OFFICE_SOURCES-verified) URL when
-            # it does cover the office -- that path takes priority, this is
-            # only the fallback for what it doesn't reach.
+            # still gets a citable source.
             "page_url":  dynamic_urls[0] if dynamic_urls else None,
+            # 2026-11-09: every index page the contacts were READ from (a staff page can be one of several per office).
+            # Empty when the contacts are KNOWN_CONTACTS (no page). contact.py's ledger markers and format_context's
+            # 來源 line cite these -- the pages the names/extensions actually came from.
+            "contact_urls": [] if from_known else list(dynamic_urls),
+            # 2026-11-09: pages _find_pages() found that only supplied the floor/phones/note, not the contacts
+            "extra_urls": [],
             "note":      "",
         }
 
@@ -741,7 +902,16 @@ class OfficeLookupSkill:
         if not pages:
             return entry
 
-        entry["page_url"] = pages[0]["url"]
+        # 2026-11-09 fix (P11 D24): _find_pages() used to overwrite page_url unconditionally ("that path takes
+        # priority"). For 出納組 that replaced the staff page the 11 names came from with the first OFFICE_SOURCES
+        # page (osa's refund page, which only supplies the floor/phone), so the 來源 line, the 【資料狀態】 and the
+        # sources panel all named a page the contacts were not read from. The pages the contacts came from keep
+        # their place; _find_pages() pages are listed separately as extra sources. When no contact came from an index
+        # page (KNOWN_CONTACTS, or no index record), _find_pages() is still the only source there is, as before.
+        if entry["contact_urls"]:
+            entry["extra_urls"] = [p["url"] for p in pages if p["url"] not in entry["contact_urls"]]
+        else:
+            entry["page_url"] = pages[0]["url"]
 
         # Merge phones from all found pages (extensions first, then direct lines)
         all_phones: list[str] = []
@@ -810,6 +980,15 @@ class OfficeLookupSkill:
                 parts.append(f"（{info['note']}）")
             lines.append("  " + "　".join(parts))
             # Per-contact details (name + ext + email)
+            # 2026-11-09: the unit's own lines (switchboard, direct line, fax, hotline), each with whose it is and any
+            # condition the page states. They are the pages' own words, not guesses: llm_unit_contacts() drops numbers
+            # that are not on the page.
+            for d in info.get("unit_contacts") or []:
+                bits = [x for x in (d["label"], d["number"], ("分機 " + d["ext"]) if d["ext"] else "") if x]
+                line = f"    ☎ {d['applies_to'] or '（頁面未註明屬於誰）'}：{' '.join(bits)}"
+                if d["note"]:
+                    line += f"（{d['note']}）"
+                lines.append(line)
             for c in info.get("contacts", []):
                 detail = f"    • {c['name']}（{c['duty']}）分機 {c['ext']}"
                 if c.get("email"):
@@ -822,8 +1001,12 @@ class OfficeLookupSkill:
             # extensions but no citable source. synthesis_node's own prompt
             # rule ("回答最後附上來源URL") can only follow through on this if
             # the URL is somewhere in the text it reads.
-            if info.get("page_url"):
-                lines.append(f"    來源：{info['page_url']}")
+            # 2026-11-09 (D24): cite the pages the contacts were read from; the pages that only gave the
+            # floor/phone are listed apart so the answer does not credit them for the names.
+            for url in (info.get("contact_urls") or ([info["page_url"]] if info.get("page_url") else [])):
+                lines.append(f"    來源：{url}")
+            for url in info.get("extra_urls") or []:
+                lines.append(f"    補充來源（樓層、電話）：{url}")
         return "\n".join(lines)
 
 

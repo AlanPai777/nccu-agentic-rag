@@ -1,0 +1,152 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "第一至第三學年： 每學期修習學分不得少於 12 學分，且不得多於 25 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分",
+          "verified": true
+        }
+      ],
+      "why": "學則第十五條寫學士班第一至第三學年每學期不得少於十二學分、不得多於二十五學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        38,
+        77
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "第四學年： 每學期修習學分不得少於 10 學分，且不得多於 25 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "第四學年每學期不得少於十學分",
+          "verified": true
+        },
+        {
+          "item": "E14",
+          "quote": "於二十五學分，違者所修科目之學分及成績均不計",
+          "verified": true
+        }
+      ],
+      "why": "學則寫第四學年每學期不得少於十學分、不得多於二十五學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        82,
+        118
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "若情況特殊且經系主任核可，得於當學期超修或減修學分，超/減修至多以 6 學分為限。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "經系主任核可者，得於當學期超修或減修學分",
+          "verified": true,
+          "start": 393,
+          "end": 413
+        },
+        {
+          "item": "E14",
+          "quote": "至多以六學分為限",
+          "verified": true
+        }
+      ],
+      "why": "學則寫情況特殊經系主任核可得超修或減修，超減修至多六學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        129,
+        170
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "經申請認定符合本校運動成績績優學生標準者，每學期得減修學分，但至少應修習 3 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "學士班學生經申請認定符合本校運動成績績優學生認定標準者，每學期得減修學分，但至少應修習三學分",
+          "verified": true,
+          "start": 863,
+          "end": 909
+        }
+      ],
+      "why": "學則有同樣規定（認定標準，三學分）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        183,
+        225
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "每學期修習學分由各系（所）自定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "碩、博士班學生每學期修習學分由各系（所",
+          "verified": true,
+          "start": 427,
+          "end": 446
+        }
+      ],
+      "why": "學則寫碩、博士班學生每學期修習學分由各系（所）自定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        246,
+        262
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "若違反上述學分限制（如超出上限或低於下限），所修科目之學分及成績均不予計算。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "違者所修科目之學分及成績均不計",
+          "verified": true
+        }
+      ],
+      "why": "學則寫違反學分上下限者所修科目之學分及成績均不計。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        268,
+        306
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

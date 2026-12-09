@@ -1,0 +1,130 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "擬申請抵免之科目若涉及校內相關開課單位，必須先行送審",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。"}
+      ],
+      "why": "E3 says subjects needing review by the relevant teaching unit must be sent for review first."
+    },
+    {
+      "id": "c2",
+      "answer_span": "體育科目 $\\rightarrow$ 送請 體育室 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、"},
+        {"item": "E5", "quote": "及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "E5 pairs 體育 with 體育室 in order."
+    },
+    {
+      "id": "c3",
+      "answer_span": "一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、"},
+        {"item": "E5", "quote": "及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "E5 pairs 一般通識課程 with 通識教育中心 in order."
+    },
+    {
+      "id": "c4",
+      "answer_span": "外文通識 $\\rightarrow$ 送請 外文中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "E5 pairs 外文通識 with 外文中心."
+    },
+    {
+      "id": "c5",
+      "answer_span": "中文通識科目 $\\rightarrow$ 採逐案審查方式辦理，由 中文系 簽核審查",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "「中文通識科目」抵免業於102年10月18日經審查單位中文系簽核奉"},
+        {"item": "E5", "quote": "以逐案審查方式辦理。"}
+      ],
+      "why": "E5 gives case-by-case review with 中文系 sign-off, but only mentions it for exchange students to mainland China; the answer omits that scope."
+    },
+    {
+      "id": "c6",
+      "answer_span": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05", "from": "sources"}
+      ],
+      "why": "The URL is in E5 sources, labelled as the overseas/domestic exchange credit application form."
+    },
+    {
+      "id": "c7",
+      "answer_span": "需併同提供國外大學所修習之正式成績單（正本）或成績證明書，以及課程大綱等相關證明文件",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "應提出國外大學所修習之正式成績單或成績證明書，於前項申請時間內，填具本校出國選課抵免學分申請表，併同出國學年期成績單正本乙份及課程大綱等相關文件"}
+      ],
+      "why": "E3 requires the foreign university's transcript or certificate, the original transcript and course outlines."
+    },
+    {
+      "id": "c8",
+      "answer_span": "應先將申請文件送至對應的開課單位（體育室、通識教育中心、外文中心或中文系）進行審查",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。"},
+        {"item": "E5", "quote": "及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "E3 requires prior review by the teaching units and E5 names the units."
+    },
+    {
+      "id": "c9",
+      "answer_span": "將填妥的申請表及所有證明文件（含已審定之科目）逕至就讀系所辦公室送件申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "逕至各系所辦公室送件申請，逾期不再受理。"}
+      ],
+      "why": "E3 says to submit directly to the department office."
+    },
+    {
+      "id": "c10",
+      "answer_span": "應於出國選課學年期之次學期三分之一基準日前辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "申請出國選課學年期之次學期三分之一基準日前辦理。"}
+      ],
+      "why": "E3 gives the same deadline for overseas exchange."
+    },
+    {
+      "id": "c11",
+      "answer_span": "暑期交換者則於出國當年10月31日前申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免。"}
+      ],
+      "why": "E5 gives the October 31 deadline for summer exchange."
+    },
+    {
+      "id": "c12",
+      "answer_span": "經就讀系所審查同意後，將送交教務處核定並登錄於成績總表",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。"}
+      ],
+      "why": "E5 says approved subjects are confirmed by the Office of Academic Affairs and then recorded in the transcript summary."
+    },
+    {
+      "id": "c13",
+      "answer_span": "https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合", "from": "sources"}
+      ],
+      "why": "The URL is in E3 sources and is the page the content comes from."
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

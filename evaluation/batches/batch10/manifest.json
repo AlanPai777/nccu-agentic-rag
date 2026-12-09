@@ -1,0 +1,307 @@
+{
+  "batch_id": "batch10",
+  "created_at": "2026-11-30T21:48:48+08:00",
+  "git": {
+    "commit": "1faf1bc",
+    "system_uncommitted": false,
+    "evaluation_uncommitted": false,
+    "run_system_version": "1faf1bc"
+  },
+  "live": true,
+  "browser": true,
+  "timeout_seconds": 600,
+  "model": "gemma4:31b-cloud",
+  "questions": [
+    {
+      "id": 1,
+      "question": "cashier_contact",
+      "run_id": "run14",
+      "status": "ok",
+      "elapsed_seconds": 18.1,
+      "at": "2026-11-30T21:49:10+08:00"
+    },
+    {
+      "id": 2,
+      "question": "course_limit",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 35.9,
+      "at": "2026-11-30T21:49:46+08:00"
+    },
+    {
+      "id": 3,
+      "question": "leave_form_download",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 60.1,
+      "at": "2026-11-30T21:50:46+08:00"
+    },
+    {
+      "id": 4,
+      "question": "resumption",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 91.1,
+      "at": "2026-11-30T21:52:17+08:00"
+    },
+    {
+      "id": 5,
+      "question": "leave_of_absence",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 90.9,
+      "at": "2026-11-30T21:53:48+08:00"
+    },
+    {
+      "id": 6,
+      "question": "leave_and_library_phone",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 163.4,
+      "at": "2026-11-30T21:56:31+08:00"
+    },
+    {
+      "id": 7,
+      "question": "master_transfer",
+      "run_id": "run06",
+      "status": "ok",
+      "elapsed_seconds": 43.5,
+      "at": "2026-11-30T21:57:15+08:00"
+    },
+    {
+      "id": 8,
+      "question": "dorm_deposit",
+      "run_id": "run05",
+      "status": "ok",
+      "elapsed_seconds": 56.9,
+      "at": "2026-11-30T21:58:12+08:00"
+    },
+    {
+      "id": 9,
+      "question": "master_double_major",
+      "run_id": "run05",
+      "status": "ok",
+      "elapsed_seconds": 60.8,
+      "at": "2026-11-30T21:59:13+08:00"
+    },
+    {
+      "id": 10,
+      "question": "overseas_exchange_credit",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 59.4,
+      "at": "2026-11-30T22:00:12+08:00"
+    },
+    {
+      "id": 11,
+      "question": "cross_school_double_major",
+      "run_id": "run05",
+      "status": "ok",
+      "elapsed_seconds": 66.3,
+      "at": "2026-11-30T22:01:18+08:00"
+    },
+    {
+      "id": 1,
+      "question": "cashier_contact",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 212.9,
+      "at": "2026-11-30T22:04:51+08:00"
+    },
+    {
+      "id": 2,
+      "question": "course_limit",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 16.5,
+      "at": "2026-11-30T22:05:08+08:00"
+    },
+    {
+      "id": 3,
+      "question": "leave_form_download",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 17.7,
+      "at": "2026-11-30T22:05:25+08:00"
+    },
+    {
+      "id": 4,
+      "question": "resumption",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 15.2,
+      "at": "2026-11-30T22:05:41+08:00"
+    },
+    {
+      "id": 5,
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 16.9,
+      "at": "2026-11-30T22:05:58+08:00"
+    },
+    {
+      "id": 6,
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 24.8,
+      "at": "2026-11-30T22:06:22+08:00"
+    },
+    {
+      "id": 7,
+      "question": "master_transfer",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 17.0,
+      "at": "2026-11-30T22:06:39+08:00"
+    },
+    {
+      "id": 8,
+      "question": "dorm_deposit",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 53.7,
+      "at": "2026-11-30T22:07:33+08:00"
+    },
+    {
+      "id": 9,
+      "question": "master_double_major",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 17.5,
+      "at": "2026-11-30T22:07:51+08:00"
+    },
+    {
+      "id": 10,
+      "question": "overseas_exchange_credit",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 84.5,
+      "at": "2026-11-30T22:09:15+08:00"
+    },
+    {
+      "id": 11,
+      "question": "cross_school_double_major",
+      "system": "bm25_only",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 25.4,
+      "at": "2026-11-30T22:09:41+08:00"
+    },
+    {
+      "id": 1,
+      "question": "cashier_contact",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 13.5,
+      "at": "2026-11-30T22:09:54+08:00"
+    },
+    {
+      "id": 2,
+      "question": "course_limit",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 59.1,
+      "at": "2026-11-30T22:10:53+08:00"
+    },
+    {
+      "id": 3,
+      "question": "leave_form_download",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 21.9,
+      "at": "2026-11-30T22:11:15+08:00"
+    },
+    {
+      "id": 4,
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 23.6,
+      "at": "2026-11-30T22:11:39+08:00"
+    },
+    {
+      "id": 5,
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 19.0,
+      "at": "2026-11-30T22:11:58+08:00"
+    },
+    {
+      "id": 6,
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 37.8,
+      "at": "2026-11-30T22:12:36+08:00"
+    },
+    {
+      "id": 7,
+      "question": "master_transfer",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 17.8,
+      "at": "2026-11-30T22:12:53+08:00"
+    },
+    {
+      "id": 8,
+      "question": "dorm_deposit",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 21.2,
+      "at": "2026-11-30T22:13:14+08:00"
+    },
+    {
+      "id": 9,
+      "question": "master_double_major",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 28.2,
+      "at": "2026-11-30T22:13:43+08:00"
+    },
+    {
+      "id": 10,
+      "question": "overseas_exchange_credit",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 70.9,
+      "at": "2026-11-30T22:14:54+08:00"
+    },
+    {
+      "id": 11,
+      "question": "cross_school_double_major",
+      "system": "agent_tools",
+      "run_id": "run04",
+      "status": "ok",
+      "elapsed_seconds": 23.2,
+      "at": "2026-11-30T22:15:17+08:00"
+    }
+  ],
+  "systems": [
+    "full",
+    "bm25_only",
+    "agent_tools"
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案：原就讀系所主管： 審核是否同意轉出。"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：擬轉入就讀系所主管： 審核是否同意轉入"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c17"
+      ],
+      "reason": "答案：碩士班轉系所申請需經過原就讀系所、擬轉入系所以及教務處三個單位的審核同意。 / 將經兩所主管同意的申請書送至教務處註冊組複核"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：由註冊組承辦人、組長及教務長逐級簽核後"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：由註冊組承辦人、組長及教務長逐級簽核後"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：由註冊組承辦人、組長及教務長逐級簽核後"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：若轉入所不同意，申請書將逕送回原系所並通知學生"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：碩士班學生須於修業第二學年開始前申請"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：且以一次為限"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：上學期為 12/1 至 12/31"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：下學期為 6/1 至 6/30"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：一般研究所學生與在職專班學生不得互轉"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "經報教育部核備有學籍分組者得申請轉組。 2.碩士班學"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "理轉所之規定，由各所自訂並明列於修業規定中；轉所經"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：申請轉所當學期不得休學"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：若核准後辦理休學，轉所自始無效"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫休學致無效後不得再申請，沒寫核准後不得更改或轉回原所",
+      "in_context": true,
+      "context_quote": "不得再申請更改或轉回原所。 4.碩士班轉所申請期間："
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：轉所於新學期生效。"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：學生應於轉所生效當學期開學日起二週內，填寫「學分認定申請書」並附成績單，送至轉入"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：學生應於轉所生效當學期開學日起二週內，填寫「學分認定申請書」並附成績單，送至轉入"
+    },
+    {
+      "id": "K21",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K23",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c3"
+      ],
+      "reason": "答案：請下載並填寫「碩士班轉系所申請書」 / 表單編號：QP-T01-05-05"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：下載連結： [碩士班轉系所申請書](https://moltke.nccu.ed"
+    },
+    {
+      "id": "K26",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到學分認定申請書但沒附連結（條件成立卻沒寫）",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K27",
+      "verdict": "relevant",
+      "claims": [
+        "c21",
+        "c22"
+      ],
+      "reason": "答案：王組長（註冊組組長）分機 63273 / 鄧編審（註冊組承辦人）分機 63277"
+    },
+    {
+      "id": "K28",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "答案：辦理地點： 行政大樓 4 樓"
+    },
+    {
+      "id": "K29",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫每學期結束日前送正本",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K30",
+      "verdict": "relevant",
+      "claims": [
+        "c21",
+        "c22"
+      ],
+      "reason": "王組長 63273、鄧編審 63277 與名冊相符"
+    }
+  ]
+}

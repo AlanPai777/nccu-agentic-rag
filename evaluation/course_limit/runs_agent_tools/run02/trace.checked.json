@@ -1,0 +1,269 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前提供的資料中，未發現全校統一的每學期選課學分上限規定。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是關於資料中「沒有某規定」的陳述，證據項目中沒有任何逐字原文明說查無全校統一的每學期學分上限。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        42,
+        71
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "僅在「課程精實方案」相關問答中提到，新制課程精實方案曾建議學生每學期選課 6 門",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E8 的問答寫的是「規定學生每學期選課6門」，不是「建議」，答案改變了原文的性質。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        71,
+        111
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "但此為方案討論內容，非正式之學分上限規定",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有任何文字說每學期選課6門只是方案討論內容或不是正式規定。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        112,
+        132
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "總額上限：每學期（暑期）兩個學院合計選修以 6 學分 為上限。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E10",
+          "quote": "本校在學學士班學生選修校際暑期通識課程准用「國立政治大學國內校際選課辦法」第三點之規定每學期（暑期）兩個學院合計以選修六學分為上限。",
+          "verified": true,
+          "start": 912,
+          "end": 978
+        }
+      ],
+      "why": "公告明載在學學士班學生暑期兩個學院合計以六學分為上限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        180,
+        211
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "SOS！暑期線上學院：每人選課上限為 4 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E10",
+          "quote": "壹、2025年SOS！暑期線上學院Summer Online School計畫",
+          "verified": true,
+          "start": 114,
+          "end": 153
+        },
+        {
+          "item": "E10",
+          "quote": "認抵資訊查詢（經本校認抵之課程方可承認學分）：每人選課上限為4學分",
+          "verified": true,
+          "start": 479,
+          "end": 512
+        }
+      ],
+      "why": "2025年SOS暑期線上學院段落載明每人選課上限4學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        232,
+        256
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "全國夏季學院：每人選課上限為 3 門課。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E10",
+          "quote": "貳、2025年全國夏季學院",
+          "verified": true,
+          "start": 645,
+          "end": 658
+        },
+        {
+          "item": "E10",
+          "quote": "請至夏季學院官網查詢認抵資訊（點選國立政治大學，經本校認抵之課程方可承認學分）：每人選課上限為3門課",
+          "verified": true,
+          "start": 720,
+          "end": 770
+        }
+      ],
+      "why": "2025年全國夏季學院段落載明每人選課上限3門課。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        265,
+        285
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "自主學習書院通識課程：修畢後可認定為「書院通識」學分，上限 3 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "修畢自主學習書院通識課程可以認定為「書院通識」學分，上限 3 學分。",
+          "verified": true,
+          "start": 262,
+          "end": 296
+        }
+      ],
+      "why": "教務處QA原文與主張一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        305,
+        340
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "其中「認證型」自主學習每次申請採計上限為 2 學分。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "認證以一學分為基本單位，採計上限二學分",
+          "verified": true,
+          "start": 1398,
+          "end": 1417
+        },
+        {
+          "item": "E8",
+          "quote": "The basic credit unit of a certification-based self-directed learning course is one credit, with a maximum of two credits per application.",
+          "verified": true,
+          "start": 7372,
+          "end": 7510
+        }
+      ],
+      "why": "原文載明認證型採計上限二學分，英文版明載為每次申請。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        340,
+        366
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "建議洽詢教務處註冊組（分機：63279）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "請持悠遊學生證至教務處註冊組辦理設定身分展期。 \n\n※如有任何疑問，請洽註冊組分機：63279。",
+          "verified": true,
+          "start": 11047,
+          "end": 11095
+        },
+        {
+          "item": "E6",
+          "quote": "※如有任何疑問，請洽註冊組分",
+          "verified": true,
+          "start": 648,
+          "end": 662
+        }
+      ],
+      "why": "證據載明教務處註冊組分機為63279，選課業務頁面也指向洽註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        388,
+        408
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "教務處QA：https://aca.nccu.edu.tw/zh/常用連結/教務處qa",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "https://aca.nccu.edu.tw/zh/常用連結/教務處qa",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "教務處qa"
+        }
+      ],
+      "why": "該網址在 E8 的 sources 中，label 為教務處qa。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        419,
+        462
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "2025年暑期校際選課公告：https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E10",
+          "quote": "https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "5574-2025年暑期校際選課公告"
+        }
+      ],
+      "why": "該網址在 E10 的 sources 中，label 為 5574-2025年暑期校際選課公告。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        467,
+        540
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,838 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "填寫「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "填寫休學申請單",
+          "verified": true,
+          "start": 609,
+          "end": 616
+        }
+      ],
+      "why": "作業流程寫明填寫休學申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        88,
+        97
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "請至教務處註冊組領取",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說到註冊組領取休學證明書、將文件送註冊組辦理，沒有說休學申請單要到註冊組領取。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        98,
+        108
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "準備學生證",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "請攜帶 1.休學申請單",
+          "verified": true,
+          "start": 736,
+          "end": 747
+        },
+        {
+          "item": "E4",
+          "quote": "2.學生證（查驗後當場發還）",
+          "verified": true,
+          "start": 753,
+          "end": 767
+        }
+      ],
+      "why": "作業流程列出需攜帶學生證。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        119,
+        124
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "辦理時需由承辦人員查驗，驗畢後當場發還",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學生證（查驗後當場發還）",
+          "verified": true,
+          "start": 755,
+          "end": 767
+        }
+      ],
+      "why": "證據寫學生證查驗後當場發還。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        125,
+        144
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "持填妥的休學申請單，至申請單上所列之會簽單位登記核章。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "至會簽單位登記核章（詳申請單）",
+          "verified": true,
+          "start": 667,
+          "end": 682
+        }
+      ],
+      "why": "證據寫至會簽單位登記核章，單位詳申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        169,
+        196
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "將核章完畢的申請單送至教務處註冊組辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "送教務處註冊組辦理。",
+          "verified": true,
+          "start": 769,
+          "end": 779
+        }
+      ],
+      "why": "證據寫送教務處註冊組辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        219,
+        239
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "若需要休學證明書，可於申請時檢附貼足郵資的回郵信封",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "註冊組領取休學證明書或於申請",
+          "verified": true,
+          "start": 785,
+          "end": 799
+        },
+        {
+          "item": "E4",
+          "quote": "時檢附貼足郵資回郵信封乙個。",
+          "verified": true,
+          "start": 817,
+          "end": 831
+        }
+      ],
+      "why": "證據寫可於申請時檢附貼足郵資回郵信封以取得休學證明書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        248,
+        273
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "或於三天後至註冊組領取",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "三天後可至\n註冊組領取休學證明書",
+          "verified": true,
+          "start": 779,
+          "end": 795
+        }
+      ],
+      "why": "證據寫三天後可至註冊組領取休學證明書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        274,
+        285
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "當學期已註冊者：須於行事曆訂定之休學截止日前提出申請，逾期不予受理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期已註冊者：行事曆訂定之休學截止日前提出申請，逾期\n不予受理。",
+          "verified": true,
+          "start": 156,
+          "end": 189
+        }
+      ],
+      "why": "與證據的辦理休學時間一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        327,
+        361
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "申請當學期休學者，須於期末考試以前辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "申請當學期休學者，\n須於期末考試以前辦理，逾期不予受理。",
+          "verified": true,
+          "start": 316,
+          "end": 344
+        }
+      ],
+      "why": "與注意事項一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        374,
+        394
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "休學累計以二學年為原則。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "休學累計以二\n學年為原則",
+          "verified": true
+        }
+      ],
+      "why": "證據寫休學累計以二學年為原則。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        409,
+        421
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "若因重病或特殊事故需延長，得專案報請校長核准",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "期滿因重病或特殊事故需再申請延長休學一學期或一\n學年者，得專案報請校長核准",
+          "verified": true
+        }
+      ],
+      "why": "證據寫期滿因重病或特殊事故需延長者得專案報請校長核准。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        421,
+        443
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "一次為限",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據寫「申請延長休學以一次為原則」，不是「一次為限」，答案把原則改成了硬性上限。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        444,
+        448
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "當學期未註冊且未逾休學年限者，將被令休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期未註冊，未逾第四十一條所定休學年限者即令休學。",
+          "verified": true
+        }
+      ],
+      "why": "與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        465,
+        486
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "新生及轉學生入學第一學期，於行事曆訂定之繳費註冊截止日前辦理休學者，免繳註冊相關費用。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用",
+          "verified": true,
+          "start": 593,
+          "end": 640
+        }
+      ],
+      "why": "繳費註冊頁面的注意事項寫明此規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        499,
+        542
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "教務處註冊組：02-29393091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "業務單位：教務處註冊組",
+          "verified": true,
+          "start": 81,
+          "end": 92
+        },
+        {
+          "item": "E4",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 123,
+          "end": 146
+        }
+      ],
+      "why": "作業流程列出教務處註冊組的聯絡電話總機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        563,
+        581
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "轉63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 123,
+          "end": 146
+        }
+      ],
+      "why": "分機與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        582,
+        588
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "承辦人員：註冊組各系所服務櫃台",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 93,
+          "end": 108
+        }
+      ],
+      "why": "逐字一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        589,
+        604
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "總圖離校諮詢：(02) 2939-3091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "離校諮詢電話：(02) 2939-3091 分機：63222（總圖）",
+          "verified": true,
+          "start": 1504,
+          "end": 1538
+        }
+      ],
+      "why": "離校諮詢電話的總機與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        656,
+        677
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "分機 63222",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "分機：63222（總圖）",
+          "verified": true,
+          "start": 1526,
+          "end": 1538
+        }
+      ],
+      "why": "總圖離校諮詢分機為 63222。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        678,
+        686
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "論文諮詢（知識組織組）：(02) 2939-3091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "論文諮詢電話：(02) 2939-3091 分機：62611（圖書館知識組織組）",
+          "verified": true,
+          "start": 1570,
+          "end": 1610
+        }
+      ],
+      "why": "論文諮詢總機與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        691,
+        717
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "分機 62611",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "分機：62611（圖書館知識組織組）",
+          "verified": true,
+          "start": 1592,
+          "end": 1610
+        }
+      ],
+      "why": "知識組織組論文諮詢分機為 62611。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        718,
+        726
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c23",
+      "answer_span": "資源徵集組（圖書轉讓/捐贈）：(02) 2939-3091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E13",
+          "quote": "業務聯絡資訊\n\n圖書館資源徵集組\n\n電話：02-29393091 (校內分機 62613 或 62018)",
+          "verified": true,
+          "start": 1065,
+          "end": 1118
+        }
+      ],
+      "why": "圖書轉讓/捐贈頁面列出資源徵集組的總機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        731,
+        760
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c24",
+      "answer_span": "分機 62613",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E13",
+          "quote": "電話：02-29393091 (校內分機 62613 或 62018)",
+          "verified": true,
+          "start": 1083,
+          "end": 1118
+        }
+      ],
+      "why": "頁面的資源徵集組業務聯絡分機含 62613（同頁圖書轉讓問答另列分機 63001）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        761,
+        769
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c25",
+      "answer_span": "或 62018",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E13",
+          "quote": "電話：02-29393091 (校內分機 62613 或 62018)",
+          "verified": true,
+          "start": 1083,
+          "end": 1118
+        }
+      ],
+      "why": "頁面的資源徵集組業務聯絡分機含 62018。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        770,
+        777
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c26",
+      "answer_span": "達賢圖書館（四樓服務櫃檯）：02-82377057",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "達賢圖書館",
+          "verified": true,
+          "start": 2361,
+          "end": 2366
+        },
+        {
+          "item": "E14",
+          "quote": "連絡電話：四樓服務櫃檯 82377057",
+          "verified": true,
+          "start": 2530,
+          "end": 2550
+        }
+      ],
+      "why": "號碼 82377057 與證據一致；區碼 02 是答案自行加上的，證據中此號碼未標區碼。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        782,
+        807
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c27",
+      "answer_span": "或校內分機 77057",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "四樓服務櫃檯 82377057 (或校內分機: 77057)",
+          "verified": true,
+          "start": 2535,
+          "end": 2565
+        }
+      ],
+      "why": "分機與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        808,
+        819
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c28",
+      "answer_span": "商圖：分機 84006",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "84006（商圖）",
+          "verified": true,
+          "start": 1539,
+          "end": 1548
+        }
+      ],
+      "why": "離校諮詢電話列商圖 84006。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        842,
+        853
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c29",
+      "answer_span": "綜圖：分機 50107",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "50107（綜圖）",
+          "verified": true,
+          "start": 1549,
+          "end": 1558
+        }
+      ],
+      "why": "離校諮詢電話列綜圖 50107。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        862,
+        873
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c30",
+      "answer_span": "傳圖：分機 67152",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "67152（傳圖）",
+          "verified": true,
+          "start": 1559,
+          "end": 1568
+        }
+      ],
+      "why": "離校諮詢電話列傳圖 67152。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        882,
+        893
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c31",
+      "answer_span": "辦理學生申請休(復)學作業流程：https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "辦理學生申請休(復)學作業流程.pdf"
+        }
+      ],
+      "why": "網址在 sources 中，label 為該作業流程 PDF。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        906,
+        997
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c32",
+      "answer_span": "教務處註冊-繳費註冊：https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址只出現在搜尋結果文字中，不在任何證據項目的 sources 裡（依規則 10 判為 unsupported）。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        1002,
+        1053
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c33",
+      "answer_span": "圖書館離校說明及論文繳交：https://www.lib.nccu.edu.tw/p/404-1000-288.php?Lang=zh-tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E12",
+          "quote": "https://www.lib.nccu.edu.tw/p/404-1000-288.php?Lang=zh-tw",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "404-1000-288.php?Lang=zh-tw"
+        },
+        {
+          "item": "E12",
+          "quote": "離校說明及論文繳交",
+          "verified": true,
+          "start": 75,
+          "end": 84
+        }
+      ],
+      "why": "網址在 sources 中，該頁內文標題為離校說明及論文繳交。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1058,
+        1128
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c34",
+      "answer_span": "圖書館圖書轉讓/捐贈：https://www.lib.nccu.edu.tw/p/404-1000-507.php?Lang=zh-tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E13",
+          "quote": "https://www.lib.nccu.edu.tw/p/404-1000-507.php?Lang=zh-tw",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "404-1000-507.php?Lang=zh-tw"
+        },
+        {
+          "item": "E13",
+          "quote": "圖書轉讓/捐贈",
+          "verified": true,
+          "start": 75,
+          "end": 82
+        }
+      ],
+      "why": "網址在 sources 中，該頁內文標題為圖書轉讓/捐贈。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1133,
+        1201
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c35",
+      "answer_span": "圖書館場地借用：https://www.lib.nccu.edu.tw/p/404-1000-307.php?Lang=zh-tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "https://www.lib.nccu.edu.tw/p/404-1000-307.php?Lang=zh-tw",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "404-1000-307.php?Lang=zh-tw"
+        },
+        {
+          "item": "E14",
+          "quote": "場地借用",
+          "verified": true,
+          "start": 100,
+          "end": 104
+        }
+      ],
+      "why": "網址在 sources 中，該頁內文標題為場地借用。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1206,
+        1271
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

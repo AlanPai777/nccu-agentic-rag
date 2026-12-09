@@ -1,0 +1,38 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：校外電話：(02) 2939-3091",
+      "in_context": true,
+      "context_quote": "）：電話 (02)2939-3091\n    ☎ 總務長室：分機 分機 620"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "reason": "答案：出納組分機：62120 / 劉桂芬（組長）分機 62120 / 余淑娟（一級行政組員）分機 62123"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c4",
+        "c5"
+      ],
+      "reason": "劉桂芬 62120、余淑娟 62123 與人員頁配對一致"
+    }
+  ]
+}

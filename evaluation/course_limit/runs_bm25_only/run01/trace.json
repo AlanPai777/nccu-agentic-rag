@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "法律學系【博士班】研究生：每學期選課上限為 10 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "法律學系【博士班】專業必修科目一覽表"
+        },
+        {
+          "item": "E2",
+          "quote": "博士班研究生每學期選課 上限為10學分"
+        }
+      ],
+      "why": "E2 的法律學系博士班一覽表寫明博士班研究生每學期選課上限為10學分。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "選課須經指導教授同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "選課須經指導教授同意"
+        }
+      ],
+      "why": "E2 同一句寫明選課須經指導教授同意。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "並無關於大學部一般學生或其他系所研究生的通用選課上限學分資訊",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是關於資料缺漏的陳述，證據項目的文字裡沒有任何一段可以逐字引用來支持它。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

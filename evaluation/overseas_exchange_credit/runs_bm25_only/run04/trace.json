@@ -1,0 +1,144 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "《國內/出國交換選課學分抵免申請書》（表單編號：QP-T01-04-05）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "QP-T01-04-05 \n\n表單名稱\n\nForm Title\n\n國內/出國交換選課學分抵免申請書"}
+      ],
+      "why": "表單頁面列出此表單名稱與編號 QP-T01-04-05。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "先由就讀系所認定",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中的「由就讀系所自行認定」是指是否列入畢業最低學分計算，體育與通識類以「惟」另列為由系所送請專業單位審定，沒有說這類科目要先由系所認定。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "再由就讀系所送請相關專業單位審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註載明由就讀系所送請相關單位審定。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "體育科目 $\\rightarrow$ 送請 體育室 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註依序對應體育與體育室。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註依序對應一般通識課程與通識教育中心。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "外文通識科目 $\\rightarrow$ 送請 外文中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註依序對應外文通識與外文中心。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "填寫[國內/出國交換選課學分抵免申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05", "from": "sources"},
+        {"item": "E1", "quote": "國內/出國交換選課學分抵免時使用"}
+      ],
+      "why": "該網址的標籤即為此申請書，且表單描述說明於交換選課學分抵免時使用。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "學生填妥資料並簽名後，將表單與正式成績單（或成績證明書）送交就讀系所辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦。"},
+        {"item": "E3", "quote": "交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。"}
+      ],
+      "why": "表單要求填妥簽名後送交系所，並出具正式成績單或成績證明書向就讀系申請。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "若涉及上述體育、通識或外文通識科目，將由就讀系所將申請案送往對應的體育室、通識教育中心或外文中心審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註載明這三類科目由就讀系所送請對應單位審定。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "若為雙主修或輔系科目，需先送輔雙學系審查，再送就讀學系",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "雙主修、輔系科目請送輔雙學系先行審查後再送就讀學系"}
+      ],
+      "why": "附註載明相同順序。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "經審查「同意抵免」之科目，由教務處核定後登錄於成績總表。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。"}
+      ],
+      "why": "附註載明同意抵免科目經教務處核定後登錄成績總表。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "一般交換學生：於次學期三分之一基準日前向就讀系辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "於次學期三分之一基準日前向就讀系辦理學\n分抵免申請。"}
+      ],
+      "why": "附註載明一般情形的申請期限，專案暑期交換另有規定。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "專案簽准暑期交換學生：於出國當年 10 月 31 日前辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免。"}
+      ],
+      "why": "附註載明相同期限。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "來源：\nhttps://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05", "from": "sources"}
+      ],
+      "why": "此網址在證據來源中，標籤為該抵免申請書。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表.pdf",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://gecenter.nccu.edu.tw/wp-content/uploads/05-出國選課抵免學分申請表.pdf", "from": "sources"}
+      ],
+      "why": "此網址在證據來源中，標籤為出國選課抵免學分申請表。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

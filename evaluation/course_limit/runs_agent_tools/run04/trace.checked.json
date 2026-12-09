@@ -1,0 +1,397 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "根據本校學則第十五條",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "本校學則有關選課摘錄",
+          "verified": true,
+          "start": 28,
+          "end": 38
+        },
+        {
+          "item": "E14",
+          "quote": "第十五條\n\n學士班學生第一至第三學年每學期修習學分",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄中學士班每學期學分限制列在第十五條。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        35,
+        45
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "第一至第三學年： 每學期不得少於 12 學分，不得多於 25 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分",
+          "verified": true
+        }
+      ],
+      "why": "證據載明第一至第三學年每學期為十二至二十五學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        67,
+        100
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "第四學年： 每學期不得少於 10 學分，不得多於 25 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "第四學年每學期不得少於十學分，不得多 於二十五學分",
+          "verified": true
+        }
+      ],
+      "why": "證據載明第四學年每學期為十至二十五學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        106,
+        136
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "若因情況特殊經系主任核可，得申請超修或減修學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "學生若因情 況特殊，經系主任核可者，得於當學期超修或減修學分。",
+          "verified": true
+        }
+      ],
+      "why": "證據載明情況特殊經系主任核可者得超修或減修。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        148,
+        171
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "超減修至多以 6 學分為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "超減修 至多以六學分為限。",
+          "verified": true
+        }
+      ],
+      "why": "證據載明超減修至多六學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        172,
+        185
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "運動成績績優學生： 經申請認定符合標準者，每學期得減修學分，但至少應修習 3 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "學士班學生經申請認定符合本校運動成績績優學生認定標準者，每學期得減修學分，但至少應修習三學分。",
+          "verified": true,
+          "start": 863,
+          "end": 910
+        }
+      ],
+      "why": "證據內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        191,
+        232
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "碩、博士班學生每學期的修習學分由各系（所）自定",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "碩、博士班學生每學期修習學分由各系（所) 自定。",
+          "verified": true,
+          "start": 427,
+          "end": 451
+        }
+      ],
+      "why": "證據載明碩博士班每學期學分由各系所自定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        250,
+        273
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "總額上限： 兩個學院合計以選修 6 學分為上限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "本校在學學士班學生選修校際暑期通識課程准用「國立政治大學國內校際選課辦法」第三點之規定每學期（暑期）兩個學院合計以選修六學分為上限。",
+          "verified": true,
+          "start": 912,
+          "end": 978
+        },
+        {
+          "item": "E5",
+          "quote": "Undergraduate students and incoming freshmen may transfer up to 6 credits in total.",
+          "verified": true,
+          "start": 2383,
+          "end": 2466
+        }
+      ],
+      "why": "公告載明兩個學院合計以六學分為上限，英文版並提及準大一新生合計最多抵6學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        338,
+        361
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "SOS！暑期線上學院：每人選課上限為 4 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "2025年SOS！暑期線上學院Summer Online School計畫",
+          "verified": true,
+          "start": 116,
+          "end": 153
+        },
+        {
+          "item": "E5",
+          "quote": "認抵資訊查詢（經本校認抵之課程方可承認學分）：每人選課上限為4學分",
+          "verified": true,
+          "start": 479,
+          "end": 512
+        }
+      ],
+      "why": "公告在SOS暑期線上學院項下載明每人上限4學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        383,
+        406
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "全國夏季學院：每人選課上限為 3 門課",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "貳、2025年全國夏季學院",
+          "verified": true,
+          "start": 645,
+          "end": 658
+        },
+        {
+          "item": "E5",
+          "quote": "請至夏季學院官網查詢認抵資訊（點選國立政治大學，經本校認抵之課程方可承認學分）：每人選課上限為3門課",
+          "verified": true,
+          "start": 720,
+          "end": 770
+        }
+      ],
+      "why": "公告在全國夏季學院項下載明每人上限3門課。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        416,
+        435
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "碩博士班學生修習此類課程之學分成績不予採計，亦不登載於學業成績總表",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "本校碩博士班學生修習各類課程，學分成績不予採計，亦不登載學業成績總表。",
+          "verified": true,
+          "start": 1107,
+          "end": 1142
+        }
+      ],
+      "why": "公告注意事項內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        445,
+        478
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "教務處註冊組： 分機 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E13",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 1726,
+          "end": 1737
+        },
+        {
+          "item": "E13",
+          "quote": "教務處聯絡信箱",
+          "verified": true,
+          "start": 1788,
+          "end": 1795
+        }
+      ],
+      "why": "教務處頁尾聯絡資訊列出註冊組分機63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        493,
+        509
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "負責選課規定與學分認定",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只列出註冊組分機並提到註冊組選課說明連結，沒有說註冊組負責選課規定與學分認定。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        510,
+        521
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "通識教育中心： 張小姐（分機 63871）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "相關疑問，請來電通識教育中心張小姐（分機63871",
+          "verified": true,
+          "start": 1144,
+          "end": 1169
+        }
+      ],
+      "why": "公告列出通識教育中心張小姐分機63871。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        527,
+        548
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "本校學則有關選課摘錄：https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E14",
+          "quote": "https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "5546-本校學則有關選課摘錄"
+        }
+      ],
+      "why": "網址與E14的來源網址完全一致，標籤為本校學則有關選課摘錄。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        558,
+        619
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "2025年暑期校際選課公告：https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "https://aca.nccu.edu.tw/zh/最新消息/通識教育中心-3/5574-2025年暑期校際選課公告",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "5574-2025年暑期校際選課公告"
+        }
+      ],
+      "why": "網址與E5的來源網址完全一致，標籤為2025年暑期校際選課公告。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        624,
+        697
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,187 @@
+{
+  "query_id": "overseas_exchange_credit",
+  "run_id": "run03",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "根據《國內/出國交換選課抵免學分申請表》之規定，相關科目將由就讀系所送請下列單位審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "申請表附註載明相關科目由就讀系所送請各單位審定。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "體育科目 $\\rightarrow$ 體育室 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "依列舉順序，體育對應體育室。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "一般通識課程 $\\rightarrow$ 通識教育中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "依列舉順序，一般通識課程對應通識教育中心。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "外文通識科目 $\\rightarrow$ 外文中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "依列舉順序，外文通識對應外文中心。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "中文通識科目 $\\rightarrow$ 採逐案審查方式辦理，由 中文系 簽核",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "「中文通識科目」抵免業於102年10月18日經審查單位中文系簽核奉\n准同意至大陸地區交換學生以逐案審查方式辦理。"}
+      ],
+      "why": "申請表載明中文通識抵免的審查單位為中文系，並以逐案審查方式辦理。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "僅限至大陸地區交換學生",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說同意至大陸地區交換學生以逐案審查辦理，並未寫「僅限」，且網頁另將中文通識列為一般出國交換須送審的科目。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "下載並填寫 [國內/出國交換選課抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05", "from": "sources"},
+        {"item": "E3", "quote": "填具本校出國選課抵免學分申請表"}
+      ],
+      "why": "該網址在 sources 中標示為國內/出國交換選課學分抵免申請書，網頁也要求填具此申請表。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "國外大學所修習之正式成績單或成績證明書（正本乙份）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "應提出國外大學所修習之正式成績單或成績證明書，於前項申請時間內，填具本校出國選課抵免學分申請表，併同出國學年期成績單正本乙份"}
+      ],
+      "why": "網頁要求國外大學正式成績單或證明書，正本乙份。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "課程大綱等相關證明文件",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "併同出國學年期成績單正本乙份及課程大綱等相關文件"}
+      ],
+      "why": "網頁要求併附課程大綱等相關文件。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "請將上述文件逕至 就讀之系所辦公室 送件申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "逕至各系所辦公室送件申請，逾期不再受理。"}
+      ],
+      "why": "網頁載明逕至各系所辦公室送件。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "您無需自行跑各中心",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有說學生無需自行至各中心，網頁反而寫須校內開課單位審查的科目「應先行送審」。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "由就讀系所於審查後",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說由就讀系所送請各單位審定，沒有說系所先審查後才送各中心。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "將涉及「體育」、「一般通識」或「外文通識」之科目送請體育室、通識教育中心及外文中心審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "與申請表附註一致。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "一般交換學生：於申請出國選課學年期之「次學期三分之一基準日前」辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "申請出國選課學年期之次學期三分之一基準日前辦理。"}
+      ],
+      "why": "網頁載明出國交換學生的辦理期限。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "暑期專案交換學生：於出國當年度 10 月 31 日前辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免"},
+        {"item": "E3", "quote": "申請出國選課當年度十月三十一日前申請辦理。"}
+      ],
+      "why": "申請表與網頁均載明暑期專案期限為當年10月31日前。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "經相關審查單位（如體育室、通識中心等）及系所同意抵免後，由教務處核定並登錄於本校成績總表",
+      "status": "supported",
+      "evidence": [
+        {"item": "E7", "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。"}
+      ],
+      "why": "申請表載明同意抵免科目經教務處核定後登錄成績總表。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "學士班及碩士班學生每學期至少應修習一門課程",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學士班及碩士班學生於出國期間，每學期至少應於國外大學修習一門課程。"}
+      ],
+      "why": "網頁有相同的修課規定。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "若無意願申請抵免學分，仍須提交修課證明文件並辦理「不抵免學分切結」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "如無意願申請抵免學分，亦須提交修課證明文件憑辦不抵免學分切結。"}
+      ],
+      "why": "網頁有相同規定。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "否則成績總表將註記「出國選課期間未符修課規定，不予抵免學分」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "二、未於規定期限內辦理學分抵免申請，將於成績總表註記「出國選課期間未符修課規定，不予抵免學分」。"}
+      ],
+      "why": "網頁在逾期未辦理的處理中載明此註記，答案以「否則」承接，條件文字略有改寫。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "例假日及非上班時間不受理收件",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "二、例假日及非上班時間不受理收件。"}
+      ],
+      "why": "網頁有相同文字。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

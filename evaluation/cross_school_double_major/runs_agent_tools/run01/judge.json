@@ -1,0 +1,192 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案附「台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表」連結，網址帶 QP-T01-04-21（依本批慣例算陳述）"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c5"
+   ],
+   "reason": "答案的下載連結與標準的連結一致"
+  },
+  {
+   "id": "K3",
+   "verdict": "relevant",
+   "claims": [
+    "c14"
+   ],
+   "reason": "答案寫申請對象是學士班一年級下學期起至三年級止的學生（沒寫碩博士班不開放）；B3 當時判 irrelevant 是因為答案只有表單名稱帶學士班，這裡明寫了申請對象"
+  },
+  {
+   "id": "K4",
+   "verdict": "relevant",
+   "claims": [
+    "c14",
+    "c15"
+   ],
+   "reason": "答案寫學士班一年級下學期起至三年級止，且當學期須註冊在學"
+  },
+  {
+   "id": "K5",
+   "verdict": "relevant",
+   "claims": [
+    "c4",
+    "c6"
+   ],
+   "reason": "答案寫僅限申請修讀與原就讀系性質不同的學系"
+  },
+  {
+   "id": "K6",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c2"
+   ],
+   "reason": "答案寫原就讀系所與申請修讀的台聯大校系雙方都須同意"
+  },
+  {
+   "id": "K7",
+   "verdict": "relevant",
+   "claims": [
+    "c1"
+   ],
+   "reason": "答案寫原就讀的政大系所須同意"
+  },
+  {
+   "id": "K8",
+   "verdict": "relevant",
+   "claims": [
+    "c3",
+    "c8"
+   ],
+   "reason": "答案寫本校註冊組負責彙整申請件並發函至對校；經系所同意的申請表送至註冊組（回推判這兩句沒有依據，因為證據是北藝大安排的說法）",
+   "in_context": false,
+   "context_reason": "系統讀到的「註冊組彙整並發函至對校」是北藝大安排的說法（跨校雙輔頁第 3 項），台聯大辦法的這個流程沒有讀到"
+  },
+  {
+   "id": "K9",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫欲申請的台聯大學校及其對應學系須同意"
+  },
+  {
+   "id": "K10",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫加修學校的註冊組審核：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K11",
+   "verdict": "wrong",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c8",
+    "c10"
+   ],
+   "reason": "順序題：答案的審核單位是所屬學系→申請修讀的校系→本校註冊組，流程是學系→註冊組→發函對校審查，沒有加修學校註冊組這一站，順序也與 gold（原校學系→原校註冊組→加修學系→加修學校註冊組）不同（依判斷慣例，順序 keypoint 少站判 wrong；B3 的 run01 也因少站判 wrong）",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容：沒有台聯大辦法完整的四站審核順序（加修學校註冊組沒有出現）"
+  },
+  {
+   "id": "K12",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫兩個學系的站各有承辦人與單位主管簽核：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K13",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫兩個註冊組的站各有承辦人與組長簽核：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K14",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫要繳交中文歷年成績單：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K15",
+   "verdict": "relevant",
+   "claims": [
+    "c12"
+   ],
+   "reason": "答案寫至教務處網頁查看核定名單"
+  },
+  {
+   "id": "K16",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫政大生申請外校雙主修通過會自動放棄校內雙主修：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K17",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫台聯大跨校修讀上限一個雙主修及二個輔系：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 4 項內容，沒有台聯大辦法的這件事（只有北藝大輔系表／安排的類似內容，不算）"
+  },
+  {
+   "id": "K18",
+   "verdict": "relevant",
+   "claims": [
+    "c11",
+    "c16"
+   ],
+   "reason": "答案寫原則上 5 月底公告、7 月接受申請、8 月下旬公布榜單"
+  },
+  {
+   "id": "K19",
+   "verdict": "relevant",
+   "claims": [
+    "c17"
+   ],
+   "reason": "答案寫本校學生跨校修讀雙主修不得以他校雙主修學系畢業"
+  },
+  {
+   "id": "K20",
+   "verdict": "relevant",
+   "claims": [
+    "c9"
+   ],
+   "reason": "答案寫註冊組分機 63279（代表線）；依本批慣例登記表登記的代表線算對"
+  },
+  {
+   "id": "K21",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案寫將申請表送至政大教務處註冊組（行政大樓四樓）",
+   "in_context": true,
+   "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

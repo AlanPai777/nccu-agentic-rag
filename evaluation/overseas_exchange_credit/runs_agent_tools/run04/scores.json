@@ -1,0 +1,537 @@
+{
+  "query_id": "overseas_exchange_credit",
+  "run_id": "run04",
+  "system_version": "1faf1bc",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照）；表單 2026-08（output/ 快照；QP-T01-04-05 為 201909 修訂 8 版）",
+    "live": "2026-11-14（現場）（教務處頁面、辦法 PDF 與通識中心頁面，curl；moltke 表單連結沒有送請求）；各單位聯絡人與樓層的現場依據在 evaluation/registry/"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.1238,
+    "r": 0.3704,
+    "f": 0.1855
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 9,
+    "hit": 2,
+    "accuracy": 0.2222,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "context_chars": 17556,
+    "sentence": {
+      "p": 0.0189,
+      "r": 0.4333,
+      "f": 0.0362,
+      "read": 13,
+      "applicable": 30,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.1491,
+      "r": 0.8108,
+      "f": 0.2518
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "[國內/出國交換選課學分抵免申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)"
+      },
+      {
+        "id": "K2",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K3",
+        "found": true,
+        "matched_reference": "逕至各系所辦公室送件申請"
+      },
+      {
+        "id": "K4",
+        "found": true,
+        "matched_reference": "應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書"
+      },
+      {
+        "id": "K5",
+        "found": true,
+        "matched_reference": "課程大綱等相關文件"
+      },
+      {
+        "id": "K6",
+        "found": true,
+        "matched_reference": "於次學期三分之一基準日前向就讀系辦理學分抵免申請"
+      },
+      {
+        "id": "K7",
+        "found": true,
+        "matched_reference": "擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審"
+      },
+      {
+        "id": "K8",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K9",
+        "found": true,
+        "matched_reference": "經通識教育中心審查通過者，即可將交換學校所修課程抵免為本校一般通識學分"
+      },
+      {
+        "id": "K10",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K11",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K12",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K13",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K14",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K15",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K16",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K17",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K18",
+        "found": true,
+        "matched_reference": "國外學校含有及格成績之成績證明，回國後須至系所或國合處蓋「與正本相符」戳記"
+      },
+      {
+        "id": "K19",
+        "found": true,
+        "matched_reference": "欲抵免之政大課程大綱，須為近十年內開設之一般通識課程（核心通識不得抵免）"
+      },
+      {
+        "id": "K20",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K21",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K22",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K23",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K24",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K25",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K26",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K27",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K28",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K29",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K30",
+        "found": null,
+        "matched_reference": null
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 11,
+    "wrong": 2,
+    "irrelevant": 17,
+    "total": 30,
+    "not_applicable": 5,
+    "excluded": 0,
+    "completeness": 0.3667,
+    "hallucination": 0.0667,
+    "irrelevance": 0.5667
+  },
+  "fact_unit": {
+    "precision": 0.8462,
+    "recall": 0.3667,
+    "f1": 0.5116,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 26,
+    "correct_claims": 13,
+    "precision": 0.5,
+    "recall": 0.3667,
+    "f1": 0.4231,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 0.8462,
+    "supported": 22,
+    "claims": 26,
+    "unsupported_claims": [
+      "c4",
+      "c13",
+      "c15",
+      "c21"
+    ]
+  },
+  "ungrounded_correct_keypoints": [],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K3",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K4",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K5",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K6",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K7",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K8",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K9",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K10",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "wrong"
+    },
+    {
+      "id": "K11",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K12",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K13",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K14",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "分抵免申請，將於成績總表註記「出國選課期間未符修課",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K15",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "wrong"
+    },
+    {
+      "id": "K16",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K17",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K18",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K19",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K20",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K21",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K22",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K23",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K24",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "not_applicable"
+    },
+    {
+      "id": "K25",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "not_applicable"
+    },
+    {
+      "id": "K26",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "not_applicable"
+    },
+    {
+      "id": "K27",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K28",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K29",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "not_applicable"
+    },
+    {
+      "id": "K30",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "not_applicable"
+    }
+  ],
+  "disagreements": [],
+  "warnings": [],
+  "inputs": {
+    "gold_sha256": "d33932b38eaf0e396c37e255f2082896ae28c486a094231795d637fb25209484"
+  }
+}

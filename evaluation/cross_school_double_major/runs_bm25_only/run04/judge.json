@@ -1,0 +1,206 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：使用表單：[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表](https:/"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：使用表單：[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表](https:/"
+    },
+    {
+      "id": "K3",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只有表單名稱帶學士班，沒有寫對象限制",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫不得申請兩校同一或性質相近學系，沒寫只能申請與本系性質不同的學系",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：政大學生申請跨校修讀台灣聯合大學系統（台聯大）之雙主修/輔系，其審核流程需經過「",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：學生填寫申請表後，首先交由目前就讀之主修學系審查是否同意申請修讀跨校雙主修或輔系",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：經主修學系同意後，由註冊組承辦人及組長進行審核。",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：申請件送至加修學校後，由該校對應之加修學系審核是否准予修讀，並核定適用之必修科目",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：經加修學系同意後，由該校註冊組進行最後核定。",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c4",
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：學生填寫申請表後，首先交由目前就讀之主修學系審查是否同意申請修讀跨校雙主修或輔系 / 經主修學系同意後，由註冊組承辦人及組長進行審核。 / 申請件送至加修學校後，由該校對應之加修學系審核是否准予修讀，並核定適用之必修科目 / 經加修學系同意後，由該校註冊組進行最後核定。",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫兩個學系站各有承辦人與單位主管簽核",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫原校註冊組由承辦人及組長審核，沒寫加修學校註冊組也是",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案：申請結果將公告於政大教務處網頁，請學生自行查詢。",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K16",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "寫的是校內輔系放棄，沒有寫放棄雙主修",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫輔系上限兩個",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "63279 是註冊組的代表線（括號把它標成主管／組長，配錯記在 K22）",
+      "in_context": true,
+      "context_quote": "格有疑義，\n\n    請來電註冊組(02)29393091分機63279詢問。\n\n三、學位證書領取方式"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：辦理地點：行政大樓四樓教務處註冊組。"
+    },
+    {
+      "id": "K22",
+      "verdict": "wrong",
+      "claims": [
+        "c6"
+      ],
+      "reason": "把代表線 63279 標成「承辦單位主管/組長」的分機；組長王揚忠的分機是 63273（使用者 2026-11-30 決定 A）",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

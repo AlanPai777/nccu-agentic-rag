@@ -1,0 +1,25 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到「休學申請書」，沒有表單編號",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-03-02 與休學/保留學籍申請書：讀到的文字沒有這個表單編號與連結"
+    },
+    {
+      "id": "K2",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這份表單的下載連結；列的是表單服務系統（無連結）和歷史系、台文所自己的表單頁，都標明是系所專屬表單",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-03-02 與休學/保留學籍申請書：讀到的文字沒有這個表單編號與連結"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

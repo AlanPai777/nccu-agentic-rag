@@ -1,0 +1,171 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "每學期選課上限為 10 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "法律學系【博士班】專業必修科目一覽表",
+          "verified": true,
+          "start": 51,
+          "end": 69
+        },
+        {
+          "item": "E2",
+          "quote": "博士班研究生每學期選課 上限為10學分",
+          "verified": true,
+          "start": 479,
+          "end": 498
+        }
+      ],
+      "why": "法律學系博士班科目一覽表明載博士班研究生每學期選課上限為10學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        73,
+        87
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "選課須經指導教授同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "選課須經指導教授同意",
+          "verified": true,
+          "start": 499,
+          "end": 509
+        }
+      ],
+      "why": "同一份法律學系博士班修課特殊規定明載選課須經指導教授同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        93,
+        103
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "修習之語文學分不列入畢業學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "且修習之語文學分不列入畢業學分",
+          "verified": true,
+          "start": 510,
+          "end": 525
+        }
+      ],
+      "why": "同一份法律學系博士班修課特殊規定明載語文學分不列入畢業學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        112,
+        126
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "法律學系博士班專業必修科目一覽表（113-115學年度）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "法律學系【博士班】專業必修科目一覽表\n〔115學年度入學學生適用〕",
+          "verified": true,
+          "start": 51,
+          "end": 84
+        },
+        {
+          "item": "E3",
+          "quote": "法律學系【博士班】專業必修科目一覽表\n〔114學年度入學學生適用〕",
+          "verified": true,
+          "start": 51,
+          "end": 84
+        },
+        {
+          "item": "E4",
+          "quote": "法律學系【博士班】專業必修科目一覽表\n〔113學年度入學學生適用〕",
+          "verified": true,
+          "start": 51,
+          "end": 84
+        }
+      ],
+      "why": "證據中有法律學系博士班113、114、115學年度的專業必修科目一覽表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        137,
+        165
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "https://aca.nccu.edu.tw/download/must/115/phd/651d.pdf",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "651d.pdf"
+        }
+      ],
+      "why": "此網址在 E2 的 sources 中，該項目內容為法律學系博士班115學年度專業必修科目一覽表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        166,
+        220
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "https://law.nccu.edu.tw/xhr/archive/download?file=666a6492dca3a3744bd578cb",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "download?file=666a6492dca3a3744bd578cb"
+        }
+      ],
+      "why": "此網址在 E5 的 sources 中，該項目內容為法律學系博士班113學年度專業必修科目一覽表。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        223,
+        297
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

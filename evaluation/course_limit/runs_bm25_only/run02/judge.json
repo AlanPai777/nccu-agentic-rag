@@ -1,0 +1,65 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這項學分規定",
+      "in_context": false,
+      "context_reason": "搜尋讀到的文字，沒有學士班25 學分的規定"
+    },
+    {
+      "id": "K2",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這項學分規定",
+      "in_context": false,
+      "context_reason": "搜尋讀到的文字，沒有學士班雙主修 31 學分的規定"
+    },
+    {
+      "id": "K3",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這項學分規定",
+      "in_context": false,
+      "context_reason": "搜尋讀到的文字，沒有學士班輔系 28 學分的規定"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這項學分規定",
+      "in_context": false,
+      "context_reason": "搜尋讀到的文字，沒有學士班超修減修的規定"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案只給法律系博士班上限 10 學分，沒有說碩博士班由各系所自定（單一系所的規定不等於陳述該事實）",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有「碩、博士班學分由各系所自定」的說法"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這項學分規定",
+      "in_context": false,
+      "context_reason": "搜尋讀到的文字，沒有學士班第一至第三學年下限 12 學分的規定"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給這項學分規定",
+      "in_context": false,
+      "context_reason": "搜尋讀到的文字，沒有學士班第四學年下限 10 學分的規定"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

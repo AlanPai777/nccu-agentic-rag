@@ -1,0 +1,33 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案說沒有查到電話",
+      "in_context": true,
+      "context_quote": "w 總機電話：02-29393091 緊急事件通聯窗口（24小時"
+    },
+    {
+      "id": "K2",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K3",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

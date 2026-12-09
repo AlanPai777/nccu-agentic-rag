@@ -1,0 +1,20 @@
+{
+  "name": "www_campus_announcements_p2",
+  "url": "https://www.nccu.edu.tw/p/403-1000-206-2.php?Lang=zh-tw",
+  "note": "The second page of the campus announcements list. The first page's own script holds the address pattern /p/403-1000-206-PAGE.php, and this checks that a plain GET of page 2 works.",
+  "fetched_at": "2026-11-25T17:31:35+08:00",
+  "status": 200,
+  "final_url": "https://www.nccu.edu.tw/p/403-1000-206-2.php?Lang=zh-tw",
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+    [
+      "https://www.nccu.edu.tw/p/403-1000-206-2.php?Lang=zh-tw",
+      200
+    ]
+  ],
+  "elapsed": 0.38,
+  "kind": "page",
+  "robots_allowed": true,
+  "method": "GET",
+  "bytes": 71369
+}

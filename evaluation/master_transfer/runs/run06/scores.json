@@ -1,0 +1,539 @@
+{
+  "query_id": "master_transfer",
+  "run_id": "run06",
+  "system_version": "1faf1bc",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照）；表單 2026-08（output/ 快照；QP-T01-05-05 為 112年11月版）",
+    "live": "2026-11-13（現場）（教務處頁面，curl；兩個 moltke 表單連結回 302 轉登入頁，沒有跟隨）；註冊組聯絡人與樓層的現場依據在 evaluation/registry/"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.2534,
+    "r": 0.4596,
+    "f": 0.3267
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 5,
+    "hit": 4,
+    "accuracy": 0.8,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      2,
+      4,
+      5,
+      7
+    ],
+    "context_chars": 4608,
+    "sentence": {
+      "p": 0.0781,
+      "r": 0.8214,
+      "f": 0.1426,
+      "read": 23,
+      "applicable": 28,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.1778,
+      "r": 0.7052,
+      "f": 0.2841
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "□同意轉出本系所(組) □不同意轉出本系所(組)"
+      },
+      {
+        "id": "K2",
+        "found": true,
+        "matched_reference": "□同意轉入本系所(組) □不同意轉入本系所(組)"
+      },
+      {
+        "id": "K3",
+        "found": true,
+        "matched_reference": "申請案經學生原就讀系所及轉入所同意並送教務處複核後，註冊組據以處理學籍等後續事宜"
+      },
+      {
+        "id": "K4",
+        "found": true,
+        "matched_reference": "擬核准自 學年度第 學期 起轉入 系所(組)"
+      },
+      {
+        "id": "K5",
+        "found": true,
+        "matched_reference": "註冊組組長"
+      },
+      {
+        "id": "K6",
+        "found": true,
+        "matched_reference": "教務長"
+      },
+      {
+        "id": "K7",
+        "found": true,
+        "matched_reference": "(如轉入所不同 意，請逕送回原系所並通知學生。)"
+      },
+      {
+        "id": "K8",
+        "found": true,
+        "matched_reference": "碩士班學生於修業第二學年開始前，得經原肄業所及擬轉入所雙方主管同意，申請轉所，並以一次為限"
+      },
+      {
+        "id": "K9",
+        "found": true,
+        "matched_reference": "並以一次為限"
+      },
+      {
+        "id": "K10",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K11",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K12",
+        "found": true,
+        "matched_reference": "一般研究所學生與在職專班學生不得互轉"
+      },
+      {
+        "id": "K13",
+        "found": true,
+        "matched_reference": "系所經報教育部核備有學籍分組者得申請轉組"
+      },
+      {
+        "id": "K14",
+        "found": true,
+        "matched_reference": "碩士班辦理轉所之規定，由各所自訂並明列於修業規定中"
+      },
+      {
+        "id": "K15",
+        "found": true,
+        "matched_reference": "學生申請轉所當學期不得休學"
+      },
+      {
+        "id": "K16",
+        "found": true,
+        "matched_reference": "若於申請核准後，辦理休學者，其轉所自始無效"
+      },
+      {
+        "id": "K17",
+        "found": true,
+        "matched_reference": "並不得再申請更改或轉回原所"
+      },
+      {
+        "id": "K18",
+        "found": true,
+        "matched_reference": "轉所於新學期生效"
+      },
+      {
+        "id": "K19",
+        "found": true,
+        "matched_reference": "學生應於轉所生效當學期開學日起二週內填寫學分認定申請書並附成績單"
+      },
+      {
+        "id": "K20",
+        "found": true,
+        "matched_reference": "送轉入系所辦理 學分認定審核"
+      },
+      {
+        "id": "K21",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K22",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K23",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K24",
+        "found": true,
+        "matched_reference": "表單編號：QP-T01-05-05"
+      },
+      {
+        "id": "K25",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K26",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K27",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K28",
+        "found": null,
+        "matched_reference": null
+      },
+      {
+        "id": "K29",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K30",
+        "found": null,
+        "matched_reference": null
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [
+    {
+      "id": "K10",
+      "reason": "gold 沒說明「上學期／下學期」是申請所在的學期還是生效學期，答案兩種說法都可能；先不計分",
+      "issue": "F39",
+      "since": "2026-11-15",
+      "judged": "relevant",
+      "judge_reason": "答案：申請期間：上學期為 12/1 至 12/31；下學期為 6/1 至 6/30。"
+    },
+    {
+      "id": "K11",
+      "reason": "gold 沒說明「上學期／下學期」是申請所在的學期還是生效學期，答案兩種說法都可能；先不計分",
+      "issue": "F39",
+      "since": "2026-11-15",
+      "judged": "relevant",
+      "judge_reason": "答案：申請期間：上學期為 12/1 至 12/31；下學期為 6/1 至 6/30。"
+    }
+  ],
+  "keypoint": {
+    "relevant": 18,
+    "wrong": 0,
+    "irrelevant": 10,
+    "total": 28,
+    "not_applicable": 0,
+    "excluded": 2,
+    "completeness": 0.6429,
+    "hallucination": 0.0,
+    "irrelevance": 0.3571
+  },
+  "fact_unit": {
+    "precision": 1.0,
+    "recall": 0.6429,
+    "f1": 0.7826,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 20,
+    "correct_claims": 15,
+    "precision": 0.75,
+    "recall": 0.6429,
+    "f1": 0.6923,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 1.0,
+    "supported": 20,
+    "claims": 20,
+    "unsupported_claims": []
+  },
+  "ungrounded_correct_keypoints": [],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K3",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K4",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "註冊組組長 |  |  |  | 教務長 |\n|  |  | 擬核准自 學年度第 學期 起轉入 系所(",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K5",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "簽章) |  |  |\n| 教 務 處 審 核 |  | 註冊組承辦人 | 註冊組組長 |  |  |  | 教務長 |\n|  |  | 擬核准自 學年度第 學期",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K6",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K7",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K8",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K9",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K10",
+      "verdict": "excluded",
+      "in_context": null,
+      "in_context_source": "excluded",
+      "stated_correctly": null,
+      "grounded": null,
+      "excluded_reason": "gold 沒說明「上學期／下學期」是申請所在的學期還是生效學期，答案兩種說法都可能；先不計分"
+    },
+    {
+      "id": "K11",
+      "verdict": "excluded",
+      "in_context": null,
+      "in_context_source": "excluded",
+      "stated_correctly": null,
+      "grounded": null,
+      "excluded_reason": "gold 沒說明「上學期／下學期」是申請所在的學期還是生效學期，答案兩種說法都可能；先不計分"
+    },
+    {
+      "id": "K12",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K13",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "經報教育部核備有學籍分組者得申請轉組。 2.碩士班學",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K14",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "理轉所之規定，由各所自訂並明列於修業規定中；轉所經",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K15",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K16",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K17",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "不得再申請更改或轉回原所。 4.碩士班轉所申請期間：",
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K18",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K19",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K20",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K21",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K22",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K23",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K24",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K25",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K26",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K27",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K28",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K29",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K30",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": [],
+  "inputs": {
+    "gold_sha256": "2039bcd61aee5c4b538d2f93219b34b29b3584ef342a1b6568e1658b006eb233"
+  }
+}

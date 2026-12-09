@@ -1,0 +1,179 @@
+{
+  "query_id": "leave_and_library_phone",
+  "run_id": "run04",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "學生因特殊事故可申請休學",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "依據本校學則規定，學生因特殊事故得提出休學申請"}
+      ],
+      "why": "教務處 FAQ 明載學生因特殊事故得提出休學申請。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "期限為二學年",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "休學期限為二學年"}
+      ],
+      "why": "證據載明休學期限為二學年。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "一次可申請 1 至 4 學期",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "學生可一次申請1學期至4學期"}
+      ],
+      "why": "證據載明一次可申請1學期至4學期。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "申請休學之程序應先經所屬學系（所）同意",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "申請之程序應先經學系所同意"}
+      ],
+      "why": "證據載明申請程序應先經學系所同意。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "請向教務處註冊組辦理",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說有疑問可洽註冊組，沒有說休學申請要向註冊組提交辦理。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "每學期休學截止日為學校年度行事曆所訂之「期末考試前一天」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "每學期休學截止日為學校年度行事曆所訂期末考試前一天"}
+      ],
+      "why": "證據逐字載明此截止日。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "教務處註冊組（行政大樓四樓）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "行政大樓四樓只出現在教務處網頁頁尾地址，沒有任何證據說註冊組位於該樓層。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "分機 63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "註冊組分機 63279"}
+      ],
+      "why": "證據載明註冊組分機為63279。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "辦理休學後，請洽學務處生僑組依標準辦理學費退費",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "一、學生學期間辦理休退學後，本校學務處生僑組會依標準進行退費，此部份請洽"}
+      ],
+      "why": "證據載明休退學後由學務處生僑組依標準退費，請洽該組辦理。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "休學期間可繼續使用學校電子郵件功能，直到學籍狀態註銷為止",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "休學期間可以繼續使用電子郵件功能，直到學籍狀態註銷為止。"}
+      ],
+      "why": "電算中心頁面載明相同內容。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "若欲報名「暑修通識課程」，則必須先辦理復學，持有在學證明方可註冊",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "我現在休學，可以報名暑修通識嗎？"},
+        {"item": "E3", "quote": "不行喔，要先復學，有在學證明才能至網站完成註冊程序"}
+      ],
+      "why": "通識中心問答載明休學中須先復學並有在學證明才能完成註冊。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "已完成休學程序之學生，可至中正圖書館服務櫃台親自申請休學學生借書證",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "第一條 適用對象：本校已辦理完成休學程序之學生。"},
+        {"item": "E5", "quote": "至中正圖書館服務櫃台親自辦理"}
+      ],
+      "why": "借書證辦法載明適用對象與親自辦理地點。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "需攜學生證",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "第二條 申請方式：攜學生證"}
+      ],
+      "why": "辦法載明申請時攜學生證。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "繳交保證金 3,000 元",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "繳交保證金新台幣參仟元"}
+      ],
+      "why": "辦法載明保證金為參仟元。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "年費（一學年 1,000 元",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "年費一學年新台幣壹仟元"}
+      ],
+      "why": "辦法載明一學年年費壹仟元。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "一學期 500 元",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "一學期新台幣伍佰元"}
+      ],
+      "why": "辦法載明一學期伍佰元。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "服務地點： 中正圖書館服務櫃台（辦理借書證",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "國立政治大學休學學生借書證申請辦法"},
+        {"item": "E5", "quote": "至中正圖書館服務櫃台親自辦理"}
+      ],
+      "why": "辦法載明休學學生借書證在中正圖書館服務櫃台辦理。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "及歸還書籍",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有說在中正圖書館服務櫃台歸還書籍；研習中心申請單只說至圖書館確認歸還並蓋章。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "相關單位： 中正圖書館典閱組",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "【中正圖書館典閱組】"}
+      ],
+      "why": "休、退學申請單的圖書館蓋章欄列出中正圖書館典閱組（該表單適用於教師研習中心學員）。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

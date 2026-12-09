@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "elapsed_seconds": 11.6,
+  "query_id": "leave_of_absence",
+  "query": "如何辦理休學",
+  "run_id": "run01",
+  "label": "batch07 Q2-Q11",
+  "started_at": "2026-11-23T21:28:24+08:00",
+  "finished_at": "2026-11-23T21:28:36+08:00",
+  "system": "bm25_only",
+  "system_version": "1796a95+uncommitted",
+  "model": "gemma4:31b-cloud",
+  "live": true,
+  "browser": true,
+  "live_fetch_env": null,
+  "answer_raw": "辦理休學的詳細操作流程如下：\n\n### 一、 休學申請流程\n**第一步：填寫申請單**\n*   **準備表單：** 填寫「休學申請單」。\n*   **注意事項：** 申請程序應先經所屬學系（所）同意。\n*   **辦理地點：** 持填妥的申請單至所屬學系（所）辦公室辦理核章。\n\n**第二步：送件至教務處**\n*   **攜帶資料：** \n    1. 已核章之「休學申請單」。\n    2. 學生證（由承辦人員查驗後當場發還）。\n*   **送件地點：** 教務處註冊組（行政大樓四樓）。\n*   **聯絡人：** 註冊組分機 63279（負責受理休學業務之系所服務櫃台）。\n\n**第三步：領取證明**\n*   **領取時間：** 送件後三天。\n*   **領取方式：** 可至註冊組領取「休學證明書」，或於申請時檢附貼足郵資之回郵信封乙個。\n\n---\n\n### 二、 重要規定與限制\n1.  **申請期限：**\n    *   每學期休學截止日為學校年度行事曆所訂之**期末考試前一天**，逾期不予受理。\n2.  **休學年限：**\n    *   休學期限總計為**二學年**。\n    *   每次申請可選擇 1 學期至 4 學期。\n    *   若二學年額度用完，因重病或特殊事故經專案簽請校長同意，可延長休學 1 學期或 1 學年（以一次為原則）。\n3.  **學費退費：**\n    *   學期間辦理休學後，將由學務處生僑組依標準進行退費，請洽生僑組辦理。\n    *   **新生/轉學生注意：** 入學第一學期於繳費註冊截止日前辦理休學者免繳費用；截止日後申請者，須先繳費後始得辦理。\n4.  **學籍狀態：**\n    *   延誤註冊逾二週且未完成繳費、休學或保留學籍者，未逾休學年限者將被「令休學」。\n    *   休學期間之修課紀錄將予以刪除。\n5.  **電子郵件權限：**\n    *   休學期間可以繼續使用學校電子郵件，直到學籍狀態註銷為止。\n\n**來源：**\n*   https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30\n*   https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf\n*   https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊\n*   https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw\n\n---\n【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30（11/23 21:28）\n- 已與官網核對，內容無變動：4 頁\n  - https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw（11/23 21:28）\n  - https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf（11/23 21:28）\n  - https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊（11/23 21:28）\n  - https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊（11/23 21:28）",
+  "answer_body": "辦理休學的詳細操作流程如下：\n\n### 一、 休學申請流程\n**第一步：填寫申請單**\n*   **準備表單：** 填寫「休學申請單」。\n*   **注意事項：** 申請程序應先經所屬學系（所）同意。\n*   **辦理地點：** 持填妥的申請單至所屬學系（所）辦公室辦理核章。\n\n**第二步：送件至教務處**\n*   **攜帶資料：** \n    1. 已核章之「休學申請單」。\n    2. 學生證（由承辦人員查驗後當場發還）。\n*   **送件地點：** 教務處註冊組（行政大樓四樓）。\n*   **聯絡人：** 註冊組分機 63279（負責受理休學業務之系所服務櫃台）。\n\n**第三步：領取證明**\n*   **領取時間：** 送件後三天。\n*   **領取方式：** 可至註冊組領取「休學證明書」，或於申請時檢附貼足郵資之回郵信封乙個。\n\n---\n\n### 二、 重要規定與限制\n1.  **申請期限：**\n    *   每學期休學截止日為學校年度行事曆所訂之**期末考試前一天**，逾期不予受理。\n2.  **休學年限：**\n    *   休學期限總計為**二學年**。\n    *   每次申請可選擇 1 學期至 4 學期。\n    *   若二學年額度用完，因重病或特殊事故經專案簽請校長同意，可延長休學 1 學期或 1 學年（以一次為原則）。\n3.  **學費退費：**\n    *   學期間辦理休學後，將由學務處生僑組依標準進行退費，請洽生僑組辦理。\n    *   **新生/轉學生注意：** 入學第一學期於繳費註冊截止日前辦理休學者免繳費用；截止日後申請者，須先繳費後始得辦理。\n4.  **學籍狀態：**\n    *   延誤註冊逾二週且未完成繳費、休學或保留學籍者，未逾休學年限者將被「令休學」。\n    *   休學期間之修課紀錄將予以刪除。\n5.  **電子郵件權限：**\n    *   休學期間可以繼續使用學校電子郵件，直到學籍狀態註銷為止。\n\n**來源：**\n*   https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30\n*   https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf\n*   https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊\n*   https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw",
+  "stripped": {
+    "disclosure": "【資料狀態】（由系統依實際抓取結果產生）\n- 已與官網核對，內容已更新：1 頁\n  - https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30（11/23 21:28）\n- 已與官網核對，內容無變動：4 頁\n  - https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw（11/23 21:28）\n  - https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf（11/23 21:28）\n  - https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊（11/23 21:28）\n  - https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊（11/23 21:28）",
+    "sources": "",
+    "rationale": []
+  },
+  "context": [
+    {
+      "message_index": 0,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 5054 字，標題: 45-faq?Itemid=1071&start=30，subdomain: aca\n[live:src status=live_changed kind=page checked=2026-11-23T21:28 snap=2026-08-19 tls=0 t=45-faq%3FItemid%3D1071%26start%3D30 url=https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30]\n\n全文：\nFAQ    \n\n                                    學生證遺失了，要怎麼辦？                             \n\n一、遺失的話，先別急著掛失補發，可先到校門口駐警班找找看。一經確認補發，該學生證即便尋回，也無法再恢復使用（如悠遊卡、學校門禁及圖書館權限等功能）！\n\n二、確實找不到，請登入iNCCU愛政大/校務系統web入口/學生資訊系統/資訊服務-「學生證補發申請（或學生證遺失辦理離校申請）」，進行補發申請。經確認後，列印申請書，再至註冊組走廊自動繳費機繳費（工本費155元）後，持收據及申請書至註冊組系所服務櫃台辧理。\n\n三、申請書紙本送交至教務處註冊組後的二個工作天（不含送件當日)即可憑身分證（或有照片的健保卡、駕照、居留證、護照等）正本至註冊組所屬系所服務櫃台領取新卡。\n\n四、申請期間如有借書需求，可申請臨時學生證（需2吋照片1張）。\n\n五、提醒您：本校悠遊學生證為無記名式悠遊卡，可領到新卡後，至悠遊卡官網->悠遊卡記名設定與掛失->學生/軍警-記名/變更資料進行記名，以保障悠遊卡相關權益。\n \n\n \n\n                                    即將開學，前一學期成績仍未到齊，應如何處理？                             \n\n一、可逕洽開課單位請老師儘速評分。\n\n二、寄電子郵件至教務處：This email address is being protected from spambots. You need JavaScript enabled to view it.，由註冊組聯絡老師或請開課\n\n　　單位協助催請老師評分。 \n\n※如有任何疑問，請洽註冊組分機：63279\n \n\n \n\n                                    成績疑義之處理？                             \n\n一、學生科目成績以成績系統登錄資料為準，學生對於其成績有疑義時，應先向教務處查明是否係教師紙本成績報告單登錄有誤，如無誤或為教師網路登錄該科目成績，則請同學逕洽任課教師或由開課單位協助，如未獲適當處理，得提出申訴。\n\n \n\n二、其因教師登記或核算錯誤要求更改時，未涉及學生是否退學，由任課教師書面證明，並經院、系(所)務相關會議討論通過，簽請教務長同意後，再交由註冊組更改登錄。\n\n \n\n三、成績之更改，涉及學生是否退學者，除須經前項程序外，並簽請校長核定，提行政會議討論決定。\n\n \n\n四、成績更正案之程序全部完成時，若已超過當學期排名作業時間者，不得再重新排名，以免損及其他學生權益。\n\n \n\n※如有任何疑問，請洽註冊組分機：63279。 \n\n \n\n \n\n                                    學士班學業成績優良獎勵？                            \n\n學士班學生學業成績表現優良為系(班)排名前百分之五，由教務處註冊組於每學期開學後一個月內簽報校長核定，發給學生獎金肆仟元及獎狀乙紙。獎金以轉帳方式轉入受獎學生之存款帳戶，獎狀則轉請學系辦公室發放。\n\n※如有任何疑問，請洽註冊組分機：63279。\n \n\n \n\n                                    出國選課後，成績如何採認？                             \n\n一、學生出國選課回國後，請填寫「出國選課抵免學分申請表」並附成績單辦理抵\n\n　　免手續。\n\n二、學生得抵免之課程會呈現於學校成績單上。\n\n三、出國選課若抵免通識、體育、輔系或雙修課程，應再洽相關單位核定。\n\n※如有任何疑問，請洽註冊組分機：63279。 \n \n\n \n\n                                    保留入學資格與保留學籍有何不同？                             \n\n一、保留入學資格是指學生當學年度不入學，於保留期間屆滿後，於新一學年度起入學，並給予新學年之學號，所以保留入學是以「學年」為單位。\n\n二、保留學籍則則限定在因服兵役、懷孕或撫育三歲以下幼兒需暫停學業者，保留學籍以學期為單位，經同意保留學籍，待期滿復學，沿用舊學號。\n\n三、新生申辦保留入學資格或保留學籍前，須經完成入學學歷（力）查驗。\n\n※如有任何疑問，請洽註冊組分機：63279。\n \n\n \n\n                                    本校學生申請休學有時間限制嗎？                             \n\n依據本校學則規定，學生因特殊事故得提出休學申請，休學期限為二學年，學生可一次申請1學期至4學期，申請之程序應先經學系所同意。若於2學年休學額度均已用完，因重病或特殊事故經專案簽請校長同意，得多延長休學1學期或1學年。\n\n※如有任何疑問，請洽註冊組分機：63279。\n \n\n \n\n                                    學生於學期間申請休學或退學，還可以退學費嗎？休學有沒有截止日？                             \n\n一、學生學期間辦理休退學後，本校學務處生僑組會依標準進行退費，此部份請洽\n\n　　生僑組辦理。\n\n二、依學則規定，每學期休學截止日為學校年度行事曆所訂期末考試前一天。\n\n※如有任何疑問，請洽註冊組分機：63279。\n \n\n \n\nMore Articles …\n\n[選課選到要繳學分費的課，要如何繳費？學分費未繳，會如何？](https://aca.nccu.edu.tw/en/component/content/article/4023-選課選到要繳學分費的課，要如何-3?catid=51&Itemid=1071)\n\n[什麼是棄修？棄修期間是什麼時候？有沒有限制？](https://aca.nccu.edu.tw/en/component/content/article/4025-什麼是棄修？棄修期間是什麼時候-3?catid=51&Itemid=1071)\n\n Subcategories \n\n[課程精實相關](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/46-課程精實相關?Itemid=1071)\n\n[證明文件申辦](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/47-證明文件申辦?Itemid=1071)\n\n[學生證業務](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/48-學生證業務?Itemid=1071)\n\n[成績業務](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/49-成績業務?Itemid=1071)\n\n[學籍業務](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/50-學籍業務?Itemid=1071)\n\n[選課業務](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/51-選課業務?Itemid=1071)\n\n[畢業相關](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/52-畢業相關?Itemid=1071)\n\n[教學意見及教學大綱](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/53-教學意見及教學大綱?Itemid=1071)\n\n[通識課程](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/55-通識課程?Itemid=1071)\n\n[開排課](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/56-開排課?Itemid=1071)\n\n[教室問題](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/57-教室問題?Itemid=1071)\n\n[隨堂考題送印](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/58-隨堂考題送印?Itemid=1071)\n\n[必修科目修訂](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/59-必修科目修訂?Itemid=1071)\n\n[學分學程申請及開課](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/60-學分學程申請及開課?Itemid=1071)\n\n[專業基礎整合課程](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/61-專業基礎整合課程?Itemid=1071)\n\n[服務學習課程](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/63-服務學習課程?Itemid=1071)\n\n[增設調整院系及學位學程](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/65-增設調整院系及學位學程?Itemid=1071)\n\n[校務發展相關研究計畫](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/66-校務發展相關研究計畫?Itemid=1071)\n\n[招生名額總量](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/67-招生名額總量?Itemid=1071)\n\n[課程地圖](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/68-課程地圖?Itemid=1071)\n\n[數位證明](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/69-數位證明（電子成績單）?Itemid=1071)\n\n[其他問答](https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq/70-其他問答?Itemid=1071)\n\n                    Page 4 of 13\n\n116011台北市文山區指南路二段64號 行政大樓四樓 Contact Us\n\n【頁尾聯絡資訊】\n電話 886-2-29393091 傳真 886-2-29394044 教務長室分機 62162 註冊組分機 63279 課務組分機 62185 綜業組分機 67892 通識中心分機 67874 教發中心分機 62865 教務處聯絡信箱: mainshow@nccu.edu.tw"
+    },
+    {
+      "message_index": 1,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 1885 字，標題: 426-1001-11.php?Lang=zh-tw，subdomain: cc\n[live:src status=live_same kind=page checked=2026-11-23T21:28 snap=2026-08-19 tls=0 t=426-1001-11.php%3FLang%3Dzh-tw url=https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw]\n\n全文：\n電子郵件\n\n操作\n\n[手機如何收信？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD01)\n\n建議使用@Mail2000 app\n\n一、安裝與設定\n\n二、操作介面\n\n功能選單： 點選右上方的功能選單，即可顯示所有 Mail2000 行動版的功能；最下方隱藏選單，可以協助操作：（由左至右）回上一頁、重新整理、設定。\n\n信件匣查閱： 所選取信件匣內的信會依照日期區隔\n\n對於特定信件往右滑動，該信件下方會顯示可以針對這封信件進行的操作：（由左至右）置頂、回信、轉寄、搬移、刪除 。\n\n \n\n[您可能想問]\n\n首次打開app出現以下畫面，該選哪一個呢？\n\n答：請選第一個。\n\n[如何使用郵件軟體(例如Outlook)收取信件？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD02)\n\n請見[操作說明](https://nccu.edu.tw/m2kv8/sp1/tw/1.5.html)。\n\n諮詢電話：校內分機67157。\n\n[備份郵件、通訊錄等操作問題](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD02-1)\n\n信箱各項操作問題，請見[操作說明](https://nccu.edu.tw/m2kv8/sp1/tw/index.html)。\n\n諮詢電話：校內分機67157。\n\n容量\n\n[學校電子郵件寄送單一信件的大小是多少？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD03)\n\n單封郵件可收及可寄出的上限為25MB。\n\n[信箱空間有多大？如何看剩餘容量？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD08)\n\n教職員10240MB(10GB)、學生2048MB(2GB)。\n\n查看信箱空間：\n\n請自左側功能選單中，點選「信箱服務」→「信箱資訊」，即可閱覽信箱資訊。\n\n[如何擴大教職員工電子郵件空間？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD04)\n\n先啟用備援信箱(申請方式：由iNCCU愛政大登入後，右上方[個人設定]->[個人基本資料維護]->[備援信箱]->啟用)\n\n再將申請表送至計中一樓服務台或公文交換至「電算中心網路組」。\n\n使用權限\n\n[休學期間可以繼續使用學校的電子郵件嗎？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD05)\n\n可以。\n\n休學期間可以繼續使用電子郵件功能，直到學籍狀態註銷為止。\n\n[畢業後的信箱可以一直使用嗎？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD06)\n\n可以。\n\n畢業生帳號在畢業後會自動留用為校友信箱！\n\n依基本流程，畢業生在畢業後帳號保留六個月，之後轉校友信箱，因此原則上在每年7/1當天開始執行移轉動作。\n\n而在校生信箱空間是1GB，校友信箱只有100MB，因此在移轉後可能會有信箱空間不足狀況發生，請自行清理空間或做重要郵件備份。\n\n校友信箱，若有超過連續 180天 未登入信箱將自動刪除不另通知！校友主機不提供POP3服務，將無法經由Outlook等郵件軟體收信。\n\n校友信箱忘記密碼或要申請重建帳號，均採線上辦理，請由政大全球校友服務網（ [http://www.alumni.nccu.edu.tw](http://www.alumni.nccu.edu.tw) ）以校友帳號登入後申請！\n\n[離職職員的電子郵件信箱可以保留多久？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD07)\n\n離職職員的電子郵件信箱可以保留90天。\n\n[退休教職員的電子信箱能否繼續使用？](https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw#collapseD09)\n\n可以。\n\n於退休時辦理電子郵件帳號保留，即可永久使用，無連續六個月未使用即停權之限制。"
+    },
+    {
+      "message_index": 2,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 779 字，標題: 辦理學生申請休(復)學作業流程.pdf，subdomain: tailit\n[live:src status=live_same kind=page checked=2026-11-23T21:28 snap=2026-08-19 tls=0 t=%E8%BE%A6%E7%90%86%E5%AD%B8%E7%94%9F%E7%94%B3%E8%AB%8B%E4%BC%91%28%E5%BE%A9%29%E5%AD%B8%E4%BD%9C%E6%A5%AD%E6%B5%81%E7%A8%8B.pdf url=https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf]\n\n全文：\n辦理學生申請休(復)學作業流程\n業務單位：教務處註冊組\n承辦人員：註冊組各系所服務櫃台\n職務代理：職務指定之代理人\n聯絡電話：02-29393091 轉63279\n辦理休學時間：一、當學期已註冊者：行事曆訂定之休學截止日前提出申請，逾期\n不予受理。\n二、當學期未註冊，未逾第四十一條所定休學年限者即令休學。\n三、休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳\n費通知單，繳費後即完成復學註冊手續。\n法令依據：本校學則第四十一及四十三條。\n注意事項：一、學生因特殊事故得申請休學、延長休學或退學；申請當學期休學者，\n須於期末考試以前辦理，逾期不予受理。\n學生申請休學，得由學校一次核准一學期至二學年。休學累計以二\n學年為原則，期滿因重病或特殊事故需再申請延長休學一學期或一\n學年者，得專案報請校長核准，申請延長休學以一次為原則。\n請准休學學生，其休學期間之修課紀錄予以刪除。\n二、學生休學或保留學籍期滿即應復學，如於尚未期滿前提早復學，應\n於復學之當學期加退選前辦理完成復學程序，並依規定期限辦妥註\n冊相關事宜。復學時仍應在原肄業系（所）相銜接之學年或學期肄\n業；學期中途休學或保留學籍者，復學時應入原肄業之年級或學期\n肄業。\n作 業 流 程\n1.正常復學：學生休學期滿即應復學，\n填寫休學申請單\n並依規定期限辦妥註冊相關事宜。\n..\n2.提早復學：於欲復學之當學期加退選\n結束前以書面提出申請。\n至會簽單位登記核章（詳申請單） 3.原保留入學資格，因保留原因消失欲\n提早復學（入學）者，限於第一學期\n申請（每年八月），第二學期不得申\n請攜帶 1.休學申請單 請入學。\n2.學生證（查驗後當場發還），\n送教務處註冊組辦理。三天後可至\n註冊組領取休學證明書或於申請\n學生復學後仍須依規定完成註冊相關\n時檢附貼足郵資回郵信封乙個。\n手續。\n107.11修訂"
+    },
+    {
+      "message_index": 3,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 883 字，標題: 繳費註冊，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-23T21:28 snap=2026-08-19 tls=0 t=%E7%B9%B3%E8%B2%BB%E8%A8%BB%E5%86%8A url=https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊]\n\n全文：\n繳費註冊\t\t\t\n\n \n\n註冊訊息\n\n請詳閱[115-1註冊通知單](https://aca.nccu.edu.tw/db/upload/115-1註冊通知單_中文版.pdf)\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理。\n\n \n\n相關訊息，敬請參考此教務處[連結](https://aca.nccu.edu.tw/zh/component/blankcomponent/?view=default&Itemid=3145)。 \n\n \n\n相關訊息，敬請參考此路徑：政大首頁/在校學生/常見連結/[學生學雜費/學分費查詢系統](https://moltke.nccu.edu.tw/stuschfee_SSO/index.jsp) \n\n \n\n相關訊息，敬請參考出納組公告[網頁](https://cashier.nccu.edu.tw/PageDoc?fid=8397)\n\n \n\n學生於完成繳費註冊後，得以以下二種方式辦理在學證明：\n\n一、線上列印在學證明書：\n\n＊列印出的在學證明已有套印章戳，免再蓋章。\n\n路徑一：政大首頁/在校學生/常見連結/當學期在學證明列印\n\n路徑二：登入iNCCU/校務系統Web入口/學生資訊系統/當學期在學證明列印服務\n\n二、學生證原尺寸正反面影印加蓋學籍及日期章：\n\n同學持學生證原尺寸正反面影本至註冊組，經各櫃台同仁在確定註冊狀態後，蓋印學籍及日期章，即為在學證明。\n\n相關連結\n\n[當學期在學證明列印](https://moltke.nccu.edu.tw/sturegcert_SSO/index.jsp)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 聯絡我們"
+    },
+    {
+      "message_index": 4,
+      "role": "ToolMessage",
+      "tool": "get_page_tool",
+      "text": "get_page 取得 889 字，標題: 繳費註冊，subdomain: aca\n[live:src status=live_same kind=page checked=2026-11-23T21:28 snap=2026-08-19 tls=0 t=%E7%B9%B3%E8%B2%BB%E8%A8%BB%E5%86%8A url=https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊]\n\n全文：\n繳費註冊\t\t\t\n\n \n\n註冊訊息\n\n請詳閱[115-1註冊通知單](https://aca.nccu.edu.tw/db/upload/115-1註冊通知單_中文版.pdf)\n\n＊注意事項：\n\n(一)學生應於每學期規定期限內辦理註冊事宜。延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學；逾休學年限者，即令退學。但有特殊事由經書面向教務處專案申請核准者，不在此限。\n\n(二)新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用；繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理。\n\n \n\n相關訊息，敬請參考此教務處[連結](https://aca.nccu.edu.tw/zh/component/blankcomponent/?view=default&Itemid=3145)。 \n\n \n\n相關訊息，敬請參考此路徑：政大首頁/在校學生/常見連結/[學生學雜費/學分費查詢系統](https://moltke.nccu.edu.tw/stuschfee_SSO/index.jsp) \n\n \n\n相關訊息，敬請參考出納組公告[網頁](https://cashier.nccu.edu.tw/PageDoc?fid=8397)\n\n \n\n學生於完成繳費註冊後，得以以下二種方式辦理在學證明：\n\n一、線上列印在學證明書：\n\n＊列印出的在學證明已有套印章戳，免再蓋章。\n\n路徑一：政大首頁/在校學生/常見連結/當學期在學證明列印\n\n路徑二：登入iNCCU/校務系統Web入口/學生資訊系統/當學期在學證明列印服務\n\n二、學生證原尺寸正反面影印加蓋學籍及日期章：\n\n同學持學生證原尺寸正反面影本至註冊組，經各櫃台同仁在確定註冊狀態後，蓋印學籍及日期章，即為在學證明。\n\n相關連結\n\n[當學期在學證明列印](https://moltke.nccu.edu.tw/sturegcert_SSO/index.jsp)\n\n116011台北市文山區指南路二段64號 行政大樓四樓 Contact Us"
+    }
+  ],
+  "checks": {
+    "contact_pages": [],
+    "contact_consistency": []
+  },
+  "trace": {
+    "query_type": null,
+    "turn": 0,
+    "self_eval_note": null,
+    "subdomain_hint": null,
+    "tool_calls": [],
+    "baseline": {
+      "system": "bm25_only",
+      "search_query": "如何辦理休學",
+      "rows_asked": 15,
+      "rows_returned": 15,
+      "pages": [
+        {
+          "rank": 1,
+          "url": "https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30",
+          "title": "45-faq?Itemid=1071&start=30",
+          "subdomain": "aca",
+          "bm25_score": 14.4913,
+          "chars": 5054,
+          "error": null
+        },
+        {
+          "rank": 2,
+          "url": "https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw",
+          "title": "426-1001-11.php?Lang=zh-tw",
+          "subdomain": "cc",
+          "bm25_score": 14.3963,
+          "chars": 1885,
+          "error": null
+        },
+        {
+          "rank": 3,
+          "url": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+          "title": "辦理學生申請休(復)學作業流程.pdf",
+          "subdomain": "tailit",
+          "bm25_score": 13.4709,
+          "chars": 779,
+          "error": null
+        },
+        {
+          "rank": 4,
+          "url": "https://aca.nccu.edu.tw/zh/服務項目/註冊_/繳費註冊",
+          "title": "繳費註冊",
+          "subdomain": "aca",
+          "bm25_score": 12.8651,
+          "chars": 883,
+          "error": null
+        },
+        {
+          "rank": 5,
+          "url": "https://aca.nccu.edu.tw/en/服務項目/註冊_/繳費註冊",
+          "title": "繳費註冊",
+          "subdomain": "aca",
+          "bm25_score": 12.8651,
+          "chars": 889,
+          "error": null
+        }
+      ]
+    }
+  }
+}

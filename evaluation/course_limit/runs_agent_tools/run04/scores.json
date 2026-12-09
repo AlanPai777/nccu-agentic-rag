@@ -1,0 +1,212 @@
+{
+  "query_id": "course_limit",
+  "run_id": "run04",
+  "system_version": "1faf1bc",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照）",
+    "live": "2026-11-11（現場）；學則、教務處 QA、選課須知（114.07）、選課 Q&A（114.07）四份與快照逐字一致；超減修申請流程（register18.pdf）只有快照，沒有現場請求"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.1667,
+    "r": 0.6613,
+    "f": 0.2662
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 5,
+    "hit": 3,
+    "accuracy": 0.6,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "context_chars": 15481,
+    "sentence": {
+      "p": 0.0074,
+      "r": 0.7143,
+      "f": 0.0146,
+      "read": 5,
+      "applicable": 7,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.0389,
+      "r": 0.8246,
+      "f": 0.0744
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分"
+      },
+      {
+        "id": "K2",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K3",
+        "found": false,
+        "matched_reference": null
+      },
+      {
+        "id": "K4",
+        "found": true,
+        "matched_reference": "學生若因情況特殊，經系主任核可者，得於當學期超修或減修學分。超減修至多以六學分為限"
+      },
+      {
+        "id": "K5",
+        "found": true,
+        "matched_reference": "碩、博士班學生每學期修習學分由各系(所)自定"
+      },
+      {
+        "id": "K6",
+        "found": true,
+        "matched_reference": "第一至第三學年每學期修習學分，不得少於十二學分"
+      },
+      {
+        "id": "K7",
+        "found": true,
+        "matched_reference": "第四學年每學期不得少於十學分"
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 5,
+    "wrong": 0,
+    "irrelevant": 2,
+    "total": 7,
+    "not_applicable": 0,
+    "excluded": 0,
+    "completeness": 0.7143,
+    "hallucination": 0.0,
+    "irrelevance": 0.2857
+  },
+  "fact_unit": {
+    "precision": 1.0,
+    "recall": 0.7143,
+    "f1": 0.8333,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 16,
+    "correct_claims": 5,
+    "precision": 0.3125,
+    "recall": 0.7143,
+    "f1": 0.4348,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 0.9375,
+    "supported": 15,
+    "claims": 16,
+    "unsupported_claims": [
+      "c13"
+    ]
+  },
+  "ungrounded_correct_keypoints": [],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K3",
+      "in_context": false,
+      "in_context_source": "claude",
+      "context_quote": null,
+      "stated_correctly": false,
+      "grounded": false,
+      "verdict": "irrelevant"
+    },
+    {
+      "id": "K4",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K5",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K6",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K7",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": [],
+  "inputs": {
+    "gold_sha256": "0026df72d6ea1e96d8815f6beb0c3d1b6e44f118992a164c1668b8ec1025848e"
+  }
+}

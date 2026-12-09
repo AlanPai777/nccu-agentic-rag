@@ -1,0 +1,208 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c3"
+      ],
+      "reason": "答案寫期滿後即應復學，依規定期限辦妥繳費註冊"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案寫欲復學之當學期加退選結束前"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案寫提早復學申請書，編號在附的 moltke 連結裡"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案附 viewdetail=QP-T01-03-04 的 moltke 連結"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案把「帶學生證或身分證正本」寫在非本人親辦之下，沒有寫本人親辦要帶",
+      "in_context": true,
+      "context_quote": "本人攜帶學生證或身分證件正本"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c13",
+        "c14"
+      ],
+      "reason": "答案寫非本人親辦附委託書及被委託人身分證正本"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案附各項證明文件申辦委託書 QP-T01-02-05 連結"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案寫原肄業系所辦公室蓋章"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "答案寫生僑組僅男生及僑生需辦理"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案寫繳交歸屬證書、體位證書正本或退伍令影本"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案寫國合處僅國際學生需辦理"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c25",
+        "c28",
+        "c29"
+      ],
+      "reason": "答案列註冊組承辦人初審、組長複核"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c26"
+      ],
+      "reason": "答案寫學士班需加會學士班統籌"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案寫蓋章完畢的申請書送註冊組"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c6",
+        "c7",
+        "c29"
+      ],
+      "reason": "答案給王組長 63273、鄧編審 63277，兩組正確（另有一組「陳助教 63289」配錯，63289 是黃盈儒；本 keypoint 只要求任一位正確，使用者決定 batch08 判 relevant）"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c5",
+        "c24"
+      ],
+      "reason": "答案寫行政大樓 4 樓"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "答案寫盧翠婷組長 63010"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案寫生僑組行政大樓 3 樓"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案寫盧小姐組長 62833"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "答案寫國合處行政大樓 8 樓"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c33"
+      ],
+      "reason": "答案寫務必依規定期限辦理註冊"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫原保留入學資格者限第一學期申請",
+      "in_context": true,
+      "context_quote": "限於第一學期申請（每年 八月），第二學期不得申請入學。 五、專案服役保留學籍說明: 1"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c32"
+      ],
+      "reason": "答案寫申請經核准後即完成復學手續"
+    },
+    {
+      "id": "K24",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "期滿情境只寫繳費註冊並另要求到註冊組辦理，沒有寫完成繳費註冊、選課上課即完成復學",
+      "in_context": false,
+      "context_reason": "搜尋「註冊、選課」「選課上課」：讀到的文字沒有"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

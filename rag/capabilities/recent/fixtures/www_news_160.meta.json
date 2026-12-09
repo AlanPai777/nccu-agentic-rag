@@ -1,0 +1,17 @@
+{
+  "url": "https://www.nccu.edu.tw/p/403-1000-160-1.php?Lang=zh-tw",
+  "fetched_at": "2026-11-25T15:08:06+08:00",
+  "status": 200,
+  "final_url": "https://www.nccu.edu.tw/p/403-1000-160-1.php?Lang=zh-tw",
+  "content_type": "text/html; charset=UTF-8",
+  "chain": [
+    [
+      "https://www.nccu.edu.tw/p/403-1000-160-1.php?Lang=zh-tw",
+      200
+    ]
+  ],
+  "elapsed": 2.3,
+  "kind": "list_page",
+  "robots_allowed": true,
+  "bytes": 53335
+}

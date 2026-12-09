@@ -1,0 +1,528 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "第一至第三學年：每學期 $\\le 25$ 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明學士班第一至第三學年每學期不得多於二十五學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        59,
+        82
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "（且不得少於 12 學分）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學士班學生第一至第三學年每學期修習學分，不得少於十二學分",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明第一至第三學年每學期不得少於十二學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        82,
+        95
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "第四學年：每學期 $\\le 25$ 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "第四學年每學期不得少於十學分，不得多 於二十五學分",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明第四學年每學期不得多於二十五學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        105,
+        125
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "（且不得少於 10 學分）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "第四學年每學期不得少於十學分",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明第四學年每學期不得少於十學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        125,
+        138
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "具雙主修身分者：$31$ 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "初選分發學分數上限為學生修習學分上限(學士班學生，具雙主修身分者為 31 學\n分",
+          "verified": true
+        }
+      ],
+      "why": "選課Q&A載明初選分發時具雙主修身分者上限為31學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        166,
+        181
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "具輔系身分者：$28$ 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "具輔系身分者為 28 學分",
+          "verified": true,
+          "start": 1029,
+          "end": 1042
+        }
+      ],
+      "why": "選課Q&A載明初選分發時具輔系身分者上限為28學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        191,
+        205
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "情況特殊經系主任核可者，得申請超修或減修",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學生若因情 況特殊，經系主任核可者，得於當學期超修或減修學分。",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明情況特殊經系主任核可得超修或減修。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        228,
+        248
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "至多以 6 學分為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "超減修 至多以六學分為限。",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明超減修至多以六學分為限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        249,
+        259
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "經認定符合本校運動成績績優學生標準者，每學期得減修學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "學士班學生經申請認定符合本校運動成績績優學生認定標準者，每學期得減修學分",
+          "verified": true,
+          "start": 863,
+          "end": 899
+        }
+      ],
+      "why": "學則摘錄載明運動成績績優學生每學期得減修學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        269,
+        296
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "但至少應修習 3 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "每學期得減修學分，但至少應修習三學分。",
+          "verified": true,
+          "start": 891,
+          "end": 910
+        }
+      ],
+      "why": "學則摘錄載明減修後至少應修習三學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        297,
+        308
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "每學期修習學分由各系（所）自定",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "碩、博士班學生每學期修習學分由各系（所) 自定。",
+          "verified": true,
+          "start": 427,
+          "end": 451
+        }
+      ],
+      "why": "學則摘錄載明碩博士班每學期修習學分由各系所自定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        330,
+        345
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "若選修學分超過上限（且未經核可），違者所修科目之學分及成績均不計。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "不得多於二十五學分，第四學年每學期不得少於十學分，不得多 於二十五學分，違者所修科目之學分及成績均不計。學生若因情 況特殊，經系主任核可者，得於當學期超修或減修學分。",
+          "verified": true
+        }
+      ],
+      "why": "學則摘錄載明違反學分上限者學分及成績不計，經系主任核可超修者為例外。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        370,
+        403
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "若學生之選課學分數已達當學期修習學分上限，將無法進行系統加簽。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "另外，如果學生之選課學分數已達當學期修習學分上限時或總加簽科目數[含系(所)\n加選]已達上限（學士班5科、碩博士班3科），亦無法進行系統加簽。",
+          "verified": true
+        }
+      ],
+      "why": "選課Q&A載明學分數已達上限時無法進行系統加簽。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        414,
+        445
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "初選分發時，外文通識以一科為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "初選分發外文通識以一科為限",
+          "verified": true,
+          "start": 1080,
+          "end": 1093
+        }
+      ],
+      "why": "選課Q&A載明初選分發外文通識以一科為限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        456,
+        471
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "一般通識（含核心通識）及書院通識科目數以三科為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "一般通識(含核心通\n識)及書院通識科目數以三科為限",
+          "verified": true
+        }
+      ],
+      "why": "選課Q&A載明一般通識及書院通識以三科為限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        472,
+        496
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "（書院通識至多分發一科）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "（書院通識至多分發一科）",
+          "verified": true,
+          "start": 1119,
+          "end": 1131
+        }
+      ],
+      "why": "選課Q&A載明書院通識至多分發一科。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        496,
+        508
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "中文通識每學期以一科為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "中文通識每學期以一科為限",
+          "verified": true,
+          "start": 1147,
+          "end": 1159
+        }
+      ],
+      "why": "選課Q&A有相同文字。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        509,
+        521
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "體育必修課程分發以一科為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "體育必修課程分發以一科為限",
+          "verified": true,
+          "start": 1160,
+          "end": 1173
+        }
+      ],
+      "why": "選課Q&A有相同文字。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        522,
+        535
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "教務處註冊組（行政大樓 4 樓）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "註冊組　行政大樓 4 樓",
+          "verified": true,
+          "start": 117,
+          "end": 129
+        },
+        {
+          "item": "E5",
+          "quote": "洽教務處註冊組詢問",
+          "verified": true,
+          "start": 1535,
+          "end": 1544
+        }
+      ],
+      "why": "聯絡資訊列出註冊組位於行政大樓4樓，Q&A稱其為教務處註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        550,
+        566
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "鄧編審 分機 63277",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "• 鄧編審（）分機 63277",
+          "verified": true,
+          "start": 357,
+          "end": 372
+        }
+      ],
+      "why": "註冊組名單中鄧編審配分機63277。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        571,
+        583
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "陳助教 分機 63289",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "• 陳助教（）分機 63289",
+          "verified": true,
+          "start": 397,
+          "end": 412
+        }
+      ],
+      "why": "註冊組名單中陳助教配分機63289。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        588,
+        600
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "本校學則有關選課摘錄：https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "5546-本校學則有關選課摘錄"
+        }
+      ],
+      "why": "網址與E4的來源網址完全一致，標籤為本校學則有關選課摘錄。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        610,
+        671
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c23",
+      "answer_span": "選課Q&A_11407.pdf：https://aca.nccu.edu.tw/download/course/選課Q&A_11407.pdf",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "https://aca.nccu.edu.tw/download/course/選課Q&A_11407.pdf",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "選課Q&A_11407.pdf"
+        }
+      ],
+      "why": "網址與E5的來源網址完全一致，標籤為選課Q&A_11407.pdf。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        676,
+        747
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

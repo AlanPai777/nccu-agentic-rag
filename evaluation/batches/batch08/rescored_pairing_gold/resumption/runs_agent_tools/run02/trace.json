@@ -1,0 +1,162 @@
+{
+  "query_id": "resumption",
+  "run_id": "run02",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "根據教務處註冊組的作業流程，分為「正常復學」與「提早復學」兩種情境",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "業務單位：教務處註冊組"},
+        {"item": "E3", "quote": "1.正常復學：學生休學期滿即應復學"},
+        {"item": "E3", "quote": "2.提早復學：於欲復學之當學期加退選"}
+      ],
+      "why": "作業流程文件列教務處註冊組為業務單位，並分列正常復學與提早復學。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "請自行至本校「學雜（分）費繳費專區」列印繳費通知單並完成繳費。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳\n費通知單，繳費後即完成復學註冊手續。"}
+      ],
+      "why": "證據載明休學期滿者自行至繳費專區列印通知單並繳費。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "繳費後即完成復學註冊手續。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "費通知單，繳費後即完成復學註冊手續。"}
+      ],
+      "why": "證據逐字載明繳費後即完成復學註冊手續。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "填寫「休學（復學）申請單」",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中沒有「休學（復學）申請單」這個表單名稱，流程文字只出現「休學申請單」，且該行在雙欄交錯的版面中看似屬於休學流程。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "並依規定期限辦妥註冊相關事宜。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "並依規定期限辦妥註冊相關事宜。"}
+      ],
+      "why": "正常復學項下載明須依規定期限辦妥註冊相關事宜。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "請於欲復學之當學期的加退選結束前",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "2.提早復學：於欲復學之當學期加退選\n結束前以書面提出申請。"}
+      ],
+      "why": "證據載明提早復學須於當學期加退選結束前書面申請。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "填寫並提交「學生提早復學申請書」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "國立政治大學學生 提早復學 申請書"},
+        {"item": "E3", "quote": "結束前以書面提出申請。"}
+      ],
+      "why": "搜尋結果顯示有學生提早復學申請書，流程要求以書面提出申請。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "[下載連結](https://law.nccu.edu.tw/xhr/archive/download?file=5df0558f1d41c8022b00045f)",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址只出現在 E2 的內文，沒有列在任何證據項目的 sources 裡，依網址主張規則判為無依據。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "持申請單至相關會簽單位登記核章",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "至會簽單位登記核章（詳申請單）"}
+      ],
+      "why": "該句在抽取文字中緊接提早復學項目之後，但版面雙欄交錯，歸屬有疑義。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "（具體核章單位請參閱申請單內容）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "至會簽單位登記核章（詳申請單）"}
+      ],
+      "why": "證據註明會簽單位詳見申請單。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "將核章完成的申請單送至教務處註冊組辦理。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中「送教務處註冊組辦理」是接在攜帶休學申請單與學生證之後（並領取休學證明書），屬休學流程，未說提早復學申請單須送註冊組。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "申請通過後，仍須依規定完成註冊相關手續。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學生復學後仍須依規定完成註冊相關"},
+        {"item": "E3", "quote": "手續。\n107.11修訂"}
+      ],
+      "why": "證據載明學生復學後仍須依規定完成註冊相關手續。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "請洽教務處註冊組",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "業務單位：教務處註冊組"}
+      ],
+      "why": "本項業務單位為教務處註冊組。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "承辦人員： 註冊組各系所服務櫃台",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "承辦人員：註冊組各系所服務櫃台"}
+      ],
+      "why": "承辦人員與證據一致。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "聯絡電話：02-29393091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "聯絡電話：02-29393091"}
+      ],
+      "why": "總機號碼與證據一致。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "轉63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "聯絡電話：02-29393091 轉63279"}
+      ],
+      "why": "分機號碼與證據一致。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "來源：\nhttps://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf", "from": "sources"}
+      ],
+      "why": "來源網址列於 E3 的 sources，標籤為該作業流程文件。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

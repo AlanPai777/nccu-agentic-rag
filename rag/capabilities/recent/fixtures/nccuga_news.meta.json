@@ -1,0 +1,12 @@
+{
+  "name": "nccuga_news",
+  "url": "https://nccuga.nccu.edu.tw/zh/訊息公告_",
+  "note": "The general affairs office's news. Title, publishing unit and publication time. Three rows are held at the top without a mark.",
+  "fetched_at": "2026-11-27T22:47:33+08:00",
+  "status": 200,
+  "final_url": "https://nccuga.nccu.edu.tw/zh/訊息公告_",
+  "kind": "page",
+  "robots_allowed": true,
+  "bytes": 69539,
+  "captured_by": "a one-off script with the system's own fetcher and robots check, not capture_fixtures.py"
+}

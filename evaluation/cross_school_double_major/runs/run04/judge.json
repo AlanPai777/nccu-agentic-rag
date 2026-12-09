@@ -1,0 +1,195 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：下載並填寫「[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表](https:"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c18"
+      ],
+      "reason": "答案：下載並填寫「[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表](https: / 表單：[台灣聯合大學系統學士班學生跨校修讀輔系雙主修申請表](https://m"
+    },
+    {
+      "id": "K3",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只有表單名稱帶學士班，沒有寫對象限制",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：主修學系：由系所審核是否同意學生加修他校性質不同之學系為雙主修。"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：政大學生申請跨校修讀台灣聯合大學系統（台聯大）之雙主修，需經過原就讀學校（政大）"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：主修學系：由系所審核是否同意學生加修他校性質不同之學系為雙主修。"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：教務處註冊組：經主修學系同意後，送至註冊組由承辦人及組長核章。"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案：加修學系：審核是否准予修讀，並確認適用之學年度必修科目表。"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：加修學校註冊組：由承辦人及組長進行最終核章。"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8",
+        "c9",
+        "c13",
+        "c14",
+        "c15"
+      ],
+      "reason": "答案：將填妥的申請表與附件提交至以下單位核章 / 主修學系：由系所審核是否同意學生加修他校性質不同之學系為雙主修。 / 教務處註冊組：經主修學系同意後，送至註冊組由承辦人及組長核章。 / 申請表經政大核章後，將送至申請加修之學校（如中央大學、清華大學或陽明交通大學）辦 / 加修學系：審核是否准予修讀，並確認適用之學年度必修科目表。 / 加修學校註冊組：由承辦人及組長進行最終核章。"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫兩個學系站各有承辦人與單位主管簽核",
+      "in_context": true,
+      "context_quote": "意，原因： |  |\n|  |  |  | 承辦人 | 單位主管 |\n|  |  | 註冊組 | 承辦人 | 組 長 |\n|  | 加 修 學"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c9",
+        "c15"
+      ],
+      "reason": "答案：教務處註冊組：經主修學系同意後，送至註冊組由承辦人及組長核章。 / 加修學校註冊組：由承辦人及組長進行最終核章。"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：中文歷年成績單"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c16",
+        "c17"
+      ],
+      "reason": "答案：審查結果將由教務處註冊組公告於註冊組網頁 / 請學生於公告時間自行至網頁查詢"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：政大學生特別注意：若申請外校雙主修通過，將視為自願自動放棄現正修習之雙主修資格。"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": ")為一個雙主修及二個輔系。前項申請限加修不同性\n質之"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c11",
+        "c12"
+      ],
+      "reason": "答案：王組長 分機 63273 / 鄧編審 分機 63277"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：辦理地點：行政大樓 4 樓。"
+    },
+    {
+      "id": "K22",
+      "verdict": "relevant",
+      "claims": [
+        "c11",
+        "c12"
+      ],
+      "reason": "王組長 63273、鄧編審 63277 與名冊相符"
+    }
+  ]
+}

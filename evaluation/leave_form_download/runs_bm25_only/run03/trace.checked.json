@@ -1,0 +1,238 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前提供的對話歷史中，並未包含通用之「休學申請表」直接下載連結。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是對資料中「沒有某連結」的否定陳述，證據裡沒有任何逐字原文可以直接支持它。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        43,
+        75
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "本校表單服務系統：請至 [本校表單服務系統](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "請連結本校表單服務系統\\表單關鍵字查詢[https://moltke.nccu.edu.tw/formservice_SSO/query.jsp](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)",
+          "verified": true,
+          "start": 5086,
+          "end": 5213
+        }
+      ],
+      "why": "E2 內文把此網址列為本校表單服務系統的表單關鍵字查詢頁（原文脈絡是雙聯學位表單，且該網址不在 sources 清單中）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        96,
+        172
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "輸入關鍵字「休學」進行查詢並下載",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說在該系統輸入「雙聯」可下載雙聯學位表單，沒有說輸入「休學」可查到或下載休學申請表。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        173,
+        189
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "請直接聯繫教務處註冊組（分機：63279）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 2127,
+          "end": 2138
+        },
+        {
+          "item": "E2",
+          "quote": "※如有任何疑問，請洽註冊組分機：63279。",
+          "verified": true,
+          "start": 4018,
+          "end": 4040
+        }
+      ],
+      "why": "證據列出註冊組分機為 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        211,
+        232
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "前置條件：必須先完成「學歷驗證」後方得辦理休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新生務必完成學歷驗證後方得辦理休學",
+          "verified": true,
+          "start": 1097,
+          "end": 1114
+        }
+      ],
+      "why": "115 學年度學士班新生入學通知明載此條件（原文對象為學士班新生）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        282,
+        306
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "於入學第一學期行事曆訂定之繳費註冊截止日（115年9月11日）前辦理者，免繳註冊相關費用。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "於入學第一學期本校行事曆所訂繳費註冊截止日(115年9月11日)前辦理休學或保留學籍者，免繳註冊相關費用",
+          "verified": true,
+          "start": 1115,
+          "end": 1167
+        }
+      ],
+      "why": "與入學通知的免繳費規定一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        325,
+        370
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "於繳費註註冊截止日後申請者，須先繳費後始得辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理",
+          "verified": true,
+          "start": 1168,
+          "end": 1195
+        }
+      ],
+      "why": "與入學通知的截止日後須繳費規定一致（答案有重字筆誤）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        379,
+        403
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "已分配宿舍床位者，須另向住宿組辦理退宿。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "已分配宿舍床位者，須向住宿組辦理退宿手續",
+          "verified": true,
+          "start": 1196,
+          "end": 1216
+        }
+      ],
+      "why": "入學通知明載須向住宿組辦理退宿。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        413,
+        433
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "教務處註冊組（行政大樓四樓）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "「行政大樓四樓」只出現在教務處網頁頁尾與署名下方的地址，證據沒有說註冊組位於該樓層。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        464,
+        478
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "*   分機：63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 2127,
+          "end": 2138
+        }
+      ],
+      "why": "證據列出註冊組分機為 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        483,
+        495
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "聯絡信箱：mainshow@nccu.edu.tw",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "答案把此信箱列在註冊組之下，但證據標明它是「教務處聯絡信箱」，不是註冊組的信箱。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        504,
+        529
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,156 @@
+{
+  "query_id": "dorm_deposit",
+  "run_id": "run04",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "一、 學期中搬離宿舍流程\n1. 第一步：填寫表單\n   下載並填寫[『退離宿暨退還「住宿保證金」申請表』](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "[請下載填寫： 『退離宿暨退還「住宿保證金」申請表』](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)"},
+        {"item": "E3", "quote": "學期中\n\n填寫列印『離宿暨退還「住宿保證金」申請表』"}
+      ],
+      "why": "證據要求下載填寫該申請表且連結一致，學期中流程第一步為填寫列印。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "第二步：寢室檢查\n   持填寫完成之申請表至宿舍服務台辦理寢室檢查並取得簽章。\n3.",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學期中\n\n填寫列印『離宿暨退還「住宿保證金」申請表』\n\n↓\n\n 持上表 至宿舍服務台(檢查寢室簽章)"}
+      ],
+      "why": "學期中流程第二步為持表至宿舍服務台檢查寢室簽章。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "於檢查簽章後三天內，持該申請表及「宿費繳費收據」至住宿組（行政大樓3樓）辦理退宿註記及退還住宿保證金。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三天內持上表及「宿費繳費收據」至住宿組(行政大樓3樓)， 辦理退宿註記、退宿費或住宿保證金"}
+      ],
+      "why": "期限、應持文件、地點與辦理事項皆與證據一致。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "若僅申請退還住宿保證金者可不交收據",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "僅退住宿保證金者可不交宿費收據"}
+      ],
+      "why": "證據明載僅退保證金者可不交收據。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "若收據遺失，可至 iNccu 補印。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "「宿費繳費收據」若遺失，可至iNccu補發。"}
+      ],
+      "why": "證據載明收據遺失可至 iNccu 補發。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "二、 學期末搬離宿舍流程\n1. 第一步：填寫表單\n   下載並填寫[『退離宿暨退還「住宿保證金」申請表』](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "[請下載填寫： 『退離宿暨退還「住宿保證金」申請表』](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-M03-01-05)"},
+        {"item": "E3", "quote": "學期末\n\n填寫列印『離宿暨退還「住宿保證金」申請表』"}
+      ],
+      "why": "學期末流程第一步填寫該申請表，連結一致。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "持填寫完成之申請表至宿舍服務台辦理寢室檢查並取得簽章。\n   * 注意：",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學期末\n\n填寫列印『離宿暨退還「住宿保證金」申請表』\n\n↓\n\n 持上表 至宿舍服務台(檢查寢室簽章)"}
+      ],
+      "why": "學期末流程同樣需持表至宿舍服務台檢查寢室簽章。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "若您在期末規定離宿日前一週內離宿，此申請表可直接交由「宿舍區服務中心/服務台」轉交住宿組。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "期末規定離宿日前一週內離宿者，本表可交由「宿舍區服務中心/服務台」轉交。"}
+      ],
+      "why": "條件與交付單位一致；證據未明寫轉交對象，住宿組是依同頁流程脈絡推得。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "住宿保證金將由住宿組造冊匯入學生在「政大網頁 $\\rightarrow$ 在校學生 $\\rightarrow$ 個人基本資料」中登記的帳戶。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "由住宿組造冊匯入同學(於政大網頁-在校學生-個人基本資料)登記之帳戶。"}
+      ],
+      "why": "退款匯入帳戶方式與證據一致。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "若離宿後即出國且台灣帳戶已結清，請額外填寫『申請退還「住宿保證金」匯入代理人申請表』",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "僑生及外籍生因離宿後即出國、帳戶已結清無法領取者，另再填『申請退還「住宿保證金」匯入代理人申請表』辦理"}
+      ],
+      "why": "適用條件與應另填的表單與證據一致。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "並持至相關系所辦理",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "「持上表至相關系所辦理」所指的是另一段的「相關領據」，證據未說代理人申請表要持至相關系所，也未說兩者是同一份表。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "（搬離宿舍時仍須依上述一般流程辦理）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "註：搬離宿舍時，仍須依上述退離宿程序列印「住宿生退離宿暨退還「住宿保證金」申請表」辦理。"}
+      ],
+      "why": "證據載明搬離時仍須依上述退離宿程序辦理。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "外籍交換生請直接向相關系所辦理退還保證金。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "外籍交換生請向相關系所辦理退還「住宿保證金」。"}
+      ],
+      "why": "與證據一致。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "學務處住宿輔導組（行政大樓三樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "至住宿組(行政大樓3樓)"},
+        {"item": "E3", "quote": "地址：台北市文山區指南路二段64號 行政大樓三樓 Copyright © 2019 國立政治大學學務處."}
+      ],
+      "why": "證據顯示住宿組位於行政大樓3樓，頁尾為學務處、行政大樓三樓。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "總機電話：02-29393091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "總機電話：02-29393091"}
+      ],
+      "why": "總機號碼與證據頁尾一致。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "意見信箱：nccuosa@nccu.edu.tw",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學務處意見信箱： nccuosa@nccu.edu.tw"}
+      ],
+      "why": "信箱與證據一致（為學務處意見信箱）。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

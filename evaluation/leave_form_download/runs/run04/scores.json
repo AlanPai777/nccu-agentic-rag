@@ -1,0 +1,144 @@
+{
+  "query_id": "leave_form_download",
+  "run_id": "run04",
+  "system_version": "1faf1bc",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照；moltke 表單 2026-08-21 抓取，版本 202512版）",
+    "live": "2026-11-13（現場）；兩個教務處頁面現場仍列有同一個連結；moltke 的表單連結本身現場回 302 轉到同一主機的登入頁，沒有跟隨，不知道登入後的內容"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.0523,
+    "r": 0.8485,
+    "f": 0.0986
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 2,
+    "hit": 2,
+    "accuracy": 1.0,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "context_chars": 33568,
+    "sentence": {
+      "p": 0.0005,
+      "r": 1.0,
+      "f": 0.001,
+      "read": 2,
+      "applicable": 2,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.01,
+      "r": 0.931,
+      "f": 0.0198
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "表單編號：QP-T01-03-02"
+      },
+      {
+        "id": "K2",
+        "found": false,
+        "matched_reference": null
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 2,
+    "wrong": 0,
+    "irrelevant": 0,
+    "total": 2,
+    "not_applicable": 0,
+    "excluded": 0,
+    "completeness": 1.0,
+    "hallucination": 0.0,
+    "irrelevance": 0.0
+  },
+  "fact_unit": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 46,
+    "correct_claims": 2,
+    "precision": 0.0435,
+    "recall": 1.0,
+    "f1": 0.0833,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 0.8261,
+    "supported": 38,
+    "claims": 46,
+    "unsupported_claims": [
+      "c13",
+      "c30",
+      "c40",
+      "c41",
+      "c42",
+      "c43",
+      "c44",
+      "c46"
+    ]
+  },
+  "ungrounded_correct_keypoints": [],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": [],
+  "inputs": {
+    "gold_sha256": "5e9a0cb56b44328d6145b7c70b75a1adef3e8f68ed2b30cf76a6bffed92bf932"
+  }
+}

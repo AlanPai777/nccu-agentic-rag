@@ -117,9 +117,14 @@ def _snapshot_pages(offices: list[str], result: dict) -> tuple[dict[str, list[st
         dates = {}
     by_url: dict[str, list[str]] = {}
     for office, entry in result.items():
-        url = entry.get("page_url")
-        if entry.get("contacts_source") == "page" and url:
-            by_url.setdefault(url, []).append(office)
+        if entry.get("contacts_source") != "page":
+            continue
+        # every index page the contacts were read from (2026-11-09, D24: was the single page_url, which
+        # _find_pages() could overwrite with a page the contacts did not come from)
+        for url in entry.get("contact_urls") or ([entry["page_url"]] if entry.get("page_url") else []):
+            offs = by_url.setdefault(url, [])
+            if office not in offs:
+                offs.append(office)
     return by_url, dates
 
 
@@ -145,7 +150,9 @@ def _snapshot_ledger(context: str, offices: list[str], result: dict) -> str:
     from rag.live.clock import taipei_minute
     from rag.live.ledger import FIXED_DATA, SNAPSHOT, contact_markers_text, make_marker, sanitize
     by_url, dates = _snapshot_pages(offices, result)
-    markers = [make_marker(url, SNAPSHOT, "", dates.get(url) or config.SNAPSHOT_ASOF, kind="contact", title="、".join(offs) + " 人員頁")
+    from rag.live import moved
+    markers = [make_marker(url, SNAPSHOT, "", dates.get(url) or config.SNAPSHOT_ASOF, kind="contact", title="、".join(offs) + " 人員頁",
+                           moved_to=moved.new_for(url))
                for url, offs in by_url.items()]
     now = taipei_minute()
     markers += [make_marker("fixed://KNOWN_CONTACTS/" + office, FIXED_DATA, now, "", False, kind="contact")
@@ -164,7 +171,7 @@ def _with_ledger(context: str, offices: list[str], result: dict, live) -> str:
     markers: list[str] = []
     if live is not None:
         markers += [make_marker(o.url, o.state, o.checked, (o.snapshot_at or config.SNAPSHOT_ASOF)[:10], o.tls_unverified,
-                                kind="contact", title="、".join(o.offices) + " 人員頁")
+                                kind="contact", title="、".join(o.offices) + " 人員頁", moved_to=getattr(o, "moved_to", ""), moved_from=getattr(o, "moved_from", ""))
                     for o in live.pages.values()]
     now = taipei_minute()
     markers += [make_marker("fixed://KNOWN_CONTACTS/" + office, FIXED_DATA, now, "", False, kind="contact")

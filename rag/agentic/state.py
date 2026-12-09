@@ -21,7 +21,7 @@ class AgentState(TypedDict):
     subdomain_hint: str | None  # set once by domain_router_node (turn 1), reused
                                  # for the rest of the loop
     query_type:     str | None  # "procedure" / "contact" / "resource" / "knowledge" /
-                                 # "compound" -- set by plan_node. PROCEDURE is
+                                 # "recent" / "compound" -- set by plan_node. PROCEDURE is
                                  # a label only, not a distinct graph path
     turn:           int         # incremented once per rewrite_node/agent_node cycle;
                                  # doom-loop/risk-ceiling checks read this
@@ -34,10 +34,11 @@ class AgentState(TypedDict):
                                                      # ChatOllama.bind_tools() expect
     answer:         str | None  # final answer, written by synthesis_node
     self_eval_note: str | None  # the output of self_eval's Stage 1 or Stage 2
+    eval_rejects: int           # how many answers self_eval has rejected for this question, reset every turn
     today:          str         # YYYY-MM-DD in
                                  # Asia/Taipei, refilled every turn by initial_state() via
                                  # rag/live/clock.py. It is the reference date that "今天", "10/14" and "本週"
-                                 # resolve against. No node reads it yet.
+                                 # resolve against. recent_node reads it.
     live:           bool | None  # this question's "查現場" choice (front end switch via /ask?live=, CLI --live);
                                  # None = not said, rag/live/config.py live_enabled() then falls back to LIVE_FETCH alone.
                                  # Refilled every turn by initial_state().

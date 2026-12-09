@@ -1,0 +1,461 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "休學期限總計為二學年",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "休學期限為二學年",
+          "verified": true,
+          "start": 2047,
+          "end": 2055
+        }
+      ],
+      "why": "E2 FAQ 寫休學期限為二學年。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        110,
+        120
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "學生可一次申請 1 至 4 個學期",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生可一次申請1學期至4學期",
+          "verified": true,
+          "start": 2056,
+          "end": 2070
+        }
+      ],
+      "why": "E2 說可一次申請1至4學期。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        121,
+        138
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "每學期休學申請的截止日為學校年度行事曆所訂之「期末考試前一天」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "每學期休學截止日為學校年度行事曆所訂期末考試前一天",
+          "verified": true,
+          "start": 2316,
+          "end": 2341
+        }
+      ],
+      "why": "E2 有相同截止日規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        153,
+        184
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "若二學年額度已用完，因重病或特殊事故經專案簽請校長同意者，可延長 1 學期或 1 學年",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "因重病或特殊事故經專案簽請校長同意，得多延長休學1學期或1學年",
+          "verified": true,
+          "start": 2099,
+          "end": 2130
+        }
+      ],
+      "why": "E2 有相同延長規定。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        200,
+        243
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "申請休學之程序應先經所屬學系所同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "申請之程序應先經學系所同意",
+          "verified": true,
+          "start": 2071,
+          "end": 2084
+        }
+      ],
+      "why": "E2 寫申請程序應先經學系所同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        272,
+        289
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "請洽教務處註冊組辦理",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說有疑問請洽註冊組分機，沒有說休學由註冊組辦理。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        305,
+        315
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "若於學期間辦理休學，請洽學務處生僑組依標準進行學費退費",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "本校學務處生僑組會依標準進行退費",
+          "verified": true,
+          "start": 2274,
+          "end": 2290
+        },
+        {
+          "item": "E2",
+          "quote": "此部份請洽\n\n　　生僑組辦理",
+          "verified": true,
+          "start": 2291,
+          "end": 2305
+        }
+      ],
+      "why": "E2 說學期間休退學由學務處生僑組依標準退費，請洽生僑組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        343,
+        370
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "休學期間可繼續使用學校電子郵件，直到學籍狀態註銷為止",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "休學期間可以繼續使用電子郵件功能，直到學籍狀態註銷為止。",
+          "verified": true,
+          "start": 1278,
+          "end": 1306
+        }
+      ],
+      "why": "E1 有相同說明。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        401,
+        427
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "可攜學生證至中正圖書館服務櫃台親自申請「休學學生借書證」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "國立政治大學休學學生借書證申請辦法",
+          "verified": true,
+          "start": 75,
+          "end": 92
+        },
+        {
+          "item": "E5",
+          "quote": "攜學生證",
+          "verified": true,
+          "start": 420,
+          "end": 424
+        },
+        {
+          "item": "E5",
+          "quote": "至中正圖書館服務櫃台親自辦理",
+          "verified": true,
+          "start": 553,
+          "end": 567
+        }
+      ],
+      "why": "E5 辦法規定攜學生證至中正圖書館服務櫃台親自辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        455,
+        483
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "需繳交保證金 3,000 元",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "保證金新台幣參仟元",
+          "verified": true,
+          "start": 427,
+          "end": 436
+        }
+      ],
+      "why": "E5 保證金參仟元。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        484,
+        498
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "年費（一學年 1,000 元或一學期 500 元）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "年費一學年新台幣壹仟元",
+          "verified": true,
+          "start": 446,
+          "end": 457
+        },
+        {
+          "item": "E5",
+          "quote": "一學期新台幣伍佰元",
+          "verified": true,
+          "start": 543,
+          "end": 552
+        }
+      ],
+      "why": "E5 年費一學年壹仟元、一學期伍佰元。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        499,
+        524
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "教務處註冊組： 分機 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 5034,
+          "end": 5045
+        }
+      ],
+      "why": "E2 教務處頁尾列註冊組分機 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        538,
+        554
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "（負責學籍休學業務諮詢）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "依據本校學則規定，學生因特殊事故得提出休學申請",
+          "verified": true,
+          "start": 2023,
+          "end": 2046
+        },
+        {
+          "item": "E2",
+          "quote": "※如有任何疑問，請洽註冊組分機：63279。",
+          "verified": true,
+          "start": 1208,
+          "end": 1230
+        }
+      ],
+      "why": "E2 休學FAQ 結尾請有疑問洽註冊組分機63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        554,
+        566
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "對話歷史中未提供中正圖書館的直接聯絡電話",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是缺漏的陳述，沒有可引用的逐字原文。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        588,
+        608
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "請直接前往中正圖書館服務櫃台親自辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "至中正圖書館服務櫃台親自辦理",
+          "verified": true,
+          "start": 553,
+          "end": 567
+        }
+      ],
+      "why": "E5 休學借書證須至中正圖書館服務櫃台親自辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        641,
+        659
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "歸還書籍",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有提到歸還書籍的辦理方式或地點。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        636,
+        640
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "https://aca.nccu.edu.tw/en/component/content/category/80-常用連結/45-faq?Itemid=1071&start=30",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "45-faq?Itemid=1071&start=30"
+        }
+      ],
+      "why": "網址在 E2 sources，label 為 FAQ。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        682,
+        771
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "https://www.lib.nccu.edu.tw/p/404-1000-1034.php?Lang=zh-tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "https://www.lib.nccu.edu.tw/p/404-1000-1034.php?Lang=zh-tw",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "404-1000-1034.php?Lang=zh-tw"
+        }
+      ],
+      "why": "網址在 E5 sources，頁面為休學借書證辦法。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        789,
+        847
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "https://cc.nccu.edu.tw/p/426-1001-11.php?Lang=zh-tw",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "426-1001-11.php?Lang=zh-tw"
+        }
+      ],
+      "why": "網址在 E1 sources，頁面為電子郵件服務。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        861,
+        912
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

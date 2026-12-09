@@ -1,0 +1,78 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "法律學系【博士班】研究生：每學期選課上限為 10 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "法律學系【博士班】專業必修科目一覽表",
+          "verified": true,
+          "start": 51,
+          "end": 69
+        },
+        {
+          "item": "E2",
+          "quote": "博士班研究生每學期選課 上限為10學分",
+          "verified": true,
+          "start": 479,
+          "end": 498
+        }
+      ],
+      "why": "E2 的法律學系博士班一覽表寫明博士班研究生每學期選課上限為10學分。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        35,
+        62
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "選課須經指導教授同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "選課須經指導教授同意",
+          "verified": true,
+          "start": 499,
+          "end": 509
+        }
+      ],
+      "why": "E2 同一句寫明選課須經指導教授同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        64,
+        74
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "並無關於大學部一般學生或其他系所研究生的通用選課上限學分資訊",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是關於資料缺漏的陳述，證據項目的文字裡沒有任何一段可以逐字引用來支持它。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        98,
+        128
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

@@ -1,0 +1,439 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "辦理休學由教務處註冊組負責",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "業務單位：教務處註冊組",
+          "verified": true,
+          "start": 81,
+          "end": 92
+        }
+      ],
+      "why": "作業流程文件列明業務單位為教務處註冊組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        42,
+        55
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "填寫「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "填寫休學申請單",
+          "verified": true,
+          "start": 609,
+          "end": 616
+        }
+      ],
+      "why": "作業流程列有填寫休學申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        84,
+        93
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "持申請單至相關會簽單位登記核章（詳見申請單上列出的會簽單位）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "至會簽單位登記核章（詳申請單）",
+          "verified": true,
+          "start": 667,
+          "end": 682
+        }
+      ],
+      "why": "作業流程列明至會簽單位登記核章，單位詳見申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        112,
+        142
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "攜帶下列資料至教務處註冊組辦理：\n    1. 已核章之「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "請攜帶 1.休學申請單",
+          "verified": true,
+          "start": 736,
+          "end": 747
+        },
+        {
+          "item": "E4",
+          "quote": "送教務處註冊組辦理",
+          "verified": true,
+          "start": 769,
+          "end": 778
+        },
+        {
+          "item": "E4",
+          "quote": "至會簽單位登記核章（詳申請單）",
+          "verified": true,
+          "start": 667,
+          "end": 682
+        }
+      ],
+      "why": "流程要求核章後攜帶休學申請單送教務處註冊組辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        161,
+        196
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "學生證（由櫃台查驗後當場發還）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "2.學生證（查驗後當場發還）",
+          "verified": true,
+          "start": 753,
+          "end": 767
+        },
+        {
+          "item": "E4",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 93,
+          "end": 108
+        }
+      ],
+      "why": "文件要求攜帶學生證，查驗後當場發還，承辦者為註冊組服務櫃台。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        205,
+        220
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "申請三天後，可至註冊組領取休學證明書",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "三天後可至\n註冊組領取休學證明書",
+          "verified": true,
+          "start": 779,
+          "end": 795
+        }
+      ],
+      "why": "文件載明三天後可至註冊組領取休學證明書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        239,
+        257
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "或於申請時檢附貼足郵資之回郵信封，由學校寄送",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "註冊組領取休學證明書或於申請",
+          "verified": true,
+          "start": 785,
+          "end": 799
+        },
+        {
+          "item": "E4",
+          "quote": "時檢附貼足郵資回郵信封乙個",
+          "verified": true,
+          "start": 817,
+          "end": 830
+        }
+      ],
+      "why": "文件載明可改於申請時檢附貼足郵資的回郵信封，寄送之意由回郵信封而來。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        258,
+        280
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "當學期已註冊者：須於行事曆訂定之「休學截止日前」提出申請，逾期不予受理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期已註冊者：行事曆訂定之休學截止日前提出申請，逾期\n不予受理",
+          "verified": true,
+          "start": 156,
+          "end": 188
+        }
+      ],
+      "why": "與文件的辦理休學時間規定一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        306,
+        341
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "申請當學期休學者，須於期末考試以前辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "申請當學期休學者，\n須於期末考試以前辦理",
+          "verified": true,
+          "start": 316,
+          "end": 336
+        }
+      ],
+      "why": "與文件注意事項一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        348,
+        367
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "休學累計以二學年為原則",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "休學累計以二\n學年為原則",
+          "verified": true
+        }
+      ],
+      "why": "與文件注意事項一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        378,
+        389
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "若因重病或特殊事故需延長，得專案報請校長核准（一次為原則）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "期滿因重病或特殊事故需再申請延長休學一學期或一\n學年者，得專案報請校長核准，申請延長休學以一次為原則",
+          "verified": true
+        }
+      ],
+      "why": "文件載明期滿因重病或特殊事故得專案報請校長核准延長，以一次為原則。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        390,
+        419
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "當學期未註冊且未逾休學年限者，將被令休學",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "當學期未註冊，未逾第四十一條所定休學年限者即令休學",
+          "verified": true
+        }
+      ],
+      "why": "與文件規定一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        430,
+        450
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "業務單位：教務處註冊組（註冊組各系所服務櫃台）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "業務單位：教務處註冊組\n承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 81,
+          "end": 108
+        }
+      ],
+      "why": "文件列明業務單位與承辦櫃台。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        467,
+        490
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "聯絡電話：02-29393091 轉63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 123,
+          "end": 146
+        }
+      ],
+      "why": "文件列出相同的聯絡電話與分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        496,
+        519
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "中正圖書館： (02) 2938-7878",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "| 中正圖書館 | 最新開放時間，請參考圖書館網站 https://www.lib.nccu.edu.tw/p/404- 1000-532.php?Lang=zh-tw | (02)2938-7878 |",
+          "verified": true,
+          "start": 568,
+          "end": 670
+        }
+      ],
+      "why": "場地電話表中中正圖書館的電話相同。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        565,
+        586
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "達賢圖書館： (02) 8237-7000",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "| 達賢圖書館 |  | (02)8237-7000 |",
+          "verified": true,
+          "start": 671,
+          "end": 699
+        }
+      ],
+      "why": "場地電話表中達賢圖書館的電話相同。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        591,
+        612
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "辦理學生申請休(復)學作業流程.pdf: https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "https://tailit.nccu.edu.tw/upload/36/download_file/1231/辦理學生申請休(復)學作業流程.pdf",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "辦理學生申請休(復)學作業流程.pdf"
+        }
+      ],
+      "why": "該網址在 E4 的 sources 中，label 與答案所列文件名稱相同。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        620,
+        716
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "政大各場地開放時間及洽詢電話.pdf: https://stat.nccu.edu.tw/uploads/asset/data/6a6c5b7c6c08dbf03ce2a19c/政大各場地開放時間及洽詢電話.pdf",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "此網址只出現在 E11 的搜尋結果文字中，不在任何證據項目的 sources 裡，依網址主張規則判為 unsupported。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        719,
+        826
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

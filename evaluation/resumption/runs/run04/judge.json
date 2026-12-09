@@ -1,0 +1,233 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c3"
+      ],
+      "reason": "答案：學生於休學或保留學籍期滿後，應直接辦理復學 / 辦理繳費註冊：依規定期限辦妥繳費註冊相關事宜即可完成復學。"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案：申請期限：應於復學之當學期「加退選結束前」提出申請。"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c6",
+        "c7"
+      ],
+      "reason": "表單名稱加連結（編號在網址）"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "把攜帶證件寫在「非本人親辦」的情況下，沒寫本人親辦要帶（較窄的寫法）",
+      "in_context": true,
+      "context_quote": "保留學籍申請程序\n\n本人攜帶學生證或身分證件正本（非本人親辦，需附委"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c12"
+      ],
+      "reason": "答案：並附上[各項證明文件申辦委託書] / 及被委託人之身分證件正本"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c11"
+      ],
+      "reason": "答案：並附上[各項證明文件申辦委託書] / https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：系所會辦：至原肄業系（所）辦公室蓋章。"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c17",
+        "c18"
+      ],
+      "reason": "答案：生僑組（行政大樓 3 樓） / 僅男生及僑生需辦理"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案：男生請繳交歸屬證書正本、體位證書正本或退伍令影本"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "答案：僅國際學生需辦理"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c25",
+        "c28"
+      ],
+      "reason": "答案：由承辦人審核 / 經承辦人審核後，送交註冊組組長"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c26"
+      ],
+      "reason": "答案：學士班需加會學士班統籌"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：教務處註冊組承辦人（行政大樓 4 樓）"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c27",
+        "c30"
+      ],
+      "reason": "答案：鄧編審（承辦人）分機 63277 / 王組長（註冊組組長）分機 63273"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：教務處註冊組承辦人（行政大樓 4 樓）"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "答案：盧翠婷（組長）分機 63010"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "答案：生僑組（行政大樓 3 樓）"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：薛健吾（組長）分機 67800"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案：國際合作事務處（行政大樓 8 樓）"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c33"
+      ],
+      "reason": "答案：請務必依規定期限辦理註冊，以免依延誤註冊規定處理"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫原保留入學資格者限第一學期申請",
+      "in_context": true,
+      "context_quote": "請（每年 八月），第二學期不得申請入學。 五、專案服役保留"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c32"
+      ],
+      "reason": "答案：本申請經核准後即完成復學手續"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：辦理繳費註冊：依規定期限辦妥繳費註冊相關事宜即可完成復學。"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c27",
+        "c30"
+      ],
+      "reason": "鄧編審 63277、王組長 63273 與名冊相符；教務長 62160 標明身分，不列入"
+    },
+    {
+      "id": "K26",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "盧翠婷 63010 相符"
+    },
+    {
+      "id": "K27",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "薛健吾 67800 與名冊相符"
+    }
+  ]
+}

@@ -1,0 +1,494 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c17",
+        "c18",
+        "c20"
+      ],
+      "reason": "答案寫休學截止日為期末考試前一天，逾期不予受理"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案寫一次可申請 1 學期至 4 學期"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案寫休學期限總計二學年"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案寫重病或特殊事故經專案簽請校長同意可延長"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案寫以一次為原則"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "休學期間之修課紀錄予以刪除"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K8",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K9",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案只寫「休學申請單」，沒有標準名稱與編號",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K10",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案寫攜帶學生證（查驗後發還）；與 batch07 同判"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案寫先經所屬學系所同意；與 batch07 同判"
+    },
+    {
+      "id": "K16",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K20",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K21",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K23",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K24",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案寫會簽後送註冊組"
+    },
+    {
+      "id": "K26",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K27",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K28",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K29",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K30",
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c11"
+      ],
+      "reason": "答案寫送件三天後至註冊組領取"
+    },
+    {
+      "id": "K31",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案寫可附回郵信封"
+    },
+    {
+      "id": "K32",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K33",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K34",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K35",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K36",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K37",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K38",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案寫退費由學務處生僑組辦理"
+    },
+    {
+      "id": "K39",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K40",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K41",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K42",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K43",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K44",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K45",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K46",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案只寫新生／轉學生入學第一學期免繳（較窄的規則）",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K47",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案寫新生轉學生截止日後申請須先繳費"
+    },
+    {
+      "id": "K48",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案寫未註冊者逕行休學，沒有寫新生即令註銷學籍",
+      "in_context": true,
+      "context_quote": "新生即令註銷學籍"
+    },
+    {
+      "id": "K49",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案給註冊組分機 63279（代表線）"
+    },
+    {
+      "id": "K50",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案寫辦理地點行政大樓四樓（註冊組）",
+      "in_context": true,
+      "context_quote": "行政大樓四樓"
+    },
+    {
+      "id": "K51",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K52",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K53",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K54",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K55",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到生僑組，沒有寫聯絡人或代表線",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K56",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案提到生僑組，沒有寫樓層",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞：讀到的文字沒有，或只在無關的情境出現"
+    },
+    {
+      "id": "K57",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K58",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K59",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    },
+    {
+      "id": "K60",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到相關單位或情況，條件不成立",
+      "in_context": false,
+      "context_reason": "搜尋該事實的關鍵詞、單位人員分機與樓層：讀到的文字沒有"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

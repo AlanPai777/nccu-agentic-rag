@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG Evaluation Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600&display=swap">
+<style>
+/* Built on the WSM RAG Evaluation Visualizer (visualization_tool/index.html): same container, header, upload box, centered metric cards,
+   roomy table cells with mono numbers, and the expandable detail rows. Additions: light/dark switch, two metric layers, question groups,
+   a right-hand metric guide, reference lists. Dark is the default, like the original. */
+:root {
+  --bg-color: #0f172a;
+  --text-color: #e2e8f0;
+  --primary-color: #3b82f6;
+  --secondary-color: #1e293b;
+  --accent-color: #60a5fa;
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+  --border-color: #334155;
+  --muted: #94a3b8;
+  --th-bg: #1e293b;
+  --row-hover: #2d3748;
+  --details-bg: #1a202c;
+  --text-box: #2d3748;
+  --sys1: #f59e0b; --sys2: #a78bfa; --sys3: #38bdf8;
+  --hl: rgba(96, 165, 250, .16);
+  --banner-bg: rgba(59, 130, 246, .14);
+  --on-primary: #ffffff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .5);
+  --font-text: Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Noto Sans TC", "Microsoft JhengHei", monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg-color: #f1f5f9; --text-color: #0f172a; --primary-color: #2563eb; --secondary-color: #ffffff; --accent-color: #1d4ed8;
+    --success-color: #15803d; --warning-color: #b45309; --danger-color: #b91c1c; --border-color: #cbd5e1; --muted: #475569;
+    --th-bg: #e8eef6; --row-hover: #eef3fa; --details-bg: #f8fafc; --text-box: #eef2f7; --hl: rgba(37, 99, 235, .10); --sys1: #b45309; --sys2: #6d28d9; --sys3: #0369a1;
+    --banner-bg: rgba(37, 99, 235, .08); --shadow: 0 10px 30px rgba(15, 23, 42, .18); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg-color: #f1f5f9; --text-color: #0f172a; --primary-color: #2563eb; --secondary-color: #ffffff; --accent-color: #1d4ed8;
+  --success-color: #15803d; --warning-color: #b45309; --danger-color: #b91c1c; --border-color: #cbd5e1; --muted: #475569;
+  --th-bg: #e8eef6; --row-hover: #eef3fa; --details-bg: #f8fafc; --text-box: #eef2f7; --hl: rgba(37, 99, 235, .10); --sys1: #b45309; --sys2: #6d28d9; --sys3: #0369a1;
+  --banner-bg: rgba(37, 99, 235, .08); --shadow: 0 10px 30px rgba(15, 23, 42, .18); color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: var(--font-text); background-color: var(--bg-color); color: var(--text-color); margin: 0; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem 0; }
+
+header { margin-bottom: 2rem; text-align: center; position: relative; }
+h1 {
+  font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; margin-top: 0;
+  background: linear-gradient(to right, var(--primary-color), var(--accent-color)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.subtitle { margin: 0; color: var(--muted); }
+.header-tools { display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+.seg { display: inline-flex; border: 1px solid var(--border-color); border-radius: 0.5rem; overflow: hidden; }
+.seg button { background: var(--secondary-color); border: 0; padding: 0.4rem 0.8rem; cursor: pointer; font-size: 0.85rem; border-right: 1px solid var(--border-color); }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--primary-color); color: var(--on-primary); font-weight: 600; }
+.btn { background: var(--secondary-color); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.4rem 0.9rem; cursor: pointer; font-size: 0.85rem; }
+.btn:hover { border-color: var(--primary-color); }
+.help-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.help-btn .q { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--primary-color); color: var(--on-primary); font-size: 0.75rem; }
+
+.upload-section {
+  background-color: var(--secondary-color); border: 2px dashed var(--border-color); border-radius: 1rem; padding: 2rem; text-align: center; margin-bottom: 2rem; transition: border-color 0.3s ease;
+}
+.upload-section:hover { border-color: var(--primary-color); }
+input[type="file"] { display: none; }
+.custom-file-upload {
+  display: inline-block; padding: 0.75rem 1.5rem; cursor: pointer; background-color: var(--primary-color); color: var(--on-primary); border-radius: 0.5rem; font-weight: 600; transition: background-color 0.3s ease;
+}
+.custom-file-upload:hover { background-color: var(--accent-color); }
+#file-name { margin: 1rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.banner { background: var(--banner-bg); border: 1px solid var(--primary-color); border-radius: 0.5rem; padding: 0.35rem 0.9rem; margin: -1rem 0 1.5rem; font-size: 0.85rem; text-align: center; }
+
+.metrics-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.metric-card { background-color: var(--secondary-color); padding: 1.5rem; border-radius: 0.75rem; text-align: center; border: 1px solid var(--border-color); cursor: pointer; font: inherit; color: inherit; min-width: 0; }
+.metric-card:hover { border-color: var(--primary-color); }
+.metric-value { font-size: 2rem; font-weight: 700; color: var(--accent-color); font-variant-numeric: tabular-nums; }
+.baseline-value { font-size: 0.875rem; font-weight: 600; color: var(--primary-color); opacity: 0; }
+.metric-label { font-size: 0.875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.metric-n { font-size: 0.75rem; color: var(--muted); }
+.adv-block { display: none; }
+body.show-adv .adv-block { display: block; }
+.section-note { margin: 1.5rem 0 0.75rem; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 2rem 0 0.75rem; }
+.toolbar .note { color: var(--muted); font-size: 0.85rem; }
+
+.table-scroll { overflow-x: auto; border-radius: 0.75rem; border: 1px solid var(--border-color); background-color: var(--secondary-color); }
+table { width: 100%; border-collapse: collapse; background-color: var(--secondary-color); }
+th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+th { background-color: var(--th-bg); font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+th:hover { color: var(--text-color); }
+thead tr.groups th { cursor: default; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px dashed var(--border-color); }
+thead tr.groups th:hover { color: var(--muted); }
+tr.qrow { cursor: pointer; }
+tr.qrow:hover { background-color: var(--row-hover); }
+.score-cell { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+.score-cell.na { color: var(--muted); font-weight: 400; }
+.expand-btn { background: none; border: none; color: var(--accent-color); cursor: pointer; font-size: 1.2rem; padding: 0; width: 100%; }
+td.qcell { white-space: nowrap; }
+.qid { font-weight: 700; margin-right: 0.5rem; }
+tr.group-row td { background-color: var(--th-bg); color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.6rem 1rem; }
+.score-high { color: var(--success-color); }
+.score-med { color: var(--warning-color); }
+.score-low { color: var(--danger-color); }
+td.hl, th.hl { background-color: var(--hl); }
+.adv { display: none; }
+body.show-adv .adv { display: table-cell; }
+tr:last-child > td { border-bottom: 0; }
+
+.details-row { display: none; background-color: var(--details-bg); }
+.details-row.open { display: table-row; }
+.details-content { padding: 1.5rem; }
+.detail-section { margin-bottom: 1.5rem; }
+.detail-title { font-weight: 600; color: var(--muted); margin-bottom: 0.5rem; font-size: 0.9rem; }
+.detail-text { background-color: var(--text-box); padding: 1rem; border-radius: 0.5rem; white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.9rem; overflow-wrap: anywhere; }
+.detail-line { font-family: var(--font-text); }
+.references-list { list-style-type: disc; padding-left: 1.5rem; margin: 0; }
+.references-list li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
+.routing { display: flex; gap: 1.5rem; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+.routing b { color: var(--text-color); }
+.routing b.diff { color: var(--warning-color); }
+.mini-scroll { overflow-x: auto; background: var(--text-box); border-radius: 0.5rem; }
+.mini { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: transparent; }
+.mini th { background: transparent; cursor: default; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.7rem; padding: 0.5rem 0.75rem; }
+.mini td { padding: 0.5rem 0.75rem; vertical-align: top; overflow-wrap: anywhere; }
+.mini td:first-child { white-space: nowrap; }
+.chip { display: inline-block; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 1px solid currentColor; }
+.chip.relevant, .chip.supported { color: var(--success-color); }
+.chip.wrong, .chip.unsupported { color: var(--danger-color); }
+.chip.irrelevant, .chip.not_applicable { color: var(--warning-color); }
+.tag { display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 0.3rem; font-size: 0.7rem; color: var(--muted); border: 1px solid var(--border-color); font-family: var(--font-text); white-space: nowrap; }
+.ids { color: var(--text-color); }
+.ids span { color: var(--muted); }
+.kp-line { margin: 0 0 0.9rem; overflow-wrap: anywhere; }
+.kp-line .kid { font-weight: 700; margin-right: 0.5rem; }
+.alts { color: var(--accent-color); }
+.gt-tag { display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 0.3rem; font-size: 0.72rem; font-family: var(--font-text); white-space: nowrap; border: 1px solid var(--border-color); color: var(--text-color); background: none; line-height: 1.5; vertical-align: baseline; }
+.gt-tag.rep { color: var(--accent-color); border-color: var(--accent-color); cursor: pointer; }
+.gt-tag.legend { cursor: default; }
+.gt-rep { color: var(--accent-color); }
+.gt-opt { color: var(--muted); font-size: 0.8rem; }
+.gt-forms { display: block; margin: 0.4rem 0 0.4rem 1.2rem; padding: 0.5rem 0.8rem; border-left: 2px solid var(--accent-color); background: var(--details-bg); font-family: var(--font-text); white-space: normal; }
+.gt-forms[hidden] { display: none; }
+.gt-rule { display: block; margin-top: 0.3rem; font-size: 0.8rem; color: var(--muted); }
+.gt-legend { margin-bottom: 0.6rem; font-size: 0.8rem; color: var(--muted); }
+
+details > summary { cursor: pointer; color: var(--accent-color); font-size: 0.8rem; margin-top: 0.25rem; }
+details.ref-item { background: var(--text-box); border-radius: 0.5rem; padding: 0.6rem 1rem; margin-bottom: 0.5rem; }
+details.ref-item > summary { margin: 0; color: var(--text-color); font-size: 0.9rem; }
+details.ref-item .detail-text { margin-top: 0.75rem; background: var(--details-bg); max-height: 22rem; overflow: auto; }
+.mark { font-weight: 700; margin-right: 0.4rem; }
+.mark.ok { color: var(--success-color); } .mark.missing { color: var(--danger-color); }
+.meta { display: block; color: var(--muted); font-size: 0.8rem; font-family: var(--font-text); }
+.empty { padding: 3rem 1rem; text-align: center; color: var(--muted); background: var(--secondary-color); border: 2px dashed var(--border-color); border-radius: 1rem; }
+.empty code { font-family: var(--font-mono); background: var(--text-box); padding: 0.1rem 0.4rem; border-radius: 0.3rem; }
+
+/* metric guide: right-hand drawer */
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(500px, 100vw); background: var(--secondary-color); border-left: 1px solid var(--border-color); box-shadow: var(--shadow); z-index: 50;
+  transform: translateX(104%); transition: transform .22s ease; display: flex; flex-direction: column; visibility: hidden;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.drawer.open { transform: none; visibility: visible; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color); }
+.drawer-head h2 { margin: 0; font-size: 1.1rem; }
+.x { border: 1px solid var(--border-color); background: transparent; border-radius: 0.5rem; width: 2rem; height: 2rem; cursor: pointer; font-size: 1rem; line-height: 1; }
+.x:hover { border-color: var(--primary-color); }
+.pages { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border-color); }
+.pagebtn { background: transparent; border: 1px solid var(--border-color); border-radius: 999px; padding: 0.15rem 0.7rem; font-size: 0.8rem; cursor: pointer; }
+.pagebtn[aria-current="true"] { background: var(--primary-color); border-color: var(--primary-color); color: var(--on-primary); font-weight: 600; }
+.drawer-body { padding: 1.25rem; overflow-y: auto; flex: 1; min-height: 0; }
+.drawer-body h3 { margin: 0 0 0.25rem; font-size: 1.15rem; }
+.drawer-body .what { margin: 0 0 1rem; color: var(--muted); }
+.drawer-body h5 { margin: 1.25rem 0 0.4rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.drawer-body p { margin: 0 0 0.5rem; }
+.formula { font-family: var(--font-mono); font-size: 0.85rem; background: var(--text-box); border-radius: 0.5rem; padding: 0.6rem 0.8rem; overflow-x: auto; white-space: pre; }
+.ex { background: var(--text-box); border-radius: 0.5rem; padding: 0.75rem 1rem; font-size: 0.85rem; }
+.ex .exh { font-weight: 600; margin-bottom: 0.4rem; }
+.ex ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+.ex li { margin: 0.15rem 0; }
+.calc { font-family: var(--font-mono); margin-top: 0.4rem; }
+.trap { border-left: 3px solid var(--warning-color); padding: 0.1rem 0 0.1rem 0.75rem; }
+.note { color: var(--muted); }
+
+
+/* systems: selector, compare view */
+.seg button .smp { font-size: 0.65rem; margin-left: 0.35rem; padding: 0 0.35rem; border: 1px solid currentColor; border-radius: 999px; opacity: .85; }
+.foot { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.8rem; }
+.cmp-wrap { display: grid; gap: 1.5rem; }
+.cmp-table td, .cmp-table th { padding: 0.75rem 1rem; }
+.cmp-table th { cursor: default; }
+.cmp-table .range { color: var(--muted); font-size: 0.75rem; display: block; font-weight: 400; }
+.sysname { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; white-space: nowrap; }
+.dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; display: inline-block; background: var(--c); }
+.smp-chip { font-size: 0.65rem; color: var(--warning-color); border: 1px solid var(--warning-color); border-radius: 999px; padding: 0 0.4rem; font-weight: 600; }
+.bars { display: grid; gap: 0.25rem; min-width: 14rem; }
+.barrow { display: grid; grid-template-columns: 1fr 3rem; align-items: center; gap: 0.5rem; }
+.track { height: 0.55rem; background: var(--text-box); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--c); border-radius: 999px; }
+.fill.smp { opacity: .55; }
+.val { font-family: var(--font-mono); font-size: 0.8rem; text-align: right; }
+.delta { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
+
+.metric-link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--accent-color); font-weight: 600; text-align: left; }
+.metric-link:hover { text-decoration: underline; }
+.pri-chip { font-size: 0.65rem; font-weight: 700; color: var(--on-primary); background: var(--primary-color); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.35rem; }
+tr.adv-row { display: none; }
+body.show-adv tr.adv-row { display: table-row; }
+.sel { color: var(--muted); font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.5rem; }
+.sel select { background: var(--secondary-color); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 0.5rem; padding: 0.35rem 0.6rem; font: inherit; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+@media (max-width: 640px) { h1 { font-size: 1.8rem; } th, td { padding: 0.7rem; } .details-content { padding: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .drawer { transition: none; } }
+
+/* metric breakdown */
+.bd, #bd-compare { max-width: min(1160px, calc(100vw - 72px)); }
+.bd { position: sticky; left: 0; }
+#bd-compare { max-width: 100%; min-width: 0; }
+.cmp-wrap > * { min-width: 0; }
+.cmp-wrap { grid-template-columns: minmax(0, 1fr); }
+.bd-group { margin: 1.1rem 0 0.45rem; font-size: 0.95rem; font-weight: 700; color: var(--text-color); }
+.bd-group .bd-aim { color: var(--muted); }
+tr.group-row .bd-aim { text-transform: none; }
+details.bd-item { background: var(--text-box); border-radius: 0.5rem; margin-bottom: 0.35rem; }
+details.bd-item > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 0.9rem; padding: 0.5rem 0.9rem; margin: 0; color: var(--text-color); font-size: 0.9rem; }
+details.bd-item > summary::before { content: '▶'; color: var(--accent-color); font-size: 0.7rem; }
+details.bd-item[open] > summary::before { content: '▼'; }
+.bd-name { min-width: 18rem; font-weight: 600; }
+.bd-aim { display: block; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.8rem; }
+.bd-jump { margin: 0 0 1rem; }
+.bd-pages { font-size: 0.85rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+.bd-page { background: var(--details-bg); border-radius: 0.4rem; padding: 0.35rem 0.7rem; overflow-wrap: anywhere; }
+.bd-page.off { color: var(--muted); }
+.bd-page > summary { margin: 0; color: var(--text-color); font-size: 0.85rem; }
+.bd-clean { margin-top: 0.5rem; max-height: 20rem; overflow: auto; word-break: break-all; font-family: var(--font-mono); font-size: 0.8rem; }
+.bd-clean mark { background: var(--hl); color: inherit; border-bottom: 2px solid var(--accent-color); font-weight: 700; }
+.bd-clean sup { color: var(--accent-color); margin-left: 0.1rem; }
+.bd-def { flex-basis: 100%; padding-left: 1.5rem; color: var(--muted); font-size: 0.8rem; font-weight: 400; overflow-wrap: anywhere; }
+.bd-def.solo { margin: 0.25rem 0 0; padding-left: 0; }
+.bd-val, .bd-frac { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.bd-val { font-weight: 700; min-width: 3.5rem; }
+.bd-frac { color: var(--muted); font-size: 0.8rem; min-width: 7rem; }
+.bd-body { padding: 0 0.9rem 0.9rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.bd-body .formula, #bd-compare .formula { background: var(--details-bg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bd-body .mini-scroll, .bd-body .words { background: var(--details-bg); }
+.bd-lines { font-size: 0.85rem; overflow-wrap: anywhere; }
+.bd-warn { font-size: 0.82rem; margin-top: 0.4rem; }
+.bd-legend { font-size: 0.78rem; color: var(--muted); margin: 0.4rem 0; }
+.bd-scroll { max-height: 34rem; overflow: auto; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.st { font-weight: 700; display: inline-block; width: 1em; text-align: center; }
+.st.num { color: var(--accent-color); } .st.den { color: var(--text-color); } .st.out { color: var(--muted); }
+tr.r-out td { color: var(--muted); }
+.words { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.6rem; border-radius: 0.5rem; max-height: 16rem; overflow: auto; font-size: 0.8rem; }
+.words span { border: 1px solid var(--border-color); border-radius: 0.25rem; padding: 0 0.3rem; overflow-wrap: anywhere; }
+.words span.on { background: var(--hl); border-color: var(--accent-color); font-weight: 700; }
+.side { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; }
+.side > div { background: var(--secondary-color); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 0.75rem; min-width: 0; align-self: start; }
+.side-head { margin-bottom: 0.4rem; }
+.bd-big { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 700; }
+.claim-col { list-style: none; margin: 0; padding: 0; max-height: 34rem; overflow: auto; font-size: 0.83rem; }
+.claim-col li { border-bottom: 1px solid var(--border-color); padding: 0.4rem 0; overflow-wrap: anywhere; }
+.claim-col li.r-out { color: var(--muted); }
+.cmp-cell { min-width: 9rem; }
+tr.differ > td:first-child { box-shadow: inset 3px 0 0 var(--warning-color); }
+tr.total td { font-family: var(--font-mono); font-weight: 600; background: var(--th-bg); }
+.bd-selects { display: flex; gap: 1rem; flex-wrap: wrap; }
+.bd-query { margin: 0; font-weight: 600; }
+.bd-sub { margin: 1.25rem 0 0.25rem; }
+@media (max-width: 640px) { .bd, #bd-compare { max-width: calc(100vw - 64px); } .bd-name { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>RAG Evaluation Dashboard</h1>
+    <p class="subtitle">NCCU academic affairs QA &middot; one row per question &middot; scores of one run</p>
+    <div class="header-tools">
+      <div class="seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="dark">Dark</button>
+        <button type="button" data-theme-choice="light">Light</button>
+        <button type="button" data-theme-choice="system">System</button>
+      </div>
+      <div class="seg" id="sysseg" role="group" aria-label="System" hidden></div>
+      <div class="seg" id="viewseg" role="group" aria-label="View" hidden></div>
+      <button class="btn help-btn" id="help-open" type="button" aria-controls="drawer"><span class="q" aria-hidden="true">?</span> Metric guide</button>
+    </div>
+  </header>
+
+  <div class="upload-section">
+    <label for="file-upload" class="custom-file-upload">Choose File</label>
+    <input id="file-upload" type="file" accept=".jsonl,.json,.txt">
+    <p id="file-name">Load a .jsonl score file written by export_scores.py</p>
+  </div>
+  <div class="banner" id="banner" hidden></div>
+
+  <div id="app"></div>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-label="Metric guide" aria-hidden="true">
+  <div class="drawer-head"><h2>Metric guide</h2><button class="x" id="help-close" type="button" aria-label="Close metric guide">&#x2715;</button></div>
+  <nav class="pages" id="pages" aria-label="Metrics"></nav>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<script id="initial-data" type="text/plain"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- theme (Dark default, remembered) ---------- */
+  var root = document.documentElement;
+  function storedTheme() { try { return localStorage.getItem('rag-dashboard-theme'); } catch (e) { return null; } }
+  function applyTheme(choice) {
+    if (choice === 'system') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', choice);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-choice]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === choice)); });
+    try { localStorage.setItem('rag-dashboard-theme', choice); } catch (e) {}
+  }
+  var st = storedTheme();
+  applyTheme(st === 'light' || st === 'system' || st === 'dark' ? st : (root.getAttribute('data-theme') || 'dark'));
+  document.querySelector('.seg').addEventListener('click', function (e) { var b = e.target.closest('[data-theme-choice]'); if (b) applyTheme(b.getAttribute('data-theme-choice')); });
+
+  /* ---------- metric columns (layer 1 core, layer 2 advanced) ---------- */
+  function f3(x) { return x == null ? '—' : Number(x).toFixed(3); }
+  function f1(p, r) { return (p == null || r == null) ? null : ((p + r) > 0 ? 2 * p * r / (p + r) : 0); }
+  function kpCounts(r) {
+    var ks = r.responses && r.responses.keypoints; if (!ks) return null;
+    var c = { rel: 0, wrong: 0, irr: 0, na: 0, total: 0 };
+    ks.forEach(function (k) { if (k.excluded) return; if (k.verdict === 'relevant') c.rel++; else if (k.verdict === 'wrong') c.wrong++; else if (k.verdict === 'irrelevant') c.irr++; else if (k.verdict === 'not_applicable') { if (r.detail) c.irr++; else c.na++; } });
+    c.total = c.rel + c.wrong + c.irr; return c;
+  }
+  var COLS = [
+    { id: 'kp_p',  page: 'kp',    group: 'Keypoint', label: 'P',  get: function (r) { return r.keypoint ? r.keypoint.precision : null; }, tip: function (r) { var c = kpCounts(r); return c ? c.rel + ' / (' + c.rel + ' + ' + c.wrong + ') keypoints' : ''; } },
+    { id: 'kp_r',  page: 'kp',    group: 'Keypoint', label: 'R',  get: function (r) { return r.keypoint ? r.keypoint.recall : null; }, tip: function (r) { var c = kpCounts(r); return c ? c.rel + ' / ' + c.total + ' keypoints (= Completeness)' : '= Completeness'; } },
+    { id: 'kp_f',  page: 'kp',    group: 'Keypoint', label: 'F1', get: function (r) { return r.keypoint ? r.keypoint.f1 : null; } },
+    { id: 'hall',  page: 'cir',   group: 'Keypoint outcome', label: 'Hallu', low: true, get: function (r) { return r.hallucination; }, tip: function (r) { var c = kpCounts(r); return c ? c.wrong + ' / ' + c.total + ' keypoints stated wrongly' : ''; } },
+    { id: 'irr',   page: 'cir',   group: 'Keypoint outcome', label: 'Irrel', low: true, get: function (r) { return r.irrelevance; }, tip: function (r) { var c = kpCounts(r); return c ? c.irr + ' / ' + c.total + ' keypoints not stated' : ''; } },
+    { id: 'cl_p',  page: 'claim', group: 'Claim', label: 'P',  get: function (r) { return r.claim ? r.claim.precision : null; }, tip: function (r) { return r.claim ? r.claim.correct + ' / ' + r.claim.claims + ' claims' : ''; } },
+    { id: 'cl_r',  page: 'claim', group: 'Claim', label: 'R',  get: function (r) { return r.claim ? r.claim.recall : null; } },
+    { id: 'cl_f',  page: 'claim', group: 'Claim', label: 'F1', get: function (r) { return r.claim ? r.claim.f1 : null; } },
+    { id: 'evid',  page: 'evid',  group: 'Evidence', label: 'Support', get: function (r) { return r.evidence ? r.evidence.rate : null; }, tip: function (r) { return r.evidence ? r.evidence.supported + ' / ' + r.evidence.claims + ' claims supported' : ''; } },
+    { id: 'acc',   page: 'acc',   group: 'Rule-based', label: 'Accuracy', frac: true, get: function (r) { return r.accuracy ? r.accuracy.value : null; },
+      tip: function (r) { if (!r.accuracy) return ''; var n = r.ground_truth && r.ground_truth.keypoints ? r.ground_truth.keypoints.length : null; return r.accuracy.hit + ' of ' + r.accuracy.total + ' hard facts matched' + (n ? ' (' + r.accuracy.total + ' of ' + n + ' keypoints are hard facts)' : ''); } },
+    { id: 'rouge', page: 'rouge', group: 'Surface', label: 'ROUGE-L', adv: true, get: function (r) { return r.ROUGELScore; }, tip: function (r) { return r.rouge ? 'P ' + f3(r.rouge.p) + ' / R ' + f3(r.rouge.r) + ' / F ' + f3(r.rouge.f) : ''; } },
+    { id: 's_p',   page: 'retr',  group: 'Retrieval: sentences (R: Claude-judged · P: text match)', label: 'P',  adv: true, get: function (r) { return r.Sentences_Precision; } },
+    { id: 's_r',   page: 'retr',  group: 'Retrieval: sentences (R: Claude-judged · P: text match)', label: 'R',  adv: true, get: function (r) { return r.Sentences_Recall; } },
+    { id: 's_f',   page: 'retr',  group: 'Retrieval: sentences (R: Claude-judged · P: text match)', label: 'F1 (mixed)', adv: true, get: function (r) { return f1(r.Sentences_Precision, r.Sentences_Recall); } },
+    { id: 'w_p',   page: 'retr',  group: 'Retrieval: words (text match)', label: 'P',  adv: true, get: function (r) { return r.Words_Precision; } },
+    { id: 'w_r',   page: 'retr',  group: 'Retrieval: words (text match)', label: 'R',  adv: true, get: function (r) { return r.Words_Recall; } },
+    { id: 'w_f',   page: 'retr',  group: 'Retrieval: words (text match)', label: 'F1', adv: true, get: function (r) { return f1(r.Words_Precision, r.Words_Recall); } }
+  ];
+  var CARD_ROWS = [
+    [['kp_p', 'Keypoint P'], ['kp_r', 'Keypoint R (Completeness)'], ['kp_f', 'Keypoint F1']],
+    [['hall', 'Hallucination'], ['irr', 'Irrelevance'], ['cl_p', 'Claim P']],
+    [['cl_r', 'Claim R'], ['cl_f', 'Claim F1'], ['evid', 'Evidence Support'], ['acc', 'Accuracy']]
+  ];
+  var ADV_CARD_ROWS = [
+    [['rouge', 'ROUGE-L'], ['s_p', 'Sentences P (text match)'], ['s_r', 'Sentences R (Claude-judged)'], ['s_f', 'Sentences F1 (mixed)']],
+    [['w_p', 'Words P (text match)'], ['w_r', 'Words R (text match)'], ['w_f', 'Words F1 (text match)']]
+  ];
+  var GROUP_ORDER = ['Factual Questions', 'Cross-Office Procedural Questions'];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function colorClass(v, low) {
+    if (v == null || isNaN(v)) return 'na';
+    if (low) return v <= 0.3 ? 'score-high' : (v <= 0.6 ? 'score-med' : 'score-low');
+    return v >= 0.7 ? 'score-high' : (v >= 0.4 ? 'score-med' : 'score-low');
+  }
+  function colById(id) { return COLS.filter(function (c) { return c.id === id; })[0]; }
+  function avg(rows, col) {
+    var vals = rows.map(col.get).filter(function (v) { return v != null && !isNaN(v); });
+    return { v: vals.length ? vals.reduce(function (a, b) { return a + b; }, 0) / vals.length : null, n: vals.length };
+  }
+
+  /* ---------- state ---------- */
+  var allRows = [], rows = [], sort = { id: 'q', dir: 1 }, openRows = {}, activePage = null, system = 'full', view = 'system';
+  var SYS = [
+    { id: 'bm25_only',   short: 'B1', label: 'BM25 only',        color: 'var(--sys1)' },
+    { id: 'agent_tools', short: 'B2', label: 'Agent + tools',    color: 'var(--sys2)' },
+    { id: 'full',        short: 'B3', label: 'Full system',      color: 'var(--sys3)' }
+  ];
+  function sysOf(r) { return r.system || 'full'; }
+  function sysInfo(id) { return SYS.filter(function (x) { return x.id === id; })[0] || { id: id, short: id, label: id, color: 'var(--accent-color)' }; }
+  function presentSystems() { return SYS.filter(function (x) { return allRows.some(function (r) { return sysOf(r) === x.id; }); }); }
+  function isSample(id) { return allRows.some(function (r) { return sysOf(r) === id && r.source === 'hypothetical'; }); }
+  /* n questions x k runs: k counts the rows of one question, one system and one system version in the loaded file */
+  function runsPerQuestion(list) {
+    var m = {}, k = 1;
+    list.forEach(function (r) { var key = r.query.query_id + '|' + sysOf(r) + '|' + (r.system_version || ''); m[key] = (m[key] || 0) + 1; if (m[key] > k) k = m[key]; });
+    return k;
+  }
+  function latestPerQuestion(list) {
+    var m = {}; list.forEach(function (r) { m[r.query.query_id] = r; });
+    return Object.keys(m).map(function (k) { return m[k]; });
+  }
+  function applySystem() {
+    var list = allRows.filter(function (r) { return sysOf(r) === system; });
+    rows = latestPerQuestion(list);
+  }
+
+  function parseJsonl(text) {
+    return String(text || '').split('\n').map(function (l) { l = l.trim(); if (!l) return null; try { return JSON.parse(l); } catch (e) { return null; } }).filter(function (x) { return x && x.query; });
+  }
+  function setRows(list, name) {
+    allRows = list; openRows = {};
+    var ps = presentSystems(); view = 'system';
+    system = ps.some(function (x) { return x.id === 'full'; }) ? 'full' : (ps[0] ? ps[0].id : 'full');
+    applySystem();
+    document.getElementById('file-name').textContent = name;
+    var samples = ps.filter(function (x) { return isSample(x.id); });
+    var bn = document.getElementById('banner');
+    bn.hidden = !allRows.some(function (r) { return r.source === 'hypothetical'; });
+    bn.textContent = samples.length && samples.length < ps.length
+      ? 'Sample numbers, not measurements: ' + samples.map(function (x) { return x.short + ' ' + x.label; }).join(', ') + '. The other systems are real runs.'
+      : 'Preview build \u2014 sample data';
+    render();
+  }
+  document.getElementById('file-upload').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { setRows(parseJsonl(rd.result), f.name); }; rd.readAsText(f);
+  });
+
+  /* ---------- table ---------- */
+  function cell(r, col) {
+    var v = col.get(r), tip = col.tip ? col.tip(r) : '';
+    var cls = 'score-cell ' + (col.adv ? 'adv ' : '') + colorClass(v, col.low) + (activePage === col.page ? ' hl' : '');
+    var attr = ' data-page="' + col.page + '"' + (tip ? ' title="' + esc(tip) + '"' : '');
+    if (v == null) return '<td class="' + cls + '"' + attr + '>—</td>';
+    var text = col.frac ? r.accuracy.hit + '/' + r.accuracy.total : f3(v);
+    return '<td class="' + cls + '"' + attr + '>' + esc(text) + '</td>';
+  }
+  function sortValue(r, id) { if (id === 'q') return r.query.query_id; var c = colById(id); var v = c ? c.get(r) : null; return v == null ? -1 : v; }
+  function arrow(id) { return sort.id === id ? (sort.dir === 1 ? ' ▲' : ' ▼') : ' ↕'; }
+
+  function renderControls() {
+    var ps = presentSystems(), many = ps.length > 1;
+    var ss = document.getElementById('sysseg'), vs = document.getElementById('viewseg');
+    ss.hidden = !many; vs.hidden = !many;
+    if (!many) return;
+    ss.innerHTML = ps.map(function (x) {
+      return '<button type="button" data-system="' + x.id + '" aria-pressed="' + String(view === 'system' && system === x.id) + '">' + esc(x.short + ' ' + x.label) + (isSample(x.id) ? '<span class="smp">sample</span>' : '') + '</button>';
+    }).join('');
+    vs.innerHTML = '<button type="button" data-view="system" aria-pressed="' + String(view === 'system') + '">Per question</button><button type="button" data-view="compare" aria-pressed="' + String(view === 'compare') + '">Compare</button>';
+  }
+  function runsNote(list) {
+    var qs = latestPerQuestion(list).length, k = runsPerQuestion(list);
+    return qs + ' questions &times; ' + (k === 1 ? '1 run each' : 'up to ' + k + ' runs each (the table shows the latest run of each question)');
+  }
+  function stats(list, col) {
+    var v = list.map(col.get).filter(function (x) { return x != null && !isNaN(x); });
+    if (!v.length) return null;
+    return { mean: v.reduce(function (a, b) { return a + b; }, 0) / v.length, min: Math.min.apply(null, v), max: Math.max.apply(null, v), n: v.length };
+  }
+  /* names come from the metric cards, so Compare and the per-question view can never name a metric differently */
+  var PRIMARY = ['kp_r', 'hall', 's_r', 'evid'];      // declared before the comparison runs, not picked afterwards
+  var cmpMetric = 'kp_r';
+  function metricName(id) {
+    var all = CARD_ROWS.concat(ADV_CARD_ROWS), name = id;
+    all.forEach(function (row) { row.forEach(function (c) { if (c[0] === id) name = c[1]; }); });
+    return name;
+  }
+  function compareHtml() {
+    var ps = presentSystems(), full = 'full', base = ps.filter(function (x) { return x.id !== full; });
+    var per = {}; ps.forEach(function (x) { per[x.id] = latestPerQuestion(allRows.filter(function (r) { return sysOf(r) === x.id; })); });
+    var adv = document.body.classList.contains('show-adv');
+    function sysHead(x) { return '<th><span class="sysname" style="--c:' + x.color + '"><span class="dot"></span>' + esc(x.short + ' ' + x.label) + '</span>' + (isSample(x.id) ? ' <span class="smp-chip">sample</span>' : '') + '</th>'; }
+    var h = '<div class="cmp-wrap"><div><div class="toolbar" style="margin-top:0"><div class="section-note" style="margin:0">All metrics &middot; mean over questions, lowest&ndash;highest question underneath</div>' +
+      '<button class="btn" id="adv-toggle" type="button" aria-pressed="' + adv + '">' + (adv ? 'Hide advanced metrics' : 'Show advanced metrics') + '</button></div>';
+    h += '<div class="table-scroll"><table class="cmp-table"><thead><tr><th>Metric</th>' + ps.map(sysHead).join('') + '</tr></thead><tbody>';
+    h += compareOverviewRows(ps, per);
+    h += '</tbody></table></div></div>';
+    var qs = {}; allRows.forEach(function (r) { qs[r.query.query_id] = r.query.short; });
+    var qids = Object.keys(qs).map(Number).sort(function (a, b) { return a - b; });
+    var col = colById(cmpMetric) || colById('kp_r');
+    h += '<div><div class="toolbar" style="margin-top:0"><div class="section-note" style="margin:0">By question</div>' +
+      '<label class="sel">Metric <select id="cmp-metric">' + metricOptions(col.id, true) + '</select></label></div>';
+    h += '<div class="table-scroll"><table class="cmp-table"><thead><tr><th>Question</th><th>' + esc(metricName(col.id)) + '</th>' + (base.length ? '<th>' + esc(sysInfo(full).short) + ' vs best of the others</th>' : '') + '</tr></thead><tbody>';
+    qids.forEach(function (q) {
+      var vals = {}; ps.forEach(function (x) { var r = per[x.id].filter(function (rr) { return rr.query.query_id === q; })[0]; vals[x.id] = r ? col.get(r) : null; });
+      h += '<tr><td class="qcell"><button type="button" class="metric-link" data-bd-q="' + q + '" title="Open the breakdown"><span class="qid">Q' + q + '</span>' + esc(qs[q]) + '</button></td><td><div class="bars">';
+      ps.forEach(function (x) {
+        var v = vals[x.id];
+        h += '<div class="barrow" style="--c:' + x.color + '"><div class="track" title="' + esc(x.short + ' ' + x.label) + '"><div class="fill' + (isSample(x.id) ? ' smp' : '') + '" style="width:' + (v == null ? 0 : Math.max(0, Math.min(100, Math.round(v * 100)))) + '%"></div></div><span class="val">' + f3(v) + '</span></div>';
+      });
+      h += '</div></td>';
+      if (base.length) {
+        var best = null; base.forEach(function (x) { var v = vals[x.id]; if (v != null && (best == null || (col.low ? v < best : v > best))) best = v; });
+        var d = (vals[full] != null && best != null) ? vals[full] - best : null, good = d == null ? null : (col.low ? -d : d);
+        h += '<td class="delta ' + (d == null ? 'na' : good > 0.005 ? 'score-high' : good < -0.005 ? 'score-low' : 'score-med') + '">' + (d == null ? '&mdash;' : (d > 0 ? '+' : '') + d.toFixed(2)) + '</td>';
+      }
+      h += '</tr>';
+    });
+    h += '</tbody></table></div></div>';
+    h += compareExtra(ps, per);
+    h += compareBreakdown(ps, per);
+    h += '<p class="foot">' + runsNote(allRows.filter(function (r) { return sysOf(r) === full; })) + ' &middot; the same questions, gold and judge for every system &middot; no significance test, so read the differences question by question. ' +
+      'Text-match metrics (Sentences P, Words, ROUGE-L) depend on how much text a system reads and writes, so across systems they are diagnostic, not a verdict.</p></div>';
+    return h;
+  }
+  function render() {
+    renderControls();
+    var app = document.getElementById('app');
+    if (view === 'compare' && allRows.length) { app.innerHTML = compareHtml(); return; }
+    var wrap = app.querySelector('.table-scroll'), keepLeft = wrap ? wrap.scrollLeft : 0, keepY = window.scrollY;
+    if (!rows.length) { app.innerHTML = '<div class="empty">No scores loaded.<br>Choose a <code>.jsonl</code> file written by <code>python evaluation/dashboard/export_scores.py</code>.</div>'; return; }
+    var adv = document.body.classList.contains('show-adv');
+    var vers = {}; rows.forEach(function (r) { vers[r.metrics_version || 'before 2026-11-15 (old Context definition)'] = true; });
+    var notes = {}; rows.forEach(function (r) { if (r.context_note) notes[r.context_note] = true; });
+    var verNote = '<div class="section-note" id="metrics-version-note">Metrics version: <b>' + Object.keys(vers).map(esc).join(', ') + '</b>' + (Object.keys(notes).length === 1 ? ' &mdash; ' + esc(Object.keys(notes)[0]) : '') + (Object.keys(vers).length > 1 ? ' <b>This file mixes versions, which cannot be compared.</b>' : '') + '</div>';
+    var h = '<div class="section-note">Average over all questions with a value</div>' + verNote;
+    CARD_ROWS.forEach(function (row) { h += '<div class="metrics-summary">' + row.map(cardHtml).join('') + '</div>'; });
+    h += '<div class="adv-block"><div class="section-note">Advanced metrics</div>';
+    ADV_CARD_ROWS.forEach(function (row) { h += '<div class="metrics-summary">' + row.map(cardHtml).join('') + '</div>'; });
+    h += '</div>';
+    h += '<div class="toolbar"><div class="note">' + runsNote(allRows.filter(function (r) { return sysOf(r) === system; })) + ' &middot; click a row to expand it, click a card to open its metric guide</div>' +
+      '<button class="btn" id="adv-toggle" type="button" aria-pressed="' + adv + '">' + (adv ? 'Hide advanced metrics' : 'Show advanced metrics') + '</button></div>';
+    h += '<div class="table-scroll"><table id="results-table"><thead><tr class="groups"><th width="50"></th><th></th>';
+    var i = 0;
+    while (i < COLS.length) {
+      var g = COLS[i].group, j = i; while (j < COLS.length && COLS[j].group === g) j++;
+      h += '<th class="' + (COLS[i].adv ? 'adv ' : '') + (activePage === COLS[i].page ? 'hl' : '') + '" colspan="' + (j - i) + '" data-page="' + COLS[i].page + '">' + esc(g) + '</th>'; i = j;
+    }
+    h += '</tr><tr><th></th><th data-sort="q">Question' + arrow('q') + '</th>';
+    COLS.forEach(function (c) { h += '<th class="' + (c.adv ? 'adv ' : '') + (activePage === c.page ? 'hl' : '') + '" data-sort="' + c.id + '" data-page="' + c.page + '">' + esc(c.label) + arrow(c.id) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    var span = 2 + COLS.length;
+    var groups = GROUP_ORDER.slice(); rows.forEach(function (r) { if (groups.indexOf(r.group) < 0) groups.push(r.group); });
+    groups.forEach(function (g) {
+      var list = rows.filter(function (r) { return r.group === g; }); if (!list.length) return;
+      list.sort(function (a, b) { return (sortValue(a, sort.id) - sortValue(b, sort.id)) * sort.dir || (a.query.query_id - b.query.query_id); });
+      h += '<tr class="group-row"><td colspan="' + span + '">' + esc(g) + ' &middot; ' + list.length + '</td></tr>';
+      list.forEach(function (r) {
+        var id = r.query.query_id, open = !!openRows[id];
+        h += '<tr class="qrow" data-id="' + id + '"><td><button class="expand-btn" type="button" aria-expanded="' + open + '" aria-label="Expand Q' + id + '">' + (open ? '▼' : '▶') + '</button></td>' +
+          '<td class="qcell"><span class="qid">Q' + id + '</span>' + esc(r.query.short) + (r.status && r.status !== 'ok' ? ' <span class="chip wrong">' + esc(r.status) + '</span>' : '') + '</td>';
+        COLS.forEach(function (c) { h += cell(r, c); });
+        h += '</tr><tr class="details-row' + (open ? ' open' : '') + '" id="details-' + id + '" data-filled="' + (open ? '1' : '0') + '"><td colspan="' + span + '">' + (open ? detailHtml(r) : '') + '</td></tr>';
+      });
+    });
+    h += '</tbody></table></div>';
+    app.innerHTML = h;
+    var nw = app.querySelector('.table-scroll'); if (nw) nw.scrollLeft = keepLeft; window.scrollTo(0, keepY);
+  }
+  function cardHtml(c) {
+    var col = colById(c[0]), a = avg(rows, col), cls = a.v == null ? 'na' : '';
+    return '<button type="button" class="metric-card" data-card-page="' + col.page + '"><div class="metric-value ' + cls + '">' + f3(a.v) + '</div><div class="baseline-value">=</div><div class="metric-label">Avg ' + esc(c[1]) + '</div><div class="metric-n">' + (a.n < rows.length ? a.n + ' / ' + rows.length + ' questions' : 'all ' + rows.length + ' questions') + '</div></button>';
+  }
+
+  /* ---------- metric breakdown: value, numbers, which items, who judged (rows that carry `detail`, metrics version 2026-11-29 on) ---------- */
+  var bdQuestion = 1, bdDiff = false;
+  var KP_KIND = { kp_r: 1, kp_p: 1, hall: 1, irr: 1, cl_r: 1, s_r: 1, acc: 1, s_p: 1 };
+  var JUDGE = {
+    kp_p: 'Claude', kp_r: 'Claude', kp_f: 'calculated', hall: 'Claude', irr: 'Claude', cl_p: 'Claude', cl_r: 'Claude', cl_f: 'calculated', evid: 'isolated subagent',
+    acc: 'rule program', rouge: 'ROUGE library', s_p: 'text match', s_r: 'Claude', s_f: 'calculated (mixed)', w_p: 'jieba text match', w_r: 'jieba text match', w_f: 'calculated'
+  };
+  function chipX(v) { return v ? '<span class="chip ' + esc(v) + '">' + esc(v) + '</span>' : '—'; }
+  function hasBd(r) { return !!(r && r.detail && r.responses && r.responses.keypoints); }
+  function eq(v, n, d, unit) { return d ? f3(v == null ? n / d : v) + ' = ' + n + ' / ' + d + (unit ? ' ' + unit : '') : 'not computable (' + n + ' / 0' + (unit ? ' ' + unit : '') + ')'; }
+  function idList(a) { return a.length ? esc(a.join(', ')) : '<span class="note">none</span>'; }
+  function funnelOf(r) { var m = {}; ((r.responses && r.responses.funnel) || []).forEach(function (f) { m[f.id] = f; }); return m; }
+  function accOf(r) { var m = {}; r.detail.accuracy.forEach(function (a) { m[a.id] = a; }); return m; }
+  function senOf(r) { var m = {}; r.detail.sentence.matches.forEach(function (a) { m[a.id] = a; }); return m; }
+
+  /* one keypoint under one metric: state is 'num' (in numerator and denominator), 'den' (denominator only) or 'out' (not counted) */
+  function kpCell(id, r, k) {
+    var unmet = !k.excluded && k.verdict === 'not_applicable', v = unmet ? 'irrelevant' : k.verdict, na = !!k.excluded, why = esc(k.reason || ''), label = chipX(k.excluded ? 'excluded' : v), state = 'out';
+    if (unmet) why += '<span class="meta">原判定為條件不成立，現在算沒提到</span>';
+    if (id === 'acc') {
+      var a = accOf(r)[k.id] || {}, av = a.verdict;
+      if (av === 'not_applicable') av = 'miss';
+      state = av === 'hit' ? 'num' : (av === 'miss' || av === 'wrong' ? 'den' : 'out');
+      label = chipX(av === 'hit' ? 'relevant' : av === 'wrong' ? 'wrong' : 'irrelevant').replace(/>[a-z_]+</, '>' + esc(av === 'needs_llm' ? '非 hard' : av || '—') + '<');
+      var bits = [];
+      if (a.matched_expressions) bits.push('matched: ' + (a.matched_expressions.join(' / ') || 'nothing'));
+      if (a.extensions_in_answer) bits.push('extensions in answer: ' + (a.extensions_in_answer.join(', ') || 'none'));
+      if (a.pairs_checked && a.pairs_checked.length) bits.push('name–extension pairs: ' + JSON.stringify(a.pairs_checked));
+      if (a.wrong) bits.push('wrong values: ' + JSON.stringify(a.wrong));
+      if (a.note) bits.push(a.note);
+      why = esc(bits.join('\n'));
+    } else if (id === 's_r') {
+      var f = funnelOf(r)[k.id] || {};
+      state = na ? 'out' : (f.in_context ? 'num' : 'den');
+      label = na ? label : '<span class="chip ' + (f.in_context ? 'relevant' : 'irrelevant') + '">' + (f.in_context ? 'read' : 'not read') + '</span>';
+      why = na ? why : esc(f.in_context_source === 'inferred' ? 'Counted as read: the answer stated it correctly with evidence.' : (f.context_quote ? 'Claude, quote from what the system read:\n' + f.context_quote : 'Claude: not found in what the system read.' + (f.in_context_source === 'claude-unverified' ? ' (quote did not verify)' : '')));
+      if (unmet) why += '\n（條件不成立的 keypoint，也判有沒有讀到）';
+    } else if (id === 's_p') {
+      var s = senOf(r)[k.id];
+      state = s ? 'num' : 'out';
+      label = s ? '<span class="chip relevant">' + s.chars + ' chars</span>' : '<span class="note">no match</span>';
+      why = s ? esc(s.text) : '';
+    } else {
+      if (!na) {
+        if (id === 'kp_p') state = v === 'relevant' ? 'num' : (v === 'wrong' ? 'den' : 'out');
+        else state = v === (id === 'hall' ? 'wrong' : id === 'irr' ? 'irrelevant' : 'relevant') ? 'num' : 'den';
+      }
+      if (k.claims && k.claims.length) why += '<span class="meta">claims: ' + esc(k.claims.join(', ')) + '</span>';
+      if (k.excluded) why += '<span class="meta">excluded, not scored: ' + esc(k.excluded) + '</span>';
+    }
+    return { state: state, label: label, why: why };
+  }
+  var STATE = { num: ['●', 'numerator'], den: ['○', 'denominator only'], out: ['–', 'not counted'] };
+  function mark(s) { return '<span class="st ' + s + '" title="' + STATE[s][1] + '">' + STATE[s][0] + '</span>'; }
+  var LEGEND = '<div class="bd-legend"><span class="st num">●</span> in the numerator (and denominator) &nbsp; <span class="st den">○</span> denominator only &nbsp; <span class="st out">–</span> not counted</div>';
+
+  /* the numbers of one metric for one row: {eq, parts:[...text lines], warn} */
+  function numbers(id, r) {
+    var d = r.detail, ks = (r.responses && r.responses.keypoints) || [], col = colById(id), v = col.get(r), out = { v: v, eq: '—', lines: [], warn: '' };
+    function pf(p, rr, pn, rn) { return (p == null || rr == null) ? 'not computable' : f3(v) + ' = 2 × ' + f3(p) + ' × ' + f3(rr) + ' / (' + f3(p) + ' + ' + f3(rr) + ')' + (p + rr === 0 ? ' → 0' : ''); }
+    if (KP_KIND[id] && id !== 's_p') {
+      var cells = ks.map(function (k) { return { id: k.id, s: kpCell(id, r, k).state }; });
+      var num = cells.filter(function (c) { return c.s === 'num'; }).map(function (c) { return c.id; }), den = cells.filter(function (c) { return c.s !== 'out'; }).map(function (c) { return c.id; }), no = cells.filter(function (c) { return c.s === 'out'; }).map(function (c) { return c.id; });
+      out.eq = eq(v, num.length, den.length, 'keypoints');
+      if (id === 'kp_p' && !den.length) out.eq = '沒有講到任何事實，無法計算（0 / 0）';
+      out.lines = ['<b>Numerator (' + num.length + '):</b> ' + idList(num), '<b>Denominator (' + den.length + '):</b> ' + idList(den), '<b>Not counted (' + no.length + '):</b> ' + idList(no)];
+    } else if (id === 'cl_p' || id === 'evid') {
+      if (!d) return out;
+      var cl = d.claims.filter(function (c) { return c.counted; }), yes = cl.filter(function (c) { return id === 'evid' ? c.status === 'supported' : c.states.length; });
+      out.eq = eq(v, yes.length, cl.length, 'claims');
+      out.lines = ['<b>Numerator (' + yes.length + '):</b> ' + idList(yes.map(function (c) { return c.id; })), '<b>Denominator (' + cl.length + '):</b> ' + idList(cl.map(function (c) { return c.id; })),
+        '<b>Not counted (' + (d.claims.length - cl.length) + '):</b> ' + idList(d.claims.filter(function (c) { return !c.counted; }).map(function (c) { return c.id; }))];
+    } else if (id === 'kp_f') {
+      var vs = ks.filter(function (k) { return !k.excluded; }), a = vs.filter(function (k) { return k.verdict === 'relevant'; }).length, st = a + vs.filter(function (k) { return k.verdict === 'wrong'; }).length;
+      out.eq = f3(v) + ' = 2 × ' + a + ' / (' + st + ' + ' + vs.length + ')';
+      out.lines = ['<b>答對：</b>' + a, '<b>講到的 keypoint（答對＋說錯）：</b>' + st, '<b>全部 keypoint：</b>' + vs.length];
+    }
+    else if (id === 'cl_f') out.eq = r.claim ? pf(r.claim.precision, r.claim.recall) : out.eq;
+    else if (id === 's_f') { out.eq = pf(r.Sentences_Precision, r.Sentences_Recall); out.warn = 'Mixed score: Precision is text match, Recall is Claude’s judgement.'; }
+    else if (id === 'w_f') out.eq = pf(r.Words_Precision, r.Words_Recall);
+    else if (!d) return out;
+    else if (id === 's_p') {
+      var s = d.sentence;
+      out.eq = eq(v, s.matched_chars, s.context_chars, 'characters');
+      out.lines = ['<b>Numerator:</b> characters of the read text covered by matched source text, each counted once = ' + s.matched_chars + (s.matches.length ? '（比中：' + s.matches.map(function (x) { return x.id + ' ' + x.chars + ' 字'; }).join('、') + '）' : ' (nothing matched)'),
+        '<b>Denominator:</b> all counted text the system read, spaces and table lines removed = ' + s.context_chars + ' characters'];
+    } else if (id === 'w_p' || id === 'w_r') {
+      var w = d.words, common = w.common.length, den2 = id === 'w_p' ? w.context_words.length : common + w.gold_only.length;
+      out.eq = eq(v, common, den2, 'distinct words');
+      out.lines = ['<b>Numerator:</b> words in both the gold quotes and the read text = ' + common, '<b>Denominator:</b> ' + (id === 'w_p' ? 'distinct words in the read text = ' : 'distinct words in the gold quotes = ') + den2];
+    } else if (id === 'rouge') {
+      var g = d.rouge;
+      out.eq = 'F ' + f3(v) + '  ·  P ' + eq(r.rouge.p, g.lcs, g.answer_words.length) + '  ·  R ' + eq(r.rouge.r, g.lcs, g.gold_words.length);
+      out.lines = ['<b>Numerator (P and R):</b> longest common subsequence = ' + g.lcs + ' words', '<b>Denominators:</b> P = words in the answer (' + g.answer_words.length + '), R = words in the gold answer (' + g.gold_words.length + '); punctuation is not a word'];
+    }
+    return out;
+  }
+  function numbersHtml(n) {
+    return '<div class="formula">' + esc(n.eq) + '</div>' + (n.lines.length ? '<div class="bd-lines">' + n.lines.map(function (l) { return '<div>' + l + '</div>'; }).join('') + '</div>' : '') + (n.warn ? '<div class="trap bd-warn">' + esc(n.warn) + '</div>' : '');
+  }
+  function tableWrap(head, body) { return '<div class="mini-scroll bd-scroll"><table class="mini"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>'; }
+  function kpTable(id, r) {
+    var order = { num: 0, den: 1, out: 2 };
+    var list = ((r.responses && r.responses.keypoints) || []).map(function (k, i) { return { k: k, c: kpCell(id, r, k), i: i }; }).sort(function (a, b) { return order[a.c.state] - order[b.c.state] || a.i - b.i; });
+    return LEGEND + tableWrap('<th></th><th>ID</th><th>Gold fact</th><th>Result</th><th>Why / evidence</th>', list.map(function (x) {
+      return '<tr class="r-' + x.c.state + '"><td>' + mark(x.c.state) + '</td><td>' + esc(x.k.id) + '</td><td>' + esc(x.k.text) + '</td><td>' + x.c.label + '</td><td class="pre">' + x.c.why + '</td></tr>';
+    }).join(''));
+  }
+  function evidenceHtml(c) {
+    var e = c.evidence.map(function (x) { return '<li>' + esc(x.quote) + '<span class="meta">' + esc(x.item) + (x.tool ? ' · ' + esc(x.tool) : '') + (x.url ? ' · ' + esc(shortUrl(x.url)) : '') + (x.verified ? '' : ' · quote not verified') + '</span></li>'; }).join('');
+    return esc(c.why || '') + (e ? '<details><summary>Evidence quotes (' + c.evidence.length + ')</summary><ul class="references-list">' + e + '</ul></details>' : '');
+  }
+  function claimState(id, c) { return !c.counted ? 'out' : ((id === 'evid' ? c.status === 'supported' : c.states.length) ? 'num' : 'den'); }
+  function claimResult(id, c) {
+    if (id === 'evid') return chipX(c.status);
+    return c.states.length ? '<span class="chip relevant">states ' + esc(c.states.join(', ')) + '</span>' : '<span class="chip irrelevant">no gold fact</span>';
+  }
+  function claimTable(id, r) {
+    return LEGEND + tableWrap('<th></th><th>ID</th><th>Statement in the answer</th><th>Result</th><th>' + (id === 'evid' ? 'Why / evidence' : 'Note') + '</th>', r.detail.claims.map(function (c) {
+      var s = claimState(id, c);
+      return '<tr class="r-' + s + '"><td>' + mark(s) + '</td><td>' + esc(c.id) + '</td><td>' + esc(c.text) + '</td><td>' + claimResult(id, c) + '</td><td class="pre">' + (id === 'evid' ? evidenceHtml(c) : (c.contained_in ? 'counted inside ' + esc(c.contained_in) : '')) + '</td></tr>';
+    }).join(''));
+  }
+  function wordSpans(list) { return '<div class="words">' + (list.length ? list.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="note">none</span>') + '</div>'; }
+  function fold(title, inner, open) { return '<details' + (open ? ' open' : '') + '><summary>' + title + '</summary>' + inner + '</details>'; }
+  function wordLists(r) {
+    var w = r.detail.words;
+    return fold('Common words (' + w.common.length + ')', wordSpans(w.common)) + fold('Gold words missing from the read text (' + w.gold_only.length + ')', wordSpans(w.gold_only)) + fold('All words in the read text (' + w.context_words.length + ')', wordSpans(w.context_words));
+  }
+  function tokenLine(toks, hits) {
+    var set = {}; hits.forEach(function (i) { set[i] = 1; });
+    return '<div class="words">' + toks.map(function (t, i) { return '<span class="' + (set[i] ? 'on' : '') + '">' + esc(t) + '</span>'; }).join('') + '</div>';
+  }
+  function rougeLists(r) {
+    var g = r.detail.rouge;
+    return '<div class="bd-legend">Highlighted words form the common subsequence (one of the possible alignments).</div>' + fold('Gold answer words (' + g.gold_words.length + ')', tokenLine(g.gold_words, g.gold_hit), true) + fold('Answer words (' + g.answer_words.length + ')', tokenLine(g.answer_words, g.answer_hit));
+  }
+  /* Sentence P: which read items make up the denominator, and where the numerator sits */
+  function sentencePages(r) {
+    var d = r.detail.sentence, pages = d.pages, counted = pages.filter(function (p) { return p.counted; });
+    function head(p) { return '#' + p.index + ' · ' + esc(p.tool || '') + ' · ' + esc(String(p.title || '').slice(0, 40)); }
+    var h = '<div class="bd-pages"><div><b>分母 ' + d.context_chars + ' 字</b> = ' + (counted.map(function (p) { return p.clean; }).join(' + ') || '0') + '（整理後：去掉空白、換行和表格線）</div>';
+    h += pages.map(function (p) {
+      if (!p.counted) return '<div class="bd-page off">– ' + head(p) + ' · ' + p.raw + ' 字 · 不計：' + esc(p.why) + '</div>';
+      return '<details class="bd-page"><summary>' + head(p) + ' · 原始 ' + p.raw + ' → 整理後 ' + p.clean + ' 字 · 命中 ' + p.matched + ' 字 ✓ 計入</summary><div class="bd-clean">' +
+        p.segments.map(function (g) { return g[1].length ? '<mark title="' + esc(g[1].join(', ')) + '">' + esc(g[0]) + '<sup>' + esc(g[1].join(',')) + '</sup></mark>' : esc(g[0]); }).join('') + '</div></details>';
+    }).join('');
+    return h + '<div class="bd-legend">各項命中合計 ' + d.matched_chars + ' 字（重疊只算一次，同一段原文標在第一次出現處）。底色是比中的標準原文，右上角是 keypoint 編號。原始排版見上面的 Prediction References。</div></div>';
+  }
+  var PARTS = { kp_f: ['kp_p', 'kp_r'], cl_f: ['cl_p', 'cl_r'], s_f: ['s_p', 's_r'], w_f: ['w_p', 'w_r'] };
+  function metricBody(id, r) {
+    var h = numbersHtml(numbers(id, r));
+    if (PARTS[id]) return h + PARTS[id].map(function (p) { return fold(esc(metricName(p)) + ' &middot; ' + f3(colById(p).get(r)), '<div data-bd="' + p + '">' + metricBody(p, r) + '</div>'); }).join('');
+    if (id === 's_p') return h + sentencePages(r) + kpTable(id, r);
+    if (KP_KIND[id]) return h + kpTable(id, r);
+    if (id === 'cl_p' || id === 'evid') return h + claimTable(id, r);
+    return h + (id === 'rouge' ? rougeLists(r) : wordLists(r));
+  }
+  function shortEq(id, r) { var m = numbers(id, r).eq.match(/= (\d+ \/ \d+)/); return id !== 'rouge' && !PARTS[id] && m ? m[1] : ''; }
+  /* retrieval first, then generation; each entry is [metric, label shown here, primary] */
+  var BD_GROUPS = [
+    { title: '一、檢索', aim: '系統有沒有把需要的資料讀進來', items: [['s_r', 'Sentence R', 1], ['s_p', 'Sentence P'], ['s_f', 'Sentence F1 (mixed)'], ['w_r', 'Words R'], ['w_p', 'Words P'], ['w_f', 'Words F1']] },
+    { title: '二、生成：Keypoint 三個比例', aim: '答案涵蓋多少標準事實，有沒有說錯', items: [['kp_r', 'Completeness', 1], ['hall', 'Hallucination', 1], ['irr', 'Irrelevance']] },
+    { title: '三、生成：以事實為單位', aim: '說出來的事實對不對，該說的事實說了多少', items: [['kp_p', 'Keypoint P'], ['kp_r', 'Keypoint R (= Completeness)'], ['kp_f', 'Keypoint F1']] },
+    { title: '四、生成：以答案為單位', aim: '答案精不精簡，有沒有講太多沒被問到的內容；每個主張有沒有依據', items: [['cl_p', 'Claim P'], ['cl_r', 'Claim R (= Completeness)'], ['cl_f', 'Claim F1'], ['evid', 'Evidence Support', 1]] },
+    { title: '五、生成：更多指標', aim: '數字事實寫對沒，字面像不像標準答案', items: [['acc', 'Accuracy'], ['rouge', 'ROUGE-L']] }
+  ];
+  var F1_DEF = '2 × P × R ÷（P＋R）';
+  var DEFS = {
+    s_r: '被讀到的 keypoint ÷ 全部 keypoint', s_p: '屬於標準原文的字數 ÷ 讀進來的總字數（逐字比對，重疊只算一次）', s_f: F1_DEF + '，P 是字串比對、R 是 Claude 判斷',
+    w_r: '兩邊共同的詞 ÷ 標準原文的詞（不計次數、忽略標點）', w_p: '兩邊共同的詞 ÷ 讀到的詞（不計次數、忽略標點）', w_f: F1_DEF,
+    kp_r: '正確的 keypoint ÷ 全部 keypoint', hall: '說錯的 keypoint ÷ 全部 keypoint（越低越好）', irr: '沒提到的 keypoint ÷ 全部 keypoint（越低越好）',
+    kp_p: '正確的 keypoint ÷（正確＋說錯的 keypoint）', kp_f: '2 × 答對 ÷（講到的 keypoint ＋ 全部 keypoint）',
+    cl_p: '對應到正確 keypoint 的主張 ÷ 計分的主張', cl_r: '正確的 keypoint ÷ 全部 keypoint', cl_f: F1_DEF, evid: '有證據支持的主張 ÷ 計分的主張',
+    acc: '規則命中的 hard keypoint ÷ 全部 hard keypoint', rouge: 'P＝LCS ÷ 答案詞數；R＝LCS ÷ 標準答案詞數；F＝' + F1_DEF + '，忽略標點，畫面數值是 F（LCS：最長共同子序列）'
+  };
+  function defOf(id, label) { return DEFS[id] + (label && label.indexOf('= Completeness') >= 0 ? '（= Completeness）' : ''); }
+  var CMP_FOLDED = ['s_p', 's_f', 'w_r', 'w_p', 'w_f', 'rouge'];     // in Compare these stay behind "Show advanced metrics"
+  function star(it) { return it[2] ? ' <span class="pri-chip" title="Primary metric, declared before the comparison">★ primary</span>' : ''; }
+  function groupHead(g) { return '<div class="bd-group">' + esc(g.title) + '<span class="bd-aim">想測：' + esc(g.aim) + '</span></div>'; }
+  function breakdownSection(r) {
+    if (!hasBd(r)) return '';
+    return '<div class="detail-section bd" id="metrics-' + r.query.query_id + '"><div class="detail-title">Metrics &mdash; open one to see its numbers, the items behind them and who judged them</div>' + BD_GROUPS.map(function (g) {
+      return groupHead(g) + g.items.map(function (it) {
+        var id = it[0];
+        return '<details class="bd-item" data-metric="' + id + '" data-q="' + r.query.query_id + '"><summary><span class="bd-name">' + esc(it[1]) + star(it) + '</span><span class="bd-val ' + colorClass(colById(id).get(r), colById(id).low) + '">' + f3(colById(id).get(r)) + '</span><span class="bd-frac">' + shortEq(id, r) + '</span><span class="tag">' + esc(JUDGE[id]) + '</span><span class="bd-def">' + esc(defOf(id, it[1])) + '</span></summary><div class="bd-body"></div></details>';
+      }).join('');
+    }).join('') + '</div>';
+  }
+  /* the metric menus follow the same order; a metric repeated across groups is listed once */
+  function metricOptions(selected, markPrimary) {
+    var seen = {};
+    return BD_GROUPS.map(function (g) {
+      return '<optgroup label="' + esc(g.title) + '">' + g.items.filter(function (it) { return !seen[it[0]] && (seen[it[0]] = 1); }).map(function (it) {
+        return '<option value="' + it[0] + '"' + (it[0] === selected ? ' selected' : '') + '>' + esc(it[1]) + (markPrimary && it[2] ? ' ★' : '') + '</option>';
+      }).join('') + '</optgroup>';
+    }).join('');
+  }
+  function compareOverviewRows(ps, per) {
+    return BD_GROUPS.map(function (g) {
+      return '<tr class="group-row"><td colspan="' + (ps.length + 1) + '">' + esc(g.title) + '<span class="bd-aim">想測：' + esc(g.aim) + '</span></td></tr>' + g.items.map(function (it) {
+        var col = colById(it[0]);
+        return '<tr' + (CMP_FOLDED.indexOf(col.id) >= 0 ? ' class="adv-row"' : '') + '><td class="qcell"><button type="button" class="metric-link" data-card-page="' + col.page + '">' + esc(it[1]) + '</button>' + star(it) + (col.low ? ' <span class="tag">lower is better</span>' : '') + '</td>' + ps.map(function (x) {
+          var st = stats(per[x.id], col);
+          return st ? '<td class="score-cell ' + colorClass(st.mean, col.low) + '">' + f3(st.mean) + '<span class="range">' + f3(st.min) + ' &ndash; ' + f3(st.max) + (st.n < per[x.id].length ? ' &middot; ' + st.n + ' / ' + per[x.id].length + ' questions' : '') + '</span></td>' : '<td class="score-cell na">&mdash;</td>';
+        }).join('') + '</tr>';
+      }).join('');
+    }).join('');
+  }
+
+  /* ---------- compare: where the difference comes from ---------- */
+  var CATS = [['全部', function () { return true; }], ['hard', function (g) { return g.kind === 'hard'; }], ['semantic', function (g) { return g.kind !== 'hard'; }],
+    ['必答', function (g) { return g.required !== false; }], ['選答', function (g) { return g.required === false; }], ['條件式', function (g) { return !!g.applies_if; }], ['無條件', function (g) { return !g.applies_if; }]];
+  function tally(list, pick) {
+    var n = 0, total = 0;
+    list.forEach(function (r) {
+      var gold = {}; r.ground_truth.keypoints.forEach(function (g) { gold[g.id] = g; });
+      r.responses.keypoints.forEach(function (k) { if (k.excluded || !gold[k.id]) return; var hit = pick(k, gold[k.id], r); if (hit === null) return; total++; if (hit) n++; });
+    });
+    return { n: n, total: total };
+  }
+  function pct(t) { return t.total ? Math.round(100 * t.n / t.total) + '%' : '—'; }
+  function compareExtra(ps, per) {
+    var lists = ps.map(function (x) { return per[x.id].filter(hasBd); });
+    if (!lists.length || lists.some(function (l) { return !l.length; })) return '';
+    var head = ps.map(function (x) { return '<th>' + sysName(x) + '</th>'; }).join('');
+    function table(title, note, first, body) {
+      return '<div><div class="section-note" style="margin-top:0">' + title + '</div><div class="table-scroll"><table class="cmp-table"><thead><tr><th>' + first + '</th>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div><p class="foot">' + note + '</p></div>';
+    }
+    var cat = CATS.map(function (c) {
+      var t = lists.map(function (l) { return tally(l, function (k, g) { return c[1](g) ? k.verdict === 'relevant' : null; }); });
+      return '<tr><td class="qcell">' + c[0] + ' <span class="tag">' + (t[0] ? t[0].total : 0) + ' 條</span></td>' + t.map(function (x) { return '<td class="score-cell">' + x.n + '<span class="range">' + pct(x) + '</span></td>'; }).join('') + '</tr>';
+    }).join('');
+    function state(k, r) {
+      if (k.verdict === 'relevant') return 'ok';
+      return funnelOf(r)[k.id] && funnelOf(r)[k.id].in_context ? 'gen' : 'ret';
+    }
+    var stages = [['ok', '答對'], ['gen', '讀到但沒答對（生成端漏掉）'], ['ret', '沒讀到也沒答對（檢索端漏掉）']].map(function (st) {
+      return '<tr><td class="qcell">' + st[1] + '</td>' + lists.map(function (l) { var t = tally(l, function (k, g, r) { return state(k, r) === st[0]; }); return '<td class="score-cell">' + t.n + '<span class="range">' + pct(t) + '</span></td>'; }).join('') + '</tr>';
+    }).join('');
+    var odd = lists.map(function (l, i) { return ps[i].short + ' ' + tally(l, function (k, g, r) { return k.verdict === 'relevant' && !(funnelOf(r)[k.id] || {}).in_context; }).n + ' 條'; }).join('、');
+    var total = lists[0] ? tally(lists[0], function () { return false; }).total : 0;
+    return table('Keypoints by category &middot; 各類 keypoint 答對幾條', '類別互相重疊，各列不能相加。百分比是該類答對條數 ÷ 該類總條數。這張表只用來看差距從哪裡來，不是分數。', '類別', cat) +
+      table('Where keypoints are lost &middot; 漏在哪一段（共 ' + total + ' 條）', '答對的條目裡，有些判為沒讀到（答對但沒依據）：' + odd + '。', '狀態', stages);
+  }
+
+  /* ---------- compare: the same metric of one question, system next to system ---------- */
+  function sysName(x) { return '<span class="sysname" style="--c:' + x.color + '"><span class="dot"></span>' + esc(x.short + ' ' + x.label) + '</span>'; }
+  function sideBySide(list, fn) { return '<div class="side">' + list.map(function (p) { return '<div><div class="side-head">' + sysName(p.x) + '</div>' + fn(p.r) + '</div>'; }).join('') + '</div>'; }
+  function alignedKp(id, list) {
+    var ids = list[0].r.responses.keypoints, shown = 0;
+    var body = ids.map(function (k0) {
+      var cells = list.map(function (p) { var k = p.r.responses.keypoints.filter(function (k) { return k.id === k0.id; })[0]; return k ? kpCell(id, p.r, k) : null; });
+      var sig = cells.map(function (c) { return c ? c.state + c.label.replace(/<[^>]+>/g, '') : ''; });
+      var differ = sig.some(function (s) { return s !== sig[0]; });
+      if (bdDiff && !differ) return '';
+      shown++;
+      return '<tr class="' + (differ ? 'differ' : '') + '"><td>' + esc(k0.id) + '</td><td>' + esc(k0.text) + '</td>' + cells.map(function (c) {
+        return c ? '<td class="cmp-cell r-' + c.state + '">' + mark(c.state) + ' ' + c.label + (c.why ? '<details><summary>why</summary><div class="pre">' + c.why + '</div></details>' : '') + '</td>' : '<td>—</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    var foot = '<tr class="total"><td></td><td>' + esc(metricName(id)) + '</td>' + list.map(function (p) { return '<td>' + esc(numbers(id, p.r).eq) + '</td>'; }).join('') + '</tr>';
+    return LEGEND + '<label class="sel"><input type="checkbox" id="bd-diff"' + (bdDiff ? ' checked' : '') + '> only keypoints where the systems differ (' + shown + ' of ' + ids.length + ' shown)</label>' +
+      tableWrap('<th>ID</th><th>Gold fact</th>' + list.map(function (p) { return '<th>' + sysName(p.x) + '</th>'; }).join(''), body + foot);
+  }
+  function alignedWords(list, key) {
+    var rowsW = {}, order = [];
+    list.forEach(function (p, i) {
+      function put(at, w, hit) { if (!rowsW[at]) { rowsW[at] = { w: w, c: [] }; order.push(at); } rowsW[at].c[i] = hit; }
+      if (key === 'rouge') p.r.detail.rouge.gold_words.forEach(function (w, j) { put(j, w, p.r.detail.rouge.gold_hit.indexOf(j) >= 0); });
+      else { p.r.detail.words.common.forEach(function (w) { put('w:' + w, w, true); }); p.r.detail.words.gold_only.forEach(function (w) { put('w:' + w, w, false); }); }
+    });
+    if (key !== 'rouge') order.sort();
+    var shown = 0;
+    var body = order.map(function (o) {
+      var row = rowsW[o], sig = list.map(function (p, i) { return String(row.c[i]); }), differ = sig.some(function (s) { return s !== sig[0]; });
+      if (bdDiff && !differ) return '';
+      shown++;
+      return '<tr class="' + (differ ? 'differ' : '') + '"><td>' + esc(row.w) + '</td>' + list.map(function (p, i) {
+        return '<td>' + (row.c[i] === true ? mark('num') + ' matched' : row.c[i] === false ? mark('den') + ' missed' : '<span class="note">not in this system’s gold set</span>') + '</td>';
+      }).join('') + '</tr>';
+    }).join('');
+    return '<label class="sel"><input type="checkbox" id="bd-diff"' + (bdDiff ? ' checked' : '') + '> only words where the systems differ (' + shown + ' of ' + order.length + ' shown)</label>' +
+      (key === 'rouge' ? '' : '<div class="bd-legend">Each system’s gold set can differ: for every keypoint the quote that overlaps most with what that system read is used.</div>') +
+      tableWrap('<th>Gold word</th>' + list.map(function (p) { return '<th>' + sysName(p.x) + '</th>'; }).join(''), body);
+  }
+  function alignedMetric(id, list) {
+    if (PARTS[id]) return PARTS[id].map(function (p) { return '<h4 class="bd-sub">' + esc(metricName(p)) + '</h4>' + alignedMetric(p, list); }).join('');
+    if (KP_KIND[id]) return alignedKp(id, list);
+    if (id === 'cl_p' || id === 'evid') return '<div class="bd-legend">Claims come from each system’s own answer, so they cannot be lined up row by row.</div>' + sideBySide(list, function (r) {
+      return '<ul class="claim-col">' + r.detail.claims.map(function (c) { var s = claimState(id, c); return '<li class="r-' + s + '">' + mark(s) + ' <b>' + esc(c.id) + '</b> ' + esc(c.text) + ' ' + claimResult(id, c) + (id === 'evid' ? '<details><summary>why</summary><div class="pre">' + evidenceHtml(c) + '</div></details>' : '') + '</li>'; }).join('') + '</ul>';
+    });
+    return alignedWords(list, id === 'rouge' ? 'rouge' : 'words');
+  }
+  function compareBreakdown(ps, per) {
+    var qs = {}; allRows.forEach(function (r) { qs[r.query.query_id] = r.query.short; });
+    var qids = Object.keys(qs).map(Number).sort(function (a, b) { return a - b; });
+    if (qids.indexOf(bdQuestion) < 0) bdQuestion = qids[0];
+    var list = ps.map(function (x) { return { x: x, r: per[x.id].filter(function (r) { return r.query.query_id === bdQuestion; })[0] }; }).filter(function (p) { return hasBd(p.r); });
+    if (!allRows.some(hasBd)) return '';
+    function opt(v, label, sel) { return '<option value="' + v + '"' + (sel ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+    var h = '<div id="bd-compare"><div class="toolbar" style="margin-top:0"><div class="section-note" style="margin:0">Breakdown &middot; one question, one metric</div><div class="bd-selects">' +
+      '<label class="sel">Question <select id="bd-q">' + qids.map(function (q) { return opt(q, 'Q' + q + ' ' + qs[q], q === bdQuestion); }).join('') + '</select></label>' +
+      '<label class="sel">Metric <select id="bd-m">' + metricOptions(cmpMetric, true) + '</select></label></div></div>';
+    if (!list.length) return h + '<p class="note">No breakdown data for this question.</p></div>';
+    h += '<p class="bd-query">' + esc(list[0].r.query.content) + ' <span class="tag">' + esc(JUDGE[cmpMetric]) + '</span></p>';
+    h += '<p class="bd-def solo">' + esc(metricName(cmpMetric)) + '：' + esc(defOf(cmpMetric)) + '</p>';
+    h += sideBySide(list, function (r) { var n = numbers(cmpMetric, r); return '<div class="bd-big ' + colorClass(n.v, colById(cmpMetric).low) + '">' + f3(n.v) + '</div>' + numbersHtml(n) + fold('Answer', '<div class="detail-text">' + esc(r.prediction && r.prediction.content || 'N/A') + '</div>'); });
+    return h + alignedMetric(cmpMetric, list) + '</div>';
+  }
+
+  /* ---------- details ---------- */
+  function ids(list) { return list.length ? esc(list.join(', ')) : '<span>None</span>'; }
+  function srcLabel(s) { return (s.kind === 'live' ? 'live' : 'snapshot') + (s.as_of ? ' ' + String(s.as_of).replace(/（.*$/, '') : ''); }
+  function shortUrl(u) { try { return decodeURIComponent(String(u || '').replace(/^https?:\/\//, '')); } catch (e) { return String(u || ''); } }
+  function gtAnswerHtml(segs) {
+    var body = segs.map(function (g) {
+      if (g.t === 'fixed') return '<span class="gt-fixed">' + esc(g.v) + '</span><span class="gt-tag fixed">不可替換</span>';
+      if (g.t === 'rep') return '<span class="gt-rep">' + esc(g.v) + '</span><button type="button" class="gt-tag rep">可替換</button><span class="gt-forms" hidden><b>可接受的寫法（' + g.forms.length + '）</b><ul class="references-list">' + g.forms.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><span class="gt-rule">' + esc(g.rule) + '</span></span>';
+      if (g.t === 'opt') return '<span class="gt-opt">' + esc(g.v) + '</span>';
+      return esc(g.v);
+    }).join('');
+    return '<div class="detail-section"><div class="detail-title">Ground Truth Content &mdash; reference answer</div><div class="gt-legend"><span class="gt-tag fixed" style="margin-left:0">不可替換</span> must match exactly &nbsp; <span class="gt-tag rep legend" style="margin-left:0">可替換</span> any registered staff or extension, the name must match the extension (click the tag to see them all) &nbsp; plain text: wording may differ</div><div class="detail-text">' + body + '</div></div>';
+  }
+  function cleanedNote(r, i) { var q = ((r.detail && r.detail.sentence.pages) || []).filter(function (x) { return x.index === i; })[0]; return q ? ' &middot; 整理後 ' + Number(q.clean).toLocaleString() + ' 字' : ''; }
+  function detailHtml(r) {
+    if (r.source === 'hypothetical' && !r.responses) return '<div class="details-content"><p class="note">Sample numbers for this system: there are no keypoints, answers or contexts behind them. A real run fills this panel.</p></div>';
+    var rt = r.routing || {}, diff = rt.router != null && rt.expected != null && rt.router !== rt.expected;
+    var h = '<div class="details-content">';
+    h += '<div class="routing"><span>Expected type: <b>' + esc(rt.expected || '—') + '</b></span><span>Router classified as: <b class="' + (diff ? 'diff' : '') + '">' + esc(rt.router || '—') + '</b></span></div>';
+    if (hasBd(r)) h += '<p class="bd-jump"><button type="button" class="btn" data-jump="metrics-' + r.query.query_id + '">Jump to Metrics &darr;</button></p>';
+    h += '<div class="detail-section"><div class="detail-title">Full Query</div><div class="detail-text">' + esc(r.query.content) + '</div></div>';
+    if (r.run) {
+      var ru = r.run, bits = [ru.run_id, ru.label, ru.model, ru.system_version, ru.started_at, r.metrics_version ? 'metrics ' + r.metrics_version : null, ru.live == null ? null : 'live ' + (ru.live ? 'on' : 'off') + (ru.live ? ' / browser ' + (ru.browser ? 'on' : 'off') : ''), ru.elapsed_seconds == null ? null : ru.elapsed_seconds + ' s'].filter(Boolean);
+      h += '<div class="detail-section"><div class="detail-title">Run</div><div class="detail-text">' + esc(bits.join(' · ')) + (ru.status && ru.status !== 'ok' ? '\n' + esc('This run has no answer: ' + ru.status + (ru.failure ? ' — ' + ru.failure : '')) : '') + '</div></div>';
+    }
+    h += '<div class="detail-section"><div class="detail-title">Prediction Content</div><div class="detail-text">' + esc(r.prediction && r.prediction.content || 'N/A') + '</div></div>';
+    var gt = r.ground_truth || {};
+    if (gt.answer && gt.answer.length) h += gtAnswerHtml(gt.answer);
+    else h += '<div class="detail-section"><div class="detail-title">Ground Truth Content</div><div class="detail-text">' + esc(gt.content || 'N/A') + '</div></div>';
+    // complete reference answer: every keypoint, accepted alternatives in parentheses
+    var kps = gt.keypoints || [];
+    h += '<div class="detail-section"><div class="detail-title">Ground Truth Keypoints (' + kps.length + ') &mdash; complete reference answer, accepted alternatives in ( )</div><div class="detail-text detail-line">';
+    kps.forEach(function (k) {
+      var alts = (k.acceptable_expressions && k.acceptable_expressions.length) ? ' <span class="alts">(' + esc(k.acceptable_expressions.join(' / ')) + ')</span>' : '';
+      var tags = '<span class="tag">' + esc(k.kind || '') + (k.required === false ? ' · optional' : ' · required') + '</span>' + (k.applies_if ? '<span class="tag">if: ' + esc(k.applies_if) + '</span>' : '') + (k.excluded ? '<span class="tag">not scored (' + esc(k.excluded.issue || '') + '): ' + esc(k.excluded.reason || '') + '</span>' : '');
+      var reg = '';
+      if (k.alternatives) {
+        var items = k.alternatives.items || [];
+        reg = ' <span class="alts">(' + esc(k.alternatives.summary) + ')</span><details><summary>Accepted forms (' + items.length + ')</summary><ul class="references-list">' + items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
+      }
+      var refs = (k.references || []);
+      var src = refs.length ? '<details><summary>Source quotes (' + refs.length + ')</summary><ul class="references-list">' + refs.map(function (x) { return '<li>' + esc(x.text) + '<span class="meta">' + esc(srcLabel({ kind: x.source_kind, as_of: x.as_of })) + ' &middot; ' + esc(shortUrl(x.source_url)) + '</span></li>'; }).join('') + '</ul></details>' : '';
+      h += '<div class="kp-line"><span class="kid">' + esc(k.id) + '</span>' + esc(k.text) + alts + tags + reg + src + '</div>';
+    });
+    h += '</div></div>';
+    // references
+    var pr = (r.prediction && r.prediction.references) || [];
+    h += '<div class="detail-section"><div class="detail-title">Prediction References (' + pr.length + ') &mdash; what the system read</div>';
+    if (!pr.length) h += '<div class="detail-text">No references found.</div>';
+    pr.forEach(function (p) {
+      h += '<details class="ref-item"><summary>#' + p.index + ' &middot; ' + esc(p.tool || p.role || 'message') + ' &middot; ' + Number(p.chars).toLocaleString() + ' chars' + (p.counted ? cleanedNote(r, p.index) : ' &middot; not counted in Retrieval') + ' &middot; ' + esc(p.title) + '</summary><div class="detail-text">' + esc(p.text) + '</div></details>';
+    });
+    h += '</div>';
+    var gr = ((gt.references) || []).slice().sort(function (a, b) { var r = function (x) { return x.found === true ? 2 : (x.found === false ? 0 : 1); }; return r(a) - r(b); });
+    var nRead = gr.filter(function (x) { return x.found === true; }).length, nNot = gr.filter(function (x) { return x.found === false; }).length;
+    h += '<div class="detail-section"><div class="detail-title">Ground Truth References (' + gr.length + ') &mdash; source quotes of the gold answer. &#x2713; = Claude judged the system read that keypoint&rsquo;s evidence (' + nRead + '), &#x2717; = not read (' + nNot + '), &mdash; = not judged. Nothing here is matched by text.</div>';
+    if (!gr.length) h += '<div class="detail-text">No references found.</div>'; else {
+      h += '<ul class="references-list" style="list-style:none;padding-left:0">';
+      gr.forEach(function (g) {
+        var cls = g.found === true ? 'ok' : (g.found === false ? 'missing' : ''), mk = g.found === true ? '✓' : (g.found === false ? '✗' : '—');
+        h += '<li><span class="mark ' + cls + '">' + mk + '</span>' + esc(g.text) +
+          '<span class="meta">used by ' + esc(g.keypoints.join(', ')) + ' &middot; ' + g.sources.map(function (s) { return esc(srcLabel(s)); }).join(' + ') + ' &middot; ' + esc(shortUrl(g.sources[0] && g.sources[0].url)) + '</span></li>';
+      });
+      h += '</ul>';
+    }
+    h += '</div>';
+    // keypoint analysis
+    var ks = r.responses && r.responses.keypoints;
+    h += '<div class="detail-section"><div class="detail-title">Keypoint Analysis (Responses)</div>';
+    if (ks) {
+      var by = function (v) { return ks.filter(function (k) { return k.verdict === v && !k.excluded; }).map(function (k) { return k.id; }); };
+      var exIds = ks.filter(function (k) { return k.excluded; }).map(function (k) { return k.id; });
+      h += '<div class="detail-text detail-line"><div><strong>Relevant IDs:</strong> <span class="ids">' + ids(by('relevant')) + '</span></div><div><strong>Wrong IDs:</strong> <span class="ids">' + ids(by('wrong')) + '</span></div><div><strong>Not stated IDs:</strong> <span class="ids">' + ids(by('irrelevant')) + '</span></div>' +
+        (by('not_applicable').length ? '<div><strong>' + (r.detail ? 'Condition not met (counted as not stated in the metrics)' : 'Not applicable IDs') + ':</strong> <span class="ids">' + ids(by('not_applicable')) + '</span></div>' : '') + (exIds.length ? '<div><strong>Not scored (excluded) IDs:</strong> <span class="ids">' + ids(exIds) + '</span> &mdash; judged, but left out of every denominator</div>' : '') + '</div>';
+      h += '<div class="mini-scroll" style="margin-top:0.75rem"><table class="mini"><thead><tr><th>ID</th><th>Gold fact</th><th>Verdict</th><th>Reason</th><th>Claims</th></tr></thead><tbody>';
+      ks.forEach(function (k) { h += '<tr><td>' + esc(k.id) + '</td><td>' + esc(k.text) + '</td><td><span class="chip ' + esc(k.verdict) + '">' + esc(k.verdict || '—') + '</span></td><td>' + esc(k.reason) + (k.excluded ? ' <em>[not scored: ' + esc(k.excluded) + ']</em>' : '') + '</td><td>' + esc((k.claims || []).join(', ')) + '</td></tr>'; });
+      h += '</tbody></table></div>';
+    } else h += '<div class="detail-text">No response analysis available (stage 3 has not run for this answer).</div>';
+    h += '</div>';
+    var cs = r.responses && r.responses.claims;
+    if (cs) {
+      h += '<div class="detail-section"><div class="detail-title">Claims (' + cs.length + ')</div><div class="mini-scroll"><table class="mini"><thead><tr><th>ID</th><th>Statement</th><th>Evidence</th><th>Note</th></tr></thead><tbody>';
+      cs.forEach(function (c) { h += '<tr><td>' + esc(c.id) + '</td><td>' + esc(c.answer_span) + '</td><td><span class="chip ' + esc(c.status) + '">' + esc(c.status || '—') + '</span></td><td>' + esc(c.why) + '</td></tr>'; });
+      h += '</tbody></table></div></div>';
+    }
+    var fn = r.responses && r.responses.funnel;
+    if (fn && fn.length && fn[0].id !== undefined) {
+      var yn = function (v) { return v == null ? '—' : (v ? 'yes' : 'no'); };
+      var srcLbl = { inferred: 'inferred (answer was right and grounded)', claude: 'Claude', 'claude-unverified': 'Claude, quote not found in what the system read (counted as not read)', missing: 'no judgement (counted as not read)', not_applicable: '—', excluded: '— (not scored)' };
+      h += '<div class="detail-section"><div class="detail-title">Funnel (read &rarr; used &rarr; stated correctly) &mdash; &ldquo;In context&rdquo; is judged by Claude, not matched by text</div><div class="mini-scroll"><table class="mini"><thead><tr><th>Keypoint</th><th>In context</th><th>Judged by</th><th>Quote from what the system read</th><th>Stated correctly</th><th>Grounded</th><th>Verdict</th></tr></thead><tbody>';
+      fn.forEach(function (f) { h += '<tr><td>' + esc(f.id) + '</td><td>' + yn(f.in_context) + '</td><td>' + esc(srcLbl[f.in_context_source] || f.in_context_source || '') + '</td><td>' + esc(f.context_quote || '') + '</td><td>' + yn(f.stated_correctly) + '</td><td>' + yn(f.grounded) + '</td><td>' + esc(f.verdict) + '</td></tr>'; });
+      h += '</tbody></table></div></div>';
+    }
+    var ug = r.responses && r.responses.ungrounded;
+    if (ug && ug.length) h += '<div class="detail-section"><div class="detail-title">Right but ungrounded keypoints</div><div class="detail-text">' + esc(ug.join(', ')) + '</div></div>';
+    var wr = r.responses && r.responses.warnings, dg = r.responses && r.responses.disagreements, js = function (w) { return typeof w === 'string' ? w : JSON.stringify(w); };
+    if (wr && wr.length) h += '<div class="detail-section"><div class="detail-title">Warnings</div><div class="detail-text">' + esc(wr.map(js).join('\n')) + '</div></div>';
+    if (dg && dg.length) h += '<div class="detail-section"><div class="detail-title">Disagreements (rule vs judge)</div><div class="detail-text">' + esc(dg.map(js).join('\n')) + '</div></div>';
+    return h + breakdownSection(r) + '</div>';
+  }
+  function rowById(id) { return rows.filter(function (r) { return String(r.query.query_id) === String(id); })[0]; }
+
+  document.querySelector('.header-tools').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-system]'); if (b) { system = b.getAttribute('data-system'); view = 'system'; openRows = {}; applySystem(); render(); return; }
+    var v = e.target.closest('[data-view]'); if (v) { view = v.getAttribute('data-view'); render(); }
+  });
+  document.getElementById('app').addEventListener('change', function (e) {
+    var t = e.target, y = window.scrollY;
+    if (t.id === 'cmp-metric' || t.id === 'bd-m') cmpMetric = t.value; else if (t.id === 'bd-q') bdQuestion = Number(t.value); else if (t.id === 'bd-diff') bdDiff = t.checked; else return;
+    render(); window.scrollTo(0, y);
+  });
+  document.getElementById('app').addEventListener('click', function (e) {
+    var card = e.target.closest('[data-card-page]'); if (card) { openHelp(card.getAttribute('data-card-page')); return; }
+    if (e.target.closest('#adv-toggle')) { document.body.classList.toggle('show-adv'); render(); return; }
+    var th = e.target.closest('th[data-sort]');
+    if (th) { var id = th.getAttribute('data-sort'); if (sort.id === id) sort.dir = -sort.dir; else { sort.id = id; sort.dir = id === 'q' ? 1 : -1; } render(); return; }
+    var gt = e.target.closest('button.gt-tag.rep'); if (gt) { var f = gt.nextElementSibling; if (f) f.hidden = !f.hidden; return; }
+    var to = e.target.closest('[data-jump]');
+    if (to) { document.getElementById(to.getAttribute('data-jump')).scrollIntoView(); return; }
+    var jump = e.target.closest('[data-bd-q]');
+    if (jump) { bdQuestion = Number(jump.getAttribute('data-bd-q')); render(); var box = document.getElementById('bd-compare'); if (box) box.scrollIntoView(); return; }
+    var tr = e.target.closest('tr.qrow');
+    if (tr && !e.target.closest('details')) {                       // expand / collapse one row without redrawing the table
+      var rid = tr.getAttribute('data-id'), d = document.getElementById('details-' + rid), btn = tr.querySelector('.expand-btn');
+      openRows[rid] = !openRows[rid];
+      if (openRows[rid] && d.getAttribute('data-filled') !== '1') { d.firstElementChild.innerHTML = detailHtml(rowById(rid)); d.setAttribute('data-filled', '1'); }
+      d.classList.toggle('open', !!openRows[rid]); btn.textContent = openRows[rid] ? '▼' : '▶'; btn.setAttribute('aria-expanded', String(!!openRows[rid]));
+    }
+  });
+
+  document.getElementById('app').addEventListener('toggle', function (e) {       // fill a metric panel the first time it is opened
+    var d = e.target; if (!d.classList || !d.classList.contains('bd-item') || !d.open) return;
+    var b = d.querySelector('.bd-body'); if (!b.firstChild) b.innerHTML = metricBody(d.getAttribute('data-metric'), rowById(d.getAttribute('data-q')));
+  }, true);
+
+  /* ---------- metric guide (right-hand drawer) ---------- */
+  var EX = {
+    question: 'Q2 選課上限幾學分',
+    kps: [
+      { id: 'K1', t: '上限 25 學分', hard: true }, { id: 'K2', t: '雙主修上限 31 學分', hard: true }, { id: 'K3', t: '輔系上限 28 學分', hard: true },
+      { id: 'K4', t: '系主任核可可超減修 6 學分', hard: false }, { id: 'K5', t: '碩博士班由各系所自定', hard: false },
+      { id: 'K6', t: '前三學年下限 12 學分', hard: true }, { id: 'K7', t: '第四學年下限 10 學分', hard: true }
+    ],
+    wrong: { name: 'Answer A', verdicts: { K1: 'wrong', K2: 'relevant', K3: 'wrong', K4: 'relevant', K5: 'relevant', K6: 'relevant', K7: 'relevant' },
+      claims: [['c1', '上限為 24 學分', 'wrong'], ['c2', '前三學年不少於 12 學分', 'ok'], ['c3', '第四學年不少於 10 學分', 'ok'], ['c4', '雙主修上限 31 學分', 'ok'],
+        ['c5', '輔系上限 30 學分', 'wrong'], ['c6', '系主任核可可超減修', 'ok'], ['c7', '超減修最多 6 學分', 'ok'], ['c8', '碩博士班由各系所自定', 'ok'], ['c9', '沒有全校統一的上限', 'extra']],
+      unsupported: ['c1', 'c5'] },
+    partial: { name: 'Answer B', verdicts: { K1: 'relevant', K2: 'relevant', K3: 'irrelevant', K4: 'irrelevant', K5: 'irrelevant', K6: 'irrelevant', K7: 'irrelevant' },
+      claims: [['c1', '上限 25 學分', 'ok'], ['c2', '雙主修提高到 31 學分', 'ok']] }
+  };
+  function cnt(a) { var c = { relevant: 0, wrong: 0, irrelevant: 0 }; Object.keys(a.verdicts).forEach(function (k) { c[a.verdicts[k]]++; }); return c; }
+  function fx(n, d) { return (n / d).toFixed(3); }
+  function chip(v) { return '<span class="chip ' + v + '">' + v + '</span>'; }
+  function kpList(a) { return '<ul>' + EX.kps.map(function (k) { return '<li>' + k.id + ' ' + esc(k.t) + (k.hard ? ' <span class="note">(hard)</span>' : '') + ' ' + chip(a.verdicts[k.id]) + '</li>'; }).join('') + '</ul>'; }
+  function claimList(a) {
+    return '<ul>' + a.claims.map(function (c) {
+      var tag = c[2] === 'ok' ? '<span class="chip relevant">states a gold fact</span>' : (c[2] === 'wrong' ? '<span class="chip wrong">states it wrongly</span>' : '<span class="chip irrelevant">not a gold fact</span>');
+      var un = a.unsupported && a.unsupported.indexOf(c[0]) >= 0 ? ' <span class="chip unsupported">no evidence</span>' : '';
+      return '<li>' + c[0] + ' ' + esc(c[1]) + ' ' + tag + un + '</li>';
+    }).join('') + '</ul>';
+  }
+  var A = EX.wrong, B = EX.partial, ca = cnt(A), cb = cnt(B);
+  var PAGES = [
+    { key: 'kp', title: 'Keypoint P / R / F1', short: 'Keypoint P/R/F1',
+      what: 'Of the gold facts (keypoints), how many did the answer state correctly, and how many of the facts it touched were right?',
+      formula: 'P = relevant / (relevant + wrong)   (no value when nothing is stated)\nR = relevant / all keypoints\n    (R is also called Completeness)\nF1 = 2 × relevant / (relevant + wrong + all keypoints)\n    (the same as 2PR / (P + R), and 0 when nothing is stated)',
+      example: '<div class="exh">' + EX.question + ' &mdash; ' + A.name + '</div>' + kpList(A) + '<div class="calc">relevant ' + ca.relevant + ', wrong ' + ca.wrong + ', not stated ' + ca.irrelevant + ' (7 keypoints)<br>P = ' + ca.relevant + ' / ' + (ca.relevant + ca.wrong) + ' = ' + fx(ca.relevant, ca.relevant + ca.wrong) + '<br>R = ' + ca.relevant + ' / 7 = ' + fx(ca.relevant, 7) + '<br>F1 = 0.714</div>',
+      read: 'R: how much of the gold was covered. P: how reliable the stated facts were. F1 needs both.',
+      trap: '<b>Precision alone is misleading.</b> ' + B.name + ' states only K1 and K2 (both right):<ul><li>P = 2 / 2 = 1.000</li><li>R = 2 / 7 = ' + fx(2, 7) + '</li><li>F1 = 0.444</li></ul>Perfect P, yet five of seven facts are missing.',
+      src: 'Claude Code judges each keypoint (stage 3). Needs the isolated trace first.' },
+    { key: 'cir', title: 'Hallucination / Irrelevance (and Completeness)', short: 'Hallu / Irrel',
+      what: 'Of the gold keypoints, what share did the answer state wrongly, and what share did it not state at all?',
+      formula: 'Hallucination = wrong / keypoints\nIrrelevance = not stated / keypoints\nCompleteness = relevant / keypoints\n    (the same number as Keypoint R)',
+      example: '<div class="exh">' + EX.question + '</div><p><b>' + A.name + '</b>: ' + ca.relevant + ' relevant, ' + ca.wrong + ' wrong, ' + ca.irrelevant + ' not stated &rarr; Completeness / Hallucination / Irrelevance = <span class="calc">0.714 / 0.286 / 0.000</span></p><p><b>' + B.name + '</b>: ' + cb.relevant + ' relevant, ' + cb.wrong + ' wrong, ' + cb.irrelevant + ' not stated &rarr; <span class="calc">0.286 / 0.000 / 0.714</span></p>',
+      read: 'The three add up to 1. Every keypoint is in the denominator; a conditional keypoint whose condition does not hold counts as not stated. Only keypoints the gold marks as not scored (ambiguous wording) are left out. For Hallucination and Irrelevance lower is better.',
+      trap: 'One mistake can turn several keypoints wrong at once, so Hallucination can be larger than the number of errors you would count by eye.',
+      src: 'Claude Code judges each keypoint (stage 3).' },
+    { key: 'claim', title: 'Claim P / R / F1', short: 'Claim P/R/F1',
+      what: 'Of everything the answer says, how much correctly states a gold fact? This measures focus, not only correctness.',
+      formula: 'P = claims that correctly state a keypoint / all claims\nR = relevant keypoints / all keypoints (same as Keypoint R)\nF1 = 2PR / (P + R)',
+      example: '<div class="exh">' + EX.question + ' &mdash; ' + A.name + '</div>' + claimList(A) + '<div class="calc">9 claims: 6 correct, 2 wrong, 1 extra<br>P = 6 / 9 = 0.667<br>R = 5 / 7 = 0.714<br>F1 = 0.690</div>',
+      read: 'Low P means the answer carries claims that do not map to a correct gold fact: wrong ones or extra ones.',
+      trap: 'Extra but true information (c9) also lowers P. It is a focus measure. Whether c9 is supported by evidence is the job of Evidence Support.',
+      src: 'Claude Code links claims to keypoints (stage 3), using the isolated trace.' },
+    { key: 'evid', title: 'Evidence Support', short: 'Evidence Support',
+      what: 'For each statement in the answer, is there text the system actually read that supports it?',
+      formula: 'Evidence Support = supported claims / all claims',
+      example: '<div class="exh">' + EX.question + ' &mdash; ' + A.name + '</div>' + claimList(A) + '<div class="calc">c1 (24) and c5 (30) have no support in what the system read<br>7 / 9 = 0.778</div>',
+      read: 'High means the answer stays within what the system read. It is the only metric that also checks statements the gold does not list.',
+      trap: 'A short answer can be fully supported and still incomplete: ' + B.name + ' scores 2 / 2 = 1.000 here but Keypoint R 0.286. Read it together with Keypoint R.',
+      src: 'An isolated subagent traces every claim to a quote (stage 3); a program verifies that each quote is in the evidence.' },
+    { key: 'acc', title: 'Accuracy (rule-based, hard facts only)', short: 'Accuracy',
+      what: 'Of the exact values the answer must contain (numbers, links, extensions, floors), how many does it contain correctly? This is a recall over the hard facts, checked by a program, not by Claude.',
+      formula: 'Accuracy = hard facts matched / all hard facts\n    (a conditional one whose condition does not hold is not matched)',
+      example: '<div class="exh">' + EX.question + ' &mdash; ' + A.name + '</div>Hard facts (a value the answer must contain): K1, K2, K3, K6, K7 = 5 of the 7 keypoints. K4 and K5 are worded facts, so the rule does not count them.<ul><li>K1 wants 25, answer says 24 &rarr; miss</li><li>K2 wants 31, answer says 31 &rarr; hit</li><li>K3 wants 28, answer says 30 &rarr; miss</li><li>K6 wants 12, answer says 12 &rarr; hit</li><li>K7 wants 10, answer says 10 &rarr; hit</li></ul><div class="calc">3 / 5 = 0.600   (Keypoint R is 5 / 7: it also counts K4 and K5)</div>',
+      read: 'High means the exact values are present and not contradicted. It is a cheap cross-check of Keypoint R: on the hard facts, Claude and the rule should agree.',
+      trap: 'Only hard facts count (5 of 7 keypoints here, 4 of 21 in some questions). A wrong value and a missing value are both a miss. It can be fooled when the right string appears somewhere else: "輔系上限 25 學分" contains 25學分, so K1 looks matched.',
+      src: 'Rule program, no LLM. Available right after the run (stage 2).' },
+    { key: 'rouge', title: 'Surface Similarity (ROUGE-L)', short: 'ROUGE-L',
+      what: 'How similar is the wording of the answer to the gold answer text?',
+      formula: 'ROUGE-L = F-score of the longest common subsequence\n(Chinese text cut into words with jieba; punctuation is not a word)',
+      example: '<div class="exh">' + EX.question + '</div><p>An answer that gets two numbers wrong but follows the wording of the gold can score higher than a short answer whose two facts are both right.</p>',
+      read: 'A rough check that the answer is in the same shape as the gold. It never tells right from wrong.',
+      trap: 'A higher ROUGE-L does not mean a better answer. Do not read it as quality.',
+      src: 'Program, no LLM. Available right after the run (stage 2).' },
+    { key: 'retr', title: 'Retrieval (Context Sentence / Words P / R / F1)', short: 'Retrieval',
+      what: 'Did the system read what the gold answer needs, and how much of what it read was useful?',
+      formula: 'Sentence R = keypoints whose evidence the system read / all keypoints (Claude-judged; includes the registry-based keypoints)\nSentence P = read characters covered by gold source text, each once / all read characters (text match, mechanical)\nSentence F1 = 2PR / (P + R) (mixed: R from Claude, P from text match)\nWords P / R / F1 = word overlap with the gold source text, punctuation ignored (text match, mechanical)',
+      example: '<div class="exh">Q1 出納組電話幾號, full system (batch07)</div><p>Sentences: R <span class="calc">3 / 3</span> keypoints read, P <span class="calc">36 / 2065</span> characters.</p><p>Open a question and then a metric under &ldquo;Metrics&rdquo; to see which keypoints were read and which text matched.</p>',
+      read: 'Sentence R is the one to look at: low R means the system never read what it needed (a retrieval failure, not a writing failure). A keypoint the answer stated correctly and with evidence counts as read; for the others Claude checks the text the system read and quotes the sentence that proves it (a program checks the quote is really there).',
+      trap: '<b>Definitions changed on 2026-11-15 (Sentence R judged by Claude) and 2026-11-29 (all keypoints in the denominator; Sentence P by position; punctuation ignored).</b> Scores of different metrics versions are <b>not comparable</b>. <b>Sentence P and Words P/R/F1 are text matching</b> and Sentence F1 mixes the two; Sentence P is always small (the system reads whole pages and only a few sentences are gold), so it only means something when you compare runs.',
+      src: 'Sentence R: Claude, stage 3 (needs the judgement; not available right after the run). Sentence P and Words: program, no LLM, stage 2.' }
+  ];
+  function pageHtml(p) {
+    return '<h3>' + esc(p.title) + '</h3><p class="what">' + p.what + '</p><h5>Formula</h5><div class="formula">' + esc(p.formula) + '</div><h5>Worked example</h5><div class="ex">' + p.example + '</div>' +
+      '<h5>How to read it</h5><p>' + p.read + '</p><h5>Common trap</h5><div class="trap">' + p.trap + '</div><h5>Where it comes from</h5><p>' + p.src + '</p>';
+  }
+  var drawer = document.getElementById('drawer'), pagesEl = document.getElementById('pages'), lastFocus = null;
+  pagesEl.innerHTML = PAGES.map(function (p) { return '<button type="button" class="pagebtn" data-page-key="' + p.key + '">' + esc(p.short) + '</button>'; }).join('');
+  function markColumns() {                                         // highlight the matching table columns without redrawing the table
+    Array.prototype.forEach.call(document.querySelectorAll('#results-table [data-page]'), function (el) { el.classList.toggle('hl', activePage != null && el.getAttribute('data-page') === activePage); });
+    Array.prototype.forEach.call(pagesEl.children, function (b) { if (b.getAttribute('data-page-key') === activePage) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function openHelp(key) {
+    var p = PAGES.filter(function (x) { return x.key === key; })[0] || PAGES[0], wasOpen = drawer.classList.contains('open');
+    activePage = p.key;
+    var body = document.getElementById('drawer-body'); body.innerHTML = pageHtml(p); body.scrollTop = 0;
+    if (!wasOpen) { lastFocus = document.activeElement; drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); document.getElementById('help-close').focus({ preventScroll: true }); }
+    markColumns();
+  }
+  function closeHelp() {
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); activePage = null; markColumns();
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  document.getElementById('help-open').addEventListener('click', function () { openHelp(activePage || 'kp'); });
+  document.getElementById('help-close').addEventListener('click', closeHelp);
+  pagesEl.addEventListener('click', function (e) { var b = e.target.closest('[data-page-key]'); if (b) openHelp(b.getAttribute('data-page-key')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('open')) closeHelp(); });
+  document.addEventListener('click', function (e) {              // click outside the guide closes it; the table stays usable
+    if (!drawer.classList.contains('open')) return;
+    var path = e.composedPath ? e.composedPath() : [];
+    if (path.indexOf(drawer) >= 0 || path.indexOf(document.getElementById('help-open')) >= 0) return;
+    if (e.target.closest && (e.target.closest('[data-card-page]') || e.target.closest('#app') || e.target.closest('.seg'))) return;
+    closeHelp();
+  });
+
+  /* ---------- start ---------- */
+  var initial = parseJsonl(document.getElementById('initial-data').textContent);
+  if (initial.length) setRows(initial, 'Embedded sample (' + initial.length + ' questions)'); else render();
+})();
+</script>
+</body>
+</html>

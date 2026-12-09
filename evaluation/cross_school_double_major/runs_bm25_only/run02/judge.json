@@ -1,0 +1,199 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：表單名稱與連結（編號在網址）"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：標準下載連結"
+    },
+    {
+      "id": "K3",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只有表單名稱帶學士班，沒有寫對象限制",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案：限性質不同學系",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：兩校雙方同意／審核",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c4"
+      ],
+      "reason": "答案：原校主修學系審核同意",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：原校註冊組審核",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c11"
+      ],
+      "reason": "答案：加修學系審查准予與否",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案：加修學校註冊組審核",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c6",
+        "c10",
+        "c12"
+      ],
+      "reason": "答案：四站順序",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c12"
+      ],
+      "reason": "答案：兩個註冊組站各有承辦人與組長簽核",
+      "in_context": false,
+      "context_reason": "系統沒有讀到台聯大辦法的這件事（讀到的簽核流程與規定出自臺北藝術大學輔系申請表，照 batch07 慣例）"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K15",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K16",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "寫的是校內輔系放棄，沒有寫放棄雙主修",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫輔系上限兩個",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：註冊組聯絡（分機）"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：行政大樓四樓"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

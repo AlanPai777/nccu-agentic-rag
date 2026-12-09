@@ -1,0 +1,12 @@
+{
+  "name": "lib_news",
+  "url": "https://www.lib.nccu.edu.tw/p/403-1000-12-1.php?Lang=zh-tw",
+  "note": "The library's news: blocks with a title and a date, pinned ones with an image.",
+  "fetched_at": "2026-11-27T22:47:55+08:00",
+  "status": 200,
+  "final_url": "https://www.lib.nccu.edu.tw/p/403-1000-12-1.php?Lang=zh-tw",
+  "kind": "page",
+  "robots_allowed": true,
+  "bytes": 47861,
+  "captured_by": "a one-off script with the system's own fetcher and robots check, not capture_fixtures.py"
+}

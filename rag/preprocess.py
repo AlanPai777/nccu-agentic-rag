@@ -9,6 +9,9 @@ PDF:  uses pdfplumber; falls back to OCR if extracted text < 10 chars (likely sc
 import base64
 import logging
 import re
+
+# Everything after this line in an extracted page is the footer contact block (see extract_html_bytes). Readers that must ignore it cut here.
+FOOTER_CONTACT_MARK = "【頁尾聯絡資訊】"
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -199,8 +202,54 @@ def _parse_soup(soup: BeautifulSoup, url: str = "") -> str:
         if re.search(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}", footer_info):
             footer_info = ""
 
+    # 2026-11-15: the telephone, fax, e-mail and each unit's extension sit in a second footer widget, `jlcontactinfo-NNNN` (nccuga.nccu.edu.tw's people
+    # pages, and aca's Joomla template). It was never on the list above, so a page's text had no 總機 and no 各組分機. Kept now, but apart: it goes after
+    # FOOTER_CONTACT_MARK, and the readers that must not be disturbed by it stop at the mark -- the contact parser (a block of "XX分機 NNNNN" lines
+    # is not a roster, and the flattened-table tier counts "分機" to recognise its table) and compare() (a footer block present on only one side is
+    # not a page that "changed"). Only the outermost matching blocks are taken, in document order.
+    contact_info = ""
+    _contact_els = soup.find_all(class_=re.compile(r"jlcontactinfo", re.I))
+    _contact_els = [e for e in _contact_els if not any(parent in _contact_els for parent in e.parents)]
+    if _contact_els:
+        # The items of this widget start with a Font Awesome icon instead of a word (telephone, fax, e-mail). As text the icon is gone, so
+        # "(02)2939-3091" read as just another number after the fax ("傳真 (02)2939-4784 (02)2939-3091") and the unit-line extractor labelled the
+        # 總機 a fax (Q1 run04). The icon is turned into its word, unless the item already says it ("傳真 (02)…") or is an extension list.
+        for _e in _contact_els:
+            for _icon in _e.find_all("span"):
+                _cls = " ".join(_icon.get("class") or [])
+                if "fa-" not in _cls:
+                    continue
+                _label = ("傳真" if "fa-fax" in _cls else "信箱" if "fa-envelope" in _cls else "地址" if "fa-map-marker" in _cls
+                          else None if "fa-phone-square" in _cls else "電話" if "fa-phone" in _cls else None)
+                if _label and _icon.parent is not None and _label not in _icon.parent.get_text():
+                    _icon.replace_with(_label + " ")
+                else:
+                    _icon.decompose()
+        contact_info = " ".join(e.get_text(separator=" ", strip=True) for e in _contact_els).strip()
+        if re.search(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}", contact_info):     # the same Black Hat SEO guard as for the footer above
+            contact_info = ""
+
+    # Staff cards of the general-affairs pages (nccuga.nccu.edu.tw, moved there in 2026-11): the person's NAME and TITLE sit in
+    # <header class="staff-card__header">, which the noise removal below would drop together with the page header, losing every name
+    # (F19). Rewrite that header into the labeled fields the contact parser already reads ("姓名" / "職稱"), and keep it. A card with
+    # no name (or a placeholder) gets "姓名 待補" so the parser does not guess one from the text around it. Only a header whose class
+    # says it belongs to a staff card is touched; the page header is still removed and every other page is unchanged.
+    for hdr in soup.find_all("header", class_=re.compile(r"staff-card__header")):
+        name_el = hdr.find(class_=re.compile(r"staff-card__name"))
+        title_el = hdr.find(class_=re.compile(r"staff-card__title"))
+        name = name_el.get_text(strip=True) if name_el else ""
+        title = title_el.get_text(strip=True) if title_el else ""
+        hdr.clear()
+        for text in ("姓名", name or "待補") + (("職稱", title) if title else ()):
+            tag = soup.new_tag("p")
+            tag.string = text
+            hdr.append(tag)
+        hdr["data-staff-card"] = "1"
+
     # Remove noise elements
     for tag in soup.find_all(["nav", "footer", "header", "script", "style", "aside"]):
+        if tag.attrs and tag.attrs.get("data-staff-card"):      # (a tag inside an already removed parent has attrs None)
+            continue
         tag.decompose()
 
     # Also remove Joomla-specific navigation/breadcrumb wrappers, but never
@@ -246,6 +295,8 @@ def _parse_soup(soup: BeautifulSoup, url: str = "") -> str:
 
     if footer_info:
         text = text + "\n\n" + footer_info
+    if contact_info:
+        text = text + "\n\n" + FOOTER_CONTACT_MARK + "\n" + contact_info
 
     return text
 

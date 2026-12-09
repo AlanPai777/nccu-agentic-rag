@@ -1,0 +1,122 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "第一至第三學年： 每學期修習學分不得少於 12 學分，不多於 25 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "學士班學生第一至第三學年每學期修習學分，不得少於十二學分，不得多於二十五學分"
+        }
+      ],
+      "why": "學則摘錄第十五條明載學士班第一至第三學年每學期學分下限十二、上限二十五。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "第四學年： 每學期不得少於 10 學分，不多於 25 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "第四學年每學期不得少於十學分，不得多 於二十五學分"
+        }
+      ],
+      "why": "同條文載明第四學年每學期下限十學分、上限二十五學分。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "若情況特殊經系主任核可，得於當學期申請超修或減修學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "學生若因情 況特殊，經系主任核可者，得於當學期超修或減修學分。"
+        }
+      ],
+      "why": "條文載明情況特殊經系主任核可者得於當學期超修或減修。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "至多以 6 學分為限",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "超減修 至多以六學分為限。"
+        }
+      ],
+      "why": "條文載明超減修至多六學分。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "運動成績績優學生： 經申請認定符合標準者，每學期得減修學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "學士班學生經申請認定符合本校運動成績績優學生認定標準者，每學期得減修學分"
+        }
+      ],
+      "why": "條文載明經認定符合運動成績績優標準的學士班學生每學期得減修學分。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "但至少應修習 3 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "每學期得減修學分，但至少應修習三學分。"
+        }
+      ],
+      "why": "條文載明運動績優學生減修後至少應修三學分。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "每學期修習學分由各系（所）自定",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "碩、博士班學生每學期修習學分由各系（所) 自定。"
+        }
+      ],
+      "why": "條文載明碩、博士班每學期修習學分由各系（所）自定。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "若學生未依規定之學分範圍修習，違者所修科目之學分及成績均不計",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E11",
+          "quote": "第四學年每學期不得少於十學分，不得多 於二十五學分，違者所修科目之學分及成績均不計。"
+        }
+      ],
+      "why": "條文在學士班學分範圍之後載明違者所修科目學分及成績均不計。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "本校學則有關選課摘錄：https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E9",
+          "quote": "[本校學則有關選課摘錄](https://aca.nccu.edu.tw/zh/%E6%9C%AA%E5%88%86%E9%A1%9E%E6%96%87%E7%AB%A0%E6%A8%A3%E6%9D%BF/5546-%E6%9C%AC%E6%A0%A1%E5%AD%B8%E5%89%87%E6%9C%89%E9%97%9C%E9%81%B8%E8%AA%B2%E6%91%98%E9%8C%84)"
+        },
+        {
+          "item": "E11",
+          "quote": "https://aca.nccu.edu.tw/zh/未分類文章樣板/5546-本校學則有關選課摘錄",
+          "from": "sources"
+        }
+      ],
+      "why": "E9 內文以相同標題逐字列出此網址，E11 的 sources 網址是同一網址未做百分比編碼的寫法。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

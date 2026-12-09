@@ -1,0 +1,145 @@
+{
+  "query_id": "cashier_contact",
+  "run_id": "run14",
+  "system_version": "1faf1bc",
+  "gold_data_as_of": {
+    "snapshot": "2026-08（output/ 快照；校務頁面 2026-08-19）",
+    "live": "2026-11-09（現場）；只確認分機 62120，其餘分機現場無法確認"
+  },
+  "judges": {
+    "trace": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "isolated-v3",
+      "note": "isolated trace by a subagent that read only trace_input.json"
+    },
+    "keypoint": {
+      "model": "claude-sonnet-5-5",
+      "prompt_version": "judge-v1",
+      "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+    }
+  },
+  "rouge_l": {
+    "p": 0.1562,
+    "r": 0.625,
+    "f": 0.25
+  },
+  "metrics_version": "2026-11-29.all-keypoints",
+  "accuracy_rule": {
+    "hard_keypoints": 3,
+    "hit": 3,
+    "accuracy": 1.0,
+    "rule": "答案命中任一 acceptable_expressions，且沒有錯誤的分機值，才算 hit；分母是全部 hard keypoint，條件不成立的條件式 keypoint 算沒命中"
+  },
+  "context": {
+    "counted_context_indices": [
+      1
+    ],
+    "context_chars": 2065,
+    "sentence": {
+      "p": 0.0174,
+      "r": 1.0,
+      "f": 0.0342,
+      "read": 3,
+      "applicable": 3,
+      "r_source": "Claude 判斷（階段 3）；答對有依據的直接算讀到",
+      "p_source": "字串比對（機械，只供比較）",
+      "f_note": "混合：Recall 為 Claude 判斷、Precision 為字串比對"
+    },
+    "words": {
+      "p": 0.033,
+      "r": 0.8462,
+      "f": 0.0636
+    },
+    "string_match": [
+      {
+        "id": "K1",
+        "found": true,
+        "matched_reference": "(02)2939-3091"
+      },
+      {
+        "id": "K2",
+        "found": true,
+        "matched_reference": "出納組分機 62120"
+      },
+      {
+        "id": "K3",
+        "found": true,
+        "matched_reference": "行政組員 校內分機 63071"
+      }
+    ],
+    "note": "字串比對的機械指標（Sentence Precision、Words P／R／F1）只供跨 run 比較，不代表系統有沒有讀到；字串比對的逐項結果在 string_match，不用來判斷「有沒有讀到」。",
+    "metrics_version": "2026-11-29.all-keypoints",
+    "metrics_note": "分母是全部 keypoint（只扣 gold 標了 excluded 的）；條件不成立的條件式 keypoint 算沒提到。規則版 Accuracy 的分母是全部 hard keypoint。Context Sentence Recall 由 Claude 判斷（階段 3；答對且有依據的 keypoint 直接算讀到），不是字串比對。Sentence Precision（按字的位置算，重疊只算一次）與 Words（忽略標點）是字串比對的機械指標，只供比較；Sentence F1 混用兩者。ROUGE-L 忽略標點。2026-11-29 以前版本的分數不能與之後的直接比較。"
+  },
+  "excluded_keypoints": [],
+  "keypoint": {
+    "relevant": 3,
+    "wrong": 0,
+    "irrelevant": 0,
+    "total": 3,
+    "not_applicable": 0,
+    "excluded": 0,
+    "completeness": 1.0,
+    "hallucination": 0.0,
+    "irrelevance": 0.0
+  },
+  "fact_unit": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "note": "P = Relevant ÷ (Relevant + Wrong)；R = Relevant ÷ K（全部 keypoint，扣 excluded）；F1 = 2×Relevant ÷ (Relevant + Wrong + K)"
+  },
+  "claim_unit": {
+    "claims": 5,
+    "correct_claims": 4,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889,
+    "note": "P = 正確陳述某個 keypoint 的主張 ÷ 全部主張；額外但正確的資訊會讓 P 下降，量的是聚焦程度"
+  },
+  "evidence_support": {
+    "rate": 0.8,
+    "supported": 4,
+    "claims": 5,
+    "unsupported_claims": [
+      "c2"
+    ]
+  },
+  "ungrounded_correct_keypoints": [
+    "K1"
+  ],
+  "funnel": [
+    {
+      "id": "K1",
+      "in_context": true,
+      "in_context_source": "claude",
+      "context_quote": "）：電話 (02)2939-3091\n    ☎ 總務長室：分機 分機 620",
+      "stated_correctly": true,
+      "grounded": false,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K2",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    },
+    {
+      "id": "K3",
+      "in_context": true,
+      "in_context_source": "inferred",
+      "context_quote": null,
+      "stated_correctly": true,
+      "grounded": true,
+      "verdict": "relevant"
+    }
+  ],
+  "disagreements": [],
+  "warnings": [],
+  "inputs": {
+    "gold_sha256": "9c9130ab31934f710bb51d2b4c8f430609c8855773870eb9e7edb3bf69056cca"
+  }
+}

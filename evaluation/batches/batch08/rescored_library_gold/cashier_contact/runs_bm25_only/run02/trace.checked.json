@@ -1,0 +1,160 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前僅在《114年度會計業務協調會Q&A彙整表》中多次提及「出納組」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "114 年度會計業務協調會 Q&A 彙整表",
+          "verified": true,
+          "start": 41,
+          "end": 62
+        },
+        {
+          "item": "E1",
+          "quote": "常需補件或與 出納組電話確認細節",
+          "verified": true,
+          "start": 1117,
+          "end": 1133
+        },
+        {
+          "item": "E1",
+          "quote": "請先會辦出納組確認。",
+          "verified": true,
+          "start": 1936,
+          "end": 1946
+        },
+        {
+          "item": "E1",
+          "quote": "出納組擬將本項需求併入相關專案 規劃",
+          "verified": true,
+          "start": 2129,
+          "end": 2147
+        }
+      ],
+      "why": "E1 這份彙整表多次提到出納組，E2 至 E5 的文字都沒有提到出納組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        12,
+        46
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "所得扣繳類別確認",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "有關所得扣繳類別係屬 50(薪資)或 9B(執行業務)，請參考出納組網頁",
+          "verified": true,
+          "start": 1687,
+          "end": 1723
+        },
+        {
+          "item": "E1",
+          "quote": "究歸屬為 50（薪資）授課鐘點費或9B 講演 鐘點費，請先會辦出納組確認。",
+          "verified": true,
+          "start": 1909,
+          "end": 1946
+        }
+      ],
+      "why": "E1 指出所得扣繳類別的認定需參考出納組網頁或先會辦出納組確認。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        52,
+        60
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "收據開發",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "由手 寫三聯式收據改為列印式或電子 收據",
+          "verified": true,
+          "start": 2066,
+          "end": 2086
+        },
+        {
+          "item": "E1",
+          "quote": "出納組擬將本項需求併入相關專案 規劃，並請電算中心協助開發所需 功能。",
+          "verified": true,
+          "start": 2129,
+          "end": 2164
+        }
+      ],
+      "why": "E1 顯示出納組擬規劃列印式或電子收據的需求，並請電算中心協助開發功能。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        61,
+        65
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "該文件中並未列出出納組的聯絡電話或分機",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "常需補件或與 出納組電話確認細節",
+          "verified": true,
+          "start": 1117,
+          "end": 1133
+        }
+      ],
+      "why": "通讀 E1 全文，只提到與出納組電話確認細節，沒有任何出納組的電話號碼或分機。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        69,
+        88
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "出納組隸屬總務處",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "【總務處】 出納組擬將本項需求併入相關專案 規劃",
+          "verified": true,
+          "start": 2123,
+          "end": 2147
+        }
+      ],
+      "why": "E1 在業管單位【總務處】的說明中由出納組承辦該需求，可看出隸屬關係，但文件未以文字明寫「隸屬」。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        103,
+        111
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

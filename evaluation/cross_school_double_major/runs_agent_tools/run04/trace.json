@@ -1,0 +1,223 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "需經過原就讀學校（政大）與加修學校雙方的審核同意",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "並須經所屬及申請修讀之校系雙方同意"}
+      ],
+      "why": "頁面明載須經所屬及申請修讀之校系雙方同意。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "第一步：原就讀學校之「主修學系」審核",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "| 順序 | 辦理單位 |  | 辦理內容/簽章 |  |"},
+        {"item": "E4", "quote": "|  | 原就讀學校 | 主修學系 | 是否同意學生加修他校性質不同學系為輔系/雙主修： □同意 □ 不同意，原因： |  |"}
+      ],
+      "why": "簽核流程表的第一列是原就讀學校主修學系。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "確認學生申請加修的校系與原主修系所性質是否不同，並決定是否同意學生加修",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "是否同意學生加修他校性質不同學系為輔系/雙主修： □同意 □ 不同意，原因："},
+        {"item": "E3", "quote": "性質之認定由學生所在學校及申請雙主修及輔系之學校相關學系認定。"}
+      ],
+      "why": "主修學系需認定性質並勾選是否同意加修。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "填寫[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表"},
+        {"item": "E4", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21", "from": "sources"}
+      ],
+      "why": "該網址在來源中標示為此申請表。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "檢附中文歷年成績單及其他規定資料",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "| 繳 交 文 件 | □ 中文歷年成績單 □其他規定資料 |  |  |"}
+      ],
+      "why": "申請表的繳交文件欄列出這兩項。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "政大學生若申請外校雙主修通過，將自願自動放棄現正修習之雙主修資格",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "若申請外校雙主修通過，則自願自動放棄現正修習雙主修資格。"}
+      ],
+      "why": "申請表的政大學生注意事項有此規定。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "第二步：原就讀學校之「註冊組」審核",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "|  |  |  | 承辦人 | 單位主管 |\n|  |  | 註冊組 | 承辦人 | 組 長 |"}
+      ],
+      "why": "簽核流程表在原就讀學校主修學系之後列註冊組。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "由註冊組承辦人與組長核閱",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "|  |  | 註冊組 | 承辦人 | 組 長 |"}
+      ],
+      "why": "註冊組列有承辦人與組長簽章欄。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "轉交至加修學校",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據未說申請表由原校註冊組轉交加修學校；發函至相關學校的說明是針對畢業資格審查表。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "辦理地點：行政大樓四樓",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "行政大樓四樓只出現在頁尾地址，沒有說是註冊組或本申請的辦理地點。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "註冊組分機 63279",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "註冊組分機 63279"}
+      ],
+      "why": "頁尾聯絡資訊列出註冊組分機 63279。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "承辦窗口",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據未說分機 63279 是本申請的承辦窗口。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "第三步：加修學校之「加修學系」審核",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "|  | 加 修 學 校 | 加修學系 | □准予修讀，適用規定：＿ ＿學年度必修科目表 □不准修讀，意見： |  |"}
+      ],
+      "why": "簽核流程表在原校之後列加修學校加修學系。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "由接收申請的學校系所審核是否准予修讀",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "| 加修學系 | □准予修讀，適用規定：＿ ＿學年度必修科目表 □不准修讀，意見： |"}
+      ],
+      "why": "加修學系欄需勾選准予或不准修讀。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "決定適用之學年度必修科目表",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "□准予修讀，適用規定：＿ ＿學年度必修科目表"}
+      ],
+      "why": "准予修讀時需填適用的學年度必修科目表。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "第四步：加修學校之「註冊組」最終核定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "| 加修學系 | □准予修讀，適用規定：＿ ＿學年度必修科目表 □不准修讀，意見： |  |\n|  |  |  | 承辦人 | 單位主管 |\n|  |  | 註冊組 | 承辦人 | 組 長 |"}
+      ],
+      "why": "加修學校註冊組是簽核流程表的最後一關。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "由加修學校註冊組完成最終核定程序",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "| 加修學系 | □准予修讀，適用規定：＿ ＿學年度必修科目表 □不准修讀，意見： |  |\n|  |  |  | 承辦人 | 單位主管 |\n|  |  | 註冊組 | 承辦人 | 組 長 |"}
+      ],
+      "why": "加修學校註冊組的簽章位於流程最後。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "僅限學士班一年級下學期起至三年級止之學生",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學士班以一年級下學期起至三年級止，學生得申請台聯大跨校雙主修及輔系"}
+      ],
+      "why": "申請資格載明年級範圍。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "申請時須註冊在學",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "且申請學生當學期須註冊在學"}
+      ],
+      "why": "申請資格要求當學期註冊在學。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "僅限申請修讀與本系性質不同之學系",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(一)申請原則：僅限申請修讀與本系性質不同之學系"}
+      ],
+      "why": "申請原則逐字相符。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "原則上每年 5 月底公告",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "原則每年5月底公告相關訊息"}
+      ],
+      "why": "作業期間載明5月底公告。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "7 月接受申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "並於7月接受申請"}
+      ],
+      "why": "作業期間載明7月接受申請。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "8 月下旬公布榜單",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "8月下旬公布榜單"}
+      ],
+      "why": "作業期間載明8月下旬公布榜單。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "審查結果由政大註冊組公告於註冊組網頁，請學生自行查詢",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "審查結果由註冊組公告於註冊組網頁，請學生於公告時間自行至網頁查詢。"},
+        {"item": "E4", "quote": "政大學生另應注意事項如下："}
+      ],
+      "why": "政大的申請表載明結果由註冊組公告於網頁供學生查詢，惟該句未明寫「政大」。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

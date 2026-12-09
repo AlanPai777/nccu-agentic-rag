@@ -1,0 +1,240 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "若擬申請抵免的科目涉及體育、通識、外文通識，必須在送交系所辦公室前先行送審",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三、擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。"},
+        {"item": "E3", "quote": "逕至各系所辦公室送件申請，逾期不再受理。"}
+      ],
+      "why": "證據指出外文通識、體育、一般通識等需開課單位審查的科目應先行送審，申請則送至系所辦公室。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "於本校課程查詢系統搜尋與交換學校課程「名稱或課綱相同或相近」的一般通識課程",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "一、根據國外學校課綱，於本校課程查詢系統搜尋與本校「名稱或課綱相同或相近」的一般通識課程。"}
+      ],
+      "why": "FAQ 流程第一點即為此步驟。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "核心與書院通識不可認抵",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "（核心與書院通識皆不可拿來認抵）"}
+      ],
+      "why": "FAQ 明言核心與書院通識皆不可認抵。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "若欲在出國前確認，可寄電子郵件至通識教育中心",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據說無法在出國前確認是否可抵免，電子郵件事前確認是在國外交換選課期間進行，與答案所說的時間點不符。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "隨信附上「欲抵免之政大一般通識課程課綱」與「國外學校課程大綱」進行事前審查",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "來信時請附上「欲抵免之政大一般通識課程課綱」與「與政大一般通識課程內容相似之國外學校課程大綱」，以利通識中心進行事前審查。"}
+      ],
+      "why": "證據列出來信應附的兩份課綱及其事前審查用途。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "填寫 [國內/出國交換選課抵免學分申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "[國內/出國交換選課學分抵免申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)"}
+      ],
+      "why": "教務處頁面在出國交換抵免段落列出同一申請表及相同連結。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "國外大學正式成績單正本乙份",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "學生於出國學期結束後，應提出國外大學所修習之正式成績單或成績證明書"},
+        {"item": "E3", "quote": "併同出國學年期成績單正本乙份及課程大綱等相關文件"}
+      ],
+      "why": "證據要求提出國外大學正式成績單，成績單正本乙份。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "或至系所/國合處加蓋「與正本相符」戳記之影本",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "準備國外成績單影本（需至國合處或系辦加蓋「與正本相符」印章）"}
+      ],
+      "why": "通識中心 FAQ 要求加蓋「與正本相符」印章的成績單影本。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "交換學校之課程大綱（須含每週教學內容、教師姓名、學年期、學分數",
+      "status": "supported",
+      "evidence": [
+        {"item": "E10", "quote": "(3) 交換學校課程大綱。須包含：每週教學內容、授課教師姓名、學年期、學分數。"}
+      ],
+      "why": "繳交資料第三項列出相同的課綱內容要求。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "外語課綱需譯為中或英文",
+      "status": "supported",
+      "evidence": [
+        {"item": "E10", "quote": "若為外語，需翻譯為中文或英文。"}
+      ],
+      "why": "證據明言外語課綱需翻譯為中文或英文。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "欲抵免之政大課程大綱（須為近十年內開設之一般通識課程）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E10", "quote": "(4) 欲抵免之政大課程大綱，須為近十年內開設之一般通識課程（核心通識不得抵免）。"}
+      ],
+      "why": "繳交資料第四項與答案一致。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "一般通識、",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "欲抵免通識學分之課程由通識中心審查"},
+        {"item": "E9", "quote": "提出申請後，經通識教育中心審查通過者，即可將交換學校所修課程抵免為本校一般通識學分。"}
+      ],
+      "why": "一般通識抵免由通識教育中心審查。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "外文通識 $\\rightarrow$ 送至「通識教育中心」審查",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說外文通識需校內相關開課單位審查，沒有任何文字指明外文通識由通識教育中心審查。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "體育 $\\rightarrow$ 送至「體育相關開課單位」審查",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三、擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。"}
+      ],
+      "why": "證據將體育列為需校內相關開課單位先行審查的科目。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "具體承辦單位請洽系辦確認",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據沒有說體育審查的承辦單位應向系辦詢問確認。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "如涉及雙主修輔系課程，亦須先行送審",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "三、擬申請抵免科目如須校內相關開課單位審查（如中文通識、外文通識、體育、一般通識及雙主修輔系課程），應先行送審。"}
+      ],
+      "why": "雙主修輔系課程列於應先行送審的例子中。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "持經審查通過之文件及申請表，逕至就讀系所辦公室送件申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "填具本校出國選課抵免學分申請表，併同出國學年期成績單正本乙份及課程大綱等相關文件，逕至各系所辦公室送件申請"},
+        {"item": "E3", "quote": "應先行送審。"}
+      ],
+      "why": "證據要求持申請表與文件至系所辦公室送件，需審查科目先行送審。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "於申請出國選課學年期之次學期三分之一基準日前辦理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "申請出國選課學年期之次學期三分之一基準日前辦理。"}
+      ],
+      "why": "辦理時間與證據一致。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "逾期不再受理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "於前項申請時間內，填具本校出國選課抵免學分申請表，併同出國學年期成績單正本乙份及課程大綱等相關文件，逕至各系所辦公室送件申請，逾期不再受理。"}
+      ],
+      "why": "證據明言逾期不再受理。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "通識教育中心： 負責一般通識",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "欲抵免通識學分之課程由通識中心審查"}
+      ],
+      "why": "通識學分抵免由通識中心審查。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "及外文通識之抵免審查",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "沒有證據指明通識教育中心負責外文通識的抵免審查。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "就讀系所辦公室： 負責最終收件",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "逕至各系所辦公室送件申請"}
+      ],
+      "why": "抵免申請送件至系所辦公室。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "與專業課程審查",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "專業課程則由專業系所審查"}
+      ],
+      "why": "證據指出專業課程由專業系所審查。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "[政大教務處-學分抵免（含新生及出國）-整合](https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://aca.nccu.edu.tw/zh/服務項目/成績-抵免/學分抵免（含新生及出國）-整合", "from": "sources"}
+      ],
+      "why": "網址與 E3 來源一致，label 相符。"
+    },
+    {
+      "id": "c25",
+      "answer_span": "[通識教育中心-國外交換學分認抵本校一般通識學分](https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E10", "quote": "https://gecenter.nccu.edu.tw/student-zone/gec-credit-waiver/credits-from-overseas-exchange-programs/", "from": "sources"},
+        {"item": "E10", "quote": "國外交換學分認抵本校一般通識學分"}
+      ],
+      "why": "網址在 E10 來源中，該頁內文標題即為此名稱（label 為空）。"
+    },
+    {
+      "id": "c26",
+      "answer_span": "[通識教育中心-常見問題 (exchange-credit)](https://gecenter.nccu.edu.tw/faq-category/exchange-credit)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E9", "quote": "https://gecenter.nccu.edu.tw/faq-category/exchange-credit", "from": "sources"}
+      ],
+      "why": "網址在 E9 來源中，label 為 exchange-credit。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

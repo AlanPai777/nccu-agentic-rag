@@ -14,27 +14,37 @@ It runs uniformly on ALL paths, including ones plan_node routed directly. A path
 looks simple, since a smooth routing path does not guarantee a correct answer. Office detection once failed in 14 of
 15 samples on exactly the "routed directly, no problem visible" path.
 
-There is no hard retry cap. _SELF_EVAL_MAX_TURN is a generous ceiling against risk and is not a correctness cap. It
-reuses state["turn"], which every rewrite_node pass increments, instead of a dedicated counter.
+At most _MAX_ANSWERS answers are written for one question: the last one is used without being judged, because a judge and a page that
+cannot be read can otherwise send each other around many times. _SELF_EVAL_MAX_TURN, on state["turn"], stays as a second guard.
 """
 
 from __future__ import annotations
 
 import json
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, ToolMessage
 from langfuse import observe
 
 from rag.llm_client import simple_chat
 from rag.agentic.state import AgentState
 from rag.agentic.logic.self_eval_checks import stage1_checklist
 from rag.agentic.tools.grep import _fetched_urls
+from rag.capabilities.recent.agent import SELF_EVAL_NOTE as _RECENT_NOTE
 
 _SELF_EVAL_MAX_TURN = 20  # generous risk-only ceiling (not a correctness cap,
 # same philosophy as _MAX_STUCK/removing _MAX_TURNS elsewhere in this package) --
 # self_eval's retry loops (both 情況A and 情況B) route back through
-# rewrite_node, which increments state["turn"] every pass, so this reuses
-# that existing counter instead of inventing a new one just for self_eval.
+# rewrite_node or recent_agent_node, which increment state["turn"] every pass,
+# so this reuses that existing counter instead of inventing a new one just for
+# self_eval.
+
+_MAX_ANSWERS = 3          # the user's choice, not measured. An answer that follows two rejections is final.
+
+# Added only when a page could not be read, so the prompt of every other question stays as it was.
+_FAILED_NOTE = """
+
+以下網址嘗試讀取但失敗，沒有讀到任何內容：{urls}
+答案說這些頁面或單位沒有查到是正確的，不可因此要求重做，也不要建議再讀同一個網址。"""
 
 _SELF_EVAL_PROMPT = """你是品質複核者，任務是判斷這次的回答有沒有問題——不是重新回答問題，只需要判斷。
 
@@ -58,6 +68,22 @@ Plan_node當初的分類：{query_type}
 {{"verdict": "通過" 或 "情況A" 或 "情況B", "reminder": "情況A時的具體提醒文字，其他情況留空字串"}}"""
 
 
+def _failed_urls(messages: list) -> set[str]:
+    """URLs get_page_tool was called on and never got content from. _fetched_urls counts the call, not the result."""
+    results = {m.tool_call_id: str(m.content) for m in messages if isinstance(m, ToolMessage)}
+    failed, read = set(), set()
+    for m in messages:
+        for call in getattr(m, "tool_calls", None) or []:
+            url = call["args"].get("url")
+            if call["name"] == "get_page_tool" and url:
+                (failed if results.get(call["id"], "").startswith("get_page 失敗") else read).add(url)
+    return failed - read
+
+
+def _rejected(state: AgentState, note: str, **update) -> dict:
+    return {"self_eval_note": note, "eval_rejects": state.get("eval_rejects", 0) + 1, **update}
+
+
 @observe(name="self_eval_node")
 def self_eval_node(state: AgentState) -> dict:
     """Stage 1 first (free, deterministic) -- on failure, return its
@@ -75,16 +101,20 @@ def self_eval_node(state: AgentState) -> dict:
     catch the cheap, unambiguous failures before Stage 2's softer
     judgment is asked to do any work is the direct mitigation for that,
     not a claim that Stage 2 itself became more reliable."""
+    if state.get("eval_rejects", 0) >= _MAX_ANSWERS - 1:
+        # no note: the graph ends here and the server sends no reset, so this answer stays on the screen
+        return {"self_eval_note": None}
     stage1_failures = stage1_checklist(state)
     if stage1_failures:
         hint = "\n".join(f"- {f}" for f in stage1_failures)
-        return {"self_eval_note": hint, "messages": [HumanMessage(content=f"[self_eval提醒] {hint}")]}
+        return _rejected(state, hint, messages=[HumanMessage(content=f"[self_eval提醒] {hint}")])
 
     fired = any(
         isinstance(m, HumanMessage) and ("[表單全文" in str(m.content) or "[辦公室聯絡資訊" in str(m.content))
         for m in state["messages"]
     )
-    urls = sorted(_fetched_urls(state["messages"]))
+    failed = _failed_urls(state["messages"])
+    urls = sorted(_fetched_urls(state["messages"]) - failed)
     prompt = _SELF_EVAL_PROMPT.format(
         query=state["query"],
         query_type=state.get("query_type") or "未知",
@@ -92,6 +122,10 @@ def self_eval_node(state: AgentState) -> dict:
         urls="、".join(urls) if urls else "（尚無）",
         answer=state.get("answer") or "（無答案）",
     )
+    if state.get("query_type") == "recent":
+        prompt += _RECENT_NOTE
+    if failed:
+        prompt += _FAILED_NOTE.format(urls="、".join(sorted(failed)))
     raw = simple_chat(messages=[{"role": "user", "content": prompt}], max_tokens=400)
     try:
         start, end = raw.index("{"), raw.rindex("}") + 1
@@ -102,12 +136,9 @@ def self_eval_node(state: AgentState) -> dict:
     verdict = result.get("verdict", "通過")
     if verdict == "情況A":
         reminder = (result.get("reminder") or "").strip() or "請確認答案是否完整回應原始問題各部分。"
-        return {"self_eval_note": reminder, "messages": [HumanMessage(content=f"[self_eval提醒] {reminder}")]}
+        return _rejected(state, reminder, messages=[HumanMessage(content=f"[self_eval提醒] {reminder}")])
     if verdict == "情況B":
-        return {
-            "self_eval_note": "self_eval判斷原始問題可能未被正確分類或存在未處理的子問題，重新分類中。",
-            "query_type": None,
-        }
+        return _rejected(state, "self_eval判斷原始問題可能未被正確分類或存在未處理的子問題，重新分類中。", query_type=None)
     return {"self_eval_note": None}
 
 
@@ -118,4 +149,5 @@ def _after_self_eval(state: AgentState) -> str:
         return "end"  # risk-only ceiling, not a correctness judgment
     if state.get("query_type") is None:
         return "plan"  # 情況B (or a Stage 1 failure, which never clears query_type -- see below)
-    return "rewrite"  # 情況A, or a Stage 1 failure
+    # 情況A, or a Stage 1 failure. A recent question goes back to its own loop
+    return "recent" if state.get("query_type") == "recent" else "rewrite"

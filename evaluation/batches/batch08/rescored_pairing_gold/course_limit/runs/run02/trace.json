@@ -1,0 +1,130 @@
+{
+  "query_id": "course_limit",
+  "run_id": "run02",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "學士班每學期修習學分的上限依學生身分而定",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "2. 學分上限：具雙主修身分者學分修習上限提高為31學分，具輔系身分者學分修習\n上限提高為28學分，無加修學系者為25學分。"
+        },
+        {
+          "item": "E6",
+          "quote": "若學分數已達當學期修習學分上限"
+        }
+      ],
+      "why": "選課須知列出學士班依加修身分不同的學分上限，並以當學期計算修習學分上限。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "無加修學系者： 上限 25 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "無加修學系者為25學分。"
+        }
+      ],
+      "why": "原文載明學士班無加修學系者上限為25學分。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "具輔系身分者： 上限提高為 28 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "具輔系身分者學分修習\n上限提高為28學分"
+        }
+      ],
+      "why": "原文載明具輔系身分者上限提高為28學分。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "具雙主修身分者： 上限提高為 31 學分",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "具雙主修身分者學分修習上限提高為31學分"
+        }
+      ],
+      "why": "原文載明具雙主修身分者上限提高為31學分。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "若預計修習學分數超過上述規定之上限者，應於規定期限內上網提出「超減修習學分數」申請",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "學士班學生如因課程規劃及選課需要，預計於本學期修習學分數超過或低於學則\n規定之學分上下限者，應於規定期限內上網提出「超減修習學分數」申請。"
+        }
+      ],
+      "why": "原文規定學士班學生預計超過學分上限者須於期限內上網提出超減修習學分數申請。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "碩博士生之修課上限依各系所之修業規定辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E6",
+          "quote": "碩博士學生依\n各系所修業規定"
+        }
+      ],
+      "why": "原文在修習學分上限的說明中指出碩博士學生依各系所修業規定。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "若對修課上限有疑問，請洽教務處註冊組",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只列出註冊組的聯絡資訊及其他事項的洽詢或辦理，沒有任何文字指出修課上限的疑問應洽註冊組。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "行政大樓 4 樓",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "註冊組　行政大樓 4 樓"
+        }
+      ],
+      "why": "聯絡清單標示註冊組位於行政大樓4樓。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "鄧編審 分機 63277",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "• 鄧編審（）分機 63277"
+        }
+      ],
+      "why": "聯絡清單的註冊組項下列有鄧編審分機63277。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "王組長 分機 63273",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E8",
+          "quote": "• 王組長（）分機 63273"
+        }
+      ],
+      "why": "聯絡清單的註冊組項下列有王組長分機63273。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

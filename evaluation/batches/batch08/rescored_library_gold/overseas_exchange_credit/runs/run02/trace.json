@@ -1,0 +1,232 @@
+{
+  "query_id": "overseas_exchange_credit",
+  "run_id": "run02",
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "體育科目：由就讀系所送請 體育室 審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "表單附註明列體育科目由就讀系所送請體育室審定。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "一般通識課程：由就讀系所送請 通識教育中心 審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "表單附註依序對應一般通識課程與通識教育中心。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "外文通識：由就讀系所送請 外文中心 審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "表單附註依序對應外文通識與外文中心。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "下載並填寫【[國內/出國交換選課學分抵免申請書]",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "get_form 取得表單 國內/出國交換選課學分抵免申請書"},
+        {"item": "E3", "quote": "國內/出國交換選課學分抵免時使用"},
+        {"item": "E4", "quote": "學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦。"}
+      ],
+      "why": "證據顯示抵免時使用此申請書，且由學生填寫。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05", "from": "sources"}
+      ],
+      "why": "該網址在 sources 中，label 為此抵免申請書。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "表單編號：QP-T01-04-05",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "表單編號:QP-T01-04-05"}
+      ],
+      "why": "表單全文載明表單編號。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "須出具交換大學修習之全部科目含學分數之正式成績單或成績證明書。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "交換時間期滿，應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書"}
+      ],
+      "why": "附註第2點有相同要求。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "科目名稱需由就讀系所翻譯。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "科目名稱(中文/英文)"},
+        {"item": "E4", "quote": "(請由系所翻譯)"}
+      ],
+      "why": "表格科目名稱欄註明請由系所翻譯。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "若申請抵免之科目為上述的體育、通識、外文通識，將由系所轉送至對應單位審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註載明這三類科目由系所送請對應單位審定。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "若為雙主修或輔系科目，須先送輔雙學系審查後，再送就讀學系。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "雙主修、輔系科目請送輔雙學系先行審查後再送就讀學系"}
+      ],
+      "why": "附註第3點有相同規定。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "將填妥的申請書與成績單送交就讀系所審查。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦。"},
+        {"item": "E4", "quote": "應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書，於次學期三分之一基準日前向就讀系辦理學"}
+      ],
+      "why": "申請表填妥後送系所審查，成績單於向就讀系辦理抵免時出具。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "系所將根據科目性質（如體育、通識、外文通識等）送請相關單位審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註載明系所依科目類別送請相關單位審定。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "經審查「同意抵免」之科目，最後由教務處註冊組核定後，登錄於本校成績總表。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。"},
+        {"item": "E4", "quote": "送交各系所審查後由註冊組核辦"}
+      ],
+      "why": "證據載明教務處核定後登錄成績總表，並由註冊組核辦（「註冊組核定」是兩句合併而得）。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "一般交換學生：於次學期三分之一基準日前向就讀系辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "於次學期三分之一基準日前向就讀系辦理學"}
+      ],
+      "why": "附註載明交換期滿者的一般期限，暑期專案另列。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "專案簽准暑期交換學生：於出國當年 10 月 31 日前辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免。"}
+      ],
+      "why": "附註第2點有相同期限。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "分機 67874（通識中心）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "☎ 通識中心：分機 分機 67874"}
+      ],
+      "why": "聯絡清單列通識中心分機 67874。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "電話：886-2-29393091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "通識教育中心\n    ☎ 聯絡我們：電話 886-2-29393091"}
+      ],
+      "why": "（通識教育中心段落）清單在通識教育中心下列此電話。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "（行政大樓 4 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "註冊組　行政大樓 4 樓"}
+      ],
+      "why": "清單標示註冊組位於行政大樓 4 樓。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "王組長（組長）分機 63273",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "• 王組長（）分機 63273"}
+      ],
+      "why": "註冊組清單中王組長分機 63273。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "鄧編審（編審）分機 63277",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "• 鄧編審（）分機 63277"}
+      ],
+      "why": "註冊組清單中鄧編審分機 63277。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "電話：886-2-29393091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "註冊組　行政大樓 4 樓\n    ☎ 聯絡我們：電話 886-2-29393091"}
+      ],
+      "why": "（教務處註冊組段落）清單在註冊組下列此電話。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "陳組長（組長）分機 63293",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "• 陳組長（）分機 63293"}
+      ],
+      "why": "課務組清單中陳組長分機 63293。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "于編審（編審）分機 63291",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "• 于編審（）分機 63291"}
+      ],
+      "why": "課務組清單中于編審分機 63291。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "電話：886-2-29393091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E5", "quote": "課務組\n    ☎ 教務處：電話 886-2-29393091"}
+      ],
+      "why": "（教務處課務組段落）清單在課務組下列此電話。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

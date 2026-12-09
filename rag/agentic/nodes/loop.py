@@ -179,13 +179,17 @@ def _after_tools(state: AgentState) -> str:
         # that case) -- office detection stays exclusively on
         # resource_node's freshly-fetched form text.
         return "contact"
-    # doom-loop: count consecutive AIMessages with identical tool_calls
-    # signature. This is now the ONLY loop-termination safety net -- see
-    # _after_agent.
-    ai_msgs = [m for m in state["messages"] if isinstance(m, AIMessage) and m.tool_calls]
-    if len(ai_msgs) >= _MAX_STUCK:
-        sigs = [tuple(sorted((tc["name"], json.dumps(tc["args"], sort_keys=True)) for tc in m.tool_calls))
-                for m in ai_msgs[-_MAX_STUCK:]]
-        if len(set(sigs)) == 1:
-            return "end"
+    # This is now the ONLY loop-termination safety net -- see _after_agent.
+    if repeats_itself(state["messages"]):
+        return "end"
     return "rewrite"
+
+
+def repeats_itself(messages: list) -> bool:
+    """Doom-loop detection: the last _MAX_STUCK model replies that call tools ask for exactly the same calls."""
+    ai_msgs = [m for m in messages if isinstance(m, AIMessage) and m.tool_calls]
+    if len(ai_msgs) < _MAX_STUCK:
+        return False
+    sigs = [tuple(sorted((tc["name"], json.dumps(tc["args"], sort_keys=True)) for tc in m.tool_calls))
+            for m in ai_msgs[-_MAX_STUCK:]]
+    return len(set(sigs)) == 1

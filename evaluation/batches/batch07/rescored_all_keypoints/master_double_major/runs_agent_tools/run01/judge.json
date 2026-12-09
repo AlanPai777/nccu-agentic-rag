@@ -1,0 +1,197 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "relevant",
+   "claims": [
+    "c2"
+   ],
+   "reason": "答案寫所屬學系(所)審核並決定是否同意所屬學生申請"
+  },
+  {
+   "id": "K2",
+   "verdict": "relevant",
+   "claims": [
+    "c14"
+   ],
+   "reason": "答案寫將申請表及相關資料紙本送達申請學系"
+  },
+  {
+   "id": "K3",
+   "verdict": "relevant",
+   "claims": [
+    "c3"
+   ],
+   "reason": "答案寫申請學系(所)審核是否准予修讀"
+  },
+  {
+   "id": "K4",
+   "verdict": "relevant",
+   "claims": [
+    "c4",
+    "c6"
+   ],
+   "reason": "答案寫教務處註冊組審核基本資格並維護相關資料"
+  },
+  {
+   "id": "K5",
+   "verdict": "relevant",
+   "claims": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+   ],
+   "reason": "答案寫「審核順序如下」並列所屬學系所、申請學系所、教務處註冊組三站"
+  },
+  {
+   "id": "K6",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫各站的承辦人與單位主管簽核：",
+   "in_context": true,
+   "context_quote": "承辦人 |  | 單位主管"
+  },
+  {
+   "id": "K7",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組這一站的承辦人與組長簽核：",
+   "in_context": true,
+   "context_quote": "審查基本資格及維護資料) | 組長"
+  },
+  {
+   "id": "K8",
+   "verdict": "relevant",
+   "claims": [
+    "c15"
+   ],
+   "reason": "答案寫各學系所審核完畢後在單位網頁公告核准修讀名單"
+  },
+  {
+   "id": "K9",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案只寫註冊組最後審核基本資格，沒有寫不符資格會取消錄取：",
+   "in_context": true,
+   "context_quote": "如未符資格，將取消錄取"
+  },
+  {
+   "id": "K10",
+   "verdict": "relevant",
+   "claims": [
+    "c9"
+   ],
+   "reason": "答案寫碩士在職專班學生不開放申請"
+  },
+  {
+   "id": "K11",
+   "verdict": "relevant",
+   "claims": [
+    "c8"
+   ],
+   "reason": "答案寫碩士班學生自註冊在學第二學期起至第四學期止"
+  },
+  {
+   "id": "K12",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫申請時間四月下旬至五月上旬：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K13",
+   "verdict": "relevant",
+   "claims": [
+    "c7"
+   ],
+   "reason": "答案寫查看目前有開放的教學單位"
+  },
+  {
+   "id": "K14",
+   "verdict": "relevant",
+   "claims": [
+    "c14"
+   ],
+   "reason": "答案寫於申請截止日前將申請表紙本送達申請學系（沒寫逾期不受理，主要內容一致，B3 同判）"
+  },
+  {
+   "id": "K15",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫申請額度限制（「如申請時間、額度等」只是把額度列為審核項目）：",
+   "in_context": true,
+   "context_quote": "申請額度以一個同級雙主修及一個同級或向下一級輔系為限"
+  },
+  {
+   "id": "K16",
+   "verdict": "relevant",
+   "claims": [
+    "c11"
+   ],
+   "reason": "答案寫確認申請項目（碩士班雙主修、碩士班輔系或學士班輔系）"
+  },
+  {
+   "id": "K17",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫同時申請同系雙主修與輔系時以雙主修錄取：",
+   "in_context": true,
+   "context_quote": "審查已符合雙主修修讀資格時，即以雙主修錄取"
+  },
+  {
+   "id": "K18",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫輔系不得修習已取得學位的學系所：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K19",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫重新申請其他學系所即放棄原有資格且不得回復：",
+   "in_context": true,
+   "context_quote": "放棄原有之雙主修或輔系資格，且不得再申請回復"
+  },
+  {
+   "id": "K20",
+   "verdict": "relevant",
+   "claims": [
+    "c10"
+   ],
+   "reason": "答案列「碩、博士班學生修讀雙主修/輔系申請表」，連結網址帶 QP-T01-03-08（依本批慣例算陳述）"
+  },
+  {
+   "id": "K21",
+   "verdict": "relevant",
+   "claims": [
+    "c10"
+   ],
+   "reason": "答案的下載連結與標準的連結一致"
+  },
+  {
+   "id": "K22",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組的聯絡人或代表線：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  },
+  {
+   "id": "K23",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有寫註冊組在行政大樓四樓：",
+   "in_context": false,
+   "context_reason": "以相關關鍵字搜尋系統讀到的 3 項內容，沒有這件事（或只在無關的情境出現）"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

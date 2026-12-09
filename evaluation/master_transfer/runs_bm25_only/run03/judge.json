@@ -1,0 +1,262 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c11"
+      ],
+      "reason": "答案：原肄業所（原就讀系所）主管：需同意學生轉出。 / 將申請書送交原肄業所主管簽署同意。"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c12"
+      ],
+      "reason": "答案：擬轉入所主管：需同意學生轉入。 / 將申請書送交擬轉入所主管簽署同意。"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c14"
+      ],
+      "reason": "答案：教務處：負責最後的複核。 / 經上述雙方主管同意後，將申請書送至教務處複核。"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：碩士班學生於修業第二學年開始前可申請"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：且以一次為限"
+    },
+    {
+      "id": "K10",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案只寫兩段期間，沒有對應上學期、下學期（excluded，不計分）",
+      "in_context": true,
+      "context_quote": "：\n\n  一、申請時間：12月1日至12月31日\n\n  二、申請資格"
+    },
+    {
+      "id": "K11",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案只寫兩段期間，沒有對應上學期、下學期（excluded，不計分）",
+      "in_context": true,
+      "context_quote": "(一)申請時間：6月1日至6月30日。\n(二)申請資"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：一般研究所學生與在職專班學生不得互轉"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "教育部同意核備有學籍分組者得申請轉組。\n(三)申請標"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：轉系所之規定由各系所自訂 / 請務必先參閱您原就讀及擬轉入系所的「修業規定」"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：申請轉所當學期不得休學。"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c25"
+      ],
+      "reason": "答案：若核准後辦理休學，轉所自始無效"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c28"
+      ],
+      "reason": "答案：不得再申請更改或轉回原所"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只提「轉所生效當學期」，沒有寫轉所在新學期生效（同 batch08）",
+      "in_context": true,
+      "context_quote": "學分認定：轉所於新學期生效，學生應於轉所生效當\n學期開"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c22",
+        "c23"
+      ],
+      "reason": "答案：並附上成績單 / 於轉所生效當學期開課日起二週內，將表單送至轉入系所辦理審核。"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：於轉所生效當學期開課日起二週內，將表單送至轉入系所辦理審核。"
+    },
+    {
+      "id": "K21",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K22",
+      "verdict": "relevant",
+      "claims": [
+        "c30"
+      ],
+      "reason": "答案：陸生轉所則需在部定招收名額及範圍內辦理"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c29"
+      ],
+      "reason": "答案：甄試管道入學、外國生、僑生（含港澳生）是否得轉所，由各系所自行規範"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c9",
+        "c10"
+      ],
+      "reason": "表單名稱加連結（編號在網址）"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S",
+      "in_context": true,
+      "context_quote": "ink.jsp?viewdetail=QP-T01-05-05)\n\n[碩士轉系所學分認定申請"
+    },
+    {
+      "id": "K26",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S",
+      "in_context": true,
+      "context_quote": "wdetail=QP-T01-05-06)\n\n \n\n[轉校(跨校轉系、所)]"
+    },
+    {
+      "id": "K27",
+      "verdict": "relevant",
+      "claims": [
+        "c18",
+        "c19"
+      ],
+      "reason": "答案：蔡侑町（聯絡人）分機 63278 / 註冊組分機 63279"
+    },
+    {
+      "id": "K28",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：行政大樓四樓",
+      "in_context": true,
+      "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們\n\n【頁尾聯絡資訊】\n電"
+    },
+    {
+      "id": "K29",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：原就讀系所應於每學期結束日前，將表單正本送至教務處註冊組"
+    },
+    {
+      "id": "K30",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "蔡侑町 63278 與名冊相符"
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "碩士班申請雙主修或輔系需經過「所屬學系(所)」、「申請學系(所)」及「教務處註冊組」三個單位的審核。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "簽 核 流 程",
+          "verified": true,
+          "start": 1194,
+          "end": 1201
+        },
+        {
+          "item": "E3",
+          "quote": "| 所屬學系(所) | 是否同意所屬學生申請修讀雙主修/輔系：",
+          "verified": true,
+          "start": 1227,
+          "end": 1258
+        },
+        {
+          "item": "E3",
+          "quote": "| 申請學系(所) | □准予修讀，適用規定：",
+          "verified": true,
+          "start": 1301,
+          "end": 1324
+        },
+        {
+          "item": "E3",
+          "quote": "| 教務處註冊組 | 承辦人 | (審查基本資格及維護資料) | 組長 |",
+          "verified": true,
+          "start": 1383,
+          "end": 1420
+        }
+      ],
+      "why": "申請表的簽核流程列出這三個單位。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        0,
+        50
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "碩士班學生自註冊在學第二學期起至第四學期止可申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "碩、博士班學生自註冊在學第二學期起至第四學期止可申請修讀雙主修/輔系。",
+          "verified": true,
+          "start": 429,
+          "end": 464
+        }
+      ],
+      "why": "申請表說明載明可申請期間。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        87,
+        112
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "碩士在職專班學生不開放申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "碩士在職專班學生不開放申請。",
+          "verified": true,
+          "start": 464,
+          "end": 478
+        }
+      ],
+      "why": "證據原文一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        116,
+        130
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "申請前請先至教務處網頁確認目前有哪些教學單位開放碩士班申請雙主修或輔系。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生提出申請前，請務必至教務處網頁查看學校目前有開放碩、博士班學生申請雙主修/輔系的教學單位，再向該單位提出申請。",
+          "verified": true,
+          "start": 368,
+          "end": 425
+        }
+      ],
+      "why": "申請表說明要求事前至教務處網頁查看開放單位。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        141,
+        177
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "限一個同級雙主修",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "申請額度以一個同級雙主修及一個同級或向下一級輔系為限。",
+          "verified": true,
+          "start": 536,
+          "end": 563
+        }
+      ],
+      "why": "額度限一個同級雙主修。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        188,
+        196
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "及一個同級（或向下一級，如碩士班可申請學士班）輔系",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "申請額度以一個同級雙主修及一個同級或向下一級輔系為限。",
+          "verified": true,
+          "start": 536,
+          "end": 563
+        },
+        {
+          "item": "E2",
+          "quote": "碩士班學生可申請修讀碩士班雙主修及碩士班輔系或學士班輔系。",
+          "verified": true,
+          "start": 592,
+          "end": 621
+        }
+      ],
+      "why": "輔系限一個同級或向下一級，碩士班可申請學士班輔系。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        196,
+        221
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "下載並填寫[國立政治大學碩、博士班學生修讀雙主修輔系申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-08)。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "get_form 取得表單 國立政治大學碩、博士班學生修讀雙主修輔系申請表",
+          "verified": true,
+          "start": 43,
+          "end": 80
+        },
+        {
+          "item": "E3",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-08",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "國立政治大學碩、博士班學生修讀雙主修輔系申請表"
+        }
+      ],
+      "why": "表單名稱與連結和證據來源的標籤及網址相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        247,
+        355
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "請明確勾選申請項目（如：碩士班雙主修、碩士班輔系或學士班輔系）。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "| 申請項目 | □博士班雙主修(限博士班學生申請) □博士班輔系(限博士班學生申請) □碩士班雙主修(限碩士班學生申請) □碩士班輔系 □學士班輔系 (限碩士班學生申請) |",
+          "verified": true,
+          "start": 759,
+          "end": 847
+        }
+      ],
+      "why": "表單的申請項目欄有這些勾選項。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        375,
+        407
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "若同時申請同一學系為雙主修及輔系，經審查符合雙主修資格者，將以雙主修錄取。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "同時申請同一學系為雙主修及輔系，經學系審查已符合雙主修修讀資格時，即以雙主修錄取。",
+          "verified": true,
+          "start": 622,
+          "end": 663
+        }
+      ],
+      "why": "證據內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        416,
+        453
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "於申請截止日前，將申請表及相關資料紙本送達「申請學系」。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "請於申請截止日前將申請表及相關申請資料紙本送達申請學系，逾期不予受理。",
+          "verified": true,
+          "start": 497,
+          "end": 532
+        }
+      ],
+      "why": "送件期限、方式與對象一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        464,
+        492
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "申請表將依序經過以下單位審核（對應表單簽核流程）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "簽 核 流 程",
+          "verified": true,
+          "start": 1194,
+          "end": 1201
+        },
+        {
+          "item": "E3",
+          "quote": "| 所屬學系(所) | 是否同意所屬學生申請修讀雙主修/輔系： □同意 □不同意，原因： |  |  |\n|  | 承辦人 |  | 單位主管 |\n| 申請學系(所) |",
+          "verified": true,
+          "start": 1227,
+          "end": 1312
+        },
+        {
+          "item": "E2",
+          "quote": "名單送交教務處後，仍會就說明一及說明三審查基本資格",
+          "verified": true,
+          "start": 698,
+          "end": 723
+        }
+      ],
+      "why": "簽核流程表依所屬學系、申請學系、教務處註冊組的順序排列。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        505,
+        529
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "所屬學系(所)： 審核是否同意所屬學生申請修讀。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "| 所屬學系(所) | 是否同意所屬學生申請修讀雙主修/輔系：",
+          "verified": true,
+          "start": 1227,
+          "end": 1258
+        }
+      ],
+      "why": "表單所屬學系欄的審核事項一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        535,
+        559
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "申請學系(所)： 審核是否准予修讀，並決定適用之學年度必修/輔系科目表。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "| 申請學系(所) | □准予修讀，適用規定：________學年度必修/輔系科目表 □不准修讀，原因： |",
+          "verified": true,
+          "start": 1301,
+          "end": 1355
+        }
+      ],
+      "why": "表單申請學系欄含准否及適用科目表學年度。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        564,
+        600
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "各學系所審核完畢後會於單位網頁公告核准名單，請自行查詢。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "各學系所於審核完畢後單位網頁公告核准修讀名單，請自行前往查詢。",
+          "verified": true,
+          "start": 667,
+          "end": 698
+        }
+      ],
+      "why": "證據內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        617,
+        645
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "教務處註冊組（行政大樓 4 樓）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "註冊組　行政大樓 4 樓",
+          "verified": true,
+          "start": 113,
+          "end": 125
+        }
+      ],
+      "why": "聯絡資訊列出註冊組位於行政大樓 4 樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        650,
+        666
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "接收名單後，最終審查申請人的基本資格",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "名單送交教務處後，仍會就說明一及說明三審查基本資格",
+          "verified": true,
+          "start": 698,
+          "end": 723
+        },
+        {
+          "item": "E3",
+          "quote": "| 教務處註冊組 | 承辦人 | (審查基本資格及維護資料) | 組長 |",
+          "verified": true,
+          "start": 1383,
+          "end": 1420
+        }
+      ],
+      "why": "名單送教務處後由註冊組審查基本資格。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        668,
+        686
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "如申請時間",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "名單送交教務處後，仍會就說明一及說明三審查基本資格",
+          "verified": true,
+          "start": 698,
+          "end": 723
+        },
+        {
+          "item": "E2",
+          "quote": "申請日程依校訂行事曆公告為準，請於申請截止日前將申請表及相關申請資料紙本送達申請學系，逾期不予受理。",
+          "verified": true,
+          "start": 482,
+          "end": 532
+        }
+      ],
+      "why": "基本資格審查涵蓋說明三，即申請日程與期限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        687,
+        692
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "身分是否符合",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "基本資格審查只就說明一（開放申請的教學單位）及說明三（申請日程），身分限制列在說明二，證據未說註冊組審查身分。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        693,
+        699
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "並維護資料",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "(審查基本資格及維護資料)",
+          "verified": true,
+          "start": 1400,
+          "end": 1413
+        }
+      ],
+      "why": "表單註冊組欄載明維護資料。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        700,
+        705
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "如未符資格將取消錄取。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "如未符資格，將取消錄取。",
+          "verified": true,
+          "start": 724,
+          "end": 736
+        }
+      ],
+      "why": "證據內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        706,
+        717
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "王組長（分機 63273）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "王組長（）分機 63273",
+          "verified": true,
+          "start": 325,
+          "end": 338
+        }
+      ],
+      "why": "姓名職稱與分機相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        743,
+        756
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "鄧編審（分機 63277）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "鄧編審（）分機 63277",
+          "verified": true,
+          "start": 345,
+          "end": 358
+        }
+      ],
+      "why": "聯絡清單中有鄧編審配分機 63277。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        769,
+        782
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

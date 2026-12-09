@@ -1,0 +1,139 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "若申請抵免的科目屬於體育、通識或外文通識，需由就讀系所送請對應之審定單位審查。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、"},
+        {"item": "E2", "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註3說體育、一般通識、外文通識科目由就讀系所送請審定單位審定。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "體育科目 $\\rightarrow$ 送請 體育室 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、"},
+        {"item": "E2", "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "證據依序列出體育、一般通識、外文通識與體育室、通識教育中心、外文中心，對應關係由順序得出。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "一般通識課程 $\\rightarrow$ 送請 通識教育中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、"},
+        {"item": "E2", "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "同順序對應，一般通識課程對通識教育中心。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "外文通識科目 $\\rightarrow$ 送請 外文中心 審定",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "同順序對應，外文通識對外文中心。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "下載並填寫「[國內/出國交換選課學分抵免申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)」",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05", "from": "sources"}
+      ],
+      "why": "該網址在 E1 的 sources 中，label 為國內/出國交換選課學分抵免申請書。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "（表單編號：QP-T01-04-05）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E1", "quote": "QP-T01-04-05"}
+      ],
+      "why": "E1 表單編號為 QP-T01-04-05。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "準備於交換大學修習之全部科目含學分數之正式成績單或成績證明書。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "應出具於交換大學修習之全部科目含學分數之正式成績單或成績證明書"}
+      ],
+      "why": "附註2要求出具該成績單或成績證明書。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "一般學生：於次學期三分之一基準日前向就讀系辦理申請。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "於次學期三分之一基準日前向就讀系辦理學"}
+      ],
+      "why": "附註2載明於次學期三分之一基準日前向就讀系辦理抵免申請。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "專案簽准暑期交換學生：於出國當年 10 月 31 日前辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "專案簽准暑期交換出國學生於出國當年10月31日前辦理學分抵免"}
+      ],
+      "why": "附註2載明專案簽准暑期交換出國學生於出國當年10月31日前辦理。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "第一步： 學生填妥資料後簽名，送交就讀系所審查。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦"}
+      ],
+      "why": "表單載明學生填妥資料簽名後送交系所審查。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "第二步（特定科目）： 若涉及上述體育、通識或外文通識科目，由就讀系所轉送至體育室、通識教育中心或外文中心審定。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "將由就讀系所送請體育室、通識教育中心及外文中心審定"}
+      ],
+      "why": "附註3載明由就讀系所送請三個單位審定。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "第三步： 經審查「同意抵免」之科目，最後送至教務處註冊組核定後，登錄於本校成績總表。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表"},
+        {"item": "E2", "quote": "並送交各系所審查後由註冊組核辦"}
+      ],
+      "why": "證據說同意抵免科目於教務處核定後登錄成績總表，並由註冊組核辦；「註冊組核定」為合併寫法。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "學士班：抵免學分不超過畢業最低學分總數之 $\\frac{1}{3}$。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "學士班以不超過畢業最低學分總數三分之一為限"}
+      ],
+      "why": "附註4載明學士班以不超過三分之一為限。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "博碩士班：抵免學分不超過畢業最低學分總數之 $\\frac{1}{2}$。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "博碩士生以不超過畢業最低學分總數二分之一為限"}
+      ],
+      "why": "附註4載明博碩士生以不超過二分之一為限。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

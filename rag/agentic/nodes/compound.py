@@ -24,6 +24,7 @@ from rag.agentic.nodes.loop import (
 )
 from rag.agentic.nodes.resource import resource_node, _after_resource
 from rag.agentic.nodes.contact import contact_node
+from rag.capabilities.recent.agent import add_recent_loop
 from rag.agentic.tools import TOOLS
 
 _loop_graph_cache = None
@@ -31,14 +32,14 @@ _loop_graph_cache = None
 
 def _build_loop_graph():
     """Compiles rewrite_node<->agent_node<->tools (plus resource_node/
-    contact_node's marker chain) as an INDEPENDENT StateGraph, separate
+    contact_node's marker chain, and the separate loop of a recent question) as an INDEPENDENT StateGraph, separate
     from the outer graph (agentic_rag.py at the repo root) -- reused by
     multi_sub_query_node's nested .invoke() calls so each sub-query gets
     its own fully isolated turn/rewritten/subdomain_hint/query_type, with
     zero risk of the concurrent-write InvalidUpdateError a shared graph
     run would hit. Reuses the exact same node functions the outer graph
     uses -- no logic duplicated, just a second, smaller assembly of them.
-    Entry routing reuses _after_plan's own contact/resource/knowledge
+    Entry routing reuses _after_plan's own contact/resource/recent/knowledge
     logic (a sub-query's query_type is already set by multi_sub_query_node
     before invoking this, so no plan_node/compound-detection step is
     needed here -- compound-within-compound is out of scope). Compiled
@@ -55,13 +56,15 @@ def _build_loop_graph():
     g.add_node("resource_node", resource_node)
     g.add_node("contact_node", contact_node)
     g.add_conditional_edges(START, _after_plan,
-                             {"knowledge": "rewrite_node", "resource": "resource_node", "contact": "contact_node"})
+                             {"knowledge": "rewrite_node", "resource": "resource_node", "contact": "contact_node",
+                              "recent": "recent_node"})
     g.add_edge("rewrite_node", "domain_router_node")
     g.add_edge("domain_router_node", "agent_node")
     g.add_conditional_edges("agent_node", _after_agent, {"tools": "tools", "end": END})
     g.add_conditional_edges("tools", _after_tools, {"resource": "resource_node", "contact": "contact_node", "rewrite": "rewrite_node", "end": END})
     g.add_conditional_edges("resource_node", _after_resource, {"contact": "contact_node", "rewrite": "rewrite_node"})
     g.add_edge("contact_node", "rewrite_node")
+    add_recent_loop(g, END)
     _loop_graph_cache = g.compile()
     return _loop_graph_cache
 
@@ -97,7 +100,9 @@ def multi_sub_query_node(state: AgentState) -> dict:
             result = loop_graph.invoke({
                 "query": clause, "subdomain_hint": None, "query_type": qt.value,
                 "turn": 0, "rewritten": "", "stuck_turns": 0, "messages": [],
-                "answer": None, "self_eval_note": None,
+                "answer": None, "self_eval_note": None, "eval_rejects": 0,
+                # the asker's choices for this question hold for every part of it: whether to check the site, and what day it is
+                "today": state.get("today"), "live": state.get("live"),
             })
             all_messages.extend(result.get("messages", []))
         except Exception as e:

@@ -1,0 +1,550 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "填寫「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "填寫休學申請單",
+          "verified": true,
+          "start": 609,
+          "end": 616
+        }
+      ],
+      "why": "作業流程第一步是填寫休學申請單。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        50,
+        59
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "申請程序應先經所屬學系（所）同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "申請之程序應先經學系所同意",
+          "verified": true,
+          "start": 2071,
+          "end": 2084
+        }
+      ],
+      "why": "FAQ 寫申請程序應先經學系所同意。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        71,
+        87
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "持填妥的申請單至所屬學系（所）辦公室辦理核章",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只寫「至會簽單位登記核章」，沒有說是所屬學系（所）辦公室。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        99,
+        121
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "已核章之「休學申請單」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "攜帶 1.休學申請單",
+          "verified": true,
+          "start": 737,
+          "end": 747
+        },
+        {
+          "item": "E3",
+          "quote": "至會簽單位登記核章",
+          "verified": true,
+          "start": 667,
+          "end": 676
+        }
+      ],
+      "why": "流程是先核章後攜帶休學申請單送教務處。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        153,
+        164
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "學生證（由承辦人員查驗後當場發還）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "學生證（查驗後當場發還）",
+          "verified": true,
+          "start": 755,
+          "end": 767
+        }
+      ],
+      "why": "證據寫學生證查驗後當場發還，「承辦人員」是推論但大致相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        173,
+        190
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "教務處註冊組（行政大樓四樓）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "送教務處註冊組辦理",
+          "verified": true,
+          "start": 769,
+          "end": 778
+        },
+        {
+          "item": "E1",
+          "quote": "行政大樓四樓",
+          "verified": true,
+          "start": 4957,
+          "end": 4963
+        }
+      ],
+      "why": "送教務處註冊組辦理；教務處頁尾地址為行政大樓四樓。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        202,
+        216
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "註冊組分機 63279",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "註冊組分機 63279",
+          "verified": true,
+          "start": 5034,
+          "end": 5045
+        }
+      ],
+      "why": "頁尾與 FAQ 都寫註冊組分機 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        227,
+        238
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "負責受理休學業務之系所服務櫃台",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 93,
+          "end": 108
+        }
+      ],
+      "why": "休學作業流程的承辦人員是註冊組各系所服務櫃台。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        239,
+        254
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "送件後三天",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "三天後可至",
+          "verified": true,
+          "start": 779,
+          "end": 784
+        }
+      ],
+      "why": "送件後三天可領取休學證明書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        277,
+        282
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "可至註冊組領取「休學證明書」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "註冊組領取休學證明書或於申請",
+          "verified": true,
+          "start": 785,
+          "end": 799
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        294,
+        308
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "或於申請時檢附貼足郵資之回郵信封乙個",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "貼足郵資回郵信封乙個",
+          "verified": true,
+          "start": 820,
+          "end": 830
+        }
+      ],
+      "why": "證據寫申請時檢附貼足郵資回郵信封乙個。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        309,
+        327
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "每學期休學截止日為學校年度行事曆所訂之期末考試前一天",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "每學期休學截止日為學校年度行事曆所訂期末考試前一天",
+          "verified": true,
+          "start": 2316,
+          "end": 2341
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        368,
+        394
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "逾期不予受理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "逾期不予受理",
+          "verified": true,
+          "start": 337,
+          "end": 343
+        }
+      ],
+      "why": "流程單寫逾期不予受理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        395,
+        401
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "休學期限總計為二學年",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "休學期限為二學年",
+          "verified": true,
+          "start": 2047,
+          "end": 2055
+        }
+      ],
+      "why": "FAQ 寫休學期限為二學年。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        421,
+        431
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "每次申請可選擇 1 學期至 4 學期",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "學生可一次申請1學期至4學期",
+          "verified": true,
+          "start": 2056,
+          "end": 2070
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        441,
+        459
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "若二學年額度用完，因重病或特殊事故經專案簽請校長同意，可延長休學 1 學期或 1 學年",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "因重病或特殊事故經專案簽請校長同意",
+          "verified": true,
+          "start": 2099,
+          "end": 2116
+        },
+        {
+          "item": "E1",
+          "quote": "得多延長休學1學期或1學年",
+          "verified": true,
+          "start": 2117,
+          "end": 2130
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        469,
+        512
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "（以一次為原則）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "申請延長休學以一次為原則",
+          "verified": true,
+          "start": 419,
+          "end": 431
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        512,
+        520
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "學期間辦理休學後，將由學務處生僑組依標準進行退費，請洽生僑組辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "本校學務處生僑組會依標準進行退費",
+          "verified": true,
+          "start": 2274,
+          "end": 2290
+        }
+      ],
+      "why": "FAQ 寫由學務處生僑組依標準退費，請洽生僑組。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        540,
+        572
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "入學第一學期於繳費註冊截止日前辦理休學者免繳費用",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "新生及轉學生入學第一學期於本校行事曆所訂繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用",
+          "verified": true,
+          "start": 259,
+          "end": 306
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        592,
+        616
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "截止日後申請者，須先繳費後始得辦理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理",
+          "verified": true,
+          "start": 307,
+          "end": 334
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        617,
+        634
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "延誤註冊逾二週且未完成繳費、休學或保留學籍者，未逾休學年限者將被「令休學」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "延誤註冊逾二週仍未完成繳費註冊、休學或保留學籍者，新生即令註銷學籍；其他學生未逾休學年限者即令休學",
+          "verified": true
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        654,
+        691
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "休學期間之修課紀錄將予以刪除",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "其休學期間之修課紀錄予以刪除",
+          "verified": true,
+          "start": 440,
+          "end": 454
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        701,
+        715
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c23",
+      "answer_span": "休學期間可以繼續使用學校電子郵件，直到學籍狀態註銷為止",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "休學期間可以繼續使用電子郵件功能，直到學籍狀態註銷為止",
+          "verified": true,
+          "start": 1278,
+          "end": 1305
+        }
+      ],
+      "why": "證據相符。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        737,
+        764
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

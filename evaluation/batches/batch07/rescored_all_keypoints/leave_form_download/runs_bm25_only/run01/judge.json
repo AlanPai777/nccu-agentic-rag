@@ -1,0 +1,25 @@
+{
+ "keypoints": [
+  {
+   "id": "K1",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案沒有給出表單編號 QP-T01-03-02，也沒有說休學申請書的名稱",
+   "in_context": false,
+   "context_reason": "搜尋 QP-T01、休學…申請書、viewdetail：5 個項目都沒有；只有第 2 項有表單服務系統的查詢頁網址 query.jsp"
+  },
+  {
+   "id": "K2",
+   "verdict": "irrelevant",
+   "claims": [],
+   "reason": "答案明說未提供通用版下載連結，只給表單服務系統的查詢頁（query.jsp）與洽詢註冊組；那不是休學申請書的下載連結，也沒有宣稱它是，所以不判 wrong",
+   "in_context": false,
+   "context_reason": "搜尋 moltke、viewdetail=QP-T01-03-02：只有第 2 項的查詢頁網址 query.jsp，沒有休學申請書的下載連結"
+  }
+ ],
+ "judge": {
+  "model": "claude-sonnet-5-5",
+  "prompt_version": "judge-v1",
+  "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold。主張編號取自子代理的隔離回推 trace.json（isolated-v3，稽核 PASS）"
+ }
+}

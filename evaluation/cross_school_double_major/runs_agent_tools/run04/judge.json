@@ -1,0 +1,197 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：填寫[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://m"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：填寫[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://m"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：僅限學士班一年級下學期起至三年級止之學生"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c18",
+        "c19"
+      ],
+      "reason": "答案：僅限學士班一年級下學期起至三年級止之學生 / 申請時須註冊在學"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "答案：僅限申請修讀與本系性質不同之學系"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：需經過原就讀學校（政大）與加修學校雙方的審核同意"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c3"
+      ],
+      "reason": "答案：第一步：原就讀學校之「主修學系」審核 / 確認學生申請加修的校系與原主修系所性質是否不同，並決定是否同意學生加修"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：第二步：原就讀學校之「註冊組」審核 / 由註冊組承辦人與組長核閱"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c13",
+        "c14"
+      ],
+      "reason": "答案：第三步：加修學校之「加修學系」審核 / 由接收申請的學校系所審核是否准予修讀"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c16",
+        "c17"
+      ],
+      "reason": "答案：第四步：加修學校之「註冊組」最終核定 / 由加修學校註冊組完成最終核定程序"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c7",
+        "c13",
+        "c16"
+      ],
+      "reason": "答案：第一步：原就讀學校之「主修學系」審核 / 第二步：原就讀學校之「註冊組」審核 / 第三步：加修學校之「加修學系」審核 / 第四步：加修學校之「註冊組」最終核定"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "意，原因： |  |\n|  |  |  | 承辦人 | 單位主管 |\n|  |  | 註冊組 | 承辦人 | 組 長 |\n|  | 加 修 學"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫原校註冊組由承辦人與組長核閱，沒寫加修學校註冊組也是",
+      "in_context": true,
+      "context_quote": "管 |\n|  |  | 註冊組 | 承辦人 | 組 長 |\n|  | 加 修 學 校 | 加修學系 | □准予修"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：檢附中文歷年成績單及其他規定資料"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：審查結果由政大註冊組公告於註冊組網頁，請學生自行查詢"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：政大學生若申請外校雙主修通過，將自願自動放棄現正修習之雙主修資格"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": ")為一個雙主修及二個輔系。前項申請限加修不同性\n質之"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c21",
+        "c22",
+        "c23"
+      ],
+      "reason": "答案：原則上每年 5 月底公告 / 7 月接受申請 / 8 月下旬公布榜單"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "生跨校修讀雙主修不得以他校雙主修學系畢業※\n\n \n\n \n\n \n\n相關法規："
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：註冊組分機 63279"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：辦理地點：行政大樓四樓",
+      "in_context": true,
+      "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們\n\n【頁尾聯絡資訊】\n電"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只給註冊組代表線，沒有列承辦人",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    }
+  ]
+}

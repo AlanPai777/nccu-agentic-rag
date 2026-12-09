@@ -1,0 +1,33 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案明說文件沒有列出出納組的聯絡電話或分機",
+      "in_context": true,
+      "context_quote": "總機電話：02-29393091"
+    },
+    {
+      "id": "K2",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給任何分機",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有出納組的分機"
+    },
+    {
+      "id": "K3",
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有列出承辦人姓名與分機",
+      "in_context": false,
+      "context_reason": "讀到的 5 項裡沒有出納組任何承辦人姓名或分機（出現的分機是高雄科大活動聯絡人 31214 等與校安、駐警隊 66119、66110）"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

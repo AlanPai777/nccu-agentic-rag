@@ -1,0 +1,261 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "目前對話歷史中未提供一般學生的「休學申請表」直接下載連結。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是關於資料中缺少某連結的陳述，證據項目中沒有任何文字直接說明此事，無法引用原文支持。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        42,
+        71
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "您可以前往本校[表單服務系統](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "請連結本校表單服務系統\\表單關鍵字查詢[https://moltke.nccu.edu.tw/formservice_SSO/query.jsp](https://moltke.nccu.edu.tw/formservice_SSO/query.jsp)",
+          "verified": true,
+          "start": 5086,
+          "end": 5213
+        }
+      ],
+      "why": "E2 內文寫出本校表單服務系統及同一網址（原文脈絡是下載雙聯學位表單；該網址在內文而非 sources 清單中）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        83,
+        152
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "輸入關鍵字「休學」進行查詢與下載",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只提到輸入「雙聯」可下載雙聯學位相關表單，沒有說輸入「休學」可查詢或下載休學申請表。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        152,
+        168
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "新生務必先完成「學歷驗證」後方得辦理休學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新生務必完成學歷驗證後方得辦理休學。",
+          "verified": true,
+          "start": 1097,
+          "end": 1115
+        }
+      ],
+      "why": "E5 明載新生須完成學歷驗證後方得辦理休學。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        190,
+        211
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "於入學第一學期行事曆所訂之繳費註冊截止日前辦理休學或保留學籍者，免繳註冊相關費用。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "於入學第一學期本校行事曆所訂繳費註冊截止日(115年9月11日)前辦理休學或保留學籍者，免繳註冊相關費用",
+          "verified": true,
+          "start": 1115,
+          "end": 1167
+        }
+      ],
+      "why": "E5 內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        230,
+        271
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "於繳費註冊截止日後申請者，須先繳費後始得辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "繳費註冊截止日後申請休學或保留學籍者，須繳費後始得辦理。",
+          "verified": true,
+          "start": 1168,
+          "end": 1196
+        }
+      ],
+      "why": "E5 內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        280,
+        303
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "已分配宿舍床位者，須另向住宿組辦理退宿手續。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "已分配宿舍床位者，須向住宿組辦理退宿手續。",
+          "verified": true,
+          "start": 1196,
+          "end": 1217
+        }
+      ],
+      "why": "E5 內容一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        313,
+        335
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "辦理休學之學期不計入修業期限計算。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生辦理休學或保留學籍之學期，不計入修業期限計算。",
+          "verified": true,
+          "start": 3885,
+          "end": 3910
+        }
+      ],
+      "why": "E2 註記明載休學學期不計入修業期限。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        345,
+        362
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "若對休學申請流程有任何疑問，請洽詢教務處註冊組",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據中的洽詢註冊組分別是針對修業年限段落（E2）與新生選課（E5），沒有指明休學申請流程的疑問應洽註冊組。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        372,
+        395
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "地點：行政大樓四樓",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "「行政大樓四樓」只出現在教務處網頁的頁尾地址，沒有任何文字說明註冊組位於該處。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        401,
+        410
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "聯絡電話：02-29393091",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新生選課，請洽教務處註冊組，(02)29393091分機63279。",
+          "verified": true,
+          "start": 1043,
+          "end": 1077
+        }
+      ],
+      "why": "E5 列出教務處註冊組電話 (02)29393091。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        415,
+        431
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "轉 63279（註冊組）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "新生選課，請洽教務處註冊組，(02)29393091分機63279。",
+          "verified": true,
+          "start": 1043,
+          "end": 1077
+        },
+        {
+          "item": "E2",
+          "quote": "如有任何疑問，請洽註冊組分機：63279。",
+          "verified": true,
+          "start": 4019,
+          "end": 4040
+        }
+      ],
+      "why": "E5 與 E2 均載明註冊組分機 63279。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        432,
+        444
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

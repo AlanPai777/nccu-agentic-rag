@@ -1,0 +1,624 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "若您是休學期間屆滿後返回就讀，",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "學生休學期滿即應復學",
+          "verified": true,
+          "start": 597,
+          "end": 607
+        }
+      ],
+      "why": "E1 says students whose suspension has expired should return.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        73,
+        88
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "無需提交申請書，直接辦理註冊即可。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "No evidence states that no application form is needed for normal resumption.",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        88,
+        105
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "請自行至本校「學雜（分）費繳費專區」列印繳費通知單。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "休學期間屆滿請自行自本校「學雜（分）費繳費專區」列印繳",
+          "verified": true,
+          "start": 221,
+          "end": 248
+        }
+      ],
+      "why": "E1 gives this step.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        124,
+        150
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "完成繳費後，即視為完成復學註冊手續。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "繳費後即完成復學註冊手續。",
+          "verified": true,
+          "start": 254,
+          "end": 267
+        }
+      ],
+      "why": "E1 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        170,
+        188
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "若您欲在休學期滿前提前復學，必須於欲復學之當學期加退選結束前以書面提出申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "二、提前復學之申請，請於欲復學之當學期加退選結束前書面提出申請。",
+          "verified": true,
+          "start": 719,
+          "end": 751
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        218,
+        256
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "填寫[學生提早復學申請書]",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "國立政治大學學生 提早復學 申請書",
+          "verified": true,
+          "start": 85,
+          "end": 102
+        }
+      ],
+      "why": "E5 is the early-resumption application form.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        277,
+        290
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "若通訊地址未更改者可免填。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "【通訊處未更改者免填】",
+          "verified": true,
+          "start": 331,
+          "end": 342
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        443,
+        456
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "原保留入學資格者，限於每年八月（第一學期）申請，第二學期不得申請入學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "限於第一學期申請 （每年八月），第二學期不得申請入學。",
+          "verified": true,
+          "start": 835,
+          "end": 862
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        468,
+        503
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "若由他人代辦，須填寫表單中的「各項證明文件申辦委託書」並檢附委託人與代辦人之身分證明文件影本；",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "國立政治大學各項證明文件申辦委託書",
+          "verified": true,
+          "start": 919,
+          "end": 936
+        },
+        {
+          "item": "E5",
+          "quote": "身分證明文件影本黏貼處",
+          "verified": true,
+          "start": 983,
+          "end": 994
+        }
+      ],
+      "why": "E5 has the power-of-attorney form with ID copy spots for applicant and agent.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        515,
+        562
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "親自申請者則出示身分證明文件正本。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "註：親自申請者，免填委託書，請出示身分證明文件正本，俾便核驗。",
+          "verified": true,
+          "start": 995,
+          "end": 1026
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        562,
+        579
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "持申請書至以下單位依序蓋章（雙線以上）：",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "請至各單位（雙線以上）蓋章完畢後，送註冊組辦理。",
+          "verified": true,
+          "start": 694,
+          "end": 718
+        }
+      ],
+      "why": "E5 says to get stamps at each unit; the word 依序 (in order) is not explicitly stated.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        610,
+        630
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "原肄業系（所）： 辦理會簽。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "系 所 會 辦",
+          "verified": true,
+          "start": 479,
+          "end": 486
+        },
+        {
+          "item": "E1",
+          "quote": "至會簽單位登記核章",
+          "verified": true,
+          "start": 667,
+          "end": 676
+        }
+      ],
+      "why": "The form has a department co-sign box.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        639,
+        653
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "生僑組（行政大樓三樓）： 僅男生及僑生需辦理，請繳交歸屬證書正本、體位證書正本或退伍令影本。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "(僅男生及僑生需辦理) (請繳交歸屬證書正本或體位證書正本或退伍令影本) 【行政大樓三樓】",
+          "verified": true,
+          "start": 500,
+          "end": 545
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        662,
+        708
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "國際合作事務處： 僅國際學生需辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "國 際 合 作 事 務 處",
+          "verified": true,
+          "start": 574,
+          "end": 587
+        },
+        {
+          "item": "E5",
+          "quote": "（僅國際學生需辦理）",
+          "verified": true,
+          "start": 590,
+          "end": 600
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        717,
+        735
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "將完成蓋章的申請書送至教務處註冊組辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "請至各單位（雙線以上）蓋章完畢後，送註冊組辦理。",
+          "verified": true,
+          "start": 694,
+          "end": 718
+        }
+      ],
+      "why": "E5 says to send to the registration section after stamps.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        758,
+        778
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "申請經核准後即完成復學手續。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "本申請經核准後，即完成復學手續。",
+          "verified": true,
+          "start": 754,
+          "end": 770
+        }
+      ],
+      "why": "E5 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        778,
+        792
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "承辦單位： 教務處註冊組",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "業務單位：教務處註冊組",
+          "verified": true,
+          "start": 81,
+          "end": 92
+        }
+      ],
+      "why": "E1 states the responsible unit.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        801,
+        813
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "註冊組各系所服務櫃台（分機：02-29393091 轉63279）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "承辦人員：註冊組各系所服務櫃台",
+          "verified": true,
+          "start": 93,
+          "end": 108
+        },
+        {
+          "item": "E1",
+          "quote": "聯絡電話：02-29393091 轉63279",
+          "verified": true,
+          "start": 123,
+          "end": 146
+        }
+      ],
+      "why": "E1 gives the same handler and phone.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        827,
+        860
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "完成復學手續後，應依規定期限辦理註冊相關事宜（如繳費），如有延誤將依延誤註冊規定處理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "完成復學手續後，應依規定期限辦理註冊。",
+          "verified": true,
+          "start": 770,
+          "end": 789
+        },
+        {
+          "item": "E5",
+          "quote": "如有延誤，依延誤註冊規定處理",
+          "verified": true,
+          "start": 791,
+          "end": 805
+        }
+      ],
+      "why": "E5 states it; the example of paying fees is a mild addition.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        879,
+        922
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "在當學期學期三分之一基準日前，得申請復學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生新訓驗退，依學生個人意願，在當學期學期三分之一基準日",
+          "verified": true,
+          "start": 891,
+          "end": 919
+        },
+        {
+          "item": "E2",
+          "quote": "前，得申請復學。",
+          "verified": true,
+          "start": 923,
+          "end": 931
+        }
+      ],
+      "why": "E2 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        974,
+        995
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "復學當學期修課需經授課教師同意，且不受學分數下限限制。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "復學當學期修課應經授課教師同意，並不受學",
+          "verified": true,
+          "start": 931,
+          "end": 951
+        },
+        {
+          "item": "E2",
+          "quote": "分數下限限制。",
+          "verified": true,
+          "start": 952,
+          "end": 959
+        }
+      ],
+      "why": "E2 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        995,
+        1022
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "若申請復學時已逾當學期三分之一，應先保留學籍，於次一學期再復學。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生因病停役，返校申請復學，如已逾當學期學期三分之一時，",
+          "verified": true,
+          "start": 960,
+          "end": 988
+        },
+        {
+          "item": "E2",
+          "quote": "應保留學籍並於次一學期再復學。",
+          "verified": true,
+          "start": 989,
+          "end": 1004
+        }
+      ],
+      "why": "E2 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1033,
+        1065
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c23",
+      "answer_span": "服役前未申請彈性修業者，得於復學學期間申請；",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生服役前未申請彈性修業者，",
+          "verified": true,
+          "start": 620,
+          "end": 634
+        },
+        {
+          "item": "E2",
+          "quote": "得於復學學期間申請彈性修業，之後在學期間均適用本準則。但",
+          "verified": true,
+          "start": 635,
+          "end": 663
+        }
+      ],
+      "why": "E2 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1076,
+        1098
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c24",
+      "answer_span": "服役前已申請者，復學後直接適用，無需重新申請。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "服役前已申請彈性修業者，復學後在學期間即均適用本準則，無",
+          "verified": true,
+          "start": 664,
+          "end": 692
+        },
+        {
+          "item": "E2",
+          "quote": "需申請。",
+          "verified": true,
+          "start": 693,
+          "end": 697
+        }
+      ],
+      "why": "E2 states it.",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1098,
+        1121
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

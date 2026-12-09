@@ -1,0 +1,118 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "體育科目：由就讀系所送請 體育室 審定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"
+        }
+      ],
+      "why": "申請表附註依序對應，體育科目由就讀系所送請體育室審定。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "一般通識課程：由就讀系所送請 通識教育中心 審定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E3",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"
+        }
+      ],
+      "why": "申請表附註依序對應，一般通識課程由就讀系所送請通識教育中心審定。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "外文通識科目：由就讀系所送請 外文中心 審定。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E4",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"
+        }
+      ],
+      "why": "申請表附註依序對應，外文通識由就讀系所送請外文中心審定。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "學生需填寫[國內/出國交換選課學分抵免申請書 (QP-T01-04-05)]",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "表單編號\n\nForm Code\n\nQP-T01-04-05"
+        },
+        {
+          "item": "E1",
+          "quote": "國內/出國交換選課學分抵免申請書 / Application Form for Overseas or Domestic Exchange Class Credit"
+        },
+        {
+          "item": "E1",
+          "quote": "國內/出國交換選課學分抵免時使用"
+        },
+        {
+          "item": "E2",
+          "quote": "學生填妥以上資料後於申請人處簽名"
+        }
+      ],
+      "why": "表單名稱與編號相符，且該表供交換選課學分抵免時由學生填寫。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "(https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-05",
+          "from": "sources"
+        }
+      ],
+      "why": "此網址在 sources 中，label 為國內/出國交換選課學分抵免申請書。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "首先提交至就讀系所審查。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "學生填妥以上資料後於申請人處簽名，並送交各系所審查後由註冊組核辦。"
+        }
+      ],
+      "why": "申請表載明學生填妥簽名後送交各系所審查。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "若涉及上述三類科目，將由系所代為送至對應的審定單位（體育室、通識教育中心或外文中心）審核",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E5",
+          "quote": "惟如申請抵免科目為「體育」、「一般通識課程」、\n及「外文通識」將由就讀系所送請體育室、通識教育中心及外文中心審定"
+        }
+      ],
+      "why": "附註載明這三類科目由就讀系所送請對應單位審定。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "經審查「同意抵免」後，再由教務處核定並登錄於成績總表。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "經審查「同意抵免」之科目於教務處核定後登錄於本校成績總表。"
+        }
+      ],
+      "why": "附註載明同意抵免之科目經教務處核定後登錄於成績總表。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

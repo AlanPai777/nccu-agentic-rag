@@ -1,0 +1,1150 @@
+{
+  "note": "新版 gold（提交 19dd84e）的聯絡人配對 keypoint 補判與一條改判；判斷者：Claude Code，依設計會看 gold，判斷時知道是哪個系統。判法見 run-eval-question 的 judging-rules「聯絡人與配對 keypoint」。 ／ 2026-11-30 第 6 題圖書館七條 keypoint（K61–K67）合併成 K74、K75（使用者決定，看過 batch08、batch09 結果後改的）：拿掉舊判定、補判新兩條。K75 的號碼正確與否對照系統當時讀到的圖書館官網頁面（離校說明、圖書轉讓、場地借用）；這些服務專線沒有登記在登記表。判斷者：Claude Code，依設計會看 gold，判斷時知道是哪個系統。（rescored_pairing_gold 用的是本檔在提交 7595166 的版本。）",
+  "keypoints": [
+    {
+      "question": "resumption",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K25",
+      "replaces": null,
+      "verdict": "wrong",
+      "claims": [
+        "c27"
+      ],
+      "reason": "「陳助教 分機 63289」配錯（63289 是黃盈儒，陳潔助教是 63288）；教務長 62160 標明身分，不列入",
+      "in_context": true,
+      "context_quote": "74\n    ☎ 教發中心：分機 分機 62865\n    • 王組長（）分機 63273",
+      "context_reason": "系統讀到該單位的正確配對：王組長 63273"
+    },
+    {
+      "question": "resumption",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K26",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "盧翠婷（組長）63010 與名冊相符"
+    },
+    {
+      "question": "resumption",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K27",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "盧小姐（組長）62833 與名冊相符"
+    },
+    {
+      "question": "resumption",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K25",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "resumption",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K26",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "resumption",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K27",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K25",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K26",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K27",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c34"
+      ],
+      "reason": "王組長 63273 與名冊相符"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "劉桂芬 62120 相符"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "趙紀綱 62500 相符"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c25"
+      ],
+      "reason": "盧翠婷 63010 相符（另給代表線 63016）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c26"
+      ],
+      "reason": "蔡炎龍 62200 相符"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c31"
+      ],
+      "reason": "陳美芬 67102 相符"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K68",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c31"
+      ],
+      "reason": "王組長 63273 相符"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K69",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c15",
+        "c16"
+      ],
+      "reason": "劉桂芬 62120、余淑娟 62123 相符"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K70",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "趙紀綱 62500 相符"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K71",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "盧翠婷 63010 相符"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K72",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": true,
+      "context_quote": "rce Center\n\n姓名\n\n蔡炎龍  YEN-LUNG TSAI\n\n分機\n\n62200",
+      "context_reason": "系統讀到該單位的正確配對：蔡炎龍 62200"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K73",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c25",
+        "c26"
+      ],
+      "reason": "盧小姐 62833、凌小姐 62510 相符"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K68",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K69",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K70",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K71",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K72",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K73",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K68",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K69",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K70",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K71",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K72",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K73",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "master_transfer",
+      "system": "full",
+      "run_id": "run03",
+      "id": "K30",
+      "replaces": null,
+      "verdict": "wrong",
+      "claims": [
+        "c21"
+      ],
+      "reason": "「鄧編審（分機 63277 或 63275）」，63275 是陳昀含",
+      "in_context": true,
+      "context_quote": "74\n    ☎ 教發中心：分機 分機 62865\n    • 王組長（）分機 63273",
+      "context_reason": "系統讀到該單位的正確配對：王組長 63273"
+    },
+    {
+      "question": "master_transfer",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K30",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "蔡侑町 63278 與名冊相符"
+    },
+    {
+      "question": "master_transfer",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K30",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "蔡侑町 63278 與名冊相符"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "full",
+      "run_id": "run03",
+      "id": "K24",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c14",
+        "c15"
+      ],
+      "reason": "徐廷芝 62228、陳哲良 62222 相符"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "full",
+      "run_id": "run03",
+      "id": "K25",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c22",
+        "c23"
+      ],
+      "reason": "劉桂芬 62120、余淑娟 62123 相符"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K24",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K25",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K24",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K25",
+      "replaces": null,
+      "verdict": "not_applicable",
+      "claims": [],
+      "reason": "答案沒有提到該單位，條件不成立",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "master_double_major",
+      "system": "full",
+      "run_id": "run03",
+      "id": "K24",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c21",
+        "c22"
+      ],
+      "reason": "王組長 63273、鄧編審 63277 相符"
+    },
+    {
+      "question": "master_double_major",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K24",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "master_double_major",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K24",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K27",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c19",
+        "c20"
+      ],
+      "reason": "王組長 63273、鄧編審 63277 相符"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K28",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": true,
+      "context_quote": "62865\n    • 分機（）分機 62846\n    • 楊編審（）分機 62858",
+      "context_reason": "系統讀到該單位的正確配對：楊編審 62858"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K29",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K30",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K22",
+      "replaces": "irrelevant",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "通識中心分機 67874 是登記的代表線（2026-11-30 登記）"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K27",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K28",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K29",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K30",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K27",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K28",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K29",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "overseas_exchange_credit",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K30",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "cross_school_double_major",
+      "system": "full",
+      "run_id": "run03",
+      "id": "K22",
+      "replaces": null,
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c11"
+      ],
+      "reason": "王組長 63273、鄧編審 63277 相符"
+    },
+    {
+      "question": "cross_school_double_major",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K22",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "cross_school_double_major",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K22",
+      "replaces": null,
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "id": "K67",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K74",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給圖書館電話",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K75",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有給圖書館一般電話，也沒有列錯號碼",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "id": "K67",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K74",
+      "verdict": "relevant",
+      "claims": [
+        "c20",
+        "c28",
+        "c29",
+        "c30",
+        "c26"
+      ],
+      "reason": "總圖 63222、商圖 84006、綜圖 50107、傳圖 67152、達賢圖 82377057（四樓服務櫃檯）；總圖與三分館分機是登記的一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K75",
+      "verdict": "relevant",
+      "claims": [
+        "c20",
+        "c22",
+        "c24",
+        "c25",
+        "c26",
+        "c27",
+        "c28",
+        "c29",
+        "c30"
+      ],
+      "reason": "列出的號碼都和圖書館官網頁面相符：離校諮詢四線、知識組織組 62611、資源徵集組 62613／62018、達賢四樓服務櫃檯 82377057／77057"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K61",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K62",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K63",
+      "replaces": "relevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K64",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K65",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K66",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "id": "K67",
+      "replaces": "irrelevant",
+      "verdict": null
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K74",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只給圖書資訊與檔案學研究所的分機 62952（附政大總機），不是圖書館電話",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "full",
+      "run_id": "run02",
+      "replaces": null,
+      "id": "K75",
+      "verdict": "wrong",
+      "claims": [
+        "c37"
+      ],
+      "reason": "把圖書資訊與檔案學研究所的分機 62952 寫成圖書館聯絡電話（別單位的號碼）",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    }
+  ]
+}

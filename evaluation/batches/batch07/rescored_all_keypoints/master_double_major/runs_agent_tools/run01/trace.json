@@ -1,0 +1,145 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "碩士班學生申請修讀雙主修或輔系，需經過以下三個單位的審核流程",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "所屬學系(所)"},
+        {"item": "E3", "quote": "申請學系(所)"},
+        {"item": "E3", "quote": "教務處註冊組"}
+      ],
+      "why": "簽核流程表列出所屬學系(所)、申請學系(所)、教務處註冊組三個單位。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "所屬學系(所)：審核並決定是否同意所屬學生申請修讀雙主修/輔系。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "是否同意所屬學生申請修讀雙主修/輔系："}
+      ],
+      "why": "表單所屬學系(所)欄寫明是否同意所屬學生申請。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "申請學系(所)：審核是否准予修讀，並決定適用之學年度必修/輔系科目表。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "□准予修讀，適用規定：________學年度必修/輔系科目表"}
+      ],
+      "why": "申請學系(所)欄為准予修讀與適用學年度必修/輔系科目表。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "教務處註冊組：最後審核基本資格",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(審查基本資格及維護資料)"}
+      ],
+      "why": "教務處註冊組欄註明審查基本資格，且為簽核流程最後一列。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "（如申請時間、額度等）",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據只說就說明一及說明三審查基本資格，說明一為開放單位、說明三為申請日程，未提到額度。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "並維護相關資料。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(審查基本資格及維護資料)"}
+      ],
+      "why": "註冊組欄寫明維護資料。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "至教務處網頁查看目前有開放碩、博士班學生申請雙主修/輔系的教學單位。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "請務必至教務處網頁查看學校目前有開放碩、博士班學生申請雙主修/輔系的教學單"}
+      ],
+      "why": "申請相關說明1有此要求。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "碩士班學生自註冊在學第二學期起至第四學期止可申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "碩、博士班學生自註冊在學第二學期起至第四學期止可申請修讀雙主修/輔系"}
+      ],
+      "why": "說明2涵蓋碩、博士班學生的申請學期範圍。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "碩士在職專班學生不開放申請",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "碩士在職專班學生不開放申請"}
+      ],
+      "why": "說明2原文如此。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "[國立政治大學碩、博士班學生修讀雙主修/輔系申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-08)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-08", "from": "sources"}
+      ],
+      "why": "網址在E3 sources中，label為碩、博士班學生修讀雙主修輔系申請表。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "確認申請項目（如：碩士班雙主修、碩士班輔系或學士班輔系）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "□碩士班雙主修(限碩士班學生申請) □碩士班輔系 □學士班輔系 (限碩士班學生申請)"}
+      ],
+      "why": "表單申請項目欄列有這些選項。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "確認現有的雙主修/輔系修讀情形。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "雙主修/輔系 修讀情形"}
+      ],
+      "why": "表單有修讀情形欄位。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "申請人需簽名並填寫日期。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "申請人簽名："},
+        {"item": "E3", "quote": "申請日期："}
+      ],
+      "why": "表單有申請人簽名與申請日期欄。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "於申請截止日前，將申請表及相關申請資料之紙本送達申請學系。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "請於申請截止日前將申請表及相關申請資料紙本送達申請學系"}
+      ],
+      "why": "說明3原文。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "各學系所審核完畢後，會於單位網頁公告核准修讀名單，請自行前往查詢。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "各學系所於審核完畢後單位網頁公告核准修讀名單，請自行前往查詢。"}
+      ],
+      "why": "說明5原文。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

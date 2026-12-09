@@ -1,0 +1,101 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "「出納組」負責處理所得扣繳類別說明",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "有關所得扣繳類別係屬 50(薪資)或 9B(執行業務)，請參考出納組網頁 「下載專區」/「法令規章」/「所得",
+          "verified": true,
+          "start": 1687,
+          "end": 1741
+        },
+        {
+          "item": "E1",
+          "quote": "類別講演鐘點費、稿費與薪資」之 說明。",
+          "verified": true,
+          "start": 1870,
+          "end": 1889
+        }
+      ],
+      "why": "證據指出所得扣繳類別問題請參考出納組網頁上的相關說明。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        18,
+        35
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "核對專題演講報酬認定",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "專題演講之所得款項，究歸屬為 50（薪資）授課鐘點費或9B 講演 鐘點費，請先會辦出納組確認。",
+          "verified": true,
+          "start": 1899,
+          "end": 1946
+        }
+      ],
+      "why": "證據指出專題演講所得款項的類別歸屬須先會辦出納組確認。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        36,
+        46
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "規劃收據系統開發",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "出納組擬將本項需求併入相關專案 規劃，並請電算中心協助開發所需 功能。",
+          "verified": true,
+          "start": 2129,
+          "end": 2164
+        }
+      ],
+      "why": "證據指出出納組擬將列印式或電子收據的需求併入專案規劃，並請電算中心協助開發。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        47,
+        55
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "並未提供出納組的具體電話號碼或分機資訊",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "這是對資料缺漏的否定陳述，沒有任何證據原文直接這樣說；通讀各證據項目確實未見出納組的電話或分機，因此內容與證據不矛盾，但無逐字原文可支持。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        60,
+        79
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

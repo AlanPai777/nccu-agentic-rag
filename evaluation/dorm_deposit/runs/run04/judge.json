@@ -1,0 +1,219 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c5",
+        "c6"
+      ],
+      "reason": "答案：填寫 $\\text{《離宿暨退還保證金申請表-學期中/末搬離宿舍》}$ / [下載連結](https://moltke.nccu.edu.tw/formse"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c3"
+      ],
+      "reason": "答案：請聯繫宿舍區管理人員對您的寢室進行檢查 / 並於申請表之「寢室檢查」欄位簽名確認"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c4"
+      ],
+      "reason": "答案：請聯繫宿舍區管理人員對您的寢室進行檢查 / 在寢室檢查完成後 3 天內，請至學務處住宿輔導組辦理退費"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c4",
+        "c7"
+      ],
+      "reason": "答案：在寢室檢查完成後 3 天內，請至學務處住宿輔導組辦理退費 / 持上述申請表及 「宿費繳費收據」 辦理"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：在寢室檢查完成後 3 天內，請至學務處住宿輔導組辦理退費"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案：住宿組將造冊匯款至學生於「政大網頁 $\\rightarrow$ 在校學生 $\\r"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：若僅申請退還「住宿保證金」者，可不交宿費收據"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：若宿費繳費收據遺失，請先至 出納組"
+    },
+    {
+      "id": "K9",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K10",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K11",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫保證金金額",
+      "in_context": true,
+      "context_quote": "若超過住宿保證金1000元以上，另 |  |\n|  |  | Total amou"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：管理人員將檢查財產損失、垃圾清理情形及是否延遲搬離"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫超過部分追繳",
+      "in_context": true,
+      "context_quote": "ted from |  |  |  |  |  | 予追繳。If the amount o"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：僑生及外籍生： 若因離宿即出國或帳戶結清無法領取，請另行填寫 $\\text{《僑"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：外籍交換生： 請直接向所屬之相關系所辦理退還住宿保證金"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "列出分機但沒有寫大學部／研究所的分工",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c5",
+        "c6"
+      ],
+      "reason": "答案：填寫 $\\text{《離宿暨退還保證金申請表-學期中/末搬離宿舍》}$ / [下載連結](https://moltke.nccu.edu.tw/formse"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：[下載連結](https://moltke.nccu.edu.tw/formse"
+    },
+    {
+      "id": "K20",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫住宿組的樓層（只寫出納組在 5 樓）",
+      "in_context": true,
+      "context_quote": "指南路二段64號 行政大樓三樓 Copyright © 201"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c12",
+        "c13"
+      ],
+      "reason": "答案：趙紀綱（住宿組組長）分機 62500 / 徐廷芝（一級行政專員）分機 62228"
+    },
+    {
+      "id": "K22",
+      "verdict": "relevant",
+      "claims": [
+        "c20",
+        "c21"
+      ],
+      "reason": "答案：劉桂芬（組長）分機 62120 / 余淑娟（一級行政組員）分機 62123"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c19"
+      ],
+      "reason": "答案：（行政大樓 5 樓） / 地點：行政大樓 5 樓"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c12",
+        "c13"
+      ],
+      "reason": "趙紀綱 62500、徐廷芝 62228 與名冊相符"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c20",
+        "c21"
+      ],
+      "reason": "劉桂芬 62120、余淑娟 62123 相符"
+    }
+  ]
+}

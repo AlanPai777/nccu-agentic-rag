@@ -1,0 +1,374 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "根據教務處規定，申請休學須於期末考試以前辦理，逾期不予受理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "學生申請當學期休學者，須於期末考試以前辦理，逾期不予受理。"}
+      ],
+      "why": "教務處網站頁面載明此期限（原文限定為申請當學期休學者）。"
+    },
+    {
+      "id": "c2",
+      "answer_span": "休學一次核准一學期至二學年",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "申請休學，得由學校一次核准一學期至二學年。"}
+      ],
+      "why": "證據載明一次核准的期間。"
+    },
+    {
+      "id": "c3",
+      "answer_span": "累計以二學年為原則",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "休學累計以二學年為原則"}
+      ],
+      "why": "證據載明累計年限原則。"
+    },
+    {
+      "id": "c4",
+      "answer_span": "下載並填妥 [休學/保留學籍申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02)",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "填妥「休學/保留學籍申請書」"},
+        {"item": "E3", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02", "from": "sources"}
+      ],
+      "why": "須填妥申請書，且該網址在 sources 中的 label 為休學/保留學籍申請書。"
+    },
+    {
+      "id": "c5",
+      "answer_span": "請明確勾選申請類別（休學或保留學籍）及系級（學士/碩士/博士班）。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "國立政治大學 學生□休學□保留學籍 申請書\n□學士班 □碩士班 □博士班"}
+      ],
+      "why": "表單上有類別與班別的勾選欄。"
+    },
+    {
+      "id": "c6",
+      "answer_span": "勾選申請原因（如：傷病、經濟因素、工作、家務原因等）。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "□傷病□經濟因素□系所不符預期□工作□家務原因"}
+      ],
+      "why": "表單原因欄列出這些選項。"
+    },
+    {
+      "id": "c7",
+      "answer_span": "未成年學生須經法定代理人簽章同意。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(未成年學生須經法定代理人簽章同意。）"}
+      ],
+      "why": "表單家長同意欄載明。"
+    },
+    {
+      "id": "c8",
+      "answer_span": "若非本人親辦，須攜帶身分證件正本並附上 [各項證明文件申辦委託書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-02-05) 及被委託人身分證正本。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "本人攜帶學生證或身分證件正本（非本人親辦，需附委託書及被委託人身分證件正本）"},
+        {"item": "E3", "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-02-05", "from": "sources"}
+      ],
+      "why": "證據要求非本人親辦時附委託書及被委託人身分證件正本，網址 label 為委託書。"
+    },
+    {
+      "id": "c9",
+      "answer_span": "申請保留學籍者（如兵役、懷孕、撫育三歲以下子女）須檢具相關證明文件。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "申請保留學籍者需檢具相關證明文件。"},
+        {"item": "E3", "quote": "申請服役保留學籍者請加附服役證明，因懷孕、分娩申請保留學籍者請加附醫院診斷證明書，撫育三歲以下子女者請附相關證明文件。"}
+      ],
+      "why": "證據載明保留學籍須附證明文件。"
+    },
+    {
+      "id": "c10",
+      "answer_span": "請持申請書前往下列單位依序辦理蓋章",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "並 依 序 前 往 辦 理"},
+        {"item": "E2", "quote": "依說明至系所及各處室蓋章後"}
+      ],
+      "why": "證據要求依序至各單位辦理蓋章。"
+    },
+    {
+      "id": "c11",
+      "answer_span": "系所辦公室： 辦理系所簽章。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "（1）系所簽章"},
+        {"item": "E3", "quote": "（各系所辦公室）"}
+      ],
+      "why": "表單第一站為系所簽章。"
+    },
+    {
+      "id": "c12",
+      "answer_span": "圖書館： 至總圖或分館借還書櫃檯辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "（2）圖書館"},
+        {"item": "E3", "quote": "（總圖或分館借還書櫃檯）"}
+      ],
+      "why": "表單第二站為圖書館借還書櫃檯。"
+    },
+    {
+      "id": "c13",
+      "answer_span": "總務處出納組（行政大樓 5 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "總務處出納組"},
+        {"item": "E3", "quote": "(行政大樓5樓) (確認學生帳戶)"}
+      ],
+      "why": "表單載明出納組位於行政大樓5樓。"
+    },
+    {
+      "id": "c14",
+      "answer_span": "確認學生帳戶。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(行政大樓5樓) (確認學生帳戶)"}
+      ],
+      "why": "表單出納組站載明確認學生帳戶。"
+    },
+    {
+      "id": "c15",
+      "answer_span": "劉桂芬（組長）分機 62120",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 劉桂芬（組長）分機 62120"}
+      ],
+      "why": "聯絡清單姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c16",
+      "answer_span": "余淑娟（一級行政組員）分機 62123",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 余淑娟（一級行政組員）分機 62123"}
+      ],
+      "why": "聯絡清單姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c17",
+      "answer_span": "學務處住宿輔導組（行政大樓 3 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "限住宿生(行政大樓 3 樓)"},
+        {"item": "E4", "quote": "住宿輔導組\n    ☎ 住宿組總機：電話 分機 63252"},
+        {"item": "E4", "quote": "☎ 學務處：總機電話 02-29393091"}
+      ],
+      "why": "表單載明住宿組位於行政大樓3樓，聯絡清單將其與學務處並列。"
+    },
+    {
+      "id": "c18",
+      "answer_span": "限住宿生辦理退離宿手續。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "限住宿生(行政大樓 3 樓)"},
+        {"item": "E3", "quote": "向住宿組辦理退離宿手續"}
+      ],
+      "why": "表單載明限住宿生辦理退離宿。"
+    },
+    {
+      "id": "c19",
+      "answer_span": "趙紀綱（住宿組組長）分機 62500",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 趙紀綱（住宿組組長）分機 62500"}
+      ],
+      "why": "聯絡清單姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c20",
+      "answer_span": "學務處生活事務暨僑生輔導組（行政大樓 3 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "學務處首頁/生活事務暨僑生輔導組"},
+        {"item": "E3", "quote": "(行政大樓 3 樓) (僑生、港澳生、陸生至生僑組)"}
+      ],
+      "why": "證據載明生僑組屬學務處且位於行政大樓3樓。"
+    },
+    {
+      "id": "c21",
+      "answer_span": "僑生、港澳生、陸生辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(僑生、港澳生、陸生至生僑組)"}
+      ],
+      "why": "表單載明這些身分至生僑組。"
+    },
+    {
+      "id": "c22",
+      "answer_span": "盧翠婷（組長）分機 63010",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 盧翠婷（組長）分機 63010"}
+      ],
+      "why": "聯絡清單姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c23",
+      "answer_span": "國際合作事務處（行政大樓 8 樓）",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "國際合作事務處　行政大樓 8 樓"}
+      ],
+      "why": "聯絡清單載明國合處位置。"
+    },
+    {
+      "id": "c24",
+      "answer_span": "限國際學生辦理。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "限國際學生(行政大樓8樓)"}
+      ],
+      "why": "表單載明此站限國際學生。"
+    },
+    {
+      "id": "c25",
+      "answer_span": "盧小姐（組長）分機 62833",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 盧小姐（組長）分機 62833"}
+      ],
+      "why": "聯絡清單姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c26",
+      "answer_span": "凌小姐（國際學生事務督導）分機 62510",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 凌小姐（國際學生事務督導、計畫專員）分機 62510"}
+      ],
+      "why": "聯絡清單同一人具此職稱與分機。"
+    },
+    {
+      "id": "c27",
+      "answer_span": "將完成會簽的申請書送至 教務處註冊組（行政大樓 4 樓）。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E2", "quote": "依說明至系所及各處室蓋章後，送至教務處註冊組"},
+        {"item": "E4", "quote": "註冊組　行政大樓 4 樓"}
+      ],
+      "why": "證據載明蓋章後送註冊組，位於行政大樓4樓。"
+    },
+    {
+      "id": "c28",
+      "answer_span": "由註冊組受理",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "(7）教務處註冊組"},
+        {"item": "E2", "quote": "送至教務處註冊組"}
+      ],
+      "why": "申請書送至註冊組辦理。"
+    },
+    {
+      "id": "c29",
+      "answer_span": "註冊組組長核准",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "站點7：註冊組組長、教務長批示（多層審核"}
+      ],
+      "why": "表單將註冊組組長列為審核層級（原文未逐字寫「核准」）。"
+    },
+    {
+      "id": "c30",
+      "answer_span": "教務長批示。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "教務長 批 示"}
+      ],
+      "why": "表單有教務長批示欄。"
+    },
+    {
+      "id": "c31",
+      "answer_span": "王組長（註冊組組長）分機 63273",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 王組長（）分機 63273"},
+        {"item": "E4", "quote": "註冊組　行政大樓 4 樓"}
+      ],
+      "why": "註冊組名單中的王組長分機一致，職稱僅由稱呼「組長」及所屬單位得知。"
+    },
+    {
+      "id": "c32",
+      "answer_span": "劉吉軒（教務長）分機 62160",
+      "status": "supported",
+      "evidence": [
+        {"item": "E4", "quote": "• 劉吉軒（教務長）分機 62160"}
+      ],
+      "why": "聯絡清單姓名、職稱、分機一致。"
+    },
+    {
+      "id": "c33",
+      "answer_span": "三個工作天後親至註冊組承辦人處領取。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "□三個工作天後親自至註冊組承辦人處領取"}
+      ],
+      "why": "表單領取方式選項之一。"
+    },
+    {
+      "id": "c34",
+      "answer_span": "附足資回郵信封郵寄回申請人。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "□郵寄回申請人（請附足資回郵信封）"}
+      ],
+      "why": "表單領取方式選項之一。"
+    },
+    {
+      "id": "c35",
+      "answer_span": "不領取證明書（可自行至 iNCCU 系統查詢學籍狀態）。",
+      "status": "supported",
+      "evidence": [
+        {"item": "E3", "quote": "□不需證明書 （自行上iNCCU/校務系統Web入口/學生資訊系統/資訊服務/學年(期)學籍狀態查詢）"}
+      ],
+      "why": "表單領取方式選項之一。"
+    },
+    {
+      "id": "c36",
+      "answer_span": "電話： (02) 2939-3091",
+      "status": "supported",
+      "evidence": [
+        {"item": "E6", "quote": "電話 : (02)29393091 ext.62952"}
+      ],
+      "why": "圖書館頁面電話號碼一致。"
+    },
+    {
+      "id": "c37",
+      "answer_span": "分機 62952",
+      "status": "supported",
+      "evidence": [
+        {"item": "E6", "quote": "ext.62952"}
+      ],
+      "why": "圖書館頁面分機一致。"
+    },
+    {
+      "id": "c38",
+      "answer_span": "傳真： (02) 2938-4704",
+      "status": "supported",
+      "evidence": [
+        {"item": "E6", "quote": "傳真：(02)29384704"}
+      ],
+      "why": "圖書館頁面傳真一致。"
+    },
+    {
+      "id": "c39",
+      "answer_span": "地址： 台北市文山區指南路二段 64 號 百年樓 4 樓 330415 室",
+      "status": "supported",
+      "evidence": [
+        {"item": "E6", "quote": "台北市文山區指南路二段64號 百年樓4樓330415室"}
+      ],
+      "why": "圖書館頁面地址一致。"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}

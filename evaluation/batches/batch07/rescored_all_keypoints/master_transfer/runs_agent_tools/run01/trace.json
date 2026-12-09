@@ -1,0 +1,27 @@
+{
+  "claims": [
+    {"id": "c1", "answer_span": "原肄業所（原就讀系所）主管：須同意學生轉出。", "status": "supported", "evidence": [{"item": "E3", "quote": "經原肄業所及擬轉入所雙方主管同意，申請轉所"}], "why": "證據說明須經原肄業所與擬轉入所雙方主管同意。"},
+    {"id": "c2", "answer_span": "擬轉入所（目標系所）主管：須同意學生轉入。", "status": "supported", "evidence": [{"item": "E3", "quote": "經原肄業所及擬轉入所雙方主管同意，申請轉所"}], "why": "證據說明擬轉入所主管亦須同意。"},
+    {"id": "c3", "answer_span": "教務處：負責最終複核並處理學籍後續事宜。", "status": "supported", "evidence": [{"item": "E3", "quote": "送教務處複核後，學生原就讀系所應於每學期結束日前將表單正本送教務處註冊組據以處理學籍等後續事宜"}], "why": "證據說明送教務處複核並由註冊組處理學籍後續事宜。"},
+    {"id": "c4", "answer_span": "碩士班（含在職專班）學生於修業第二學年開始前可申請，且以一次為限。", "status": "supported", "evidence": [{"item": "E3", "quote": "碩士班（含在職專班）學生於修業第二學年開始前，經原肄業所及擬轉入所雙方主管同意，申請轉所，並以一次為限。"}], "why": "證據有相同的資格與次數限制。"},
+    {"id": "c5", "answer_span": "一般研究所學生與在職專班學生不得互轉", "status": "supported", "evidence": [{"item": "E3", "quote": "一般研究所學生與在職專班學生不得互轉"}], "why": "證據逐字相同。"},
+    {"id": "c6", "answer_span": "由於轉所規定由各系所自訂，請務必先參閱原就讀系所及擬轉入系所的「修業規定」確認申請標準。", "status": "supported", "evidence": [{"item": "E3", "quote": "碩士班辦理轉系所之規定，由各系所自訂並明列於修業規定中；相關規定請參閱各系所修業規定。"}], "why": "證據說明規定由各系所自訂並見修業規定。"},
+    {"id": "c7", "answer_span": "[碩士班轉系所申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-05)", "status": "supported", "evidence": [{"item": "E3", "quote": "[碩士班轉系所申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-05)"}], "why": "頁面有同名同網址的連結。"},
+    {"id": "c8", "answer_span": "申請書須經由「原肄業所」及「擬轉入所」雙方主管同意核章。", "status": "supported", "evidence": [{"item": "E3", "quote": "經原肄業所及擬轉入所雙方主管同意"}], "why": "證據說明雙方主管同意；「核章」為答案的措辭。"},
+    {"id": "c9", "answer_span": "每學年 12月1日至12月31日 及 6月1日至6月30日 開放申請。", "status": "supported", "evidence": [{"item": "E3", "quote": "每學年12月1日至12月31日及6月1日至6月30日開放一年級學生提出申請"}], "why": "證據有相同的申請期間。"},
+    {"id": "c10", "answer_span": "將經雙方主管同意的申請書送至教務處複核。", "status": "supported", "evidence": [{"item": "E3", "quote": "經原肆業所及擬轉入所雙方主管同意，送教務處複核後"}], "why": "證據說明雙方同意後送教務處複核。"},
+    {"id": "c11", "answer_span": "原就讀系所應於每學期結束日前將表單正本送至教務處註冊組，以辦理學籍變更。", "status": "supported", "evidence": [{"item": "E3", "quote": "學生原就讀系所應於每學期結束日前將表單正本送教務處註冊組據以處理學籍等後續事宜"}], "why": "證據說明正本送註冊組處理學籍等後續事宜。"},
+    {"id": "c12", "answer_span": "行政大樓四樓", "status": "supported", "evidence": [{"item": "E3", "quote": "行政大樓四樓"}], "why": "頁面地址列有行政大樓四樓。"},
+    {"id": "c13", "answer_span": "蔡侑町（教務處聯絡人）分機 63278", "status": "supported", "evidence": [{"item": "E2", "quote": "國立政治大學教務處 函"}, {"item": "E2", "quote": "聯 絡 人：蔡侑町 02-29393091#63278"}], "why": "教務處函文列蔡侑町為聯絡人，分機 63278。"},
+    {"id": "c14", "answer_span": "註冊組（分機 63279）", "status": "supported", "evidence": [{"item": "E3", "quote": "註冊組分機 63279"}], "why": "證據列註冊組分機 63279。"},
+    {"id": "c15", "answer_span": "填寫[碩士轉系所學分認定申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-06)並附上成績單。", "status": "supported", "evidence": [{"item": "E3", "quote": "[碩士轉系所學分認定申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-05-06)"}, {"item": "E3", "quote": "填寫「學分認定申請書」並附成績單"}], "why": "證據有該表單連結及附成績單的要求。"},
+    {"id": "c16", "answer_span": "於轉所生效當學期開課日起二週內辦理。", "status": "supported", "evidence": [{"item": "E3", "quote": "應於轉所生效當學期開課日起二週內填寫"}], "why": "證據有相同時限。"},
+    {"id": "c17", "answer_span": "送至轉入系所辦理學分認定審核。", "status": "supported", "evidence": [{"item": "E3", "quote": "送轉入系所辦理學分認定審核"}], "why": "證據逐義相同。"},
+    {"id": "c18", "answer_span": "次學期開學日起辦理。", "status": "supported", "evidence": [{"item": "E3", "quote": "學生證請於次學期開學日起至教務處註冊組系所櫃檯處理更新名條"}], "why": "證據說明學生證自次學期開學日起辦理更新。"},
+    {"id": "c19", "answer_span": "教務處註冊組系所櫃檯更新名條。", "status": "supported", "evidence": [{"item": "E3", "quote": "至教務處註冊組系所櫃檯處理更新名條"}], "why": "證據有相同地點。"},
+    {"id": "c20", "answer_span": "申請轉所當學期不得休學，否則轉所自始無效且不得再申請。", "status": "supported", "evidence": [{"item": "E3", "quote": "學生申請轉所當學期不得休學，若於申請核准後，辦理休學者，其轉所自始無效，且不得再申請轉所"}], "why": "證據有相同規定。"},
+    {"id": "c21", "answer_span": "轉所核准後，須依新系所之必修科目表修習，不得再申請更改或轉回原所。", "status": "supported", "evidence": [{"item": "E3", "quote": "轉所核准後，學生應依轉所後註冊當學年度之必修科目表修習，並不得再申請更改或轉回原所"}], "why": "證據有相同規定。"},
+    {"id": "c22", "answer_span": "甄試管道入學、外國學生、僑生（含港澳生）是否得轉所，由各系所自行規範。", "status": "supported", "evidence": [{"item": "E3", "quote": "碩士班甄試管道入學之學生、外國學生、僑生（含港澳生）是否得以轉系所，由各系所自行規範"}], "why": "證據有相同規定。"}
+  ],
+  "judge": {"model": "claude-sonnet-5-5", "prompt_version": "isolated-v3", "note": "isolated trace by a subagent that read only trace_input.json"}
+}

@@ -37,6 +37,8 @@ _group: contextvars.ContextVar["Group | None"] = contextvars.ContextVar("live_ev
 _counter = itertools.count(1)
 
 PENDING_LABEL = {"pending": "讀取中…", "waiting": "等待中（同網站需間隔一段時間）"}
+FAILED = "failed"                   # a row that ended with nothing to read, neither from the site nor from the database
+FAILED_LABEL = "讀取失敗"
 
 
 def _next(prefix: str) -> str:
@@ -94,7 +96,9 @@ class Group:
                                                                            src.tls_unverified, src.snap or snap, src.kind or kind)
             title = title or src.title
         snap = snap or config.SNAPSHOT_ASOF
-        if state in PENDING_LABEL:
+        if state == FAILED:
+            lab, when = FAILED_LABEL, ""
+        elif state in PENDING_LABEL:
             lab, when = PENDING_LABEL[state], ""
         else:
             s = Source(url, state, checked, snap, tls_unverified, kind, cached, age_min, title)

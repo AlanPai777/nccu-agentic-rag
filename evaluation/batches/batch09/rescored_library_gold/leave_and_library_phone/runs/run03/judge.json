@@ -1,0 +1,560 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch09，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：申請當學期休學者，須於期末考試以前辦理，逾期不予受理。"
+    },
+    {
+      "id": "K2",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫一次核准一學期至二學年",
+      "in_context": true,
+      "context_quote": "得由學校一次核准一學期至二學年。休學累計以二學年為原則，"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：休學累計以二學年為原則。"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "期或一學年者，得專案報請校長核准，申請延長休學以一次為原則"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "請校長核准，申請延長休學以一次為原則。\n\n請准休學學生，其休學期間"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "生，其休學期間之修課紀錄予以刪除。\n\n保留學籍規定\n\n依本校學則第"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "學期止 |  |  |  |  |  |  | 家長 同意 | (未成年學生須經法定代理人簽章同意。） |  |\n| 復學 時間 |  | 學年度第 學期 |  |  |  | 出"
+    },
+    {
+      "id": "K8",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "辦當學期 休學者，取消其轉系(所)核准資格 （各系所辦公"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c4"
+      ],
+      "reason": "表單名稱加連結（編號在網址）"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：攜帶學生證或身分證件正本。"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c10",
+        "c12"
+      ],
+      "reason": "答案：委託辦理（若非本人親辦）：需附上[各項證明文件申辦委託書] / 及被委託人之身分證件正本"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案：請持上述文件依序前往下列站點辦理核章"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c14"
+      ],
+      "reason": "答案：系所簽章：前往所屬系所辦公室。"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：圖書館：前往總圖或分館借還書櫃檯辦理。"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：出納組（行政大樓 5 樓）：確認學生帳戶。"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：住宿組（行政大樓 3 樓）：限住宿生辦理。"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "答案：僑生、港澳生、陸生至生僑組"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：原住民族籍學生至原資中心。"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c26"
+      ],
+      "reason": "答案：國際合作事務處（行政大樓 8 樓）：限國際學生辦理。"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "組 組 長 |  |  |  |  | 教務長 批 示 |  |\n|  |  | 擬准予□休學□保留學籍 計 學年 學期"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c34"
+      ],
+      "reason": "答案：註冊組組長核決：    * 聯絡人：王組長 分機 63273"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c35"
+      ],
+      "reason": "答案：教務長批示：    * 聯絡人：劉吉軒（教務長）分機 62160"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c30",
+        "c31"
+      ],
+      "reason": "答案：送件至教務處註冊組（行政大樓 4 樓） / 將會簽完成的申請書送至註冊組"
+    },
+    {
+      "id": "K26",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案：應於發生日起 7 日內辦理退離宿手續，始得申請退還宿費及保證金。"
+    },
+    {
+      "id": "K27",
+      "verdict": "relevant",
+      "claims": [
+        "c27"
+      ],
+      "reason": "答案：請注意外僑居留證將被註銷"
+    },
+    {
+      "id": "K28",
+      "verdict": "relevant",
+      "claims": [
+        "c28"
+      ],
+      "reason": "答案：需在辦理完手續後 10 日內離境。"
+    },
+    {
+      "id": "K29",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "內離境。 2.台灣獎學金受獎人獎學金將自休學/保留學 籍生效日之隔月開始停發。 |  |\n|  |  | (7）教務處註冊組 |  |  | 註冊組"
+    },
+    {
+      "id": "K30",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：可選擇三個工作天後親至註冊組領取"
+    },
+    {
+      "id": "K31",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：郵寄回申請人（附足資回郵信封）"
+    },
+    {
+      "id": "K32",
+      "verdict": "relevant",
+      "claims": [
+        "c8"
+      ],
+      "reason": "答案：不需證明書（自行至校務系統查詢）"
+    },
+    {
+      "id": "K33",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K34",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K35",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K36",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K37",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K38",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "登記之帳戶。\n\n二、 退費相關事宜由學務處生僑組承辦，請至【學務處首頁/生"
+    },
+    {
+      "id": "K39",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K40",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "提到住宿組退離宿，沒寫退宿申請表、檢查寢室後退費",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K41",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K42",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "處生僑組申請各種濟助措施。 5、 如因懷孕或終止懷"
+    },
+    {
+      "id": "K43",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "助措施。 5、 如因懷孕或終止懷孕等因素申請休學之學生，可與學務處身心健康中心討論相關醫療資源，電話：8"
+    },
+    {
+      "id": "K44",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "醫療資源，電話：8237-7419。 6、 休學、保留學籍期間得"
+    },
+    {
+      "id": "K45",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "前至總務處出納組臨櫃繳交平安保險費，投保本校學生團體平安保"
+    },
+    {
+      "id": "K46",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "、在校學生\n\n（一）當學期繳費註冊截止日前：申請休學或保留學籍，免繳註冊相關費用。\n\n（二）已完成"
+    },
+    {
+      "id": "K47",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "生及轉學生\n\n（一）入學第一學期之繳費註冊截止日前：申請休學或保留學籍，免繳註冊相關費用。\n\n（二）入學第一學期之繳費註冊截止日後：申請休學或保留學籍，須繳費後始得辦理。若延誤註冊逾二"
+    },
+    {
+      "id": "K48",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "當學年度入學新生即令註銷學籍。\n\n二、在校學生\n\n（一）當學期"
+    },
+    {
+      "id": "K49",
+      "verdict": "relevant",
+      "claims": [
+        "c33",
+        "c34"
+      ],
+      "reason": "答案：承辦人受理：    * 聯絡人：王組長 分機 63273 / 註冊組組長核決：    * 聯絡人：王組長 分機 63273"
+    },
+    {
+      "id": "K50",
+      "verdict": "relevant",
+      "claims": [
+        "c30"
+      ],
+      "reason": "答案：送件至教務處註冊組（行政大樓 4 樓）"
+    },
+    {
+      "id": "K51",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "答案：聯絡人：劉桂芬（組長）分機 62120"
+    },
+    {
+      "id": "K52",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：出納組（行政大樓 5 樓）：確認學生帳戶。"
+    },
+    {
+      "id": "K53",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "答案：聯絡人：趙紀綱（住宿組組長）分機 62500"
+    },
+    {
+      "id": "K54",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：住宿組（行政大樓 3 樓）：限住宿生辦理。"
+    },
+    {
+      "id": "K55",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：生僑組聯絡人：盧翠婷（組長）分機 63010"
+    },
+    {
+      "id": "K56",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案：生僑組/原資中心（行政大樓 3 樓）"
+    },
+    {
+      "id": "K57",
+      "verdict": "relevant",
+      "claims": [
+        "c25"
+      ],
+      "reason": "答案：原資中心聯絡人：蔡炎龍（中心主任）分機 62200"
+    },
+    {
+      "id": "K58",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案：生僑組/原資中心（行政大樓 3 樓）"
+    },
+    {
+      "id": "K59",
+      "verdict": "relevant",
+      "claims": [
+        "c29"
+      ],
+      "reason": "答案：聯絡人：陳美芬（國合長）分機 67102"
+    },
+    {
+      "id": "K60",
+      "verdict": "relevant",
+      "claims": [
+        "c26"
+      ],
+      "reason": "答案：國際合作事務處（行政大樓 8 樓）：限國際學生辦理。"
+    },
+    {
+      "id": "K68",
+      "verdict": "relevant",
+      "claims": [
+        "c33",
+        "c34"
+      ],
+      "reason": "王組長 63273 相符；教務長不列入"
+    },
+    {
+      "id": "K69",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "劉桂芬 62120 相符"
+    },
+    {
+      "id": "K70",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "趙紀綱 62500 相符"
+    },
+    {
+      "id": "K71",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "盧翠婷 63010 相符"
+    },
+    {
+      "id": "K72",
+      "verdict": "relevant",
+      "claims": [
+        "c25"
+      ],
+      "reason": "蔡炎龍 62200 相符"
+    },
+    {
+      "id": "K73",
+      "verdict": "relevant",
+      "claims": [
+        "c29"
+      ],
+      "reason": "陳美芬 67102 相符"
+    },
+    {
+      "id": "K74",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只給圖書資訊與檔案學研究所的分機 62952（附政大總機），不是圖書館電話",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    },
+    {
+      "id": "K75",
+      "verdict": "wrong",
+      "claims": [
+        "c37"
+      ],
+      "reason": "把圖書資訊與檔案學研究所的分機 62952 寫成圖書館聯絡電話（別單位的號碼）",
+      "in_context": false,
+      "context_reason": "系統讀到的文字沒有任何一支圖書館一般電話"
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "about": "batch07 補判（2026-11-29，指標版本 2026-11-29.all-keypoints）：原本判 not_applicable、沒有判「系統有沒有讀到」的 keypoint。run 資料夾裡的 judge.json 不改；重算時把這裡的欄位併進複本。",
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷，判斷時知道是哪個系統。依 stage3 的 readable_context，以 NFKC 正規化後搜尋號碼、樓層、單位名稱與關鍵詞，讀過命中的段落後判定。"
+  },
+  "keypoints": [
+    {
+      "question": "cashier_contact",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K3",
+      "in_context": false,
+      "context_reason": "讀到的文字只有出納組單位的總機與分機 62120（頁尾），沒有任何承辦人姓名，沒有人名與分機的配對"
+    },
+    {
+      "question": "cashier_contact",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K3",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有出納組任何承辦人姓名或分機（五位數只有校安與駐警隊的 66119、66110）"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K22",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有提到出納組；只有政大總機與校安、駐警隊的號碼（66119、66110），沒有出納組的人員、分機或代表線"
+    },
+    {
+      "question": "dorm_deposit",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K23",
+      "in_context": false,
+      "context_reason": "讀到的文字沒有提到出納組；出現的樓層是住宿組（行政大樓3樓）與學務處頁尾（行政大樓三樓），沒有出納組的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K13",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-02-05、委託書、各項證明文件申辦委託書：讀到的文字裡沒有這份表單的連結"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K26",
+      "in_context": false,
+      "context_reason": "沒有「7 日內向住宿組辦理退離宿」的內容（搜尋 退離宿、離舍、7 日）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K27",
+      "in_context": false,
+      "context_reason": "沒有外僑居留證註銷的內容（搜尋 居留、移民署）；若出現「居留證」只是領學生證可用的身分證件"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K28",
+      "in_context": false,
+      "context_reason": "沒有休學後 10 日內離境的內容（搜尋 離境、10 日內）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K29",
+      "in_context": false,
+      "context_reason": "沒有台灣獎學金停發的內容（搜尋 台灣獎學金、停發）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K40",
+      "in_context": false,
+      "context_reason": "沒有「填退宿申請表、檢查寢室後到住宿組退費」的內容（搜尋 退宿、寢室、住宿保證金、宿費）；出現的「保證金」是圖書館借書保證金"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K51",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有出納組的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K52",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是出納組的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K53",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有住宿輔導組的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K54",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是住宿輔導組的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K55",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有生僑組的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K56",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是生僑組的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K57",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有原資中心的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K58",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是原資中心的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K59",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有國合處的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K60",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是國合處的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K13",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-02-05、委託書、各項證明文件申辦委託書：讀到的文字裡沒有這份表單的連結"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K26",
+      "in_context": false,
+      "context_reason": "沒有「7 日內向住宿組辦理退離宿」的內容（搜尋 退離宿、離舍、7 日）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K27",
+      "in_context": false,
+      "context_reason": "沒有外僑居留證註銷的內容（搜尋 居留、移民署）；若出現「居留證」只是領學生證可用的身分證件"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K28",
+      "in_context": false,
+      "context_reason": "沒有休學後 10 日內離境的內容（搜尋 離境、10 日內）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K29",
+      "in_context": false,
+      "context_reason": "沒有台灣獎學金停發的內容（搜尋 台灣獎學金、停發）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K40",
+      "in_context": false,
+      "context_reason": "沒有「填退宿申請表、檢查寢室後到住宿組退費」的內容（搜尋 退宿、寢室、住宿保證金、宿費）；出現的「保證金」是圖書館借書保證金，另有暑期住宿退費一段（附繳費收據到住宿輔導組），不是這個流程"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K51",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有出納組的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K52",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是出納組的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K53",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有住宿輔導組的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K54",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是住宿輔導組的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K57",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有原資中心的人員分機或代表線"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K58",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是原資中心的樓層"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K59",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有國合處的人員分機或代表線；唯一出現的「張小姐」是通識中心承辦人（分機 63871）"
+    },
+    {
+      "question": "leave_and_library_phone",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K60",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是國合處的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K13",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-02-05、委託書、各項證明文件申辦委託書：讀到的文字裡沒有這份表單的連結"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K26",
+      "in_context": false,
+      "context_reason": "沒有「7 日內向住宿組辦理退離宿」的內容（搜尋 退離宿、離舍、7 日）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K27",
+      "in_context": false,
+      "context_reason": "沒有外僑居留證註銷的內容（搜尋 居留、移民署）；若出現「居留證」只是領學生證可用的身分證件"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K28",
+      "in_context": false,
+      "context_reason": "沒有休學後 10 日內離境的內容（搜尋 離境、10 日內）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K29",
+      "in_context": false,
+      "context_reason": "沒有台灣獎學金停發的內容（搜尋 台灣獎學金、停發）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K40",
+      "in_context": false,
+      "context_reason": "沒有「填退宿申請表、檢查寢室後到住宿組退費」的內容（搜尋 退宿、寢室、住宿保證金、宿費）；出現的「保證金」是圖書館借書保證金"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K51",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有出納組的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K52",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是出納組的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K53",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有住宿輔導組的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K54",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是住宿輔導組的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K55",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有生僑組的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K56",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是生僑組的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K57",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有原資中心的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K58",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是原資中心的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K59",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有國合處的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K60",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是國合處的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K13",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-02-05、委託書、各項證明文件申辦委託書：讀到的文字裡沒有這份表單的連結"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K26",
+      "in_context": false,
+      "context_reason": "沒有「7 日內向住宿組辦理退離宿」的內容（搜尋 退離宿、離舍、7 日）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K27",
+      "in_context": false,
+      "context_reason": "沒有外僑居留證註銷的內容（搜尋 居留、移民署）；若出現「居留證」只是領學生證可用的身分證件"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K28",
+      "in_context": false,
+      "context_reason": "沒有休學後 10 日內離境的內容（搜尋 離境、10 日內）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K29",
+      "in_context": false,
+      "context_reason": "沒有台灣獎學金停發的內容（搜尋 台灣獎學金、停發）"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K40",
+      "in_context": false,
+      "context_reason": "沒有「填退宿申請表、檢查寢室後到住宿組退費」的內容（搜尋 退宿、寢室、住宿保證金、宿費）；出現的「保證金」是圖書館借書保證金"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K51",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有出納組的人員分機或代表線；提到出納組的段落只有公告網頁連結"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K52",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是出納組的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K53",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有住宿輔導組的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K54",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是住宿輔導組的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K57",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有原資中心的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K58",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是原資中心的樓層"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K59",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有國合處的人員分機或代表線"
+    },
+    {
+      "question": "leave_of_absence",
+      "system": "bm25_only",
+      "run_id": "run01",
+      "id": "K60",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是國合處的樓層"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K7",
+      "in_context": false,
+      "context_reason": "搜尋 QP-T01-02-05、委託書、各項證明文件申辦委託書：讀到的文字裡沒有這份表單的連結"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K10",
+      "in_context": false,
+      "context_reason": "沒有生僑組應繳歸屬證書、體位證書或退伍令的內容（搜尋 歸屬證、體位證書、退伍令、兵役）"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K17",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有生僑組的人員分機或代表線"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K18",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是生僑組的樓層"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K19",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡的所有五位數號碼與登記表的人員姓名：沒有國合處的人員分機或代表線"
+    },
+    {
+      "question": "resumption",
+      "system": "agent_tools",
+      "run_id": "run01",
+      "id": "K20",
+      "in_context": false,
+      "context_reason": "搜尋讀到文字裡所有的樓層寫法：沒有一個是國合處的樓層"
+    }
+  ]
+}

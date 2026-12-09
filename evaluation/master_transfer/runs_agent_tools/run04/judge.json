@@ -1,0 +1,258 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c1"
+      ],
+      "reason": "答案：學生需先取得原就讀系所主管的同意核准。"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：學生需取得擬轉入系所主管的同意核准。"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c14"
+      ],
+      "reason": "答案：在獲得原肄業所與擬轉入所雙方主管同意後，申請案將送至教務處進行複核。 / 經雙方主管同意後，送教務處複核。"
+    },
+    {
+      "id": "K4",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K5",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c4"
+      ],
+      "reason": "答案：碩士班（含在職專班）學生於修業第二學年開始前可申請"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c5"
+      ],
+      "reason": "答案：且以一次為限"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：於申請期間（每學年 12/1-12/31 及 6/1-6/30）"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c11"
+      ],
+      "reason": "答案：於申請期間（每學年 12/1-12/31 及 6/1-6/30）"
+    },
+    {
+      "id": "K12",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：一般研究所與在職專班不得互轉"
+    },
+    {
+      "id": "K13",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "教育部同意核備有學籍分組者得申請轉組。\n\n  三、申請標準"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：轉所規定由各系所自訂 / 請務必先參閱您原就讀及擬轉入系所的「修業規定」"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c23"
+      ],
+      "reason": "答案：申請轉所當學期不得休學"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c24"
+      ],
+      "reason": "答案：若核准後辦理休學，轉所自始無效且不得再申請。"
+    },
+    {
+      "id": "K17",
+      "verdict": "relevant",
+      "claims": [
+        "c25",
+        "c26"
+      ],
+      "reason": "答案：轉所核准後，須依新系所之必修科目表修習 / 不得再申請更改或轉回原所"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c18"
+      ],
+      "reason": "答案：新學籍於次學期生效。"
+    },
+    {
+      "id": "K19",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案：學生應於生效當學期開課日起二週內，填寫 [碩士轉系所學分認定申請書]"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c21"
+      ],
+      "reason": "答案：並附成績單，送轉入系所審核。"
+    },
+    {
+      "id": "K21",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "及系所範圍內辦理流用。\n\n四、新（系所）學籍於次學"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c27"
+      ],
+      "reason": "答案：甄試管道入學學生、外國學生及僑生是否得轉所，由各系所自行規範。"
+    },
+    {
+      "id": "K24",
+      "verdict": "relevant",
+      "claims": [
+        "c9",
+        "c10"
+      ],
+      "reason": "表單名稱加連結（編號在網址）"
+    },
+    {
+      "id": "K25",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：https://moltke.nccu.edu.tw/formservice_S",
+      "in_context": true,
+      "context_quote": "ink.jsp?viewdetail=QP-T01-05-05)\n\n[碩士轉系所學分認定申請"
+    },
+    {
+      "id": "K26",
+      "verdict": "relevant",
+      "claims": [
+        "c19",
+        "c20"
+      ],
+      "reason": "答案：學生應於生效當學期開課日起二週內，填寫 [碩士轉系所學分認定申請書] / https://moltke.nccu.edu.tw/formservice_S"
+    },
+    {
+      "id": "K27",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "答案：聯絡人： 蔡侑町（分機 63278）"
+    },
+    {
+      "id": "K28",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：辦理地點： 行政大樓四樓。",
+      "in_context": true,
+      "context_quote": "指南路二段64號 行政大樓四樓 聯絡我們\n\n【頁尾聯絡資訊】\n電"
+    },
+    {
+      "id": "K29",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：原就讀系所應於每學期結束日前將表單正本送至教務處註冊組辦理學籍後續事宜。"
+    },
+    {
+      "id": "K30",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "蔡侑町 63278 與名冊相符"
+    }
+  ]
+}

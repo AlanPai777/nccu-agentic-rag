@@ -1,0 +1,199 @@
+{
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：表單名稱與連結（編號在網址）"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：標準下載連結"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c17"
+      ],
+      "reason": "答案：明寫對象是學士班學生"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c17",
+        "c18"
+      ],
+      "reason": "答案：一下起至三年級、當學期註冊在學"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c22"
+      ],
+      "reason": "答案：限性質不同學系"
+    },
+    {
+      "id": "K6",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c23"
+      ],
+      "reason": "答案：兩校雙方同意／審核"
+    },
+    {
+      "id": "K7",
+      "verdict": "relevant",
+      "claims": [
+        "c4",
+        "c5"
+      ],
+      "reason": "答案：原校主修學系審核同意"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：原校註冊組審核"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c13",
+        "c14"
+      ],
+      "reason": "答案：加修學系審查准予與否"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c15",
+        "c16"
+      ],
+      "reason": "答案：加修學校註冊組審核"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c2",
+        "c7",
+        "c11",
+        "c15"
+      ],
+      "reason": "答案：四站順序"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有寫兩個學系站各有承辦人與單位主管簽核",
+      "in_context": true,
+      "context_quote": "承辦人單位主管"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c8",
+        "c16"
+      ],
+      "reason": "答案：兩個註冊組站各有承辦人與組長簽核"
+    },
+    {
+      "id": "K14",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "中文歷年成績單"
+    },
+    {
+      "id": "K15",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "審查結果由註冊組公告於註冊組網頁"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c6"
+      ],
+      "reason": "答案：自動放棄現修雙主修"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "為一個雙主修及二個輔系"
+    },
+    {
+      "id": "K18",
+      "verdict": "relevant",
+      "claims": [
+        "c19",
+        "c20",
+        "c21"
+      ],
+      "reason": "答案：5 月公告、7 月受理、8 月下旬榜單"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "跨校修讀雙主修不得以他校雙主修學系畢業"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：註冊組聯絡（分機）"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c9"
+      ],
+      "reason": "答案：行政大樓四樓",
+      "in_context": true,
+      "context_quote": "行政大樓四樓"
+    },
+    {
+      "id": "K22",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "沒有列出該單位的承辦人（只給代表線或沒給聯絡方式）",
+      "in_context": false,
+      "context_reason": "在系統讀到的文字裡找不到該單位任何一位現任人員的姓名緊接其分機"
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Claude Code 本 session 判斷；Keypoint 判斷依設計會看 gold，判斷時知道是哪個系統。主張編號取自隔離回推的 trace.json"
+  }
+}

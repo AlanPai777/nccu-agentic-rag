@@ -1,0 +1,952 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "您可以下載「休學/保留學籍申請書 (表單編號：QP-T01-03-02)」",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "get_form 取得表單 休學/保留學籍申請書 / NCCU Application Form for Leave of Absence of Student Status",
+          "verified": true,
+          "start": 43,
+          "end": 130
+        },
+        {
+          "item": "E1",
+          "quote": "表單編號：QP-T01-03-02",
+          "verified": true,
+          "start": 218,
+          "end": 235
+        }
+      ],
+      "why": "表單名稱與編號與證據一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        41,
+        78
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c2",
+      "answer_span": "[點此下載申請書](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02)",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "休學/保留學籍申請書 / NCCU Application Form for Leave of Absence of Student Status"
+        },
+        {
+          "item": "E1",
+          "quote": "下載連結：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02",
+          "verified": true,
+          "start": 132,
+          "end": 212
+        }
+      ],
+      "why": "該網址在 sources 中標示為休學/保留學籍申請書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        82,
+        168
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c3",
+      "answer_span": "請申請者依照下列順序填寫表單並前往各站點辦理核章",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "【 申 請 者 請 參 閱 本 表 說 明 並 依 序 前 往 辦 理 】",
+          "verified": true,
+          "start": 729,
+          "end": 766
+        }
+      ],
+      "why": "表單要求申請者依序前往辦理。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        189,
+        213
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c4",
+      "answer_span": "原因勾選：請於傷病、經濟因素、系所不符預期、工作、家務原因、論文撰寫、懷孕/育嬰/兵役或其他（需簡述）中圈選。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "□傷病□經濟因素□系所不符預期□工作□家務原因□論文撰寫□懷孕/育嬰/兵役(請圈選) □其他:(請簡述原因)",
+          "verified": true,
+          "start": 635,
+          "end": 689
+        }
+      ],
+      "why": "原因選項與其他需簡述皆一致；惟表單的「請圈選」是標在懷孕/育嬰/兵役之後，其餘為勾選框。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        244,
+        299
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c5",
+      "answer_span": "申請服役保留學籍者請附服役證明",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "申請服役保留學籍者請加附服役證明",
+          "verified": true,
+          "start": 1445,
+          "end": 1461
+        }
+      ],
+      "why": "與表單說明一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        313,
+        328
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c6",
+      "answer_span": "懷孕、分娩或撫育三歲以下子女者請附相關醫療證明文件",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "證據是懷孕、分娩者附醫院診斷證明書，撫育三歲以下子女者附「相關證明文件」，並未要求育兒者附醫療證明。",
+      "span_verified": true,
+      "status_checked": "unsupported",
+      "counted": true,
+      "span_pos": [
+        329,
+        354
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c7",
+      "answer_span": "未成年學生須經法定代理人簽章同意",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "(未成年學生須經法定代理人簽章同意。）",
+          "verified": true,
+          "start": 532,
+          "end": 551
+        }
+      ],
+      "why": "與表單一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        367,
+        383
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c8",
+      "answer_span": "若由代辦人辦理，須附委託書",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "申請人或代辦人簽章 (須附委託書)",
+          "verified": true,
+          "start": 2012,
+          "end": 2029
+        }
+      ],
+      "why": "代辦人簽章欄註明須附委託書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        384,
+        397
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c9",
+      "answer_span": "申請當學期休學者，請於期末考試（休學截止日）前提出，逾期不予受理",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "申請當學期休學者，請於期末考試（休學截止日）前提出，逾期不予受理。",
+          "verified": true,
+          "start": 1592,
+          "end": 1625
+        }
+      ],
+      "why": "與表單說明一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        408,
+        440
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c10",
+      "answer_span": "系所辦公室：首先至所屬系（所/學程）辦公室辦理簽章。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "（1）系所簽章",
+          "verified": true,
+          "start": 772,
+          "end": 779
+        },
+        {
+          "item": "E1",
+          "quote": "（各系所辦公室）",
+          "verified": true,
+          "start": 866,
+          "end": 874
+        }
+      ],
+      "why": "第一站為系所簽章。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        461,
+        487
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c11",
+      "answer_span": "圖書館：至總圖或分館借還書櫃檯核章。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "（2）圖書館",
+          "verified": true,
+          "start": 788,
+          "end": 794
+        },
+        {
+          "item": "E1",
+          "quote": "（總圖或分館借還書櫃檯）",
+          "verified": true,
+          "start": 883,
+          "end": 895
+        }
+      ],
+      "why": "第二站與地點一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        492,
+        510
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c12",
+      "answer_span": "出納組（行政大樓 5 樓）：確認學生帳戶。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "（3）出納組",
+          "verified": true,
+          "start": 809,
+          "end": 815
+        },
+        {
+          "item": "E1",
+          "quote": "(行政大樓5樓) (確認學生帳戶)",
+          "verified": true,
+          "start": 910,
+          "end": 927
+        }
+      ],
+      "why": "地點與事項一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        515,
+        536
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c13",
+      "answer_span": "劉桂芬（組長）分機 62120",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 劉桂芬（組長）分機 62120",
+          "verified": true,
+          "start": 6576,
+          "end": 6593
+        }
+      ],
+      "why": "姓名、職稱、分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        549,
+        564
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c14",
+      "answer_span": "住宿組（行政大樓 3 樓）：僅限住宿生辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "限住宿生(行政大樓 3 樓)",
+          "verified": true,
+          "start": 1006,
+          "end": 1020
+        }
+      ],
+      "why": "地點與限住宿生一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        569,
+        591
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c15",
+      "answer_span": "應於發生日起 7 日內辦理退離宿手續，始得申請退還宿費及保證金。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "應於發生 日起7日內(含例假日、且不得超過當學期期 末所定離舍日)向住宿組辦理退離宿手續 後，始得申請退還宿費及住宿保證金。",
+          "verified": true,
+          "start": 1036,
+          "end": 1098
+        }
+      ],
+      "why": "期限與退費條件一致（省略了不得超過離舍日的限制）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        603,
+        635
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c16",
+      "answer_span": "趙紀綱（住宿組組長）分機 62500",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 趙紀綱（住宿組組長）分機 62500",
+          "verified": true,
+          "start": 1956,
+          "end": 1976
+        }
+      ],
+      "why": "姓名、職稱、分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        648,
+        666
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c17",
+      "answer_span": "生僑組/原資中心（行政大樓 3 樓）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "(5)生僑組/原資中心",
+          "verified": true,
+          "start": 956,
+          "end": 967
+        },
+        {
+          "item": "E1",
+          "quote": "(行政大樓 3 樓) (僑生、港澳生、陸生至生僑組)",
+          "verified": true,
+          "start": 1116,
+          "end": 1142
+        }
+      ],
+      "why": "地點一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        671,
+        689
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c18",
+      "answer_span": "僑生、港澳生、陸生至生僑組；原住民族籍學生至原資中心。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "(僑生、港澳生、陸生至生僑組) (原住民族籍學生至原資中心)",
+          "verified": true,
+          "start": 1127,
+          "end": 1157
+        }
+      ],
+      "why": "分流對象一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        699,
+        726
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c19",
+      "answer_span": "盧翠婷（組長）分機 63010",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 盧翠婷（組長 Section Chief）分機 63010",
+          "verified": true,
+          "start": 3117,
+          "end": 3148
+        }
+      ],
+      "why": "生僑組清單中姓名、職稱、分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        744,
+        759
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c20",
+      "answer_span": "蔡炎龍（中心主任）分機 62200",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 蔡炎龍（中心主任 Director of the Indigenous Student Resource Center）分機 62200",
+          "verified": true,
+          "start": 4108,
+          "end": 4178
+        }
+      ],
+      "why": "姓名、職稱、分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        778,
+        795
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c21",
+      "answer_span": "國際合作事務處（行政大樓 8 樓）：僅限國際學生辦理。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "限國際學生(行政大樓8樓)",
+          "verified": true,
+          "start": 1172,
+          "end": 1185
+        },
+        {
+          "item": "E1",
+          "quote": "（6）國際合作事務處",
+          "verified": true,
+          "start": 982,
+          "end": 992
+        }
+      ],
+      "why": "地點與對象一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        800,
+        827
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c22",
+      "answer_span": "居留事由為「就讀」者，外僑居留證將被註銷，需在辦理完手續後 10 日內離境。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "1.在台居留事由為「就讀」者，其外僑居留 證將由移民署註銷，學生需在辦理完休學/保 留學籍手續後10日內離境。",
+          "verified": true,
+          "start": 1206,
+          "end": 1261
+        }
+      ],
+      "why": "與表單注意事項一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        839,
+        877
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c23",
+      "answer_span": "盧小姐（組長）分機 62833",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 盧小姐（組長）分機 62833",
+          "verified": true,
+          "start": 1314,
+          "end": 1331
+        }
+      ],
+      "why": "國合處清單中姓名、職稱、分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        890,
+        905
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c24",
+      "answer_span": "教務處註冊組審核（最終站點）",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "(7）教務處註冊組",
+          "verified": true,
+          "start": 1310,
+          "end": 1319
+        }
+      ],
+      "why": "教務處註冊組為編號最後的第七站。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        911,
+        925
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c25",
+      "answer_span": "地點：行政大樓 4 樓。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "擬准予□休學□保留學籍 計 學年 學期 (行政大樓 4 樓)",
+          "verified": true,
+          "start": 1371,
+          "end": 1401
+        }
+      ],
+      "why": "地點一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        930,
+        942
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c26",
+      "answer_span": "註冊組組長核准",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "站點7：註冊組組長、教務長批示（多層審核，每一層都要在答案中列出對應聯絡人，不要只挑一層）",
+          "verified": true,
+          "start": 2233,
+          "end": 2278
+        }
+      ],
+      "why": "第七站審核層級包含註冊組組長。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        961,
+        968
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c27",
+      "answer_span": "王組長 分機 63273",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 王組長（）分機 63273",
+          "verified": true,
+          "start": 6200,
+          "end": 6215
+        }
+      ],
+      "why": "註冊組清單中稱謂與分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        985,
+        997
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c28",
+      "answer_span": "教務長批示",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "教務長 批 示",
+          "verified": true,
+          "start": 1350,
+          "end": 1357
+        }
+      ],
+      "why": "表單列有教務長批示。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1006,
+        1011
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c29",
+      "answer_span": "劉吉軒（教務長）分機 62160",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 劉吉軒（教務長）分機 62160",
+          "verified": true,
+          "start": 3763,
+          "end": 3781
+        }
+      ],
+      "why": "姓名、職稱、分機一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1028,
+        1044
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c30",
+      "answer_span": "三個工作天後親自至註冊組承辦人處領取。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "□三個工作天後親自至註冊組承辦人處領取",
+          "verified": true,
+          "start": 2104,
+          "end": 2123
+        }
+      ],
+      "why": "領取方式一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1094,
+        1113
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c31",
+      "answer_span": "郵寄回申請人（需附足資回郵信封）。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "□郵寄回申請人（請附足資回郵信封）",
+          "verified": true,
+          "start": 2124,
+          "end": 2141
+        }
+      ],
+      "why": "領取方式一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1122,
+        1139
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c32",
+      "answer_span": "不需證明書（可自行至 iNCCU $\\rightarrow$ 校務系統Web入口 $\\rightarrow$ 學生資訊系統 $\\rightarrow$ 資訊服務 $\\rightarrow$ 學年(期)學籍狀態查詢）。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "□不需證明書 （自行上iNCCU/校務系統Web入口/學生資訊系統/資訊服務/學年(期)學籍狀態查詢）",
+          "verified": true,
+          "start": 2142,
+          "end": 2193
+        }
+      ],
+      "why": "查詢路徑一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1148,
+        1256
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c33",
+      "answer_span": "因經濟因素休學：可洽學務處生僑組申請濟助。",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "如因經濟因素申請休學之學生，申請前可洽學務處生僑組申請各種濟助措施。",
+          "verified": true,
+          "start": 1743,
+          "end": 1777
+        }
+      ],
+      "why": "與表單說明一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1275,
+        1296
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c34",
+      "answer_span": "因懷孕或終止懷孕休學：可洽學務處身心健康中心",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "如因懷孕或終止懷孕等因素申請休學之學生，可與學務處身心健康中心討論相關醫療資源",
+          "verified": true,
+          "start": 1781,
+          "end": 1820
+        }
+      ],
+      "why": "與表單說明一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1305,
+        1327
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c35",
+      "answer_span": "電話：8237-7419",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "可與學務處身心健康中心討論相關醫療資源，電話：8237-7419。",
+          "verified": true,
+          "start": 1801,
+          "end": 1834
+        }
+      ],
+      "why": "電話號碼一致。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1328,
+        1340
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c36",
+      "answer_span": "李婕如（專員）分機 77403",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "• 李婕如（專員）分機 77403",
+          "verified": true,
+          "start": 5861,
+          "end": 5878
+        }
+      ],
+      "why": "身心健康中心清單中姓名、職稱、分機一致（證據未說明她是否負責懷孕相關事務）。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1359,
+        1374
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c37",
+      "answer_span": "表單：https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E1",
+          "quote": "https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-03-02",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "休學/保留學籍申請書 / NCCU Application Form for Leave of Absence of Student Status"
+        }
+      ],
+      "why": "網址在 sources 中標示為該申請書。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1384,
+        1462
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c38",
+      "answer_span": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%A8%BB%E5%86%8A",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "https://aca.nccu.edu.tw/zh/%E4%BA%BA%E5%93%A1%E8%81%B7%E6%8E%8C-%E8%A8%BB%E5%86%8A",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "[live:src status=live_changed kind=contact checked=2026-11-30T15:20 snap=2026-08-25 tls=0 t=%E8%BA%AB%E5%BF%83%E5%81%A5%"
+        }
+      ],
+      "why": "網址列於聯絡清單的 sources，標示類型為 contact。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1472,
+        1554
+      ],
+      "overlaps_with": []
+    },
+    {
+      "id": "c39",
+      "answer_span": "https://osa.nccu.edu.tw/tw/%E4%BD%8F%E5%AE%BF%E8%BC%94%E5%B0%8E%E7%B5%84/%E9%97%9C%E6%96%BC%E6%88%91%E5%80%91/%E6%88%90%E5%93%A1%E4%BB%8B%E7%B4%B9",
+      "status": "supported",
+      "evidence": [
+        {
+          "item": "E2",
+          "quote": "https://osa.nccu.edu.tw/tw/%E4%BD%8F%E5%AE%BF%E8%BC%94%E5%B0%8E%E7%B5%84/%E9%97%9C%E6%96%BC%E6%88%91%E5%80%91/%E6%88%90%E5%93%A1%E4%BB%8B%E7%B4%B9",
+          "from": "sources",
+          "verified": true,
+          "quote_in": "sources",
+          "label": "[live:src status=live_changed kind=contact checked=2026-11-30T15:20 snap=2026-08-25 tls=0 t=%E5%9C%8B%E9%9A%9B%E5%90%88%"
+        }
+      ],
+      "why": "網址列於聯絡清單的 sources，標示類型為 contact。",
+      "span_verified": true,
+      "status_checked": "supported",
+      "counted": true,
+      "span_pos": [
+        1555,
+        1701
+      ],
+      "overlaps_with": []
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  },
+  "warnings": []
+}

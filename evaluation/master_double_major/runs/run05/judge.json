@@ -1,0 +1,212 @@
+{
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "judge-v1",
+    "note": "Keypoint 判斷依設計會看 gold；batch10，判斷標準沿用 batch08 重判（含聯絡人配對規則）"
+  },
+  "keypoints": [
+    {
+      "id": "K1",
+      "verdict": "relevant",
+      "claims": [
+        "c12"
+      ],
+      "reason": "答案：所屬學系(所)： 審核是否同意所屬學生申請修讀。"
+    },
+    {
+      "id": "K2",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：請於申請截止日前，將申請表及相關資料之紙本送達「申請學系」。"
+    },
+    {
+      "id": "K3",
+      "verdict": "relevant",
+      "claims": [
+        "c13"
+      ],
+      "reason": "答案：申請學系(所)： 審核是否准予修讀"
+    },
+    {
+      "id": "K4",
+      "verdict": "relevant",
+      "claims": [
+        "c17",
+        "c18"
+      ],
+      "reason": "答案：接收名單後，最終審查申請人之基本資格（如申請時間、開放單位等） / 維護資料"
+    },
+    {
+      "id": "K5",
+      "verdict": "relevant",
+      "claims": [
+        "c1",
+        "c11",
+        "c12",
+        "c13",
+        "c17"
+      ],
+      "reason": "答案：碩士班申請雙主修或輔系，需經過所屬學系(所)、申請學系(所)以及教務處註冊組三個 / 申請表將依下列順序進行審核 / 所屬學系(所)： 審核是否同意所屬學生申請修讀。 / 申請學系(所)： 審核是否准予修讀 / 接收名單後，最終審查申請人之基本資格（如申請時間、開放單位等）"
+    },
+    {
+      "id": "K6",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "□不同意，原因： |  |  |\n|  | 承辦人 |  | 單位主管 |\n| 申請學系(所) | □准予修讀，"
+    },
+    {
+      "id": "K7",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "人 |  | 單位主管 |\n| 教務處註冊組 | 承辦人 | (審查基本資格及維護資料) | 組長 |\n\n[表單其他決策/資訊項目，"
+    },
+    {
+      "id": "K8",
+      "verdict": "relevant",
+      "claims": [
+        "c15"
+      ],
+      "reason": "答案：各學系所審核完畢後，會於該單位網頁公告核准名單，請自行查詢。"
+    },
+    {
+      "id": "K9",
+      "verdict": "relevant",
+      "claims": [
+        "c19"
+      ],
+      "reason": "答案：若不符資格將取消錄取"
+    },
+    {
+      "id": "K10",
+      "verdict": "relevant",
+      "claims": [
+        "c3",
+        "c4"
+      ],
+      "reason": "答案：申請時間：註冊在學第二學期起至第四學期止。 / 限制：碩士在職專班學生不開放申請。"
+    },
+    {
+      "id": "K11",
+      "verdict": "relevant",
+      "claims": [
+        "c3"
+      ],
+      "reason": "答案：申請時間：註冊在學第二學期起至第四學期止。"
+    },
+    {
+      "id": "K12",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K13",
+      "verdict": "relevant",
+      "claims": [
+        "c2"
+      ],
+      "reason": "答案：申請前請先至教務處網頁查看目前開放碩、博士班申請雙主修/輔系的教學單位。"
+    },
+    {
+      "id": "K14",
+      "verdict": "relevant",
+      "claims": [
+        "c10"
+      ],
+      "reason": "答案：請於申請截止日前，將申請表及相關資料之紙本送達「申請學系」。"
+    },
+    {
+      "id": "K15",
+      "verdict": "relevant",
+      "claims": [
+        "c5",
+        "c6"
+      ],
+      "reason": "答案：限一個同級雙主修 / 一個同級或向下一級（學士班）輔系"
+    },
+    {
+      "id": "K16",
+      "verdict": "relevant",
+      "claims": [
+        "c5",
+        "c6"
+      ],
+      "reason": "寫限一個同級雙主修及一個同級或向下一級（學士班）輔系，內容即碩士班可申請的組合"
+    },
+    {
+      "id": "K17",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": true,
+      "context_quote": "修修讀資格時，即以雙主修錄取。\n5.\t各學系所於審核完畢後"
+    },
+    {
+      "id": "K18",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "答案沒有寫到這件事",
+      "in_context": false,
+      "context_reason": "搜尋該事實（去掉空白後比對）：讀到的文字沒有這件事，或只在無關的情境出現"
+    },
+    {
+      "id": "K19",
+      "verdict": "irrelevant",
+      "claims": [],
+      "reason": "只寫簽名確認知悉修業規定，沒寫重新申請即放棄原資格且不得回復",
+      "in_context": true,
+      "context_quote": "定修讀，視同自願放棄原有之雙主修或輔系資格，且不得再申請回復。 申請人簽名：_____________________ 申請日期：______年"
+    },
+    {
+      "id": "K20",
+      "verdict": "relevant",
+      "claims": [
+        "c7",
+        "c8"
+      ],
+      "reason": "答案：下載並填寫 [國立政治大學碩、博士班學生修讀雙主修輔系申請表](https:// / (表單編號：QP-T01-03-08)"
+    },
+    {
+      "id": "K21",
+      "verdict": "relevant",
+      "claims": [
+        "c7"
+      ],
+      "reason": "答案：下載並填寫 [國立政治大學碩、博士班學生修讀雙主修輔系申請表](https://"
+    },
+    {
+      "id": "K22",
+      "verdict": "relevant",
+      "claims": [
+        "c20"
+      ],
+      "reason": "王組長 63273"
+    },
+    {
+      "id": "K23",
+      "verdict": "relevant",
+      "claims": [
+        "c16"
+      ],
+      "reason": "答案：（行政大樓 4 樓）"
+    },
+    {
+      "id": "K24",
+      "verdict": "wrong",
+      "claims": [
+        "c21"
+      ],
+      "reason": "鄧編審寫成「63277 或 63275」，63275 是陳昀含（行政專員）的分機；王組長 63273 正確",
+      "in_context": true,
+      "context_quote": "分機 62865\n    • 王組長（）分機 63273\n    • 鄧編審（）分機 63277"
+    }
+  ]
+}

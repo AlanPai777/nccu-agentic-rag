@@ -1,0 +1,142 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "answer_span": "原就讀之政大系所須同意。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "並須經所屬及申請修讀之校系雙方同意"}],
+      "why": "E4 says both the home department and the applied-to department must agree."
+    },
+    {
+      "id": "c2",
+      "answer_span": "欲申請之台聯大學校及其對應學系須同意。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "並須經所屬及申請修讀之校系雙方同意"}],
+      "why": "E4 requires agreement of the applied-to school and department."
+    },
+    {
+      "id": "c3",
+      "answer_span": "負責彙整申請件並發函至對校審查。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "Only E3 says the registrar compiles and sends letters, and it is about the Taipei National University of the Arts arrangement, not the UST double major."
+    },
+    {
+      "id": "c4",
+      "answer_span": "僅限申請修讀與原就讀系性質不同之學系。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "僅限申請修讀與本系性質不同之學系"}],
+      "why": "E4 states the same principle."
+    },
+    {
+      "id": "c5",
+      "answer_span": "[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "[台灣聯合大學系統學士班學生跨校修讀輔系/雙主修申請表](https://moltke.nccu.edu.tw/formservice_SSO/link.jsp?viewdetail=QP-T01-04-21)"}],
+      "why": "E4 lists this form and link under form download."
+    },
+    {
+      "id": "c6",
+      "answer_span": "請確認申請之系所性質與原就讀系所不同。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "僅限申請修讀與本系性質不同之學系"}],
+      "why": "Same application principle as in E4."
+    },
+    {
+      "id": "c7",
+      "answer_span": "持填妥之紙本申請表，經由所屬學系同意核章。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "The paper form and department sign-off appear only in E3 for the arts university; E4 for UST says nothing about this step."
+    },
+    {
+      "id": "c8",
+      "answer_span": "將經系所同意之申請表送至政大教務處註冊組（行政大樓四樓）。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "Sending the form to the registrar is stated only in E3 for the arts university; E4 does not say where UST applications are submitted."
+    },
+    {
+      "id": "c9",
+      "answer_span": "註冊組分機 63279",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "註冊組分機 63279"}],
+      "why": "E4 footer lists the registrar extension 63279."
+    },
+    {
+      "id": "c10",
+      "answer_span": "註冊組將於截止後一週彙整申請件，發函至台聯大對校進行審查。",
+      "status": "unsupported",
+      "evidence": [],
+      "why": "E3 gives this timing only for the arts university; no evidence for UST schools."
+    },
+    {
+      "id": "c11",
+      "answer_span": "原則上於 8 月下旬公布榜單。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "8月下旬公布榜單"}],
+      "why": "E4 gives results in late August."
+    },
+    {
+      "id": "c12",
+      "answer_span": "至教務處網頁查看核定名單。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "核定名單如[附件]"}],
+      "why": "E4, an Office of Academic Affairs page, publishes the approved list as an attachment."
+    },
+    {
+      "id": "c13",
+      "answer_span": "核准後，請依校際選課程序辦理選課。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "後續請同學依校際選課程序辦理選課事宜"}],
+      "why": "E4 says the same."
+    },
+    {
+      "id": "c14",
+      "answer_span": "學士班一年級下學期起至三年級止",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "學士班以一年級下學期起至三年級止"}],
+      "why": "E4 gives this eligibility range."
+    },
+    {
+      "id": "c15",
+      "answer_span": "且當學期須註冊在學之學生。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "且申請學生當學期須註冊在學"}],
+      "why": "E4 requires current-semester enrollment."
+    },
+    {
+      "id": "c16",
+      "answer_span": "原則上每年 5 月底公告訊息，7 月接受申請",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "原則每年5月底公告相關訊息，並於7月接受申請"}],
+      "why": "E4 gives the same schedule."
+    },
+    {
+      "id": "c17",
+      "answer_span": "本校學生跨校修讀雙主修不得以他校雙主修學系畢業。",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "本校學生跨校修讀雙主修不得以他校雙主修學系畢業"}],
+      "why": "E4 states the restriction."
+    },
+    {
+      "id": "c18",
+      "answer_span": "https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔",
+      "status": "supported",
+      "evidence": [{"item": "E3", "quote": "https://aca.nccu.edu.tw/zh/服務項目/雙主修-輔系-學程/跨校雙輔", "from": "sources"}],
+      "why": "URL is in E3 sources."
+    },
+    {
+      "id": "c19",
+      "answer_span": "https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系",
+      "status": "supported",
+      "evidence": [{"item": "E4", "quote": "https://aca.nccu.edu.tw/zh/專區業務/newbie-2/150-跨校修讀雙主修輔系/4963-跨校修讀雙主修輔系", "from": "sources"}],
+      "why": "URL is in E4 sources."
+    }
+  ],
+  "judge": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "isolated-v3",
+    "note": "isolated trace by a subagent that read only trace_input.json"
+  }
+}
