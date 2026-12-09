@@ -9,6 +9,7 @@ test the model server: the hosted service would then be called every time a cont
 from __future__ import annotations
 
 import sqlite3
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -89,10 +90,28 @@ def report(db: Path | None = None, output_dir: Path | None = None, extra_info: d
     idx_checks, warnings, info = _index_checks(Path(db) if db else fts_db_path())
     checks = idx_checks + _corpus_checks(Path(output_dir) if output_dir else OUTPUT_DIR)
     ollama = ollama_settings()
-    info.update({"model_host": ollama.host, "model": ollama.model, **(extra_info or {})})
+    # Whether a key is set, never the key
+    info.update({"model_host": ollama.host, "model": ollama.model, "model_api_key": "set" if ollama.api_key else "not set", **(extra_info or {})})
     return {
         "ready": all(c.ok for c in checks),
         "checks": [{"name": c.name, "ok": c.ok, "detail": c.detail, **({"fix": c.fix} if c.fix else {})} for c in checks],
         "warnings": warnings,
         "info": info,
     }
+
+
+def main() -> int:
+    """Print what the report finds. Exit code 0 when ready, 1 when not. Used by docker/entrypoint.sh and `python -m rag.readiness`."""
+    rep = report()
+    for c in rep["checks"]:
+        if not c["ok"]:
+            print(f"NOT READY: {c['name']}: {c['detail']}" + (f"\n  fix: {c['fix']}" if c.get("fix") else ""), file=sys.stderr)
+    for w in rep["warnings"]:
+        print(f"warning: {w}", file=sys.stderr)
+    if rep["ready"]:
+        print(f"ready: index {rep['info'].get('index_path')}", file=sys.stderr)
+    return 0 if rep["ready"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

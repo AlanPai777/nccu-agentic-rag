@@ -16,6 +16,8 @@ rag/fts.db
 rag/fts_proto3.db
 # Built index, its manifest and the live cache for a deployment (see plan/prep_before_refactor_plan.md)
 data/
+# API keys for Docker (compose secrets)
+secrets/
 
 # Python
 venv/

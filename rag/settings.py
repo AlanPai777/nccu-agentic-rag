@@ -9,13 +9,16 @@ change a variable and see the effect.
 
 from __future__ import annotations
 
+import logging
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
 
 load_dotenv()
+
+log = logging.getLogger("rag.settings")
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -41,14 +44,30 @@ def fts_db_path() -> Path:
 class OllamaSettings:
     host: str
     model: str
-    api_key: str
+    api_key: str = field(repr=False)        # never in repr(), so a log line or a traceback that prints the object does not print the key
 
 
 def ollama_settings() -> OllamaSettings:
     """The model server. Pointing `OLLAMA_HOST` at a local server needs the model name of that server as well: the hosted service names the same
-    model with a `-cloud` suffix. An empty `OLLAMA_API_KEY` is how a local server is used, since it asks for no key."""
+    model with a `-cloud` suffix. An empty key is how a local server is used, since it asks for no key.
+
+    The key comes from the file named by `OLLAMA_API_KEY_FILE` when that file has content, otherwise from `OLLAMA_API_KEY`. The file is what Docker
+    uses (compose `secrets:`), because an environment variable shows in `docker compose config` and `docker inspect`, a file's content does not.
+    A relative path starts at the repository root. A file that cannot be read is reported in the log (the path, not the content) and the variable is used."""
+    api_key = os.environ.get("OLLAMA_API_KEY", "")
+    raw = os.environ.get("OLLAMA_API_KEY_FILE", "").strip()
+    if raw:
+        path = Path(raw).expanduser()
+        path = path if path.is_absolute() else ROOT / path
+        try:
+            from_file = path.read_text(encoding="utf-8").strip()
+        except OSError as e:
+            log.warning("OLLAMA_API_KEY_FILE %s cannot be read (%s), using OLLAMA_API_KEY", path, type(e).__name__)
+            from_file = ""
+        if from_file:
+            api_key = from_file
     return OllamaSettings(
         host=os.environ.get("OLLAMA_HOST", DEFAULT_OLLAMA_HOST),
         model=os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL),
-        api_key=os.environ.get("OLLAMA_API_KEY", ""),
+        api_key=api_key,
     )

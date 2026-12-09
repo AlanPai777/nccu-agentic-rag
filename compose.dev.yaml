@@ -1,0 +1,8 @@
+# For testing the container from this host, for example a front end run by Vite on this machine, which proxies /assistant-api to localhost:8001.
+# Opens the assistant's port on the host's loopback only (127.0.0.1), so no other machine can reach it.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d        or        make up DEV=1
+services:
+  assistant:
+    ports:
+      - "127.0.0.1:${ASSISTANT_PORT:-8001}:8001"

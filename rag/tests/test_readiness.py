@@ -86,6 +86,15 @@ class ReadinessTest(unittest.TestCase):
         rep = readiness.report(self.index(), self.tmp / "nowhere")
         self.assertEqual(names(rep, False), {"corpus_pages", "corpus_contacts"})
 
+    def test_the_report_says_whether_a_key_is_set_and_nothing_more(self):
+        with mock.patch.dict(os.environ, {"OLLAMA_API_KEY": "secret-key-123"}):
+            self.assertEqual(self.report(self.index())["info"]["model_api_key"], "set")
+        with mock.patch.dict(os.environ, {"OLLAMA_API_KEY": "", "OLLAMA_API_KEY_FILE": ""}):
+            self.assertEqual(self.report(self.index_again())["info"]["model_api_key"], "not set")
+
+    def index_again(self):
+        return it.build_index(self.tmp / "idx2.sqlite", self.inputs, log=lambda *_: None).target
+
     def test_the_report_names_the_model_server_and_never_the_key(self):
         with mock.patch.dict(os.environ, {"OLLAMA_API_KEY": "secret-key-123", "OLLAMA_HOST": "http://ollama:11434", "OLLAMA_MODEL": "gemma4:31b"}):
             rep = self.report(self.index())
@@ -97,6 +106,28 @@ class ReadinessTest(unittest.TestCase):
         before = db.read_bytes()
         self.report(db)
         self.assertEqual(db.read_bytes(), before)
+
+
+class CommandTest(unittest.TestCase):
+    """python -m rag.readiness, which docker/entrypoint.sh runs at the start."""
+
+    def run_main(self, rep):
+        import io
+        from contextlib import redirect_stderr
+        buf = io.StringIO()
+        with mock.patch.object(readiness, "report", return_value=rep), redirect_stderr(buf):
+            return readiness.main(), buf.getvalue()
+
+    def test_exit_code_0_and_a_ready_line_when_ready(self):
+        code, out = self.run_main({"ready": True, "checks": [], "warnings": [], "info": {"index_path": "/x"}})
+        self.assertEqual(code, 0)
+        self.assertIn("ready", out)
+
+    def test_exit_code_1_and_the_fix_when_not_ready(self):
+        rep = {"ready": False, "checks": [{"name": "index_file", "ok": False, "detail": "missing", "fix": "build it"}], "warnings": [], "info": {}}
+        code, out = self.run_main(rep)
+        self.assertEqual(code, 1)
+        self.assertIn("build it", out)
 
 
 class EndpointTest(unittest.TestCase):

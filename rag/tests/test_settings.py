@@ -45,5 +45,63 @@ class OllamaTest(unittest.TestCase):
         self.assertEqual((loop.OLLAMA_HOST, loop.OLLAMA_MODEL, loop.OLLAMA_API_KEY), (llm_client.OLLAMA_HOST, llm_client.OLLAMA_MODEL, llm_client.OLLAMA_API_KEY))
 
 
+
+class KeyFileTest(unittest.TestCase):
+    """The key can come from a file, which is how Docker passes it. The key in these tests is made up."""
+    KEY = "made-up-key-0123456789"
+
+    def setUp(self):
+        import tempfile
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self._tmp.name)
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def key_file(self, text, name="key"):
+        p = self.dir / name
+        p.write_text(text, encoding="utf-8")
+        return p
+
+    def got(self, **env):
+        with mock.patch.dict(os.environ, env, clear=True):
+            return settings.ollama_settings()
+
+    def test_the_file_is_read_and_its_line_end_is_dropped(self):
+        self.assertEqual(self.got(OLLAMA_API_KEY_FILE=str(self.key_file(self.KEY + "\n"))).api_key, self.KEY)
+
+    def test_the_file_wins_over_the_variable(self):
+        self.assertEqual(self.got(OLLAMA_API_KEY="from-variable", OLLAMA_API_KEY_FILE=str(self.key_file(self.KEY))).api_key, self.KEY)
+
+    def test_an_empty_file_leaves_the_variable_in_force_and_no_file_means_no_key(self):
+        empty = str(self.key_file(""))
+        self.assertEqual(self.got(OLLAMA_API_KEY="from-variable", OLLAMA_API_KEY_FILE=empty).api_key, "from-variable")
+        self.assertEqual(self.got(OLLAMA_API_KEY_FILE=empty).api_key, "")
+        self.assertEqual(self.got().api_key, "")
+
+    def test_a_file_that_cannot_be_read_falls_back_and_the_log_names_the_path_not_a_key(self):
+        missing = str(self.dir / "nope")
+        with self.assertLogs("rag.settings", level="WARNING") as logs:
+            got = self.got(OLLAMA_API_KEY="from-variable", OLLAMA_API_KEY_FILE=missing)
+        self.assertEqual(got.api_key, "from-variable")
+        self.assertIn(missing, "\n".join(logs.output))
+        self.assertNotIn("from-variable", "\n".join(logs.output))
+
+    def test_a_relative_path_starts_at_the_repository_root(self):
+        rel = "rag/tests/_key_file_for_test.txt"
+        path = settings.ROOT / rel
+        path.write_text(self.KEY, encoding="utf-8")
+        try:
+            self.assertEqual(self.got(OLLAMA_API_KEY_FILE=rel).api_key, self.KEY)
+        finally:
+            path.unlink()
+
+    def test_the_key_is_not_in_the_text_of_the_settings_object(self):
+        got = self.got(OLLAMA_API_KEY=self.KEY)
+        self.assertEqual(got.api_key, self.KEY)
+        self.assertNotIn(self.KEY, repr(got))
+        self.assertNotIn(self.KEY, str(got))
+
+
 if __name__ == "__main__":
     unittest.main()
