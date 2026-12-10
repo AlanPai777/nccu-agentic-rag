@@ -70,6 +70,11 @@ class DockerfileTest(unittest.TestCase):
     def setUp(self):
         self.text = (ROOT / "Dockerfile").read_text(encoding="utf-8")
 
+    def test_the_access_log_is_off_because_the_question_is_in_the_url(self):
+        """/ask?question=... would otherwise be written into docker logs by uvicorn, which is what the team's gateway also avoids."""
+        cmd = re.search(r"(?m)^CMD (.*)$", self.text).group(1)
+        self.assertIn("--no-access-log", cmd)
+
     def test_it_runs_as_a_user_that_is_not_root_with_one_server_process(self):
         self.assertRegex(self.text, r"(?m)^USER app$")
         cmd = re.search(r"(?m)^CMD (.*)$", self.text).group(1)
@@ -181,6 +186,14 @@ class ComposeTest(unittest.TestCase):
         cmd = svc["command"]
         self.assertEqual(cmd[cmd.index("--host") + 1], "127.0.0.1")
         self.assertIn("TEST ONLY", (ROOT / "compose.hostnet.yaml").read_text(encoding="utf-8"))
+
+    def test_every_way_of_starting_the_server_keeps_the_access_log_off(self):
+        cmd = self.load("compose.hostnet.yaml")["services"]["assistant"]["command"]
+        self.assertIn("--no-access-log", cmd)
+
+    def test_the_live_log_setting_reaches_the_container(self):
+        env = self.load("compose.yaml")["services"]["assistant"]["environment"]
+        self.assertEqual(env["LIVE_LOG"], "${LIVE_LOG:-}")
 
     def test_the_gpu_file_only_touches_ollama(self):
         self.assertEqual(list(self.load("compose.gpu.yaml")["services"]), ["ollama"])

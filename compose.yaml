@@ -25,6 +25,7 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
+      LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings
       LANGFUSE_TRACING_ENABLED: ${LANGFUSE_TRACING_ENABLED:-false}
       ASSISTANT_FRONTEND_ORIGIN: ${ASSISTANT_FRONTEND_ORIGIN:-http://localhost:3001}
     volumes:

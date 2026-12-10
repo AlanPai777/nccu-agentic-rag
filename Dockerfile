@@ -36,4 +36,5 @@ USER app
 EXPOSE 8001
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 # One process only: the conversation memory is in this process (InMemorySaver), a second worker would not see it.
-CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8001"]
+# --no-access-log: /ask carries the question in its query string, and uvicorn's access log would write every question into "docker logs".
+CMD ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8001", "--no-access-log"]

@@ -8,4 +8,4 @@ services:
   assistant:
     network_mode: host
     networks: !reset null
-    command: ["uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8001"]
+    command: ["uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8001", "--no-access-log"]
