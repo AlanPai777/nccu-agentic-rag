@@ -59,6 +59,13 @@ class ReadmeSetupTest(unittest.TestCase):
         self.assertIn("pip install -r requirements-assistant.txt", s)
         self.assertNotIn("pip install -r requirements.txt\n", s)
 
+    def test_the_gateway_snippet_forwards_only_config_and_ask(self):
+        s = text("docs/docker-operations.md")
+        self.assertIn("location = /assistant-api/config", s)
+        self.assertIn("location = /assistant-api/ask", s)
+        self.assertIn("location /assistant-api/ { return 404; }", s)
+        self.assertNotIn("rewrite ^/assistant-api/(.*)$", s)
+
     def test_the_python_path_builds_the_index_and_the_docker_path_too(self):
         s = readme_setup()
         self.assertIn("python scripts/build_index.py", s)

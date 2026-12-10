@@ -45,7 +45,7 @@ compose 專案名是 `nccu-rag`，容器名是「專案名-服務-編號」，�
 | `make index` | `docker compose -f compose.yaml --profile build-index run --rm indexer` |
 | `make ready` | `docker compose -f compose.yaml ps assistant && docker compose -f compose.yaml exec assistant python -m rag.readiness` |
 
-`/ready` 回 200 表示可以回答問題；回 503 會列出哪一項失敗與補救的指令。它只看本機的檔案（索引、語料），**不檢查模型連不連得上**，所以容器 healthy 不代表模型端點可用。`/health` 永遠回 200，只表示程序活著。
+`/ready` 回 200 表示可以回答問題；回 503 只列出哪幾項檢查失敗（名稱），**不含主機位址、檔案路徑與補救指令**，因為這個端點可能被外面看到。路徑與補救指令看 `make ready` 的輸出，或容器日誌開頭的 `NOT READY:` 行。它只看本機的檔案（索引、語料），**不檢查模型連不連得上**，所以容器 healthy 不代表模型端點可用。`/health` 永遠回 200，只表示程序活著。
 
 ## 模型連線方式
 
@@ -156,12 +156,22 @@ cd <前端資料夾> && pnpm dev                       # 前端，埠 3000，瀏
 
 **前端靠 `GET /assistant-api/config` 判斷助手有沒有上線**：回 2xx、JSON、而且 `live_available` 是布林值才算上線，否則入口標「即將推出」、助手頁顯示「服務尚未上線」。**不要改 `/config` 的回應格式**，改了入口會悄悄變成「即將推出」。後端沒開、或請求落到前端的 `index.html`（回 200 的 HTML），都會被判成未上線，這是前端刻意的設計。
 
-**部署時**走同源：前端與助手放在同一個網址底下，由 nginx 把 `/assistant-api/` 轉給助手並去掉前綴，不需要 CORS。轉發的設定草稿（**未實測**，要等有 nginx 與我們的容器同時在跑才能驗證）：
+**部署時**走同源：前端與助手放在同一個網址底下，由 nginx 轉給助手並去掉前綴，不需要 CORS。**只轉發前端用到的兩個端點**：`/config` 與 `/ask`，而且只收 GET。不要寫成整個 `/assistant-api/` 前綴都轉發，那樣 `/health`、`/ready`、FastAPI 的 `/docs` 與 `/openapi.json` 也會一起公開到外面。轉發的設定草稿（**未實測**，要等有 nginx 與我們的容器同時在跑才能驗證）：
 
 ```nginx
-location /assistant-api/ {
+location = /assistant-api/config {
+    limit_except GET { deny all; }
     set $assistant http://assistant:8001;            # 服務名稱；容器重建 IP 會變，所以要每次解析（需要 resolver 127.0.0.11）
-    rewrite ^/assistant-api/(.*)$ /$1 break;         # 用變數寫 proxy_pass 時 nginx 不會自動去掉前綴
+    rewrite ^ /config break;                         # 用變數寫 proxy_pass 時 nginx 不會自動改路徑，所以明寫
+    proxy_pass $assistant;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+}
+
+location = /assistant-api/ask {
+    limit_except GET { deny all; }
+    set $assistant http://assistant:8001;
+    rewrite ^ /ask break;
     proxy_pass $assistant;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
@@ -170,7 +180,11 @@ location /assistant-api/ {
     proxy_read_timeout 900s;                         # 一題可能跑好幾分鐘
     proxy_send_timeout 900s;
 }
+
+location /assistant-api/ { return 404; }             # 其餘一律不轉發（/health、/ready、/docs、/openapi.json）
 ```
+
+`rewrite ^ /ask break;` 不會丟掉查詢字串（`?question=...`），nginx 會把原本的參數接在改寫後的路徑後面。`/health` 與 `/ready` 給容器自己的檢查與 `make ready` 用，不需要經過 gateway。
 
 兩個 compose 專案要接在同一個網路上：我們的網路固定叫 `nccu-rag`。對方的 compose 在最上層宣告 `networks: { nccu-rag: { external: true } }`，並讓 nginx 所在的那個服務也加入這個網路（`networks: [default, nccu-rag]`），就能用服務名稱 `assistant:8001` 連。`location` 裡不要再寫 `add_header`，否則 server 層的標頭（例如 CSP）不會繼承。
 
@@ -194,7 +208,7 @@ location /assistant-api/ {
 | 2 | `.env` 需要時設 `OLLAMA_MODEL`、`NCCU_NETWORK` | 預設 `gemma4:31b`（他們 `.env.example` 的範例）與 `nccu_default` |
 | 3 | `make up COURSE=1` | 加入他們的網路，用 `http://nccu-llm.internal:11435`。**不要用容器名稱** `nccu-llm-tunnel`：Ollama 只聽 loopback 時，只放行 `localhost`、IP 與 `.internal`、`.local` 結尾的名稱，其他名稱回 403 |
 | 4 | `make ready`，再從他們的 gateway 容器連一次：`docker exec <專案>-web wget -qO- http://nccu-assistant:8001/config` | 預期回 `{"live_available":...,"snapshot_date":...}`。我們的服務在他們網路裡的別名是 `nccu-assistant` |
-| 5 | 把 gateway 的 `/assistant-api/` 換成上一節的轉發片段，`proxy_pass` 的位址用 `http://nccu-assistant:8001` | **他們的 CD 在 PR 合併後就會部署**，先確認步驟 4 通了再合併 |
+| 5 | 把 gateway 的 `/assistant-api/` 占位換成上一節的三個 `location`（兩個精確比對加一個 404），`set $assistant` 的位址用 `http://nccu-assistant:8001` | **他們的 CD 在 PR 合併後就會部署**，先確認步驟 4 通了再合併 |
 | 6 | 開網站的 `/assistant`，問「出納組電話幾號」 | 入口應該自動從「即將推出」變成可用，前端不用改 |
 
 沒有金鑰：隧道接的是本機的 Ollama，不需要。助手在沒有金鑰時不送 `Authorization` 標頭。
@@ -221,6 +235,7 @@ location /assistant-api/ {
 | 提問會不會被記下來 | 容器日誌**不記**：存取紀錄是關的（`--no-access-log`，否則 `/ask?question=...` 會整行寫進 `docker logs`）。`LLM_LOG` 只印數字，`LIVE_LOG` 只印學校頁面的網址與耗時。錯誤事件只送例外類別名稱，詳細內容在容器日誌 | 不經 Docker 直接跑 `python server.py` 時，終端機仍會印出含提問的存取紀錄 |
 | 金鑰 | 只放 `.env`。雲端模式由 compose 以檔案交給容器（`/run/secrets/ollama_api_key`），容器的環境變數裡沒有金鑰 | `docker compose config` 與 `docker inspect` 會把環境變數展開，所以只用 `config -q`，不要把未過濾的輸出貼出去。曾經發生過一次 |
 | 查現場 | 請求從這台主機的 IP 發出。User-Agent 自稱 `NCCU-Edu-Crawler/1.0`，是沿用爬蟲專案的寫法，不是這個系統自己的身分。只連學校網域的白名單，不跟隨導向到白名單之外 | `LIVE_FETCH=off` 是總開關，設了就永遠不連學校網站 |
+| 公開的端點 | gateway 只轉發 `/config` 與 `/ask`；`/ready` 的回應不含模型主機、路徑、檢查細節與金鑰旗標（只有 `model_endpoint`：`hosted` 或 `custom`） | 前綴整段轉發會公開 `/health`、`/ready`、`/docs`、`/openapi.json`。兩者都靠測試釘住（`test_public_endpoints.py`），gateway 片段未實測 |
 | 映像 | 非 root。不含 `.env`、`output/`、`data/`、`secrets`、`.git`（`.dockerignore`） | |
 | 資料夾權限 | `data/cache` 要寫得進去 | 容器以 `APP_UID` 執行。資料夾由 Docker 自己建立時會是 root，所以先用 `make init` 建。放在 Windows 磁碟（NTFS）上時 `chmod` 沒有效果 |
 | `compose.hostnet.yaml` | 只供測試 | 容器沒有網路隔離，見「SSH 隧道與測試用的 hostnet」 |
