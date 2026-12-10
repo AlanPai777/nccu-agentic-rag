@@ -22,7 +22,7 @@ def configured_names() -> str:
     return text(".env.example", "compose.yaml", "compose.cloud.yaml", "compose.course.yaml", "compose.dev.yaml", "compose.hostnet.yaml", "Makefile")
 
 
-VAR = re.compile(r"\b(OLLAMA_[A-Z_]+|LIVE_[A-Z_]+|LLM_LOG|DATA_DIR|OUTPUT_DIR|INDEX_FILE|APP_UID|APP_GID|ASSISTANT_PORT|NCCU_NETWORK|NCCU_FTS_DB|"
+VAR = re.compile(r"\b(OLLAMA_[A-Z_]+|OPENAI_[A-Z_]+|LLM_PROTOCOL|LLM_EXTRA|LIVE_[A-Z_]+|LLM_LOG|DATA_DIR|OUTPUT_DIR|INDEX_FILE|APP_UID|APP_GID|ASSISTANT_PORT|NCCU_NETWORK|NCCU_FTS_DB|"
                  r"ASSISTANT_FRONTEND_ORIGIN|LANGFUSE_TRACING_ENABLED)\b")
 
 

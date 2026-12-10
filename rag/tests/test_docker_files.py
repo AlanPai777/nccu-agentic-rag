@@ -10,10 +10,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 # Imported only by paths the image leaves out, see the header of requirements-assistant.txt
-LEFT_OUT = {"fitz", "pytesseract", "PIL", "openai", "langchain_openai", "llama_index"}
+LEFT_OUT = {"fitz", "pytesseract", "PIL", "llama_index"}
 ASSISTANT_CODE = ["rag/agentic", "rag/live", "rag/capabilities"]
 ASSISTANT_FILES = ["server.py", "agentic_rag.py", "rag/router.py", "rag/domain_router.py", "rag/agent_tools.py", "rag/preprocess.py", "rag/keyword_store.py",
-                   "rag/settings.py", "rag/index_tools.py", "rag/readiness.py", "rag/llm_client.py", "rag/skills/office_lookup_skill.py"]
+                   "rag/settings.py", "rag/chat_model.py", "rag/index_tools.py", "rag/readiness.py", "rag/llm_client.py", "rag/skills/office_lookup_skill.py"]
 
 
 def norm(name: str) -> str:
@@ -195,6 +195,21 @@ class ComposeTest(unittest.TestCase):
         env = self.load("compose.yaml")["services"]["assistant"]["environment"]
         self.assertEqual(env["LIVE_LOG"], "${LIVE_LOG:-}")
         self.assertEqual(env["LLM_LOG"], "${LLM_LOG:-}")
+
+    def test_the_openai_protocol_settings_reach_the_container_and_its_key_does_not(self):
+        env = self.load("compose.yaml")["services"]["assistant"]["environment"]
+        for name in ("LLM_PROTOCOL", "OPENAI_BASE_URL", "OPENAI_MODEL", "LLM_EXTRA"):
+            self.assertEqual(env[name], "${%s:-}" % name)       # empty means unset: the Ollama default stays
+        for name in ("compose.yaml", "compose.cloud.yaml", "compose.dev.yaml", "compose.gpu.yaml", "compose.hostnet.yaml", "compose.course.yaml"):
+            for svc in (self.load(name).get("services") or {}).values():
+                self.assertNotIn("OPENAI_API_KEY", svc.get("environment") or {}, name)
+
+    def test_the_example_env_does_not_switch_the_protocol_on_and_quotes_the_json(self):
+        text = (ROOT / ".env.example").read_text(encoding="utf-8")
+        active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        for name in ("LLM_PROTOCOL", "OPENAI_BASE_URL", "OPENAI_MODEL", "LLM_EXTRA", "OPENAI_API_KEY"):
+            self.assertNotIn(name, active)
+        self.assertIn("# LLM_EXTRA='{", text)
 
     def test_the_ollama_of_compose_gets_a_context_window_that_holds_a_whole_question(self):
         """A single call can carry 15,000 tokens or more, and an Ollama with the usual window of 4096 cuts the start of the prompt without saying so."""

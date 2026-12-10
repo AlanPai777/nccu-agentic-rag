@@ -16,7 +16,7 @@ from dotenv import load_dotenv
 from langfuse import observe, get_client
 
 from rag import llm_usage
-from rag.settings import ollama_settings
+from rag.settings import llm_protocol, ollama_settings, openai_settings
 
 load_dotenv()
 
@@ -38,6 +38,8 @@ OPENROUTER_MODEL   = os.environ.get("OPENROUTER_MODEL", "google/gemma-4-31b-it:f
 
 def get_active_model() -> str:
     """Return the currently configured model name."""
+    if llm_protocol() == "openai":
+        return openai_settings().model
     return OPENROUTER_MODEL if PROVIDER == "openrouter" else OLLAMA_MODEL
 
 
@@ -74,6 +76,8 @@ def chat_with_tools(
         [{"role": "system", "content": system_prompt}] + messages
         if system_prompt else messages
     )
+    if llm_protocol() == "openai":          # LLM_PROTOCOL wins over LLM_PROVIDER: one setting moves every model call of the graph
+        return _openai_chat(full_messages, tools, max_tokens)
     if PROVIDER == "openrouter":
         return _openrouter_chat(full_messages, tools, max_tokens)
     return _ollama_chat(full_messages, tools, max_tokens)
@@ -224,6 +228,48 @@ def _openrouter_chat(
         for tc in msg.tool_calls
     ]
     return content, normalized
+
+
+# ── Any OpenAI compatible server (LLM_PROTOCOL=openai, rag/settings.py) ────────────────────────────────────────────
+
+def _openai_chat(
+    messages: list[dict],
+    tools: list[dict],
+    max_tokens: int | None,
+) -> tuple[str | None, list | None]:
+    from openai import OpenAI
+
+    s = openai_settings()
+    client = OpenAI(base_url=s.base_url, api_key=s.api_key)
+    # Same rule as the Ollama path: no limit asked means 8192, never "unlimited" (answers run 1000-2000 tokens, and a hosted API may refuse -1).
+    kwargs: dict = {"model": s.model, "messages": messages, "max_tokens": 8192 if max_tokens is None else max_tokens}
+    if s.extra:
+        kwargs["extra_body"] = s.extra          # e.g. {"chat_template_kwargs": {"enable_thinking": false}} for llama-server
+    if tools:
+        kwargs["tools"] = tools
+        kwargs["tool_choice"] = "auto"
+
+    response = client.chat.completions.create(**kwargs)
+    msg = response.choices[0].message
+    content = msg.content or None
+
+    if response.usage:
+        llm_usage.record(s.model, response.usage.prompt_tokens, response.usage.completion_tokens, source="llm_client")
+        get_client().update_current_generation(
+            model=s.model,
+            usage_details={
+                "prompt_tokens": response.usage.prompt_tokens,
+                "completion_tokens": response.usage.completion_tokens,
+                "total_tokens": response.usage.total_tokens,
+            },
+        )
+
+    if not msg.tool_calls:
+        return content, None
+    return content, [
+        {"id": tc.id, "type": "function", "function": {"name": tc.function.name, "arguments": tc.function.arguments}}
+        for tc in msg.tool_calls
+    ]
 
 
 # ── Framework helpers (Prototype 2 & 3) ──────────────────────────────────────

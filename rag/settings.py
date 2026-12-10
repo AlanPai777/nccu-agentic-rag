@@ -9,6 +9,7 @@ change a variable and see the effect.
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 from dataclasses import dataclass, field
@@ -78,3 +79,61 @@ def ollama_settings() -> OllamaSettings:
         model=os.environ.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL),
         api_key=api_key,
     )
+
+
+# ---- The other model protocol: any server that speaks the OpenAI chat API (llama.cpp's llama-server, vLLM, LM Studio, ...) -----------------------------
+# `LLM_PROTOCOL` picks the one the graph uses. The default is `ollama`, so nothing changes until it is set to `openai`.
+PROTOCOLS = ("ollama", "openai")
+NO_KEY_PLACEHOLDER = "none"                  # the OpenAI client refuses an empty key, and a local llama-server ignores whatever it gets
+
+
+class SettingsError(ValueError):
+    """A setting is present but unusable. The program should refuse to start rather than fall back to something else."""
+
+
+def llm_protocol() -> str:
+    raw = os.environ.get("LLM_PROTOCOL", "").strip().lower()
+    if not raw:
+        return "ollama"
+    if raw not in PROTOCOLS:
+        raise SettingsError(f"LLM_PROTOCOL must be one of {', '.join(PROTOCOLS)} (got {raw!r})")
+    return raw
+
+
+@dataclass(frozen=True)
+class OpenAISettings:
+    base_url: str                            # ends in /v1, e.g. http://127.0.0.1:18081/v1
+    model: str
+    api_key: str = field(repr=False)
+    extra: dict = field(default_factory=dict)  # sent in the request body as extra fields, e.g. {"chat_template_kwargs": {"enable_thinking": false}}
+
+
+def openai_settings() -> OpenAISettings:
+    """The OpenAI compatible server. `OPENAI_BASE_URL` and `OPENAI_MODEL` have no default (there is no sensible one), so asking for this protocol
+    without them is an error. A missing key becomes a placeholder. `LLM_EXTRA` is a JSON object of extra request fields; text that is not a JSON
+    object is an error, because ignoring it would silently change how the model behaves."""
+    base_url = os.environ.get("OPENAI_BASE_URL", "").strip()
+    model = os.environ.get("OPENAI_MODEL", "").strip()
+    if not base_url or not model:
+        raise SettingsError("LLM_PROTOCOL=openai needs OPENAI_BASE_URL and OPENAI_MODEL")
+    raw_extra = os.environ.get("LLM_EXTRA", "").strip()
+    extra: dict = {}
+    if raw_extra:
+        try:
+            extra = json.loads(raw_extra)
+        except json.JSONDecodeError as e:
+            raise SettingsError(f"LLM_EXTRA is not valid JSON ({e.msg} at position {e.pos})") from None   # not the text itself: it may hold a secret
+        if not isinstance(extra, dict):
+            raise SettingsError("LLM_EXTRA must be a JSON object")
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    raw = os.environ.get("OPENAI_API_KEY_FILE", "").strip()      # a file, like OLLAMA_API_KEY_FILE: an environment variable shows in `docker inspect`
+    if raw:
+        path = Path(raw).expanduser()
+        path = path if path.is_absolute() else ROOT / path
+        try:
+            from_file = path.read_text(encoding="utf-8").strip()
+        except OSError as e:
+            log.warning("OPENAI_API_KEY_FILE %s cannot be read (%s), using OPENAI_API_KEY", path, type(e).__name__)
+            from_file = ""
+        api_key = from_file or api_key
+    return OpenAISettings(base_url=base_url, model=model, api_key=api_key or NO_KEY_PLACEHOLDER, extra=extra)

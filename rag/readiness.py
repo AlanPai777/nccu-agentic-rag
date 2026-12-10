@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from rag.index_tools import SCHEMA_VERSION
-from rag.settings import ROOT, fts_db_path, ollama_settings
+from rag.settings import NO_KEY_PLACEHOLDER, ROOT, SettingsError, fts_db_path, llm_protocol, ollama_settings, openai_settings
 
 OUTPUT_DIR = ROOT / "output"
 HOSTED_OLLAMA = "https://ollama.com"
@@ -94,7 +94,7 @@ def public_view(rep: dict) -> dict:
     """The part of a report that may leave the machine over HTTP (`GET /ready`): ready or not, the name and result of each check, the warnings, and a few
     harmless facts. No host name, no path (a check's `detail` carries one even when it passes), no fix text, no key flag. The full report stays
     in `make ready` and in the container log."""
-    keep = ("index_records", "index_schema_version", "model", "model_endpoint", "live_available")
+    keep = ("llm_protocol", "index_records", "index_schema_version", "model", "model_endpoint", "live_available")
     return {
         "ready": rep["ready"],
         "checks": [{"name": c["name"], "ok": c["ok"]} for c in rep.get("checks", [])],
@@ -103,14 +103,31 @@ def public_view(rep: dict) -> dict:
     }
 
 
+def _model_info() -> tuple[dict, list[Check]]:
+    """Which model server the program will use, for the report. A setting that cannot be used is a failed check (not a traceback), so the container
+    log says what to change. Whether a key is set is reported, never the key."""
+    try:
+        protocol = llm_protocol()
+        if protocol == "openai":
+            s = openai_settings()
+            # An OpenAI compatible server is never "hosted" in the sense of endpoint_kind (that names the Ollama service)
+            return {"llm_protocol": protocol, "model_host": s.base_url, "model_endpoint": "custom", "model": s.model,
+                    "model_api_key": "set" if s.api_key != NO_KEY_PLACEHOLDER else "not set"}, []
+        o = ollama_settings()
+        return {"llm_protocol": protocol, "model_host": o.host, "model_endpoint": endpoint_kind(o.host), "model": o.model,
+                "model_api_key": "set" if o.api_key else "not set"}, []
+    except SettingsError as e:
+        return {"model_api_key": "not set"}, [Check("model_settings", False, str(e), "Fix LLM_PROTOCOL, OPENAI_BASE_URL, OPENAI_MODEL or LLM_EXTRA in .env (see .env.example)")]
+
+
 def report(db: Path | None = None, output_dir: Path | None = None, extra_info: dict | None = None) -> dict:
     """{"ready": bool, "checks": [...], "warnings": [...], "info": {...}}. Ready means every check passed. The model server's name is reported,
     its key never is."""
     idx_checks, warnings, info = _index_checks(Path(db) if db else fts_db_path())
     checks = idx_checks + _corpus_checks(Path(output_dir) if output_dir else OUTPUT_DIR)
-    ollama = ollama_settings()
-    # Whether a key is set, never the key
-    info.update({"model_host": ollama.host, "model_endpoint": endpoint_kind(ollama.host), "model": ollama.model, "model_api_key": "set" if ollama.api_key else "not set", **(extra_info or {})})
+    model_info, model_checks = _model_info()
+    checks += model_checks
+    info.update({**model_info, **(extra_info or {})})
     return {
         "ready": all(c.ok for c in checks),
         "checks": [{"name": c.name, "ok": c.ok, "detail": c.detail, **({"fix": c.fix} if c.fix else {})} for c in checks],

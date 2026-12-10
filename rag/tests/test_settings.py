@@ -138,3 +138,83 @@ class HeadersTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProtocolTest(unittest.TestCase):
+    def test_the_default_is_ollama_so_nothing_changes_until_it_is_set(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(settings.llm_protocol(), "ollama")
+        with mock.patch.dict(os.environ, {"LLM_PROTOCOL": "  "}, clear=True):
+            self.assertEqual(settings.llm_protocol(), "ollama")
+
+    def test_openai_is_accepted_in_any_case_and_anything_else_refuses(self):
+        with mock.patch.dict(os.environ, {"LLM_PROTOCOL": "OpenAI"}, clear=True):
+            self.assertEqual(settings.llm_protocol(), "openai")
+        with mock.patch.dict(os.environ, {"LLM_PROTOCOL": "openia"}, clear=True):
+            with self.assertRaises(settings.SettingsError):
+                settings.llm_protocol()
+
+    def test_the_ollama_settings_are_not_touched_by_the_new_variables(self):
+        env = {"LLM_PROTOCOL": "openai", "OPENAI_BASE_URL": "http://x/v1", "OPENAI_MODEL": "m", "LLM_EXTRA": "{}"}
+        with mock.patch.dict(os.environ, env, clear=True):
+            got = settings.ollama_settings()
+        self.assertEqual((got.host, got.model, got.api_key), ("https://ollama.com", "gemma4:31b-cloud", ""))
+
+
+class OpenAISettingsTest(unittest.TestCase):
+    BASE = {"OPENAI_BASE_URL": "http://127.0.0.1:18081/v1", "OPENAI_MODEL": "qwen3.8-flash-next"}
+
+    def get(self, **more):
+        with mock.patch.dict(os.environ, {**self.BASE, **more}, clear=True):
+            return settings.openai_settings()
+
+    def test_url_and_model_are_read_and_a_missing_key_becomes_the_placeholder(self):
+        got = self.get()
+        self.assertEqual((got.base_url, got.model, got.api_key, got.extra), ("http://127.0.0.1:18081/v1", "qwen3.8-flash-next", "none", {}))
+
+    def test_a_key_is_used_and_is_not_in_the_text_of_the_object(self):
+        got = self.get(OPENAI_API_KEY="sk-made-up-123")
+        self.assertEqual(got.api_key, "sk-made-up-123")
+        self.assertNotIn("sk-made-up-123", repr(got))
+
+    def test_without_url_or_model_it_refuses(self):
+        for env in ({}, {"OPENAI_BASE_URL": "http://x/v1"}, {"OPENAI_MODEL": "m"}):
+            with self.subTest(env=env), mock.patch.dict(os.environ, env, clear=True):
+                with self.assertRaises(settings.SettingsError):
+                    settings.openai_settings()
+
+    def test_extra_is_a_json_object(self):
+        got = self.get(LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}')
+        self.assertEqual(got.extra, {"chat_template_kwargs": {"enable_thinking": False}})
+
+    def test_bad_extra_refuses_and_the_message_does_not_repeat_the_text(self):
+        for bad in ("{not json", "[1, 2]", '"text"'):
+            with self.subTest(bad=bad):
+                with self.assertRaises(settings.SettingsError) as cm:
+                    self.get(LLM_EXTRA=bad)
+                self.assertNotIn("not json", str(cm.exception))
+
+
+class OpenAIKeyFileTest(unittest.TestCase):
+    BASE = {"OPENAI_BASE_URL": "http://x/v1", "OPENAI_MODEL": "m"}
+
+    def got(self, **env):
+        with mock.patch.dict(os.environ, {**self.BASE, **env}, clear=True):
+            return settings.openai_settings()
+
+    def test_the_file_is_read_and_wins_over_the_variable(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "k"
+            f.write_text("from-file-1\n", encoding="utf-8")
+            self.assertEqual(self.got(OPENAI_API_KEY="from-variable", OPENAI_API_KEY_FILE=str(f)).api_key, "from-file-1")
+            f.write_text("", encoding="utf-8")
+            self.assertEqual(self.got(OPENAI_API_KEY="from-variable", OPENAI_API_KEY_FILE=str(f)).api_key, "from-variable")
+            self.assertEqual(self.got(OPENAI_API_KEY_FILE=str(f)).api_key, "none")
+
+    def test_a_missing_file_falls_back_and_the_log_names_the_path_only(self):
+        with self.assertLogs("rag.settings", level="WARNING") as logs:
+            got = self.got(OPENAI_API_KEY="from-variable", OPENAI_API_KEY_FILE="/nope/k")
+        self.assertEqual(got.api_key, "from-variable")
+        self.assertIn("/nope/k", "\n".join(logs.output))
+        self.assertNotIn("from-variable", "\n".join(logs.output))

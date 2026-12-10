@@ -9,7 +9,8 @@ from __future__ import annotations
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langfuse import observe, get_client
 
-from rag.agentic.nodes.loop import _llm
+from rag.agentic.nodes.loop import _llm, PROTOCOL
+from rag.chat_model import with_answer_limit
 from rag.agentic.state import AgentState
 from rag.capabilities.recent import registry as _recent_registry
 from rag.capabilities.recent.message import ANSWER_RULES as _RECENT_ANSWER_RULES, has_recent_message, suggestions
@@ -61,7 +62,7 @@ def _invoke_synthesis_llm(prompt: str):
     # (server.py's langgraph_node=="synthesis_node" filter keys off which
     # graph node is executing, not which plain Python function issues the
     # .invoke() call, so wrapping it here doesn't change SSE behavior).
-    resp = _llm.bind(options={"num_predict": 8192}).invoke([HumanMessage(content=prompt)])
+    resp = with_answer_limit(_llm, PROTOCOL).invoke([HumanMessage(content=prompt)])
     usage = resp.usage_metadata or {}
     get_client().update_current_generation(
         model=resp.response_metadata.get("model_name"),

@@ -19,7 +19,8 @@ from langfuse import observe, get_client
 
 from rag.domain_router import _layer1_match, layer2_candidates, is_ambiguous
 from rag.llm_usage import UsageCallback
-from rag.settings import ollama_settings
+from rag.chat_model import build_openai_llm
+from rag.settings import llm_protocol, ollama_settings, openai_settings
 from rag.agentic.state import AgentState
 from rag.agentic.logic.rewrite import _rewrite_query, _render_messages
 from rag.agentic.logic.form_extraction import _FORM_MARKER_RE
@@ -48,7 +49,15 @@ def _build_llm(settings) -> ChatOllama:
                       callbacks=[UsageCallback(settings.model)])
 
 
-_llm = _build_llm(_ollama)
+# Which protocol the graph speaks (LLM_PROTOCOL, default ollama: then nothing below differs from before). ACTIVE_MODEL is the name of the model in use.
+PROTOCOL = llm_protocol()
+if PROTOCOL == "openai":
+    _openai = openai_settings()
+    ACTIVE_MODEL = _openai.model
+    _llm = build_openai_llm(_openai)
+else:
+    ACTIVE_MODEL = _ollama.model
+    _llm = _build_llm(_ollama)
 _llm_with_tools = _llm.bind_tools(TOOLS)
 
 _AGENT_SYSTEM = """你是政大學務問答系統的搜尋agent，任務是找到能回答使用者問題所需的頁面內容。**你不負責撰寫最終答案**——決定不再需要任何工具之後，系統會另外用你已經找到的全部內容生成最終答案，你這一輪的文字回覆不會被使用，不需要在意寫得像不像答案。
@@ -132,7 +141,7 @@ def _invoke_agent_llm(messages: list):
     resp = _llm_with_tools.invoke(messages)
     usage = resp.usage_metadata or {}
     get_client().update_current_generation(
-        model=resp.response_metadata.get("model_name") or OLLAMA_MODEL,
+        model=resp.response_metadata.get("model_name") or ACTIVE_MODEL,
         usage_details={
             "prompt_tokens": usage.get("input_tokens", 0),
             "completion_tokens": usage.get("output_tokens", 0),

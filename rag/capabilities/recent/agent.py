@@ -79,7 +79,7 @@ def _invoke_llm(messages: list):
     resp = _llm_with_tools.invoke(messages)
     usage = resp.usage_metadata or {}
     get_client().update_current_generation(
-        model=resp.response_metadata.get("model_name") or general.OLLAMA_MODEL,
+        model=resp.response_metadata.get("model_name") or general.ACTIVE_MODEL,
         usage_details={
             "prompt_tokens": usage.get("input_tokens", 0),
             "completion_tokens": usage.get("output_tokens", 0),

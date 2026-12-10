@@ -23,6 +23,12 @@ services:
       # No service here gets the key as an environment variable, which would show in "docker compose config" and "docker inspect".
       OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
+      # The other model protocol: any server that speaks the OpenAI chat API (llama-server, vLLM). LLM_PROTOCOL=openai replaces the OLLAMA_* settings above
+      # for every model call. LLM_EXTRA is JSON, keep a key out of it. A key for such a server is not passed here (see docs/docker-operations.md).
+      LLM_PROTOCOL: ${LLM_PROTOCOL:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      LLM_EXTRA: ${LLM_EXTRA:-}
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings
