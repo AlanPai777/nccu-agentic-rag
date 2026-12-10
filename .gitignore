@@ -18,6 +18,8 @@ rag/fts_proto3.db
 data/
 # API keys for Docker (compose secrets)
 secrets/
+# Notes about one particular host (names, accounts, key locations), see docs/docker-operations.md
+docs/docker-operations.local.md
 
 # Python
 venv/

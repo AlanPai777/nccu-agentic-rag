@@ -1,0 +1,29 @@
+# Joins the deployment of the course team (CourseLangChain-all) and uses the Ollama they already reach through their ssh tunnel (nccu-llm-tunnel).
+#
+#   docker compose -f compose.yaml -f compose.course.yaml up -d        or        make up COURSE=1
+#
+# What it does:
+#   - The assistant joins the network of their compose project (default name nccu_default, the project is called "nccu"), where their gateway
+#     reaches it as http://nccu-assistant:8001 and where their tunnel is called nccu-llm.internal.
+#   - OLLAMA_HOST defaults to http://nccu-llm.internal:11435 and OLLAMA_MODEL to gemma4:31b (the example in their .env.example). Both can be set in .env.
+#     Use this name and not the container name: an Ollama that listens on loopback only answers 403 to a Host header other than localhost, an IP or a
+#     name ending in .internal or .local.
+#   - No key: the tunnel goes to a local Ollama. The context window is a setting of THEIR Ollama (OLLAMA_CONTEXT_LENGTH), not of this program.
+#
+# NOT TESTED: the machine this was written on has no access to their network. It is checked for its syntax and merged settings only. See
+# docs/docker-operations.md, "接進課程團隊的部署".
+services:
+  assistant:
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://nccu-llm.internal:11435}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
+    networks:
+      rag: {}
+      nccu:
+        aliases: [nccu-assistant]
+
+networks:
+  nccu:
+    # The network of the other compose project. It must exist: start their stack first.
+    name: ${NCCU_NETWORK:-nccu_default}
+    external: true

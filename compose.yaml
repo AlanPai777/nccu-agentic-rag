@@ -60,6 +60,9 @@ services:
     image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
     profiles: [local-model]
     restart: unless-stopped
+    environment:
+      # Ollama's own default window is small (4096 on most machines) and it cuts the prompt silently. See .env.example.
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-32768}
     volumes:
       - ollama-models:/root/.ollama
     networks: [rag]

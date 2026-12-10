@@ -196,6 +196,41 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual(env["LIVE_LOG"], "${LIVE_LOG:-}")
         self.assertEqual(env["LLM_LOG"], "${LLM_LOG:-}")
 
+    def test_the_ollama_of_compose_gets_a_context_window_that_holds_a_whole_question(self):
+        """A single call can carry 15,000 tokens or more, and an Ollama with the usual window of 4096 cuts the start of the prompt without saying so."""
+        env = self.load("compose.yaml")["services"]["ollama"]["environment"]
+        self.assertEqual(env["OLLAMA_CONTEXT_LENGTH"], "${OLLAMA_CONTEXT_LENGTH:-32768}")
+
+    def test_the_example_env_leaves_the_model_server_to_the_defaults(self):
+        """After "cp .env.example .env" the local Ollama of compose.yaml must still be the default, so the hosted host and model stay comments there."""
+        active = [ln.split("=", 1)[0] for ln in (ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+                  if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        self.assertNotIn("OLLAMA_HOST", active)
+        self.assertNotIn("OLLAMA_MODEL", active)
+
+    def test_the_course_file_joins_the_other_network_and_uses_their_ollama_by_its_internal_name(self):
+        c = self.load("compose.course.yaml")
+        svc = c["services"]["assistant"]
+        self.assertEqual(svc["networks"]["nccu"]["aliases"], ["nccu-assistant"])
+        self.assertIn("rag", svc["networks"])                      # still on its own network, the indexer and the dev port keep working
+        self.assertEqual(c["networks"]["nccu"], {"name": "${NCCU_NETWORK:-nccu_default}", "external": True})
+        self.assertEqual(svc["environment"]["OLLAMA_HOST"], "${OLLAMA_HOST:-http://nccu-llm.internal:11435}")
+        self.assertEqual(svc["environment"]["OLLAMA_MODEL"], "${OLLAMA_MODEL:-gemma4:31b}")
+        self.assertNotIn("ports", svc)
+        self.assertNotIn("OLLAMA_API_KEY", svc["environment"])
+
+    def test_the_course_file_does_not_use_the_container_name_of_their_tunnel(self):
+        """An Ollama on loopback answers 403 to a Host header that is not localhost, an IP, or a name ending in .internal or .local."""
+        text = (ROOT / "compose.course.yaml").read_text(encoding="utf-8")
+        self.assertIn("nccu-llm.internal", text)
+        self.assertNotIn("http://nccu-llm-tunnel", text)
+
+    def test_make_up_course_adds_the_course_file_and_refuses_to_mix_with_cloud(self):
+        mk = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("$(if $(COURSE),-f compose.course.yaml)", mk)
+        self.assertIn("$(and $(CLOUD),$(COURSE))", mk)
+        self.assertIn("$(error", mk)
+
     def test_the_gpu_file_only_touches_ollama(self):
         self.assertEqual(list(self.load("compose.gpu.yaml")["services"]), ["ollama"])
 
