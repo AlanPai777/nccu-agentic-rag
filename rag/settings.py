@@ -125,4 +125,15 @@ def openai_settings() -> OpenAISettings:
             raise SettingsError(f"LLM_EXTRA is not valid JSON ({e.msg} at position {e.pos})") from None   # not the text itself: it may hold a secret
         if not isinstance(extra, dict):
             raise SettingsError("LLM_EXTRA must be a JSON object")
-    return OpenAISettings(base_url=base_url, model=model, api_key=os.environ.get("OPENAI_API_KEY", "").strip() or NO_KEY_PLACEHOLDER, extra=extra)
+    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    raw = os.environ.get("OPENAI_API_KEY_FILE", "").strip()      # a file, like OLLAMA_API_KEY_FILE: an environment variable shows in `docker inspect`
+    if raw:
+        path = Path(raw).expanduser()
+        path = path if path.is_absolute() else ROOT / path
+        try:
+            from_file = path.read_text(encoding="utf-8").strip()
+        except OSError as e:
+            log.warning("OPENAI_API_KEY_FILE %s cannot be read (%s), using OPENAI_API_KEY", path, type(e).__name__)
+            from_file = ""
+        api_key = from_file or api_key
+    return OpenAISettings(base_url=base_url, model=model, api_key=api_key or NO_KEY_PLACEHOLDER, extra=extra)

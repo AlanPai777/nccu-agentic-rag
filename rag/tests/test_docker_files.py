@@ -196,6 +196,21 @@ class ComposeTest(unittest.TestCase):
         self.assertEqual(env["LIVE_LOG"], "${LIVE_LOG:-}")
         self.assertEqual(env["LLM_LOG"], "${LLM_LOG:-}")
 
+    def test_the_openai_protocol_settings_reach_the_container_and_its_key_does_not(self):
+        env = self.load("compose.yaml")["services"]["assistant"]["environment"]
+        for name in ("LLM_PROTOCOL", "OPENAI_BASE_URL", "OPENAI_MODEL", "LLM_EXTRA"):
+            self.assertEqual(env[name], "${%s:-}" % name)       # empty means unset: the Ollama default stays
+        for name in ("compose.yaml", "compose.cloud.yaml", "compose.dev.yaml", "compose.gpu.yaml", "compose.hostnet.yaml", "compose.course.yaml"):
+            for svc in (self.load(name).get("services") or {}).values():
+                self.assertNotIn("OPENAI_API_KEY", svc.get("environment") or {}, name)
+
+    def test_the_example_env_does_not_switch_the_protocol_on_and_quotes_the_json(self):
+        text = (ROOT / ".env.example").read_text(encoding="utf-8")
+        active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        for name in ("LLM_PROTOCOL", "OPENAI_BASE_URL", "OPENAI_MODEL", "LLM_EXTRA", "OPENAI_API_KEY"):
+            self.assertNotIn(name, active)
+        self.assertIn("# LLM_EXTRA='{", text)
+
     def test_the_ollama_of_compose_gets_a_context_window_that_holds_a_whole_question(self):
         """A single call can carry 15,000 tokens or more, and an Ollama with the usual window of 4096 cuts the start of the prompt without saying so."""
         env = self.load("compose.yaml")["services"]["ollama"]["environment"]

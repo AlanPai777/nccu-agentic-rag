@@ -193,3 +193,28 @@ class OpenAISettingsTest(unittest.TestCase):
                 with self.assertRaises(settings.SettingsError) as cm:
                     self.get(LLM_EXTRA=bad)
                 self.assertNotIn("not json", str(cm.exception))
+
+
+class OpenAIKeyFileTest(unittest.TestCase):
+    BASE = {"OPENAI_BASE_URL": "http://x/v1", "OPENAI_MODEL": "m"}
+
+    def got(self, **env):
+        with mock.patch.dict(os.environ, {**self.BASE, **env}, clear=True):
+            return settings.openai_settings()
+
+    def test_the_file_is_read_and_wins_over_the_variable(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "k"
+            f.write_text("from-file-1\n", encoding="utf-8")
+            self.assertEqual(self.got(OPENAI_API_KEY="from-variable", OPENAI_API_KEY_FILE=str(f)).api_key, "from-file-1")
+            f.write_text("", encoding="utf-8")
+            self.assertEqual(self.got(OPENAI_API_KEY="from-variable", OPENAI_API_KEY_FILE=str(f)).api_key, "from-variable")
+            self.assertEqual(self.got(OPENAI_API_KEY_FILE=str(f)).api_key, "none")
+
+    def test_a_missing_file_falls_back_and_the_log_names_the_path_only(self):
+        with self.assertLogs("rag.settings", level="WARNING") as logs:
+            got = self.got(OPENAI_API_KEY="from-variable", OPENAI_API_KEY_FILE="/nope/k")
+        self.assertEqual(got.api_key, "from-variable")
+        self.assertIn("/nope/k", "\n".join(logs.output))
+        self.assertNotIn("from-variable", "\n".join(logs.output))

@@ -130,6 +130,46 @@ class CommandTest(unittest.TestCase):
         self.assertIn("build it", out)
 
 
+class ModelSettingsTest(unittest.TestCase):
+    """The report names the model server of the protocol in force, and a setting that cannot be used is a failed check, not a traceback."""
+    setUp, tearDown, index, report = ReadinessTest.setUp, ReadinessTest.tearDown, ReadinessTest.index, ReadinessTest.report
+    OPENAI = {"LLM_PROTOCOL": "openai", "OPENAI_BASE_URL": "http://127.0.0.1:18081/v1", "OPENAI_MODEL": "qwen-x"}
+
+    def test_the_default_reports_the_ollama_server_and_its_protocol(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            info = self.report(self.index())["info"]
+        self.assertEqual((info["llm_protocol"], info["model_endpoint"], info["model"]), ("ollama", "hosted", "gemma4:31b-cloud"))
+
+    def test_openai_reports_that_server_and_never_the_key(self):
+        db = self.index()
+        with mock.patch.dict(os.environ, {**self.OPENAI, "OPENAI_API_KEY": "k-made-up-5"}, clear=True):
+            rep = self.report(db)
+        self.assertTrue(rep["ready"], rep)
+        i = rep["info"]
+        self.assertEqual((i["llm_protocol"], i["model_host"], i["model"], i["model_endpoint"], i["model_api_key"]),
+                         ("openai", "http://127.0.0.1:18081/v1", "qwen-x", "custom", "set"))
+        self.assertNotIn("k-made-up-5", json.dumps(rep))
+        with mock.patch.dict(os.environ, self.OPENAI, clear=True):
+            self.assertEqual(self.report(db)["info"]["model_api_key"], "not set")
+
+    def test_an_unusable_setting_is_a_failed_check_that_leaks_nothing(self):
+        db = self.index()
+        for env in ({"LLM_PROTOCOL": "openia"}, {"LLM_PROTOCOL": "openai"}, {**self.OPENAI, "LLM_EXTRA": "{secret-text"}):
+            with self.subTest(env=env), mock.patch.dict(os.environ, env, clear=True):
+                rep = self.report(db)
+            self.assertFalse(rep["ready"])
+            self.assertIn("model_settings", names(rep, False))
+            self.assertNotIn("secret-text", json.dumps(rep))
+
+    def test_the_public_view_names_the_protocol_but_not_the_server(self):
+        db = self.index()
+        with mock.patch.dict(os.environ, self.OPENAI, clear=True):
+            view = readiness.public_view(self.report(db))
+        self.assertEqual(view["info"]["llm_protocol"], "openai")
+        self.assertNotIn("127.0.0.1", json.dumps(view))
+        self.assertNotIn("18081", json.dumps(view))
+
+
 class EndpointTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
