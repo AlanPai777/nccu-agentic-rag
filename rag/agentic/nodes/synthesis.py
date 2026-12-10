@@ -9,6 +9,7 @@ from __future__ import annotations
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langfuse import observe, get_client
 
+from rag.agentic.logic.answer_language import with_language_rule
 from rag.agentic.nodes.loop import _llm, PROTOCOL
 from rag.chat_model import with_answer_limit
 from rag.agentic.state import AgentState
@@ -86,6 +87,7 @@ def synthesis_node(state: AgentState) -> dict:
     prompt = _SYNTHESIS_PROMPT.format(query=state["query"], history=history)
     if has_recent_message(state["messages"]):      # a compound question counts too, whatever its type
         prompt += "\n\n" + _RECENT_ANSWER_RULES
+    prompt = with_language_rule(prompt, PROTOCOL)   # last, where an instruction works best; on by default only for LLM_PROTOCOL=openai
     # Uses a ChatOllama instance (not llm_client.py's simple_chat(), which
     # calls the raw ollama/openai SDKs directly and is therefore invisible
     # to LangGraph's stream_mode="messages" token streaming) so server.py's
