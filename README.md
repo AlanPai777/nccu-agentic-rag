@@ -54,7 +54,7 @@ curl -N "http://127.0.0.1:8001/ask?question=出納組電話幾號&live=off"
 
 | 你要 | 改成 |
 |---|---|
-| 不用雲端、用本機 Ollama | `make up LOCAL_MODEL=1`（第一次會下載約 20 GB 的模型，未驗證） |
+| 不用雲端、用本機 Ollama | `make up LOCAL_MODEL=1`（第一次會下載約 20 GB 的模型，未驗證）。**先確認 `.env` 裡 `OLLAMA_HOST`、`OLLAMA_MODEL` 這兩行是註解掉的**（`.env.example` 本來就是），否則助手仍然會連雲端，下載的目標也會變成 `.env` 裡寫的模型 |
 | 用課程團隊的 Ollama | `make up COURSE=1`（未驗證） |
 | 用別台機器的 Ollama | 在 `.env` 設 `OLLAMA_HOST` 與 `OLLAMA_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md) |
 | 用只有 `/v1` 的伺服器（llama.cpp、vLLM） | 在 `.env` 設 `LLM_PROTOCOL=openai`、`OPENAI_BASE_URL`、`OPENAI_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md)「只有 `/v1` 的伺服器」。這條路徑預設會在最終答案提示詞附上「用繁體中文回答」的規則，`ANSWER_LANGUAGE_RULE=off` 可關閉 |
@@ -77,9 +77,9 @@ python agentic_rag.py "如何辦理休學"           # 命令列問一題
 LANGFUSE_TRACING_ENABLED=false python server.py   # 或啟動 API 伺服器（埠 8001），給前端用
 ```
 
-`requirements.txt` 是整個倉庫（含 Classic RAG 與評測）的舊清單，**缺 `langchain-ollama`**，只裝它會在匯入時失敗。助手請用 `requirements-assistant.txt`（14 個套件，固定版本）。這份清單在 Docker 映像裡用 Python 3.14 裝過，`pip check` 無衝突；在全新的 venv 裡從頭跑完上面的步驟，**沒有完整做過**。
+`requirements.txt` 是整個倉庫（含 Classic RAG 與評測）的舊清單，**缺 `langchain-ollama`**，只裝它會在匯入時失敗。助手請用 `requirements-assistant.txt`（16 個套件，固定版本）。這份清單在 Docker 映像裡用 Python 3.14 裝過，`pip check` 無衝突；在全新的 venv 裡從頭跑完上面的步驟，**沒有完整做過**。
 
-`LLM_PROVIDER=openrouter` 需要另外安裝 `openai`、`langchain-openai`、`llama-index`，不在 `requirements-assistant.txt` 裡，這份 README 不涵蓋。
+`LLM_PROVIDER=openrouter` 還需要另外安裝 `llama-index`（`openai` 與 `langchain-openai` 已經在 `requirements-assistant.txt` 裡，給 `LLM_PROTOCOL=openai` 用），這份 README 不涵蓋。
 
 ### 確認有沒有成功
 
