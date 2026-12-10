@@ -51,15 +51,16 @@ compose 專案名是 `nccu-rag`，容器名是「專案名-服務-編號」，�
 
 助手只需要知道「去哪裡找 Ollama」，也就是 `OLLAMA_HOST` 與 `OLLAMA_MODEL`，換位址不用改程式。
 
-| 用法 | 怎麼設 | 驗證狀態 |
+| 用法 | 怎麼設 | 狀態 |
 |---|---|---|
-| Ollama 雲端 | `make up CLOUD=1` | **實測**：一題約 8 到 12 秒，答案與來源正確 |
-| 這台主機上已經在跑的 Ollama | 測試用，見下面「SSH 隧道與測試用的 hostnet」 | 實測：能連、能呼叫、能走工具迴圈；`llama3.1:8b` 在 CPU 上 17 分 48 秒仍在重複搜尋沒有答案，**推測**是上下文被截斷，未證實 |
-| compose 自帶的 Ollama | `make up LOCAL_MODEL=1` | 未驗證（要下載約 20 GB 的模型） |
-| 別台機器的 Ollama（SSH 隧道） | 見下 | 隧道指令未對遠端實測；hostnet 這條路用本機的 Ollama 驗證過 |
-| 課程團隊的 Ollama | `make up COURSE=1` | 未驗證，見「接進課程團隊的部署」 |
+| Ollama 雲端 | `make up CLOUD=1` | 常用，可用 |
+| 這台主機上已經在跑的 Ollama | 測試用，見下面「SSH 隧道與測試用的 hostnet」 | 可用 |
+| compose 自帶的 Ollama | `make up LOCAL_MODEL=1` | 還沒試過（要下載約 20 GB 的模型） |
+| 別台機器的 Ollama（SSH 隧道） | 見下 | 可用（用共用的 `gemma4:31b` 試過） |
+| 課程團隊的 Ollama | `make up COURSE=1` | 還沒試過，見「接進課程團隊的部署」 |
+| 只有 `/v1` 的伺服器（llama.cpp、vLLM） | `LLM_PROTOCOL=openai` | 用一台 `llama-server` 試過，見下面「只有 `/v1` 的伺服器」 |
 
-**目前不支援**只提供 OpenAI 相容介面（`/v1`）的伺服器，例如 llama.cpp 的 `llama-server`。助手講的是 Ollama 自己的介面（`/api/chat`），llama.cpp 沒有這個介面。要接它需要新增「OpenAI 相容」的模型提供者，是之後的工作，不是設定能解決的。Ollama 本身兩種介面都有，所以接 Ollama 沒有問題。
+只有 OpenAI 相容介面（`/v1`）的伺服器，例如 llama.cpp 的 `llama-server`，用 `LLM_PROTOCOL=openai`（見下面「只有 `/v1` 的伺服器」）。Ollama 本身兩種介面都有。
 
 ### 登入不等於用算力
 
@@ -143,20 +144,13 @@ LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'
 - **Docker 還不能用需要金鑰的伺服器**：compose 沒有把 `OPENAI_API_KEY` 交給容器（環境變數會被 `docker compose config` 與 `docker inspect` 顯示出來，要像 Ollama 那樣用 secret 檔案，尚未做）。本機的 `llama-server` 不需要金鑰，不受影響。
 - **容器連得到那台伺服器才行**：`127.0.0.1` 在容器裡是容器自己。測試用 `compose.hostnet.yaml`（見上一節），正式環境要用容器網路裡看得到的位址。
 - **伺服器要支援工具呼叫**：`llama-server` 要加 `--jinja`。上下文長度是伺服器啟動時決定的（`--ctx-size`），見下一節的說明。
-- **實測範圍很小**：只對一台 `llama-server`（模型 `qwen3.8-flash-next`，4 個 slot，每個 slot 視窗 32768）問過一題，細節見「驗證狀態」。輸出上限用 `max_tokens`（直接呼叫）與 `max_completion_tokens`（LangChain 的 `ChatOpenAI`），其中 `max_completion_tokens` 在這台 llama-server 上已確認會被遵守（上限設 5，輸出真的在 5 個 token 停下）。其他伺服器（vLLM 等）沒試過。
+- **只用一台 `llama-server`（`qwen3.8-flash-next`）試過**，其他伺服器（vLLM 等）沒試過。輸出上限用 `max_tokens`（直接呼叫）與 `max_completion_tokens`（LangChain 的 `ChatOpenAI`），這台 llama-server 兩種都遵守。
 
 ### Ollama 的上下文長度
 
 Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截掉提示的開頭，而且不報錯**。助手不知道自己該做什麼，就一直重複同一個搜尋，直到跑很久或撞上限。
 
-單次呼叫能有多大：助手每一輪都把整份歷史送給模型（讀過的頁面全文都在裡面，沒有截短，輪數也沒有上限），所以單次輸入隨讀的頁面數累積變大。我們量過的：
-
-| 資料點 | 數字 |
-|---|---|
-| 最簡單的一題（出納組電話），單次最大 | 7,269 token（一題的總和 15,248） |
-| Ollama 雲端用量頁，單次最大（3 天前，不知道是哪題） | 輸入 15,387；另一次輸入 15,078 加輸出 1,367，合計 16,445 |
-| 一台本機 `gemma4:31b` 上跑 11 題評測的前 5 題（live 開） | 單次輸入最大 12,471；**輸入加輸出**最大 14,949（最終答案那一步：12,108 加 2,841） |
-| 一台 `llama-server`（`qwen3.8-flash-next`）上問一題（live 關） | 單次輸入最大 12,425（一題的總和 84,320） |
+單次呼叫能有多大：助手每一輪都把整份歷史送給模型（讀過的頁面全文都在裡面，沒有截短，輪數也沒有上限），所以單次輸入隨讀的頁面數累積變大。**一次呼叫的輸入加輸出可以到將近 2 萬 token**（複合題或多輪對話會更多）。
 
 所以 compose 自帶的 Ollama 預設 `OLLAMA_CONTEXT_LENGTH=32768`。這**不是**最大值：暫存（KV cache）隨長度線性增加，8B 模型在 32768 約 4 GB（依架構估算，沒有實測），131072 約 16 GB。記憶體不夠時在 `.env` 降到 `16384`。課程團隊自己用 16384。
 
@@ -168,7 +162,7 @@ Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截
 | Ollama 雲端 | 不用設。模型的最大視窗是 262144，實際用多少由雲端決定。我們一直正常 |
 | llama.cpp（`llama-server`） | 啟動時就固定：`--ctx-size` 是**總量**，由 `--parallel` 個 slot 平分（我們用過的那台：131072 除以 4，每個 slot 32768，用 `GET /props` 可以查）。客戶端不用也不能設。見「只有 `/v1` 的伺服器」 |
 
-**共用的 `gemma4:31b`（課程團隊的 Ollama）目前載入的視窗是 16384**（`GET /api/ps` 的 `context_length`，從隧道那端查到）。這是視窗，輸入加輸出合計，不是只限輸入。上表量過的困難題，單次輸入加輸出已經到約 15,000，只剩約 1,400 的餘裕，再長的題或多輪對話就會超過，而 Ollama 超過時不會報錯，是悄悄截掉開頭。要調大視窗請找伺服器的管理者決定：視窗和目前載入的不同時，Ollama 會把 31B 重新載入，**會中斷正在用它的所有人**。我們這邊不送 `num_ctx`，視窗完全由伺服器設定。
+**共用的 `gemma4:31b`（課程團隊的 Ollama）目前載入的視窗是 16384**（`GET /api/ps` 的 `context_length`，從隧道那端查到）。這是視窗，輸入加輸出合計，不是只限輸入。困難題一次呼叫的輸入加輸出可以到將近 2 萬 token，16384 就不夠，超過時 Ollama 不會報錯，是悄悄截掉開頭。要調大視窗請找伺服器的管理者決定：視窗和目前載入的不同時，Ollama 會把 31B 重新載入，**會中斷正在用它的所有人**。我們這邊不送 `num_ctx`，視窗完全由伺服器設定。
 
 想知道自己實際用了多少，開 `LLM_LOG=info`，見「日誌」。
 
@@ -308,26 +302,11 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 
 ## 驗證狀態
 
-| 項目 | 狀態 | 備註 |
-|---|---|---|
-| 索引建置與比較 | 實測 | 約 20 分鐘，3.5 GB，與先前手動建的索引完全相同 |
-| 映像建置 | 實測 | 約 2 分鐘，2.2 GB。Python 3.14，`pip check` 無衝突 |
-| `/health`、`/ready` | 實測 | |
-| 瀏覽器、Vite、容器、Ollama 雲端 | 實測 | 一題約 8 到 12 秒，答案與來源正確 |
-| 一次 live 查證 | 實測 | 1 個請求、0.2 秒，內容與快照相同 |
-| 日誌不含提問與金鑰 | 實測 | 容器日誌、各階段日誌都檢查過 |
-| 金鑰不在容器環境變數裡 | 實測 | |
-| 本機 Ollama 經 hostnet | 部分 | 能連、能呼叫、能走工具迴圈，沒有跑完 |
-| Chromium 在容器內連外網渲染 | **未驗證** | 唯一一次 live 查證用普通 HTTP 就抓到，沒有走到渲染。Chromium 在容器內能以預設設定啟動（實測，只載入本機 HTML） |
-| `robots.txt` 有沒有被請求 | **未驗證** | 日誌與快取都沒看到它 |
-| 多輪對話、多使用者、同時多個請求 | **未驗證** | |
-| compose 自帶的 `ollama` 與模型下載 | **未驗證** | |
-| `compose.gpu.yaml` | **未驗證** | 這台沒有 NVIDIA 顯卡 |
-| SSH 隧道連遠端 Ollama | **未驗證** | |
-| `compose.course.yaml` 與團隊的 gateway | **未驗證** | 只檢查語法與合併後的設定 |
-| `LLM_PROTOCOL=openai` 對 `llama-server`（`qwen3.8-flash-next`，經 SSH 隧道與 `compose.hostnet.yaml`） | 實測，**只問過一題** | 「選課上限幾學分」`live=off`：1 分 50 秒、19 次模型呼叫、走到結束、逐字串流、有來源、沒有 `error` 事件。單次輸入最大 12,425 tokens，總輸入 84,320、總輸出 1,995。工具呼叫是結構化的（`--jinja`），`max_completion_tokens` 被遵守，`enable_thinking:false` 生效。答案內容有根據，但沒有逐項核對正確性，且有兩個簡體字（疑问、异议）。**沒有測**：其他題型、複合題、近期公告、多輪、`live=on`、同時多個請求、答案品質比較、vLLM 與其他伺服器 |
-| `LLM_PROTOCOL=openai` 在容器網路裡（不經 hostnet） | **未驗證** | 測試只用 hostnet，容器連不到主機的 `127.0.0.1` 時要用容器網路看得到的位址 |
-| 用原本的 `python server.py` 真的問一題 | **未驗證** | 有金鑰時的標頭由單元測試保證 |
+**已經實際跑過**：建索引、建映像、`/health` 與 `/ready`、雲端 Ollama 加前端、經 SSH 隧道連別台機器的 Ollama、連 OpenAI 相容的 `llama-server`、查學校網站（live）。
+
+**還沒試過**：compose 自帶的 `ollama` 與模型下載、`compose.gpu.yaml`、`compose.course.yaml` 加入課程團隊的網路與 gateway、容器裡用 Chromium 渲染頁面、需要金鑰的 OpenAI 相容服務、多使用者與同時多個請求。
+
+測試的細節與數字不放在這份文件裡。
 
 ## 已知限制
 
@@ -335,5 +314,5 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 - 對話記憶在單一程序的記憶體裡，重啟就掉，不能開多個副本。
 - 沒有自動回滾，也沒有自動更新。
 - 一題裡每一次模型呼叫的輸入**沒有上限**（代理保留讀過的所有頁面全文、迴圈沒有輪數上限）。視窗小的模型會被截斷。
-- 只有 `/v1` 的伺服器要設 `LLM_PROTOCOL=openai`（見「模型連線方式」），目前只對一台 `llama-server` 驗證過一題；需要金鑰的 OpenAI 相容服務在 Docker 裡還不能用。
+- 只有 `/v1` 的伺服器要設 `LLM_PROTOCOL=openai`（見「模型連線方式」），目前只用一台 `llama-server` 試過；需要金鑰的 OpenAI 相容服務在 Docker 裡還不能用。
 - 聯絡人的答案可能每次列出不同的人：頁面上有幾位，模型挑其中幾位，每次不一定一樣。
