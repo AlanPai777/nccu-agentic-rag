@@ -13,10 +13,12 @@ from langgraph.prebuilt import InjectedState
 from langfuse import observe
 
 from rag.keyword_store import KeywordStore
+from rag.settings import fts_db_path
 from rag.agentic.logic.rewrite import _judge_candidates
 from rag.live import events
 
-FTS_DB = "rag/fts_proto3.db"
+# Kept as a name because the comparison systems read the same index through it.
+FTS_DB = str(fts_db_path())
 TOP_K = 5
 
 

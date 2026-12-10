@@ -1,0 +1,13 @@
+# Gives the local Ollama the NVIDIA graphics cards of the host (needs the NVIDIA Container Toolkit on the host).
+# NOT TESTED: the machine this was written on has no NVIDIA card. Written after Docker's documentation, check it on the server.
+#
+#   docker compose -f compose.yaml -f compose.gpu.yaml --profile local-model up -d        or        make up LOCAL_MODEL=1 GPU=1
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

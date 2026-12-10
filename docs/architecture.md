@@ -239,6 +239,24 @@ contact_node ──▶ contacts.fetch_contact_pages ┤          side cache rag/
 - Forms are not rendered, and since `resolve` lost its length guard a form that comes back as a fragment replaces the snapshot.
 - A page read in the browser is cached as the rendered text, so reading it again inside the cache lifetime does not render again. A staff page is not cached that way, because staff pages are never read from the cache, and one question has no limit on how many pages it may render.
 
+## Deployment (Docker)
+
+`compose.yaml` runs the assistant server (`server.py`, one uvicorn process, Chromium inside) as a non-root user. What is **not** in the image is mounted:
+the corpus `output/` (read-only), the search index (read-only, built by `scripts/build_index.py` through `make index`) and the live cache (writable).
+Everything is written up in [docker.md](docker.md) (install) and [docker-operations.md](docker-operations.md) (operate, connect, debug), in Traditional Chinese.
+
+| Part | What it does |
+|---|---|
+| Services | `assistant`; `indexer` (one shot, profile `build-index`); `ollama` and `ollama-pull` (profile `local-model`) |
+| Overrides | `compose.cloud.yaml` (hosted Ollama, the key from `.env` reaches the container as a secret file, never as an environment variable), `compose.course.yaml` (join the course team's network and use their Ollama, not tested), `compose.dev.yaml` (publish `127.0.0.1:8001`), `compose.gpu.yaml` (not tested), `compose.hostnet.yaml` (**tests only**, shares the host network) |
+| Ports | None published by default. The service joins the network `nccu-rag`; `DEV=1` publishes `127.0.0.1:8001`. There is no authentication |
+| Settings | `rag/settings.py` reads the index path (`NCCU_FTS_DB`) and the model server (`OLLAMA_HOST`, `OLLAMA_MODEL`, `OLLAMA_API_KEY` or `OLLAMA_API_KEY_FILE`) in one place. No key means no `Authorization` header |
+| Readiness | `GET /health` (process is up) and `GET /ready` (index and corpus are there; 503 with what to fix). `/ready` looks at local files only and does not test the model server |
+| Index | `rag/index_tools.py`: built through `KeywordStore.build_index` into a temporary file and renamed, never overwrites, writes a manifest; `scripts/compare_index.py` compares two indexes |
+| Logging | The access log is off (`--no-access-log`), because `/ask?question=...` would write every question into `docker logs`. `LLM_LOG=info` prints the token counts of every model call (numbers only, `rag/llm_usage.py`), `LIVE_LOG=info` the pages the live check fetched. An error event sends only the exception's class name |
+| Context window | An Ollama with a small window cuts the start of the prompt silently and the agent repeats one search. The agent sends its whole history on every turn, so a single call can carry 15,000 tokens or more. The Ollama that compose starts uses `OLLAMA_CONTEXT_LENGTH=32768` |
+| Not supported | A model server that offers only the OpenAI interface (`/v1`), for example llama.cpp: the agent graph speaks the Ollama protocol (`ChatOllama`) |
+
 ## Key modules
 
 | Module | Role |

@@ -8,7 +8,6 @@ shows every turn and the loop is a genuine graph structure and not a black-box f
 from __future__ import annotations
 
 import json
-import os
 
 from dotenv import load_dotenv
 
@@ -19,6 +18,8 @@ from langchain_ollama import ChatOllama
 from langfuse import observe, get_client
 
 from rag.domain_router import _layer1_match, layer2_candidates, is_ambiguous
+from rag.llm_usage import UsageCallback
+from rag.settings import ollama_settings
 from rag.agentic.state import AgentState
 from rag.agentic.logic.rewrite import _rewrite_query, _render_messages
 from rag.agentic.logic.form_extraction import _FORM_MARKER_RE
@@ -36,14 +37,18 @@ _SUBDOMAIN_DESC = {
     "cashier": "出納組：負責繳費/退費",
 }
 
-OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "gemma4:31b-cloud")
-OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "https://ollama.com")
-OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY", "")
+_ollama = ollama_settings()
+OLLAMA_MODEL, OLLAMA_HOST, OLLAMA_API_KEY = _ollama.model, _ollama.host, _ollama.api_key
 
-_llm = ChatOllama(
-    model=OLLAMA_MODEL, base_url=OLLAMA_HOST,
-    client_kwargs={"headers": {"Authorization": f"Bearer {OLLAMA_API_KEY}"}},
-)
+
+
+def _build_llm(settings) -> ChatOllama:
+    """The chat model for these settings. No key means no Authorization header (rag/settings.py)."""
+    return ChatOllama(model=settings.model, base_url=settings.host, client_kwargs={"headers": settings.headers},
+                      callbacks=[UsageCallback(settings.model)])
+
+
+_llm = _build_llm(_ollama)
 _llm_with_tools = _llm.bind_tools(TOOLS)
 
 _AGENT_SYSTEM = """你是政大學務問答系統的搜尋agent，任務是找到能回答使用者問題所需的頁面內容。**你不負責撰寫最終答案**——決定不再需要任何工具之後，系統會另外用你已經找到的全部內容生成最終答案，你這一輪的文字回覆不會被使用，不需要在意寫得像不像答案。

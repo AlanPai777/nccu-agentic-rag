@@ -1,0 +1,11 @@
+# Fixed queries for scripts/compare_index.py. One per line. The top results of each must be the same in both indexes.
+如何辦理休學
+如何辦理復學
+選課上限幾學分
+出納組電話
+退宿規定
+畢業學分
+學生證補發
+獎學金申請
+成績單申請
+Course registration

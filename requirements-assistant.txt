@@ -1,0 +1,32 @@
+# Packages the assistant server needs (server.py and what it loads), pinned to the versions it was developed and evaluated with.
+# requirements.txt is the older list for the whole repository (classic RAG, evaluation, crawling). It lacks langchain-ollama and carries
+# gradio, llama-index, qdrant-client, openai and others the assistant never loads. The image installs this file instead.
+#
+# langchain-core is also pulled in by langgraph, it is listed anyway so that its version is fixed and does not move with another package.
+# Left out on purpose, each needed only for a path that is not used in the image:
+#   pymupdf, pytesseract, Pillow (+ the tesseract program)   OCR of scanned PDFs, rag/preprocess.py. Without them a scanned PDF read live gives no text.
+#   openai, langchain-openai, llama-index                    LLM_PROVIDER=openrouter, rag/llm_client.py
+# Checked by rag/tests/test_docker_files.py: every third-party import of the assistant code is in this list or in the two groups above.
+
+# web server
+fastapi==0.141.1
+uvicorn==0.52.4
+
+# agent graph and model client
+langgraph==1.2.11
+langchain-core==1.6.1
+langchain-ollama==1.1.0
+ollama==0.6.2
+langfuse==4.15.2
+
+# live check of nccu.edu.tw pages: fetching, parsing, PDF text, rendering in a browser
+httpx==0.28.1
+beautifulsoup4==4.14.3
+lxml==6.1.2
+pdfplumber==0.11.10
+# the version decides which Chromium build "playwright install chromium" downloads
+playwright==1.62.0
+
+# search: Chinese word segmentation for the full-text index. Settings from .env
+jieba==0.42.1
+python-dotenv==1.2.3

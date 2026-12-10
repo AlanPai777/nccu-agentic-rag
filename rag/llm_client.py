@@ -15,6 +15,9 @@ import uuid
 from dotenv import load_dotenv
 from langfuse import observe, get_client
 
+from rag import llm_usage
+from rag.settings import ollama_settings
+
 load_dotenv()
 
 # ── Provider selection ────────────────────────────────────────────────────────
@@ -23,9 +26,8 @@ PROVIDER = os.environ.get("LLM_PROVIDER", "ollama")
 # ── Ollama cloud ──────────────────────────────────────────────────────────────
 # Auth: ollama signin  OR  export OLLAMA_API_KEY=...
 # Docs: https://ollama.com → Settings → API Keys
-OLLAMA_HOST    = os.environ.get("OLLAMA_HOST",  "https://ollama.com")
-OLLAMA_API_KEY = os.environ.get("OLLAMA_API_KEY", "")
-OLLAMA_MODEL   = os.environ.get("OLLAMA_MODEL", "gemma4:31b-cloud")
+_ollama = ollama_settings()
+OLLAMA_HOST, OLLAMA_API_KEY, OLLAMA_MODEL = _ollama.host, _ollama.api_key, _ollama.model
 
 # ── OpenRouter ────────────────────────────────────────────────────────────────
 # Docs: https://openrouter.ai
@@ -124,7 +126,7 @@ def _ollama_chat(
 
     client = Client(
         host=OLLAMA_HOST,
-        headers={"Authorization": f"Bearer {OLLAMA_API_KEY}"},
+        headers=_ollama.headers,
     )
     # Ollama 用 num_predict 控制輸出長度。
     # 本地 Ollama：-1 = 無限制（模型遇到 EOS 自行停止）
@@ -139,6 +141,9 @@ def _ollama_chat(
     )
     msg = response.message
     content = msg.content or None
+
+    llm_usage.record(OLLAMA_MODEL, response.prompt_eval_count, response.eval_count,
+                     seconds=(response.total_duration / 1e9) if isinstance(response.total_duration, (int, float)) else None, source="llm_client")
 
     # prompt_tokens/completion_tokens/total_tokens matches Langfuse's
     # OpenAiCompletionUsageSchema key names -- the shape its own cost-calc
@@ -197,6 +202,7 @@ def _openrouter_chat(
     content = msg.content or None
 
     if response.usage:
+        llm_usage.record(OPENROUTER_MODEL, response.usage.prompt_tokens, response.usage.completion_tokens, source="llm_client")
         get_client().update_current_generation(
             model=OPENROUTER_MODEL,
             usage_details={

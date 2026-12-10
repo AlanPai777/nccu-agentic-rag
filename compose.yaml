@@ -1,0 +1,94 @@
+# The assistant backend. See plan/prep_before_refactor_plan.md and docs/setup.md.
+#
+#   make index          build the page index once (about 20 minutes, 3.5 GB)
+#   make up             start the assistant       (add LOCAL_MODEL=1 to start a local Ollama too, DEV=1 to open the port for a front end on this host)
+#
+# The assistant opens NO port on the host. It joins the network "nccu-rag", where another compose project (the front end's nginx) reaches it as
+# http://assistant:8001. compose.dev.yaml opens 127.0.0.1:8001 for testing from the host.
+name: nccu-rag
+
+services:
+  assistant:
+    build: .
+    image: nccu-rag-assistant:local
+    init: true
+    restart: unless-stopped
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    shm_size: "1gb"                       # Chromium uses shared memory, the default 64 MB is too small for some pages
+    environment:
+      NCCU_FTS_DB: /data/index/${INDEX_FILE:-nccu-pages.fts5.sqlite}
+      LIVE_CACHE_DIR: /data/cache
+      # The model server. Default is the local Ollama of this file (profile local-model), which needs no key. For the hosted service add
+      # compose.cloud.yaml (make up CLOUD=1): it takes the key from OLLAMA_API_KEY in .env and hands it to the container as a secret file.
+      # No service here gets the key as an environment variable, which would show in "docker compose config" and "docker inspect".
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-gemma4:31b}
+      LIVE_FETCH: ${LIVE_FETCH:-}
+      LIVE_BROWSER: ${LIVE_BROWSER:-}
+      LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings
+      LLM_LOG: ${LLM_LOG:-}                    # info: print the token counts of every model call (numbers only, never the text)
+      LANGFUSE_TRACING_ENABLED: ${LANGFUSE_TRACING_ENABLED:-false}
+      ASSISTANT_FRONTEND_ORIGIN: ${ASSISTANT_FRONTEND_ORIGIN:-http://localhost:3001}
+    volumes:
+      - ${DATA_DIR:-./data}/index:/data/index:ro
+      - ${DATA_DIR:-./data}/cache:/data/cache
+      - ${OUTPUT_DIR:-./output}:/app/output:ro
+    networks: [rag]
+    healthcheck:
+      # urlopen raises on 503, so the check fails until /ready passes
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/ready', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # Builds the page index once: docker compose --profile build-index run --rm indexer
+  indexer:
+    build: .
+    image: nccu-rag-assistant:local
+    profiles: [build-index]
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    entrypoint: []
+    command: ["python", "scripts/build_index.py", "--output", "/data/index/${INDEX_FILE:-nccu-pages.fts5.sqlite}"]
+    volumes:
+      - ${DATA_DIR:-./data}/index:/data/index
+      - ${OUTPUT_DIR:-./output}:/app/output:ro
+    networks: [rag]
+
+  # A local model server. Only with --profile local-model (make up LOCAL_MODEL=1). Not needed with the hosted service.
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: [local-model]
+    restart: unless-stopped
+    environment:
+      # Ollama's own default window is small (4096 on most machines) and it cuts the prompt silently. See .env.example.
+      OLLAMA_CONTEXT_LENGTH: ${OLLAMA_CONTEXT_LENGTH:-32768}
+    volumes:
+      - ollama-models:/root/.ollama
+    networks: [rag]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  # Downloads the model named by OLLAMA_MODEL into the volume (large: gemma4:31b is about 20 GB), then stops.
+  ollama-pull:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: [local-model]
+    restart: "no"
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-gemma4:31b}"]
+    networks: [rag]
+
+networks:
+  rag:
+    # A fixed name, so that another compose project can join it with "external: true".
+    name: nccu-rag
+
+volumes:
+  ollama-models:

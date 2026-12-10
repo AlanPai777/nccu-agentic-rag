@@ -1,0 +1,35 @@
+# What is NOT sent to Docker when the image is built. The image holds the code only.
+# Secrets
+.env
+.env.*
+!.env.example
+# Data that compose mounts instead: the corpus (about 39 GB), the built index and the live cache
+output
+data
+secrets
+rag/fts.db
+rag/fts_proto3.db
+rag/cache.db
+rag/chunks.jsonl
+rag/live/_cache
+# Not needed to run the server
+.git
+.github
+evaluation
+experiments
+docs
+plan
+latex_paper
+latex_paper_*
+worklog
+venv
+.venv
+tutorial_proto3
+.claude
+figures
+latex_paper*
+Design_photo
+*.md
+*.pdf
+**/__pycache__
+**/*.pyc
