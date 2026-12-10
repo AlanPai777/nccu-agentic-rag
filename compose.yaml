@@ -97,6 +97,11 @@ networks:
   rag:
     # A fixed name, so that another compose project can join it with "external: true".
     name: nccu-rag
+    # The largest packet a container sends. 1500 is Docker's own default, so nothing changes unless NETWORK_MTU is set. A path to the
+    # internet that carries less than 1500 (a VPN, PPPoE, some tunnels) loses the larger packets, and a request from a container then
+    # waits for a minute or two or fails, while the same request from the host works. Set NETWORK_MTU=1400 in .env then. See .env.example.
+    driver_opts:
+      com.docker.network.driver.mtu: ${NETWORK_MTU:-1500}
 
 volumes:
   ollama-models:

@@ -219,6 +219,16 @@ class ComposeTest(unittest.TestCase):
         active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
         self.assertNotIn("ANSWER_LANGUAGE_RULE", active)
 
+    def test_the_network_mtu_is_an_option_that_defaults_to_dockers_own_1500(self):
+        """Nothing changes unless NETWORK_MTU is set. A VPN or PPPoE path loses packets of 1500, so a container's request can wait for a minute or two."""
+        net = self.load("compose.yaml")["networks"]["rag"]
+        self.assertEqual(net["driver_opts"], {"com.docker.network.driver.mtu": "${NETWORK_MTU:-1500}"})
+        self.assertEqual(net["name"], "nccu-rag")                       # another compose project joins it by this name
+        text = (ROOT / ".env.example").read_text(encoding="utf-8")
+        self.assertIn("# NETWORK_MTU=1400", text)
+        active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        self.assertNotIn("NETWORK_MTU", active)
+
     def test_the_ollama_of_compose_gets_a_context_window_that_holds_a_whole_question(self):
         """A single call can carry 15,000 tokens or more, and an Ollama with the usual window of 4096 cuts the start of the prompt without saying so."""
         env = self.load("compose.yaml")["services"]["ollama"]["environment"]
