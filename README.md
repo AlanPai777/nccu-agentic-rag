@@ -57,6 +57,7 @@ curl -N "http://127.0.0.1:8001/ask?question=出納組電話幾號&live=off"
 | 不用雲端、用本機 Ollama | `make up LOCAL_MODEL=1`（第一次會下載約 20 GB 的模型，未驗證） |
 | 用課程團隊的 Ollama | `make up COURSE=1`（未驗證） |
 | 用別台機器的 Ollama | 在 `.env` 設 `OLLAMA_HOST` 與 `OLLAMA_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md) |
+| 用只有 `/v1` 的伺服器（llama.cpp、vLLM） | 在 `.env` 設 `LLM_PROTOCOL=openai`、`OPENAI_BASE_URL`、`OPENAI_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md)「只有 `/v1` 的伺服器」。這條路徑預設會在最終答案提示詞附上「用繁體中文回答」的規則，`ANSWER_LANGUAGE_RULE=off` 可關閉 |
 | 完全不要碰學校網站 | 在指令前加 `LIVE_FETCH=off`，例如 `LIVE_FETCH=off make up CLOUD=1 DEV=1` |
 
 ### 路徑二：直接用 Python
