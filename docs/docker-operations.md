@@ -142,7 +142,7 @@ LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'
 - **Docker 還不能用需要金鑰的伺服器**：compose 沒有把 `OPENAI_API_KEY` 交給容器（環境變數會被 `docker compose config` 與 `docker inspect` 顯示出來，要像 Ollama 那樣用 secret 檔案，尚未做）。本機的 `llama-server` 不需要金鑰，不受影響。
 - **容器連得到那台伺服器才行**：`127.0.0.1` 在容器裡是容器自己。測試用 `compose.hostnet.yaml`（見上一節），正式環境要用容器網路裡看得到的位址。
 - **伺服器要支援工具呼叫**：`llama-server` 要加 `--jinja`。上下文長度是伺服器啟動時決定的（`--ctx-size`），見下一節的說明。
-- **未實測**：目前只用假的客戶端測過。對真的伺服器的結果見「驗證狀態」。輸出上限用 `max_tokens`（直接呼叫）與 `max_completion_tokens`（LangChain 的 `ChatOpenAI`），伺服器是否認得後者還沒確認。
+- **實測範圍很小**：只對一台 `llama-server`（模型 `qwen3.8-flash-next`，4 個 slot，每個 slot 視窗 32768）問過一題，細節見「驗證狀態」。輸出上限用 `max_tokens`（直接呼叫）與 `max_completion_tokens`（LangChain 的 `ChatOpenAI`），其中 `max_completion_tokens` 在這台 llama-server 上已確認會被遵守（上限設 5，輸出真的在 5 個 token 停下）。其他伺服器（vLLM 等）沒試過。
 
 ### Ollama 的上下文長度
 
@@ -317,7 +317,8 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 | `compose.gpu.yaml` | **未驗證** | 這台沒有 NVIDIA 顯卡 |
 | SSH 隧道連遠端 Ollama | **未驗證** | |
 | `compose.course.yaml` 與團隊的 gateway | **未驗證** | 只檢查語法與合併後的設定 |
-| `LLM_PROTOCOL=openai` 對真的伺服器 | **未驗證** | 設定、請求內容與拒絕啟動都有單元測試，還沒連過真的伺服器 |
+| `LLM_PROTOCOL=openai` 對 `llama-server`（`qwen3.8-flash-next`，經 SSH 隧道與 `compose.hostnet.yaml`） | 實測，**只問過一題** | 「選課上限幾學分」`live=off`：1 分 50 秒、19 次模型呼叫、走到結束、逐字串流、有來源、沒有 `error` 事件。單次輸入最大 12,425 tokens，總輸入 84,320、總輸出 1,995。工具呼叫是結構化的（`--jinja`），`max_completion_tokens` 被遵守，`enable_thinking:false` 生效。答案內容有根據，但沒有逐項核對正確性，且有兩個簡體字（疑问、异议）。**沒有測**：其他題型、複合題、近期公告、多輪、`live=on`、同時多個請求、答案品質比較、vLLM 與其他伺服器 |
+| `LLM_PROTOCOL=openai` 在容器網路裡（不經 hostnet） | **未驗證** | 測試只用 hostnet，容器連不到主機的 `127.0.0.1` 時要用容器網路看得到的位址 |
 | 用原本的 `python server.py` 真的問一題 | **未驗證** | 有金鑰時的標頭由單元測試保證 |
 
 ## 已知限制
@@ -326,5 +327,5 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 - 對話記憶在單一程序的記憶體裡，重啟就掉，不能開多個副本。
 - 沒有自動回滾，也沒有自動更新。
 - 一題裡每一次模型呼叫的輸入**沒有上限**（代理保留讀過的所有頁面全文、迴圈沒有輪數上限）。視窗小的模型會被截斷。
-- 只有 `/v1` 的伺服器要設 `LLM_PROTOCOL=openai`（見「模型連線方式」），而且尚未對真的伺服器驗證；需要金鑰的 OpenAI 相容服務在 Docker 裡還不能用。
+- 只有 `/v1` 的伺服器要設 `LLM_PROTOCOL=openai`（見「模型連線方式」），目前只對一台 `llama-server` 驗證過一題；需要金鑰的 OpenAI 相容服務在 Docker 裡還不能用。
 - 聯絡人的答案可能每次列出不同的人：頁面上有幾位，模型挑其中幾位，每次不一定一樣。
