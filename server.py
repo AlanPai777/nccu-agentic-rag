@@ -373,7 +373,7 @@ def ready():
     """Whether questions can be answered: the page index is there, readable, a whole build and the corpus is present (rag/readiness.py).
     200 when every check passes, 503 with the failed checks and what to do otherwise. Reads local files only, sends no request and calls no model."""
     result = readiness.report(extra_info={"live_available": _live_available()})
-    return JSONResponse(result, status_code=200 if result["ready"] else 503)
+    return JSONResponse(readiness.public_view(result), status_code=200 if result["ready"] else 503)
 
 
 @app.get("/ask")
