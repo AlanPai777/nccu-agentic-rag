@@ -18,6 +18,7 @@ from langchain_ollama import ChatOllama
 from langfuse import observe, get_client
 
 from rag.domain_router import _layer1_match, layer2_candidates, is_ambiguous
+from rag.llm_usage import UsageCallback
 from rag.settings import ollama_settings
 from rag.agentic.state import AgentState
 from rag.agentic.logic.rewrite import _rewrite_query, _render_messages
@@ -43,7 +44,8 @@ OLLAMA_MODEL, OLLAMA_HOST, OLLAMA_API_KEY = _ollama.model, _ollama.host, _ollama
 
 def _build_llm(settings) -> ChatOllama:
     """The chat model for these settings. No key means no Authorization header (rag/settings.py)."""
-    return ChatOllama(model=settings.model, base_url=settings.host, client_kwargs={"headers": settings.headers})
+    return ChatOllama(model=settings.model, base_url=settings.host, client_kwargs={"headers": settings.headers},
+                      callbacks=[UsageCallback(settings.model)])
 
 
 _llm = _build_llm(_ollama)

@@ -26,6 +26,7 @@ services:
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings
+      LLM_LOG: ${LLM_LOG:-}                    # info: print the token counts of every model call (numbers only, never the text)
       LANGFUSE_TRACING_ENABLED: ${LANGFUSE_TRACING_ENABLED:-false}
       ASSISTANT_FRONTEND_ORIGIN: ${ASSISTANT_FRONTEND_ORIGIN:-http://localhost:3001}
     volumes:

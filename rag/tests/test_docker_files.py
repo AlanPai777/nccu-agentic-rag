@@ -194,6 +194,7 @@ class ComposeTest(unittest.TestCase):
     def test_the_live_log_setting_reaches_the_container(self):
         env = self.load("compose.yaml")["services"]["assistant"]["environment"]
         self.assertEqual(env["LIVE_LOG"], "${LIVE_LOG:-}")
+        self.assertEqual(env["LLM_LOG"], "${LLM_LOG:-}")
 
     def test_the_gpu_file_only_touches_ollama(self):
         self.assertEqual(list(self.load("compose.gpu.yaml")["services"]), ["ollama"])
