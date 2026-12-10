@@ -11,26 +11,103 @@ Two implementations live in this repo:
 | Entry point | `agentic_rag.py` | `rag/classic_rag.py` |
 | Status | **Production, active development** | Stable, not actively developed |
 | Retrieval | LLM-driven tool loop (search/grep/fetch pages, no chunking) | Qdrant dense + FTS5 keyword → RRF fusion |
-| Setup | LLM API key only | 3 local services + a 40–60 min index build |
-| Data needed | Included in this repo | Included, plus a built Qdrant/FTS5 index |
+| Setup | A model endpoint + a 20 min index build (see **Setup** below) | 3 local services + a 40–60 min index build |
+| Data needed | Included in this repo (the search index is built from it) | Included, plus a built Qdrant/FTS5 index |
 
-## Quickstart
+## Setup 安裝與啟動
 
-The preprocessed corpus ships with this repo — no crawling, no index build, just an LLM API key:
+（這一節用繁體中文寫，其餘段落是英文。English runbook for the Python path: [docs/setup.md](docs/setup.md).）
+
+助手要能回答問題，需要三樣東西：**程式與語料**（clone 就有，語料是 git 追蹤的 `output/*/extracted_*.jsonl`，約 940 MB）、**搜尋索引**（不在 git 裡，要自己建，約 20 分鐘、3.5 GB）、**一個模型端點**（Ollama 雲端要一組金鑰，或本機、別台機器上的 Ollama）。**不需要**重新爬取學校網站。
+
+標「實測」的是在 WSL2（Docker 29.10.1、Python 3.14.4）上做過的。
+
+### 先選一條路
+
+| | 路徑一：Docker | 路徑二：直接用 Python |
+|---|---|---|
+| 適合 | 在別人的機器上跑、部署、不想自己裝 Python 與瀏覽器 | 開發、改程式、除錯 |
+| 需要 | Docker Engine 與 Compose v2、`make`（選用）、約 6 GB 磁碟 | Python 3.14（實測，別的版本未驗證）、約 4 GB 磁碟 |
+| 啟動 | `make up CLOUD=1` | `python server.py` 或 `python agentic_rag.py "問題"` |
+| 詳細說明 | [docs/docker.md](docs/docker.md)、[docs/docker-operations.md](docs/docker-operations.md) | [docs/setup.md](docs/setup.md) |
+
+兩條路用同一份程式與同一份索引，**埠 8001 同一時間只能有一個在用**。
+
+### 路徑一：Docker
 
 ```bash
-git clone <repo-url>
+git clone <倉庫位址>
 cd nccu-academic-rag
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-
-cp .env.example .env
-# Edit .env — set LLM_PROVIDER and the matching API key (Ollama cloud or OpenRouter)
-
-python agentic_rag.py "如何辦理休學"
+cp .env.example .env          # 用編輯器打開，填 OLLAMA_API_KEY（Ollama 雲端的金鑰：https://ollama.com/settings/keys）
+make index                    # 建索引，約 20 分鐘；第一次也會建映像（約 2 分鐘，下載約 560 MB）
+make up CLOUD=1 DEV=1         # 啟動；DEV=1 把埠開在 127.0.0.1:8001，只開給這台主機
+make ready                    # 等約一分鐘，預期容器 healthy、ready=True
 ```
 
-Full setup detail (both paths, plus Classic RAG's service requirements) is in [docs/setup.md](docs/setup.md).
+問一題（`live=off` 不連學校網站）：
+
+```bash
+curl -N "http://127.0.0.1:8001/ask?question=出納組電話幾號&live=off"
+```
+
+看到一串 `data:` 開頭的事件，最後是 `SPECIAL_END_TOKEN`，就成功了（實測約 10 秒）。結束時 `make down CLOUD=1 DEV=1`。
+
+| 你要 | 改成 |
+|---|---|
+| 不用雲端、用本機 Ollama | `make up LOCAL_MODEL=1`（第一次會下載約 20 GB 的模型，未驗證） |
+| 用課程團隊的 Ollama | `make up COURSE=1`（未驗證） |
+| 用別台機器的 Ollama | 在 `.env` 設 `OLLAMA_HOST` 與 `OLLAMA_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md) |
+| 完全不要碰學校網站 | 在指令前加 `LIVE_FETCH=off`，例如 `LIVE_FETCH=off make up CLOUD=1 DEV=1` |
+
+### 路徑二：直接用 Python
+
+```bash
+git clone <倉庫位址>
+cd nccu-academic-rag
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements-assistant.txt     # 不是 requirements.txt，見下方說明
+playwright install chromium                   # 只有「查現場」要渲染頁面時才用。Linux 上加 --with-deps。不裝的話在 .env 設 LIVE_BROWSER=off
+
+cp .env.example .env                          # 用編輯器打開，填 OLLAMA_API_KEY
+python scripts/build_index.py                 # 建索引，約 20 分鐘，寫到 rag/fts_proto3.db（已存在就拒絕，不覆寫）
+python -m rag.readiness                       # 預期最後一行 ready: index ...
+
+python agentic_rag.py "如何辦理休學"           # 命令列問一題
+LANGFUSE_TRACING_ENABLED=false python server.py   # 或啟動 API 伺服器（埠 8001），給前端用
+```
+
+`requirements.txt` 是整個倉庫（含 Classic RAG 與評測）的舊清單，**缺 `langchain-ollama`**，只裝它會在匯入時失敗。助手請用 `requirements-assistant.txt`（14 個套件，固定版本）。這份清單在 Docker 映像裡用 Python 3.14 裝過，`pip check` 無衝突；在全新的 venv 裡從頭跑完上面的步驟，**沒有完整做過**。
+
+`LLM_PROVIDER=openrouter` 需要另外安裝 `openai`、`langchain-openai`、`llama-index`，不在 `requirements-assistant.txt` 裡，這份 README 不涵蓋。
+
+### 確認有沒有成功
+
+| 檢查 | 預期 |
+|---|---|
+| `make ready`（Docker）或 `python -m rag.readiness`（Python） | `ready`，沒有 `NOT READY` |
+| `curl -s localhost:8001/config`（`python server.py` 或 `DEV=1`） | `{"live_available":...,"snapshot_date":"2026-08-19"}` |
+| 問一題 | 有答案與來源，沒有錯誤事件 |
+
+### 常見問題
+
+| 現象 | 原因與做法 |
+|---|---|
+| `NOT READY: index_file` | 索引還沒建。`make index` 或 `python scripts/build_index.py` |
+| 回 401 | 金鑰不對，或 `.env` 還留著範例的 `your_ollama_api_key_here` |
+| `make up CLOUD=1` 說 `OLLAMA_API_KEY ... is not set` | `.env` 沒有 `OLLAMA_API_KEY` 這一行 |
+| 助手一直重複同一個搜尋，很久沒有答案 | 本機 Ollama 的上下文太小被截斷，見 [docs/docker-operations.md](docs/docker-operations.md) 的「Ollama 的上下文長度」 |
+| 埠 8001 被占用 | 容器與 `python server.py` 不能同時開 |
+
+其他現象見 [docs/docker-operations.md](docs/docker-operations.md) 的「出問題時」。
+
+### 下一步
+
+| 我要 | 看 |
+|---|---|
+| 接前端（政大 AI 助手頁） | [docs/docker-operations.md](docs/docker-operations.md) 的「接前端」 |
+| 接進課程團隊的部署 | [docs/docker-operations.md](docs/docker-operations.md) 的「接進課程團隊的部署」 |
+| 打開「查現場」 | [docs/setup.md](docs/setup.md)（Path 1c）與下面的 Live check 一節 |
+| 跑測試 | `scripts/run_tests.sh fast`（約 1.5 分鐘，不連網、不呼叫模型） |
 
 ## Live check against nccu.edu.tw (Phase J)
 
@@ -52,7 +129,8 @@ Questions such as 今天有什麼公告 or 昨天有什麼活動 are answered fr
 
 | I want to... | See |
 |---|---|
-| Get it running | [docs/setup.md](docs/setup.md) |
+| Get it running (full setup, Docker or Python) | [Setup](#setup-安裝與啟動) above, [docs/docker.md](docs/docker.md), [docs/setup.md](docs/setup.md) |
+| Run, operate and debug the Docker setup | [docs/docker-operations.md](docs/docker-operations.md) |
 | Understand how the pipeline works | [docs/architecture.md](docs/architecture.md) |
 | Run the SSE API server (connect a frontend) | [docs/setup.md](docs/setup.md#path-1b--run-the-assistant-api-server-for-a-frontend-integration) |
 | Turn live checking on, or look at the live UI without any network | [docs/setup.md](docs/setup.md#path-1c--live-mode-checking-pages-against-nccuedutw) |

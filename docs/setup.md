@@ -17,8 +17,23 @@ are tracked in git (see `.gitignore`'s explicit un-ignore rules). You do
 git clone <repo-url>
 cd nccu-academic-rag
 python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-assistant.txt
 ```
+
+`requirements-assistant.txt` is the list of what the assistant loads (14 pinned packages, installed with Python 3.14 in the Docker image and
+checked with `pip check`). `requirements.txt` is the older list for the whole repository (Classic RAG, evaluation, crawling): it lacks
+`langchain-ollama`, so installing only that fails on the first import. For live mode with pages that need a browser also run
+`playwright install chromium` (add `--with-deps` on Linux), or set `LIVE_BROWSER=off`.
+
+Build the search index once. It is **not in git** (3.5 GB) and the search tool has nothing to read without it:
+
+```bash
+python scripts/build_index.py     # about 20 minutes, writes rag/fts_proto3.db, refuses to overwrite an existing file
+python -m rag.readiness           # expect the last line: ready: index ...
+```
+
+`NCCU_FTS_DB` moves the index somewhere else (a relative path starts at the repository root). `python scripts/compare_index.py A B` compares two
+indexes. The same commands in Docker are in [docker.md](docker.md).
 
 Configure an LLM provider:
 
@@ -40,8 +55,8 @@ python agentic_rag.py "如何辦理休學"
 python agentic_rag.py "如何辦理休學"
 ```
 
-That's it — no Qdrant, no embedding model, no index build. This is the
-path for the production agentic RAG pipeline (`agentic_rag.py`).
+That's it — no Qdrant, no embedding model. This is the path for the
+production agentic RAG pipeline (`agentic_rag.py`).
 
 ## Path 1b — Run the assistant API server (for a frontend integration)
 
@@ -162,6 +177,19 @@ python scripts/replay_sse.py
 ```
 
 Every answer it produces starts with a notice that the data is fictional.
+
+## Path 1d — Run it in Docker
+
+The same assistant server in a container, with the index and the corpus mounted from the host (not baked into the image). Complete steps, the
+variables of `.env`, how to reach a model on another machine, how to connect the front end and what to do when something fails are in
+[docker.md](docker.md) and [docker-operations.md](docker-operations.md) (written in Traditional Chinese). In short:
+
+```bash
+cp .env.example .env              # fill in OLLAMA_API_KEY
+make index                        # build the index (about 20 minutes)
+make up CLOUD=1 DEV=1             # hosted Ollama, port on 127.0.0.1:8001
+make ready
+```
 
 ## Path 2 — Refresh or expand the corpus
 

@@ -1,0 +1,290 @@
+# NCCU 學務問答助手：Docker 日常操作
+
+第一次部署與更新見 [docker.md](docker.md)。這裡放服務本身的細節、接前端、接進課程團隊的部署、安全，以及出問題時怎麼查。主機專屬的筆記（主機名稱、帳號、金鑰位置）寫在 `docs/docker-operations.local.md`，不進 git。
+
+標「實測」的是在 WSL2（Docker 29.10.1、Compose v5.8.1）上做過的，標「未驗證」的沒有做過。
+
+## 容器
+
+compose 專案名是 `nccu-rag`，容器名是「專案名-服務-編號」，例如 `nccu-rag-assistant-1`。
+
+| 容器 | 主機埠 | 說明 |
+|---|---|---|
+| `assistant` | 預設**沒有**；`DEV=1` 時 `127.0.0.1:8001` | 助手後端，uvicorn 單一程序。以 `APP_UID` 執行（非 root），內含 Chromium。掛載：索引（唯讀）、語料 `output/`（唯讀）、快取（可寫） |
+| `indexer` | 無 | 一次性，建索引，profile `build-index`，由 `make index` 啟動 |
+| `ollama` | 無 | compose 自帶的模型伺服器，profile `local-model`，模型放在 volume `ollama-models` |
+| `ollama-pull` | 無 | 一次性，下載 `OLLAMA_MODEL` 後結束，profile `local-model` |
+
+網路名稱固定是 `nccu-rag`，別的 compose 專案可以用 `external: true` 加入它。
+
+**單一程序**：對話記憶放在這個程序的記憶體裡（`InMemorySaver`），開第二個 worker 就看不到彼此的對話，所以不要用多個 worker 或多個副本。重啟之後所有對話記憶都會消失。
+
+## 常用指令
+
+| 動作 | 指令 |
+|---|---|
+| 啟動（雲端模型） | `make up CLOUD=1` |
+| 啟動並把埠開給這台主機（接前端或 `curl` 用） | `make up CLOUD=1 DEV=1` |
+| 關閉 | `make down`，最保險是帶和啟動時相同的旗標，例如 `make down CLOUD=1 DEV=1` |
+| 狀態 | `make ready`（容器健康狀態加上還缺什麼）、`docker compose ps` |
+| 即時日誌 | `make logs`，Ctrl+C 離開 |
+| 重建映像 | `make build` |
+| 建索引 | `make index` |
+| 助手有沒有上線（`DEV=1` 時） | `curl -s localhost:8001/config`、`curl -s localhost:8001/ready` |
+| 進容器看一下 | `docker compose exec assistant sh` |
+| 只檢查 compose 設定的語法 | `docker compose -f compose.yaml config -q` |
+
+**不要**用不帶 `-q` 的 `docker compose config`：它會把 `.env` 的值展開印出來，包含金鑰。
+
+沒有 `make` 時的對照：
+
+| `make` | 對應的指令 |
+|---|---|
+| `make up CLOUD=1` | `mkdir -p data/index data/cache && docker compose -f compose.yaml -f compose.cloud.yaml up -d` |
+| `make up LOCAL_MODEL=1` | `docker compose -f compose.yaml --profile local-model up -d` |
+| `make index` | `docker compose -f compose.yaml --profile build-index run --rm indexer` |
+| `make ready` | `docker compose -f compose.yaml ps assistant && docker compose -f compose.yaml exec assistant python -m rag.readiness` |
+
+`/ready` 回 200 表示可以回答問題；回 503 會列出哪一項失敗與補救的指令。它只看本機的檔案（索引、語料），**不檢查模型連不連得上**，所以容器 healthy 不代表模型端點可用。`/health` 永遠回 200，只表示程序活著。
+
+## 模型連線方式
+
+助手只需要知道「去哪裡找 Ollama」，也就是 `OLLAMA_HOST` 與 `OLLAMA_MODEL`，換位址不用改程式。
+
+| 用法 | 怎麼設 | 驗證狀態 |
+|---|---|---|
+| Ollama 雲端 | `make up CLOUD=1` | **實測**：一題約 8 到 12 秒，答案與來源正確 |
+| 這台主機上已經在跑的 Ollama | 測試用，見下面「SSH 隧道與測試用的 hostnet」 | 實測：能連、能呼叫、能走工具迴圈；`llama3.1:8b` 在 CPU 上 17 分 48 秒仍在重複搜尋沒有答案，**推測**是上下文被截斷，未證實 |
+| compose 自帶的 Ollama | `make up LOCAL_MODEL=1` | 未驗證（要下載約 20 GB 的模型） |
+| 別台機器的 Ollama（SSH 隧道） | 見下 | 隧道指令未對遠端實測；hostnet 這條路用本機的 Ollama 驗證過 |
+| 課程團隊的 Ollama | `make up COURSE=1` | 未驗證，見「接進課程團隊的部署」 |
+
+**目前不支援**只提供 OpenAI 相容介面（`/v1`）的伺服器，例如 llama.cpp 的 `llama-server`。助手講的是 Ollama 自己的介面（`/api/chat`），llama.cpp 沒有這個介面。要接它需要新增「OpenAI 相容」的模型提供者，是之後的工作，不是設定能解決的。Ollama 本身兩種介面都有，所以接 Ollama 沒有問題。
+
+### 登入不等於用算力
+
+| 層次 | 做了什麼 | 算力在哪裡 |
+|---|---|---|
+| 登入（`ssh 使用者@主機`） | 在那台主機開一個終端機，指令在那台執行 | 在那台，但只有你手動跑的指令才用得到 |
+| 隧道（`ssh -L`） | 在這台開一個埠，連它就等於連到對方的服務。助手在這台跑，只是把「問模型」的請求送過去 | 模型在對方跑，助手在這台跑 |
+| 把整個助手放到那台去跑 | 助手、索引、Chromium 都在那台 | 全在那台 |
+
+要用別台機器的算力，那台上必須有 Ollama 在跑、模型已經載好、而且有一條路能到它。登入只是這條路的通行證。
+
+### SSH 隧道與測試用的 hostnet
+
+**在那台主機上先查**（全部唯讀，不呼叫模型）：
+
+| 要看什麼 | 指令 |
+|---|---|
+| Ollama 聽哪個埠 | `ss -ltn \| grep -E ':114[0-9]{2}'` |
+| 有哪些模型 | `OLLAMA_HOST=127.0.0.1:<埠> ollama list` |
+| GPU 與誰在用 | `nvidia-smi`、`nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv` |
+| 那個行程怎麼啟動的 | `ps -o pid,user,etime,args -p <PID>` |
+| 模型有沒有工具呼叫能力 | `OLLAMA_HOST=127.0.0.1:<埠> ollama show <模型標籤>`，看 `Capabilities` 有沒有 `tools` |
+| 載入了哪些模型 | `curl -s localhost:<埠>/api/ps` |
+
+`ollama` 指令預設連 11434。Ollama 不在預設埠時，一定要加 `OLLAMA_HOST=127.0.0.1:<埠>`，否則會看到空的或連不上。GPU 是共用的，已經被別人占滿時，不要去載大模型。
+
+**在你這台開隧道**（另一個終端機視窗，保持開著，Ctrl+C 關閉）：
+
+```bash
+ssh -N -L 11436:localhost:<遠端埠> \
+    -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+    <使用者>@<主機>
+curl -s localhost:11436/api/version          # 通了會回遠端 Ollama 的版本
+curl -s localhost:11436/api/tags             # 看到遠端的模型
+```
+
+| 部分 | 意思 |
+|---|---|
+| `-N` | 不開 shell，只做轉發 |
+| `-L 11436:localhost:<遠端埠>` | 本機埠:遠端看到的主機:遠端埠。`localhost` 是在**遠端**解讀的，也就是那台自己的 Ollama |
+| `11436` | 你這台監聽的埠。**不要用 11434**，那通常是你自己的 Ollama |
+| `ExitOnForwardFailure=yes` | 本機埠被占用時直接失敗，不要假裝成功 |
+| `ServerAliveInterval=30`、`ServerAliveCountMax=3` | 每 30 秒送心跳，跑一題要好幾分鐘，才不會被中間設備切斷 |
+
+隧道只綁 `127.0.0.1`（預設），**不要**改成 `0.0.0.0`，否則同網路的人可以透過你的隧道用那個模型。你的提問與送進模型的頁面文字會經 SSH 送到那台主機，要先確認那台可以接受。
+
+**用 hostnet 測試**：容器在自己的網路裡，連不到這台主機的 `127.0.0.1`，所以測試時讓容器共用主機網路：
+
+```bash
+OLLAMA_HOST=http://127.0.0.1:11436 OLLAMA_MODEL=<模型標籤> LIVE_FETCH=off \
+  docker compose -f compose.yaml -f compose.hostnet.yaml up -d
+docker compose -f compose.yaml -f compose.hostnet.yaml down          # 測完關掉
+```
+
+`compose.hostnet.yaml` **只供測試**：容器沒有網路隔離，所以它讓伺服器只聽 `127.0.0.1`，否則會聽在這台主機的所有介面。不要拿它來部署。
+
+要用哪個模型：必須有 `tools` 能力（工具呼叫），而且記憶體放得下下一節的上下文長度。
+
+**建議的遠端限制**（參考課程團隊的 `llm-tunnel/README.md`）：遠端的 `~/.ssh/authorized_keys` 那一行寫 `from="<來源IP>",restrict,port-forwarding,permitopen="127.0.0.1:<埠>",command="/bin/false"`，限制來源、只允許轉發到 Ollama、不能執行指令。金鑰與 `known_hosts` 不進 git。取得主機金鑰時要比對指紋，不要直接信任 `ssh-keyscan` 的結果。
+
+### Ollama 的上下文長度
+
+Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截掉提示的開頭，而且不報錯**。助手不知道自己該做什麼，就一直重複同一個搜尋，直到跑很久或撞上限。
+
+單次呼叫能有多大：助手每一輪都把整份歷史送給模型（讀過的頁面全文都在裡面，沒有截短，輪數也沒有上限），所以單次輸入隨讀的頁面數累積變大。我們量過的：
+
+| 資料點 | 數字 |
+|---|---|
+| 最簡單的一題（出納組電話），單次最大 | 7,269 token（一題的總和 15,248） |
+| Ollama 雲端用量頁，單次最大（3 天前，不知道是哪題） | 輸入 15,387；另一次輸入 15,078 加輸出 1,367，合計 16,445 |
+
+所以 compose 自帶的 Ollama 預設 `OLLAMA_CONTEXT_LENGTH=32768`。這**不是**最大值：暫存（KV cache）隨長度線性增加，8B 模型在 32768 約 4 GB（依架構估算，沒有實測），131072 約 16 GB。記憶體不夠時在 `.env` 降到 `16384`。課程團隊自己用 16384。
+
+| 你用的是 | 怎麼設 |
+|---|---|
+| compose 自帶的 Ollama | `.env` 的 `OLLAMA_CONTEXT_LENGTH` |
+| 你自己的 Ollama | 啟動時 `OLLAMA_CONTEXT_LENGTH=32768 ollama serve` |
+| 沒辦法改伺服器的啟動方式 | 做一個變體模型：`printf 'FROM <模型>\nPARAMETER num_ctx 32768\n' > Modelfile`，`ollama create <模型>-32k -f Modelfile`（不下載，只多一份設定），`OLLAMA_MODEL` 改用新名稱。`ollama show <新名稱>` 看得到 `num_ctx`，不需要呼叫模型 |
+| Ollama 雲端 | 不用設。模型的最大視窗是 262144，實際用多少由雲端決定。我們一直正常 |
+| llama.cpp | 啟動時就固定，客戶端不用也不能設（目前也不支援，見上） |
+
+想知道自己實際用了多少，開 `LLM_LOG=info`，見「日誌」。
+
+## 接前端
+
+**開發時**，前端用 Vite 在這台主機上跑，把 `/assistant-api` 代理到 `localhost:8001`：
+
+```bash
+make up CLOUD=1 DEV=1                  # 後端，把埠開在 127.0.0.1:8001
+cd <前端資料夾> && pnpm dev                       # 前端，埠 3000，瀏覽器開 http://localhost:3000
+```
+
+實測：瀏覽器、Vite 代理、容器內的助手、雲端模型走通，一題約 8 秒。前端的 `vite.config.ts` 不用改。
+
+**前端靠 `GET /assistant-api/config` 判斷助手有沒有上線**：回 2xx、JSON、而且 `live_available` 是布林值才算上線，否則入口標「即將推出」、助手頁顯示「服務尚未上線」。**不要改 `/config` 的回應格式**，改了入口會悄悄變成「即將推出」。後端沒開、或請求落到前端的 `index.html`（回 200 的 HTML），都會被判成未上線，這是前端刻意的設計。
+
+**部署時**走同源：前端與助手放在同一個網址底下，由 nginx 把 `/assistant-api/` 轉給助手並去掉前綴，不需要 CORS。轉發的設定草稿（**未實測**，要等有 nginx 與我們的容器同時在跑才能驗證）：
+
+```nginx
+location /assistant-api/ {
+    set $assistant http://assistant:8001;            # 服務名稱；容器重建 IP 會變，所以要每次解析（需要 resolver 127.0.0.11）
+    rewrite ^/assistant-api/(.*)$ /$1 break;         # 用變數寫 proxy_pass 時 nginx 不會自動去掉前綴
+    proxy_pass $assistant;
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_buffering off;                             # SSE 要逐段送出，不能被緩衝
+    proxy_cache off;
+    proxy_read_timeout 900s;                         # 一題可能跑好幾分鐘
+    proxy_send_timeout 900s;
+}
+```
+
+兩個 compose 專案要接在同一個網路上：我們的網路固定叫 `nccu-rag`。對方的 compose 在最上層宣告 `networks: { nccu-rag: { external: true } }`，並讓 nginx 所在的那個服務也加入這個網路（`networks: [default, nccu-rag]`），就能用服務名稱 `assistant:8001` 連。`location` 裡不要再寫 `add_header`，否則 server 層的標頭（例如 CSP）不會繼承。
+
+## 接進課程團隊的部署
+
+**未驗證**。這台機器連不到他們的網路與主機，`compose.course.yaml` 只檢查過語法與合併後的設定。這一節交給他們測。
+
+他們的部署（`CourseLangChain-all`，compose 專案名 `nccu`）已經有一個 `nccu-llm-tunnel`，用 `ssh -L` 把遠端主機上 Ollama 的 `127.0.0.1:11436` 轉成容器網路裡的 `nccu-llm.internal:11435`，他們的 gateway 也有一個 `/assistant-api/` 的占位，目前固定回 503。
+
+**先決條件**
+
+- 他們的那組在跑，而且 `.env` 的 `LLM_TUNNEL_TARGET` 有填、`nccu-llm-tunnel` 是 healthy（`docker ps`）。
+- 他們網路的名稱。預設是 `nccu_default`，查法：`docker network ls | grep nccu`。名稱不同時在我們的 `.env` 設 `NCCU_NETWORK`。
+- 那台遠端 Ollama 的模型名稱與是否有 `tools` 能力，以及伺服器的上下文長度有沒有設（見上一節）。
+
+**步驟**
+
+| # | 動作 | 說明 |
+|---|---|---|
+| 1 | `make index`，或把已經建好的索引放到 `data/index/` | 索引不進映像，要先有 |
+| 2 | `.env` 需要時設 `OLLAMA_MODEL`、`NCCU_NETWORK` | 預設 `gemma4:31b`（他們 `.env.example` 的範例）與 `nccu_default` |
+| 3 | `make up COURSE=1` | 加入他們的網路，用 `http://nccu-llm.internal:11435`。**不要用容器名稱** `nccu-llm-tunnel`：Ollama 只聽 loopback 時，只放行 `localhost`、IP 與 `.internal`、`.local` 結尾的名稱，其他名稱回 403 |
+| 4 | `make ready`，再從他們的 gateway 容器連一次：`docker exec <專案>-web wget -qO- http://nccu-assistant:8001/config` | 預期回 `{"live_available":...,"snapshot_date":...}`。我們的服務在他們網路裡的別名是 `nccu-assistant` |
+| 5 | 把 gateway 的 `/assistant-api/` 換成上一節的轉發片段，`proxy_pass` 的位址用 `http://nccu-assistant:8001` | **他們的 CD 在 PR 合併後就會部署**，先確認步驟 4 通了再合併 |
+| 6 | 開網站的 `/assistant`，問「出納組電話幾號」 | 入口應該自動從「即將推出」變成可用，前端不用改 |
+
+沒有金鑰：隧道接的是本機的 Ollama，不需要。助手在沒有金鑰時不送 `Authorization` 標頭。
+
+**出問題時**
+
+| 現象 | 先看 |
+|---|---|
+| 回 403 | 用了容器名稱。改成 `nccu-llm.internal` |
+| 連不到模型 | `docker logs <專案>-llm-tunnel`：認證失敗、主機金鑰不符都在這裡 |
+| `network nccu_default declared as external, but could not be found` | 他們的那組沒起，或網路名稱不同（`NCCU_NETWORK`） |
+| 找不到模型 | `OLLAMA_MODEL` 和那台 `ollama list` 的標籤不一致 |
+| 一直重複呼叫工具、不收斂 | 他們那台 Ollama 的上下文太小，伺服器要 `OLLAMA_CONTEXT_LENGTH=32768`（或至少 16384）。這個設定在他們的伺服器上，不在我們的程式裡 |
+| 入口還是「即將推出」 | gateway 還沒換掉 503 占位，或步驟 4 不通 |
+
+**請回報給我們**：他們的 Ollama 主機是哪一台、模型名稱、上下文長度怎麼設、步驟 4 與 6 的結果。
+
+## 安全檢查
+
+| 項目 | 現況 | 要注意 |
+|---|---|---|
+| 認證 | **沒有**。誰連得到，誰就能呼叫 `/ask` | 不要放到外網。預設不對主機開埠；`DEV=1` 才開，而且只綁 `127.0.0.1`。Docker 的埠對應會繞過 `ufw` 這類主機防火牆，所以預設不開比綁 `127.0.0.1` 更安全。綁 `127.0.0.1` 擋不住同一台機器上的其他使用者 |
+| 提問去哪裡 | 送到模型端點 | 用 Ollama 雲端時，每個問題與送進模型的頁面文字都會到雲端。用本機模型就不會 |
+| 提問會不會被記下來 | 容器日誌**不記**：存取紀錄是關的（`--no-access-log`，否則 `/ask?question=...` 會整行寫進 `docker logs`）。`LLM_LOG` 只印數字，`LIVE_LOG` 只印學校頁面的網址與耗時。錯誤事件只送例外類別名稱，詳細內容在容器日誌 | 不經 Docker 直接跑 `python server.py` 時，終端機仍會印出含提問的存取紀錄 |
+| 金鑰 | 只放 `.env`。雲端模式由 compose 以檔案交給容器（`/run/secrets/ollama_api_key`），容器的環境變數裡沒有金鑰 | `docker compose config` 與 `docker inspect` 會把環境變數展開，所以只用 `config -q`，不要把未過濾的輸出貼出去。曾經發生過一次 |
+| 查現場 | 請求從這台主機的 IP 發出。User-Agent 自稱 `NCCU-Edu-Crawler/1.0`，是沿用爬蟲專案的寫法，不是這個系統自己的身分。只連學校網域的白名單，不跟隨導向到白名單之外 | `LIVE_FETCH=off` 是總開關，設了就永遠不連學校網站 |
+| 映像 | 非 root。不含 `.env`、`output/`、`data/`、`secrets`、`.git`（`.dockerignore`） | |
+| 資料夾權限 | `data/cache` 要寫得進去 | 容器以 `APP_UID` 執行。資料夾由 Docker 自己建立時會是 root，所以先用 `make init` 建。放在 Windows 磁碟（NTFS）上時 `chmod` 沒有效果 |
+| `compose.hostnet.yaml` | 只供測試 | 容器沒有網路隔離，見「SSH 隧道與測試用的 hostnet」 |
+
+## 日誌
+
+| 日誌 | 怎麼開 | 內容 |
+|---|---|---|
+| 容器日誌 | `make logs` | 啟動時一行 `ready: index <路徑>`（或列出缺什麼）、uvicorn 啟動訊息、錯誤與堆疊。**沒有存取紀錄** |
+| `LIVE_LOG=info` | `.env` | `[live] live contact page <網址> -> live_same via httpx (0.2s, 1 requests)`：抓了哪一頁、結果（`live_same`＝和快照相同）、耗時 |
+| `LLM_LOG=info` | `.env` | `[llm] <模型> prompt_tokens=7269 completion_tokens=8 seconds=0.3 source=llm_client`：每次模型呼叫的輸入與輸出 token、耗時、節點（`agent_node`、`synthesis_node`、`llm_client`） |
+
+怎麼用 `LLM_LOG`：視窗限制的是**單次呼叫**的輸入（再加輸出），不是一題的總和，所以看 `prompt_tokens` 的**最大值**，和 `OLLAMA_CONTEXT_LENGTH` 比。一題的總和只影響費用。代理每一輪都比上一輪長，合成通常是最大的一次。
+
+## 出問題時
+
+| 現象 | 先看 |
+|---|---|
+| `make up CLOUD=1` 說 `environment variable "OLLAMA_API_KEY" required by secret ... is not set` | `.env` 沒有 `OLLAMA_API_KEY` 這一行。不用雲端就不要加 `CLOUD=1` |
+| `make up` 說 `CLOUD=1 and COURSE=1 both choose the model server` | 兩個只能選一個 |
+| `/ready` 回 503，`index_file` 失敗 | 索引不存在：`make index`，或確認 `INDEX_FILE` 與 `DATA_DIR` |
+| `/ready` 回 503，`corpus_pages` 或 `corpus_contacts` 失敗 | 語料沒掛進去：`OUTPUT_DIR` 指向的資料夾要有 `<子網域>/extracted_texts.jsonl` 與 `office_contacts_index.jsonl` |
+| `/ready` 回 503，`index_not_sample` 失敗 | 這個索引是小樣本（用 `--limit` 或 `--subdomain` 建的）。重建完整的 |
+| `/ready` 回 503，`index_version` 失敗 | 索引的版本號和程式不同，重建 |
+| 容器一直 `unhealthy` | `make logs` 看開頭的 `NOT READY:` 行與 `fix:` 補救指令。容器不會因此停掉，`/health` 仍回 200 |
+| `make index` 說目標已經存在 | 設計如此，不覆寫。把舊檔移走，或用 `--output` 指向別的檔案 |
+| 助手一直重複同一個搜尋，很久沒有答案 | 本機或自帶 Ollama 的**上下文太小**，被悄悄截斷。見「Ollama 的上下文長度」，並用 `LLM_LOG=info` 看 `prompt_tokens` |
+| 問題送出後很快就回錯誤 | `make logs`。前端與 `/ask` 的錯誤事件只有例外類別名稱（例如 `ConnectError`），完整內容在容器日誌 |
+| 回 401 | 金鑰不對。`.env` 還留著範例的占位字串 `your_ollama_api_key_here` 也會這樣（Docker 的 `CLOUD=1` 與直接跑 Python 都一樣） |
+| 連不到模型（`ConnectError`、connection refused） | `OLLAMA_HOST` 對不對、那個埠有沒有東西。`LOCAL_MODEL=1` 時 `docker compose ps` 看 `ollama` 有沒有起來、`docker compose logs ollama-pull` 看模型下載完沒有 |
+| 回 403（經隧道） | 用了容器名稱。見「接進課程團隊的部署」 |
+| 快取寫不進去（`Permission denied` 在 `/data/cache`） | 資料夾由 Docker 以 root 建立。`sudo chown -R "$(id -u):$(id -g)" data/cache`，或設對 `APP_UID`、`APP_GID`，以後先 `make init` |
+| `bind: address already in use`（8001） | 同一時間只能有一個：容器的 `DEV=1` 與直接跑的 `python server.py` 不能同時開 |
+| 前端入口顯示「即將推出」 | 前端判定助手沒上線。先 `curl -s localhost:8001/config` 要回 JSON，再 `curl -s localhost:3000/assistant-api/config`（經 Vite）要回同樣的 JSON |
+| 前端顯示「連線中斷」 | 後端中途重啟、或中間的代理切斷了串流（`proxy_read_timeout`） |
+| 映像建置失敗 | 看 `docker build --progress=plain` 的輸出。要下載的來源有四個（見 [docker.md](docker.md) 的「需要什麼」），其中任何一個連不上都會失敗 |
+| 想確認有沒有連學校網站 | `LIVE_FETCH=off` 時絕對不會。`LIVE_LOG=info` 會列出每一個抓的頁面 |
+
+## 驗證狀態
+
+| 項目 | 狀態 | 備註 |
+|---|---|---|
+| 索引建置與比較 | 實測 | 約 20 分鐘，3.5 GB，與先前手動建的索引完全相同 |
+| 映像建置 | 實測 | 約 2 分鐘，2.2 GB。Python 3.14，`pip check` 無衝突 |
+| `/health`、`/ready` | 實測 | |
+| 瀏覽器、Vite、容器、Ollama 雲端 | 實測 | 一題約 8 到 12 秒，答案與來源正確 |
+| 一次 live 查證 | 實測 | 1 個請求、0.2 秒，內容與快照相同 |
+| 日誌不含提問與金鑰 | 實測 | 容器日誌、各階段日誌都檢查過 |
+| 金鑰不在容器環境變數裡 | 實測 | |
+| 本機 Ollama 經 hostnet | 部分 | 能連、能呼叫、能走工具迴圈，沒有跑完 |
+| Chromium 在容器內連外網渲染 | **未驗證** | 唯一一次 live 查證用普通 HTTP 就抓到，沒有走到渲染。Chromium 在容器內能以預設設定啟動（實測，只載入本機 HTML） |
+| `robots.txt` 有沒有被請求 | **未驗證** | 日誌與快取都沒看到它 |
+| 多輪對話、多使用者、同時多個請求 | **未驗證** | |
+| compose 自帶的 `ollama` 與模型下載 | **未驗證** | |
+| `compose.gpu.yaml` | **未驗證** | 這台沒有 NVIDIA 顯卡 |
+| SSH 隧道連遠端 Ollama | **未驗證** | |
+| `compose.course.yaml` 與團隊的 gateway | **未驗證** | 只檢查語法與合併後的設定 |
+| 用原本的 `python server.py` 真的問一題 | **未驗證** | 有金鑰時的標頭由單元測試保證 |
+
+## 已知限制
+
+- 沒有認證，不要放到外網。
+- 對話記憶在單一程序的記憶體裡，重啟就掉，不能開多個副本。
+- 沒有自動回滾，也沒有自動更新。
+- 一題裡每一次模型呼叫的輸入**沒有上限**（代理保留讀過的所有頁面全文、迴圈沒有輪數上限）。視窗小的模型會被截斷。
+- 目前只支援 Ollama 的介面，不支援只有 `/v1` 的伺服器。
+- 聯絡人的答案可能每次列出不同的人：頁面上有幾位，模型挑其中幾位，每次不一定一樣。
