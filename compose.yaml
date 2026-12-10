@@ -29,6 +29,8 @@ services:
       OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-}
       LLM_EXTRA: ${LLM_EXTRA:-}
+      # Language rule on the final answer (rag/agentic/logic/answer_language.py): on / any other value = on / off; empty = on for LLM_PROTOCOL=openai only
+      ANSWER_LANGUAGE_RULE: ${ANSWER_LANGUAGE_RULE:-}
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings

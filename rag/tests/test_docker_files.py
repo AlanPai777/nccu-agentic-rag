@@ -211,6 +211,14 @@ class ComposeTest(unittest.TestCase):
             self.assertNotIn(name, active)
         self.assertIn("# LLM_EXTRA='{", text)
 
+    def test_the_answer_language_switch_reaches_the_container_and_the_example_env_only_documents_it(self):
+        env = self.load("compose.yaml")["services"]["assistant"]["environment"]
+        self.assertEqual(env["ANSWER_LANGUAGE_RULE"], "${ANSWER_LANGUAGE_RULE:-}")        # empty is the default: on
+        text = (ROOT / ".env.example").read_text(encoding="utf-8")
+        self.assertIn("# ANSWER_LANGUAGE_RULE=off", text)
+        active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        self.assertNotIn("ANSWER_LANGUAGE_RULE", active)
+
     def test_the_ollama_of_compose_gets_a_context_window_that_holds_a_whole_question(self):
         """A single call can carry 15,000 tokens or more, and an Ollama with the usual window of 4096 cuts the start of the prompt without saying so."""
         env = self.load("compose.yaml")["services"]["ollama"]["environment"]

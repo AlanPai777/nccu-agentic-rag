@@ -138,6 +138,7 @@ LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'
 | `LLM_EXTRA` | 每個請求多帶的欄位，JSON 物件。`.env` 裡要用**單引號**包住；不是合法的 JSON 物件就拒絕啟動。不要把金鑰放在這裡 |
 | `OPENAI_API_KEY` | 選用，本機伺服器不看。沒設就送占位字串 `none`。不用 Docker 時也可用 `OPENAI_API_KEY_FILE=<檔案>` |
 
+- **回答語言**：有些模型（例如 Qwen）會用簡體中文回答。最終答案的提示詞最後面會附一條規則：依原始問題的語言回答，中文（含簡體字提問）用繁體中文（臺灣用語），英文用英文。**只有 `LLM_PROTOCOL=openai` 預設開**，Ollama（gemma）預設關，提示詞和以前逐字相同。`ANSWER_LANGUAGE_RULE=on` 讓兩種協定都開，`off`（或任何其他值）讓兩種都關。只涵蓋最終答案，搜尋關鍵字與聯絡人姓名沒有處理。
 - **拒絕啟動的樣子**：容器日誌開頭會有 `NOT READY: model_settings: ...` 與要改哪個變數；`make ready` 也看得到，`/ready` 對外只顯示 `model_settings` 失敗。
 - **Docker 還不能用需要金鑰的伺服器**：compose 沒有把 `OPENAI_API_KEY` 交給容器（環境變數會被 `docker compose config` 與 `docker inspect` 顯示出來，要像 Ollama 那樣用 secret 檔案，尚未做）。本機的 `llama-server` 不需要金鑰，不受影響。
 - **容器連得到那台伺服器才行**：`127.0.0.1` 在容器裡是容器自己。測試用 `compose.hostnet.yaml`（見上一節），正式環境要用容器網路裡看得到的位址。
