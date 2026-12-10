@@ -151,7 +151,8 @@ class EndpointTest(unittest.TestCase):
         with mock.patch.object(self.server.readiness, "report", return_value=bad):
             r = self.client.get("/ready")
         self.assertEqual(r.status_code, 503)
-        self.assertEqual(r.json()["checks"][0]["fix"], "build")
+        # Deliberate change (chore/public-endpoints): the HTTP answer names the failed check but carries no fix text or detail (they hold paths)
+        self.assertEqual(r.json()["checks"], [{"name": "index_file", "ok": False}])
 
     def test_ready_passes_whether_live_is_available(self):
         with mock.patch.object(self.server.readiness, "report", return_value={"ready": True}) as m:

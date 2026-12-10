@@ -17,6 +17,7 @@ from rag.index_tools import SCHEMA_VERSION
 from rag.settings import ROOT, fts_db_path, ollama_settings
 
 OUTPUT_DIR = ROOT / "output"
+HOSTED_OLLAMA = "https://ollama.com"
 BUILD_HINT = "python scripts/build_index.py --output <path>, then point NCCU_FTS_DB at it"
 
 
@@ -84,6 +85,24 @@ def _corpus_checks(output_dir: Path) -> list[Check]:
     ]
 
 
+def endpoint_kind(host: str) -> str:
+    """What kind of model server this is, without naming it: `hosted` for the Ollama service, `custom` for anything else."""
+    return "hosted" if host.rstrip("/") == HOSTED_OLLAMA else "custom"
+
+
+def public_view(rep: dict) -> dict:
+    """The part of a report that may leave the machine over HTTP (`GET /ready`): ready or not, the name and result of each check, the warnings, and a few
+    harmless facts. No host name, no path (a check's `detail` carries one even when it passes), no fix text, no key flag. The full report stays
+    in `make ready` and in the container log."""
+    keep = ("index_records", "index_schema_version", "model", "model_endpoint", "live_available")
+    return {
+        "ready": rep["ready"],
+        "checks": [{"name": c["name"], "ok": c["ok"]} for c in rep.get("checks", [])],
+        "warnings": list(rep.get("warnings", [])),
+        "info": {k: rep.get("info", {})[k] for k in keep if k in rep.get("info", {})},
+    }
+
+
 def report(db: Path | None = None, output_dir: Path | None = None, extra_info: dict | None = None) -> dict:
     """{"ready": bool, "checks": [...], "warnings": [...], "info": {...}}. Ready means every check passed. The model server's name is reported,
     its key never is."""
@@ -91,7 +110,7 @@ def report(db: Path | None = None, output_dir: Path | None = None, extra_info: d
     checks = idx_checks + _corpus_checks(Path(output_dir) if output_dir else OUTPUT_DIR)
     ollama = ollama_settings()
     # Whether a key is set, never the key
-    info.update({"model_host": ollama.host, "model": ollama.model, "model_api_key": "set" if ollama.api_key else "not set", **(extra_info or {})})
+    info.update({"model_host": ollama.host, "model_endpoint": endpoint_kind(ollama.host), "model": ollama.model, "model_api_key": "set" if ollama.api_key else "not set", **(extra_info or {})})
     return {
         "ready": all(c.ok for c in checks),
         "checks": [{"name": c.name, "ok": c.ok, "detail": c.detail, **({"fix": c.fix} if c.fix else {})} for c in checks],
