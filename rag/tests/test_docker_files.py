@@ -10,10 +10,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 # Imported only by paths the image leaves out, see the header of requirements-assistant.txt
-LEFT_OUT = {"fitz", "pytesseract", "PIL", "openai", "langchain_openai", "llama_index"}
+LEFT_OUT = {"fitz", "pytesseract", "PIL", "llama_index"}
 ASSISTANT_CODE = ["rag/agentic", "rag/live", "rag/capabilities"]
 ASSISTANT_FILES = ["server.py", "agentic_rag.py", "rag/router.py", "rag/domain_router.py", "rag/agent_tools.py", "rag/preprocess.py", "rag/keyword_store.py",
-                   "rag/settings.py", "rag/index_tools.py", "rag/readiness.py", "rag/llm_client.py", "rag/skills/office_lookup_skill.py"]
+                   "rag/settings.py", "rag/chat_model.py", "rag/index_tools.py", "rag/readiness.py", "rag/llm_client.py", "rag/skills/office_lookup_skill.py"]
 
 
 def norm(name: str) -> str:
