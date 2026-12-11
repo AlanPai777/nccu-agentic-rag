@@ -185,6 +185,18 @@ Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截
 | 關掉 | `.env` 寫 `ANSWER_CACHE=off`。**開發抓取或搜尋的程式時請關掉**，否則會看到舊答案（比對依據看不到這些程式的改動；也可以把 `ANSWER_CACHE_VERSION` 改個數字讓舊答案全部作廢） |
 | 隱私 | 檔案 `answers.sqlite` 放在 `data/cache/`，存答案與**問題原文**（比對相似的問題要用）。問題原文只在這個檔案裡，不進日誌、不送到別處，只在比對時交給你設定的模型。`ANSWER_CACHE_SEMANTIC=off` 時只存問題的雜湊，不存原文（但答案本身與進度列仍會透露問了什麼）。**不想留紀錄的部署請設 `ANSWER_CACHE=off`** |
 
+**設定一覽**（都寫在 `.env`，改完 `make down`、`make up`；預設值都不必改）：
+
+| 設定 | 預設 | 意思 |
+|---|---|---|
+| `ANSWER_CACHE` | 開 | `off` 全關 |
+| `ANSWER_CACHE_TTL` | 86400 | 每份答案存幾秒 |
+| `ANSWER_CACHE_VARIANTS` | 3 | 一題存幾份、輪流回；設 1 就是每題一份 |
+| `ANSWER_CACHE_SEMANTIC` | 開 | `off` 不比對相似問題，也不存問題原文 |
+| `ANSWER_CACHE_SEMANTIC_TIMEOUT` | 6 | 比對相似問題最多等幾秒，超過當作不同題 |
+| `ANSWER_CACHE_FIRST_SECONDS` / `ANSWER_CACHE_TOTAL_SECONDS` | 3 / 10 | 重播時第一個字幾秒內出現、整體約幾秒；0 就一次出完 |
+| `ANSWER_CACHE_VERSION` | （空） | 改個數字，舊答案全部作廢 |
+
 **怎麼看有沒有命中**：
 
 1. 瀏覽器按 F12，開 **Network（網路）** 分頁，**再**問問題。

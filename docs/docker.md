@@ -73,6 +73,7 @@ docker compose logs -f ollama-pull     # 第一次會下載 OLLAMA_MODEL，預�
 | 語料 | `output/<子網域>/extracted_texts.jsonl`、`extracted_supplementary.jsonl`、`output/office_contacts_index.jsonl` | 都在 git 裡，唯讀掛載進容器，不進映像。212 個檔案、約 940 MB |
 | 索引 | `data/index/nccu-pages.fts5.sqlite` 與 `.manifest.json` | 不進 git。`make index` 建置。內容與先前手動建的那份索引（`rag/fts_proto3.db`）完全相同（實測：筆數 203,924，每個網址的文字雜湊、每個子網域的筆數、10 句固定查詢都一致） |
 | 現場查證快取 | `data/cache/live.sqlite` | 不進 git，助手執行時寫入 |
+| 答案快取 | `data/cache/answers.sqlite` | 不進 git，助手執行時寫入。存已完成的答案與問題原文，每份 1 天。`make cache-clear` 清空，`ANSWER_CACHE=off` 關閉，見 [docker-operations.md](docker-operations.md)「答案快取」 |
 | 日誌 | `data/logs/` | 你自己放的，不進 git |
 
 索引旁的 `.manifest.json` 記錄輸入檔的雜湊、筆數、建置時間、jieba 版本與詞典雜湊。要比較兩份索引：

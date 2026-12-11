@@ -59,6 +59,7 @@ curl -N "http://127.0.0.1:8001/ask?question=出納組電話幾號&live=off"
 | 用別台機器的 Ollama | 在 `.env` 設 `OLLAMA_HOST` 與 `OLLAMA_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md) |
 | 用只有 `/v1` 的伺服器（llama.cpp、vLLM） | 在 `.env` 設 `LLM_PROTOCOL=openai`、`OPENAI_BASE_URL`、`OPENAI_MODEL`，見 [docs/docker-operations.md](docs/docker-operations.md)「只有 `/v1` 的伺服器」。這條路徑預設會在最終答案提示詞附上「用繁體中文回答」的規則，`ANSWER_LANGUAGE_RULE=off` 可關閉 |
 | 完全不要碰學校網站 | 在指令前加 `LIVE_FETCH=off`，例如 `LIVE_FETCH=off make up CLOUD=1 DEV=1` |
+| 同一題再問，很快就出來 | 這是**答案快取**（預設開）：只在 Docker 的 `server.py`，同一題問滿 3 次後，之後的回答從快取重播，每份存 1 天。檔案是 `data/cache/answers.sqlite`，**存答案與問題原文**。不想留紀錄：`.env` 寫 `ANSWER_CACHE=off`；只關相似問題的比對：`ANSWER_CACHE_SEMANTIC=off`；清掉：`make cache-clear`。開發搜尋或抓取的程式時請關掉，否則會看到舊答案。細節見 [docs/docker-operations.md](docs/docker-operations.md)「答案快取」 |
 
 ### 路徑二：直接用 Python
 
