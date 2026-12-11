@@ -222,12 +222,52 @@ class ServerCacheTest(unittest.TestCase):
         self.assertEqual(self.ask(self.OTHER + "？", subdomain="osa")[0], "miss")   # another site hint
         self.assertEqual(calls, [])
 
-    def test_a_stored_question_with_fewer_answers_than_needed_is_not_offered(self):
-        self.similar_on(ANSWER_CACHE_VARIANTS="2")
+    WORDINGS = ["選課上限幾學分", "一學期最多可以修幾學分", "選課最多幾學分", "學期修課學分上限"]
+
+    def test_differently_worded_asks_fill_one_set_and_the_next_one_is_played_back(self):
+        self.similar_on(ANSWER_CACHE_VARIANTS="3")
         calls = self.judge("1")
-        self.ask()                                                                   # one of two stored
-        self.assertEqual(self.ask(self.OTHER)[0], "miss")
+        headers = [self.ask(w)[0] for w in self.WORDINGS[:3]]
+        self.assertEqual(headers, ["miss", "miss", "miss"])                         # three real answers, the second and third added to the first's set
+        self.assertEqual(self.runs, 3)
+        self.assertEqual(len(calls), 2)                                             # the first had nothing to be compared with
+        stats = answer_cache.stats()
+        self.assertEqual((stats["questions"], stats["answers"], stats["with_text"]), (1, 3, 3))
+        self.assertEqual(self.ask(self.WORDINGS[3])[0], "similar")                  # now the set is complete
+        self.assertEqual(self.runs, 3)
+
+    def test_the_same_wording_again_joins_its_own_set_without_asking_the_model(self):
+        self.similar_on(ANSWER_CACHE_VARIANTS="3")
+        calls = self.judge("1")
+        self.assertEqual([self.ask()[0] for _ in range(3)], ["miss", "miss", "miss"])
         self.assertEqual(calls, [])
+        self.assertEqual(self.ask()[0], "hit")
+
+    def test_a_wording_that_already_has_answers_stays_in_its_own_set_even_if_another_set_exists(self):
+        self.similar_on(ANSWER_CACHE_VARIANTS="3")
+        self.judge("0")
+        self.ask("如何辦理休學")                                                        # another set exists
+        self.ask(self.WORDINGS[0])
+        calls = self.judge("1")                                                       # a model that would now move this wording into the other set
+        self.assertEqual(self.ask(self.WORDINGS[0])[0], "miss")
+        self.assertEqual(calls, [])                                                    # but it is not asked: this wording has a set already
+        stats = answer_cache.stats()
+        self.assertEqual((stats["questions"], stats["answers"]), (2, 3))
+
+    def test_a_wording_the_model_calls_different_starts_a_set_of_its_own(self):
+        self.similar_on(ANSWER_CACHE_VARIANTS="3")
+        self.judge("0")
+        self.ask(self.WORDINGS[0])
+        self.ask(self.WORDINGS[1])
+        self.assertEqual(answer_cache.stats()["questions"], 2)
+
+    def test_an_answer_added_to_another_set_still_belongs_to_its_own_wording_for_clearing(self):
+        self.similar_on(ANSWER_CACHE_VARIANTS="3")
+        self.judge("1")
+        self.ask(self.WORDINGS[0])
+        self.ask(self.WORDINGS[1])
+        self.assertEqual(answer_cache.clear(self.WORDINGS[1]), 1)                   # clearing one wording removes the answer made for it, not the set
+        self.assertEqual(answer_cache.stats()["answers"], 1)
 
     def test_nocache_never_asks_the_model(self):
         self.similar_on()

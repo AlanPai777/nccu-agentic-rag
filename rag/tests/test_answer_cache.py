@@ -282,7 +282,6 @@ class SimilarTest(unittest.TestCase):
 
     def test_what_must_not_be_offered_is_not(self):
         self.put("滿的", now=1000.0)
-        self.put("不夠份數", times=2, now=1001.0)                               # fewer answers than a hit needs
         self.put("別種", ctx="other", now=1002.0)                                # another kind
         self.put("沒有問題文字", qtext=False, now=1003.0)                         # kept before similar questions, or with the setting off
         gone = self.put("過期", now=1004.0)
@@ -292,6 +291,14 @@ class SimilarTest(unittest.TestCase):
         self.assertNotIn(mine, out)
         self.assertEqual(self.cands(now=1000.0 + 86400 * 2), [])                # all expired
         del gone
+
+    def test_a_question_with_fewer_answers_than_a_hit_needs_is_offered_too(self):
+        part = self.put("只有兩份", times=2, now=1000.0)
+        self.assertEqual(self.cands(now=1001.0), [(part, "只有兩份")])
+        self.assertEqual(ac.count(part, now=1001.0, path=self.path), 2)
+        self.assertEqual(ac.count(part, now=1000.0 + 86400 * 2, path=self.path), 0)          # an expired answer is not counted
+        self.assertEqual(ac.count("nothing", path=self.path), 0)
+        self.assertIsNone(ac.lookup(part, now=1001.0, path=self.path))                      # and two are still not enough to play back
 
     def test_at_most_the_newest_few_are_offered(self):
         for i in range(ac.MAX_CANDIDATES + 7):

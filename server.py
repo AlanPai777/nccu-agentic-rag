@@ -375,18 +375,20 @@ async def _judge_similar(question: str, options: list[str]) -> int:
     return answer_cache.parse_choice(reply, len(options))
 
 
-async def _similar_hit(question: str, key: str, ctx: str) -> tuple[answer_cache.Hit | None, float]:
-    """(a stored answer to a question that means the same, seconds spent asking). Nothing to ask about = no model call at all."""
+async def _similar_hit(question: str, key: str, ctx: str) -> tuple[answer_cache.Hit | None, str | None, float]:
+    """(a stored answer to a question that means the same, the key of that question, seconds spent asking). The key is given even without an answer: the
+    question has fewer answers than it needs, and the new wording's answer is added to it. Nothing to ask about = no model call at all."""
     options = await asyncio.to_thread(answer_cache.candidates, ctx, exclude_key=key)
     if not options:
-        return None, 0.0
+        return None, None, 0.0
     started = time.monotonic()
     choice = await _judge_similar(question, [text for _, text in options])
     spent = time.monotonic() - started
     _cache_log("judge", candidates=len(options), choice=choice, seconds=f"{spent:.1f}")
     if not choice:
-        return None, spent
-    return await asyncio.to_thread(answer_cache.lookup, options[choice - 1][0]), spent
+        return None, None, spent
+    chosen = options[choice - 1][0]
+    return await asyncio.to_thread(answer_cache.lookup, chosen), chosen, spent
 
 
 async def _cache_plan(question: str, subdomain: str | None, session_id: str | None, live: bool, nocache: str | None) -> _CachePlan:
@@ -409,11 +411,12 @@ async def _cache_plan(question: str, subdomain: str | None, session_id: str | No
         hit = await asyncio.to_thread(answer_cache.lookup, key)
         if hit:
             return _CachePlan("hit", key, qhash, hit=hit)
-        spent = 0.0
-        if text:                                           # no stored question is the same: is one the same in other words?
-            hit, spent = await _similar_hit(text, key, ctx)
+        if text and await asyncio.to_thread(answer_cache.count, key) == 0:    # no stored question is the same: is one the same in other words?
+            hit, chosen, spent = await _similar_hit(text, key, ctx)
             if hit:
                 return _CachePlan("similar", key, qhash, hit=hit, spent=spent)
+            if chosen:                                     # the same question as a stored one that has too few answers: answer for real, add to it
+                return _CachePlan("miss", chosen, qhash, store=True, qtext=text, ctx=ctx)
         return _CachePlan("miss", key, qhash, store=True, qtext=text, ctx=ctx)
     except Exception as e:  # noqa: BLE001
         log.warning("answer cache not used: %s: %s", type(e).__name__, e)

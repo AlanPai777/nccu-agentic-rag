@@ -16,8 +16,9 @@ is added. Once all are stored they are played back in turn, so repeated question
 (default one day) from the time it was made; being played back does not extend it.
 
 Similar questions (ANSWER_CACHE_SEMANTIC, on by default): when no stored question is the same, the model is asked once, strictly, whether one of the
-stored questions of the same kind (same model, prompts, live switch and site hint) asks exactly the same thing in other words. If so, that question's
-answers are played back. Anything else, a slow or failed model call, a strange reply: the question is answered for real. For this the question text is
+stored questions of the same kind (same model, prompts, live switch and site hint) asks exactly the same thing in other words. If so and that question
+has all its answers, they are played back; if it has fewer, the new wording is answered for real and its answer is added to that question, so that
+three differently worded asks fill the set as three identical ones would. Anything else, a slow or failed model call, a strange reply: the question is answered for real. For this the question text is
 stored next to its answers (with ANSWER_CACHE_SEMANTIC=off only a hash of it is).
 
 The file holds the answers and the question (or only its hash, see above). It is a file on disk, so it is a store of what users asked and were
@@ -344,20 +345,30 @@ def store(key: str, qhash: str, events: list[dict], answer: str, *, replace_olde
         return "error"
 
 
-def candidates(ctx: str, *, exclude_key: str | None = None, now: float | None = None, path: Path | None = None) -> list[tuple[str, str]]:
-    """(key, question text) of the stored questions that could be the same as a new one: made under the same `ctx`, not expired, with the question text
-    kept, and with all `variants()` answers stored (only those would be played back). The most recently stored first, at most MAX_CANDIDATES."""
+def count(key: str, *, now: float | None = None, path: Path | None = None) -> int:
+    """How many unexpired answers are stored under `key`."""
     try:
         now = time.time() if now is None else now
         with closing(_connect(path)) as conn:
-            rows = conn.execute("SELECT key, qtext, created_at, id FROM answers WHERE ctx = ? AND expires_at > ? AND qtext IS NOT NULL AND qtext != '' "
+            return conn.execute("SELECT COUNT(*) FROM answers WHERE key = ? AND expires_at > ?", (key, now)).fetchone()[0]
+    except Exception as e:  # noqa: BLE001
+        log.warning("answer cache count failed: %s: %s", type(e).__name__, e)
+        return 0
+
+
+def candidates(ctx: str, *, exclude_key: str | None = None, now: float | None = None, path: Path | None = None) -> list[tuple[str, str]]:
+    """(key, question text) of the stored questions that a new one could be the same as: made under the same `ctx`, not expired, with the question text
+    kept. A question with fewer than `variants()` answers is a candidate too: a new wording judged to be the same is answered for real and its answer is
+    added to that question, so that differently worded asks fill the set. The most recently stored first (a question is shown by its newest wording),
+    at most MAX_CANDIDATES."""
+    try:
+        now = time.time() if now is None else now
+        with closing(_connect(path)) as conn:
+            rows = conn.execute("SELECT key, qtext FROM answers WHERE ctx = ? AND expires_at > ? AND qtext IS NOT NULL AND qtext != '' "
                                 "ORDER BY created_at DESC, id DESC", (ctx, now)).fetchall()
-        per_key: dict[str, int] = {}
-        for r in rows:
-            per_key[r["key"]] = per_key.get(r["key"], 0) + 1
         out, seen = [], set()
         for r in rows:
-            if r["key"] in seen or r["key"] == exclude_key or per_key[r["key"]] < variants():
+            if r["key"] in seen or r["key"] == exclude_key:
                 continue
             seen.add(r["key"])
             out.append((r["key"], r["qtext"]))
