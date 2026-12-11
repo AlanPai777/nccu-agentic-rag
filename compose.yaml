@@ -36,6 +36,8 @@ services:
       ANSWER_CACHE_TTL: ${ANSWER_CACHE_TTL:-}
       ANSWER_CACHE_VARIANTS: ${ANSWER_CACHE_VARIANTS:-}
       ANSWER_CACHE_VERSION: ${ANSWER_CACHE_VERSION:-}
+      ANSWER_CACHE_FIRST_SECONDS: ${ANSWER_CACHE_FIRST_SECONDS:-}     # the pace of a played-back answer: first character by 3 s, done after about 10 s
+      ANSWER_CACHE_TOTAL_SECONDS: ${ANSWER_CACHE_TOTAL_SECONDS:-}
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings

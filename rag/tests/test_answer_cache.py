@@ -127,6 +127,105 @@ class StreamTest(unittest.TestCase):
         self.assertEqual([len(e["data"]) for e in out if "data" in e], [24, 24, 2])
 
 
+def process(n):
+    return [{"type": "meta"}] + [{"type": "step", "kind": "row", "state": "live_same", "id": f"r{i}"} for i in range(n)] + [{"type": "status", "text": "查詢"}]
+
+
+def timeline(schedule):
+    """(time it appears, event) from the waits."""
+    now, out = 0.0, []
+    for wait, ev in schedule:
+        now += wait
+        out.append((now, ev))
+    return out
+
+
+class ScheduleTest(unittest.TestCase):
+    def sched(self, text_len, first=3.0, total=10.0, events=None, seed=1):
+        import random
+        events = (events if events is not None else process(4)) + [{"data": "字" * text_len}, {"type": "sources", "groups": []}]
+        return timeline(ac.replay_schedule(events, first, total, random.Random(seed)))
+
+    def test_the_first_character_comes_within_three_seconds_and_all_is_done_after_about_ten(self):
+        for n in (600, 2500, 4500):
+            with self.subTest(chars=n):
+                tl = self.sched(n)
+                first_text = next(t for t, ev in tl if "data" in ev)
+                self.assertTrue(2.5 <= first_text <= 3.0, first_text)           # not later than three seconds, and not at once
+                self.assertTrue(9.3 <= tl[-1][0] <= 10.7, tl[-1][0])           # done after about ten
+
+    def test_the_process_comes_first_inside_the_thinking_time_then_the_text_then_the_sources(self):
+        tl = self.sched(1000)
+        kinds = ["data" if "data" in ev else ev["type"] for _, ev in tl]
+        first_text = kinds.index("data")
+        self.assertEqual(kinds[:first_text], ["meta", "step", "step", "step", "step", "status"])
+        self.assertEqual(kinds[-1], "sources")
+        self.assertTrue(all(k == "data" for k in kinds[first_text:-1]))
+        times = [t for t, _ in tl[:first_text]]
+        self.assertLessEqual(max(times), 2.6)                                   # the rows come inside the thinking time, not after it
+        self.assertGreater(max(times), 1.8)                                     # and are spread over it, not all at once at the start
+        self.assertEqual(times, sorted(times))
+        self.assertGreater(len(set(times)), 3)
+
+    def test_the_text_is_unchanged_and_arrives_a_few_characters_at_a_time(self):
+        tl = self.sched(2500)
+        pieces = [ev["data"] for _, ev in tl if "data" in ev]
+        self.assertEqual("".join(pieces), "字" * 2500)
+        self.assertTrue(all(1 <= len(p) <= 7 for p in pieces))
+        self.assertGreater(len(set(round(b[0] - a[0], 3) for a, b in zip(tl, tl[1:]) if "data" in a[1] and "data" in b[1])), 10)   # not evenly spaced
+
+    def test_a_short_answer_is_not_stretched_and_a_very_long_one_is_not_squeezed(self):
+        self.assertLess(self.sched(100)[-1][0], 6.0)
+        self.assertGreater(self.sched(20000)[-1][0], 20.0)
+
+    def test_a_rejected_draft_is_followed_by_a_pause_that_counts_towards_the_total(self):
+        import random
+        events = process(2) + [{"data": "草" * 500}, {"type": "reset"}, {"data": "字" * 800}, {"type": "sources", "groups": []}]
+        tl = timeline(ac.replay_schedule(events, 3.0, 10.0, random.Random(2)))
+        reset_at = next(i for i, (_, ev) in enumerate(tl) if ev.get("type") == "reset")
+        self.assertAlmostEqual(tl[reset_at][0] - tl[reset_at - 1][0], 0.5, places=3)
+        self.assertTrue(9.3 <= tl[-1][0] <= 10.7, tl[-1][0])
+
+    def test_without_any_process_rows_the_first_character_still_comes_by_the_time(self):
+        tl = self.sched(1000, events=[])
+        self.assertTrue(2.8 <= tl[0][0] <= 3.0, tl[0][0])
+
+    def test_zero_means_everything_at_once(self):
+        import random
+        events = process(3) + [{"data": "字" * 100}]
+        for first, total in ((0, 10), (3, 0), (0, 0)):
+            with self.subTest(first=first, total=total):
+                out = ac.replay_schedule(events, first, total, random.Random(1))
+                self.assertTrue(all(w == 0 for w, _ in out))
+                self.assertEqual("".join(ev["data"] for _, ev in out if "data" in ev), "字" * 100)
+
+    def test_the_same_seed_gives_the_same_pace(self):
+        self.assertEqual(self.sched(800, seed=5), self.sched(800, seed=5))
+        self.assertNotEqual(self.sched(800, seed=5), self.sched(800, seed=6))
+
+
+class PaceSettingsTest(unittest.TestCase):
+    def env(self, **kw):
+        base = {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}
+        base.update(kw)
+        return mock.patch.dict(os.environ, base, clear=True)
+
+    def test_the_defaults_are_three_seconds_and_ten(self):
+        with self.env():
+            self.assertEqual((ac.first_seconds(), ac.total_seconds()), (3.0, 10.0))
+
+    def test_zero_is_allowed_and_a_bad_value_falls_back_to_the_default(self):
+        with self.env(ANSWER_CACHE_FIRST_SECONDS="0", ANSWER_CACHE_TOTAL_SECONDS="0"):
+            self.assertEqual((ac.first_seconds(), ac.total_seconds()), (0.0, 0.0))
+        for bad in ("abc", "-1"):
+            with self.subTest(value=bad), self.env(ANSWER_CACHE_FIRST_SECONDS=bad, ANSWER_CACHE_TOTAL_SECONDS=bad):
+                self.assertEqual((ac.first_seconds(), ac.total_seconds()), (3.0, 10.0))
+
+    def test_the_whole_is_never_sooner_than_the_first_character(self):
+        with self.env(ANSWER_CACHE_FIRST_SECONDS="8", ANSWER_CACHE_TOTAL_SECONDS="5"):
+            self.assertEqual((ac.first_seconds(), ac.total_seconds()), (8.0, 8.0))
+
+
 class FileTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()

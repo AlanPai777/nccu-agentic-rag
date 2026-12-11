@@ -52,7 +52,7 @@ class ServerCacheTest(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         env = {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}
-        env.update(ANSWER_CACHE_DIR=self._tmp.name, ANSWER_CACHE_VARIANTS="1")
+        env.update(ANSWER_CACHE_DIR=self._tmp.name, ANSWER_CACHE_VARIANTS="1", ANSWER_CACHE_FIRST_SECONDS="0", ANSWER_CACHE_TOTAL_SECONDS="0")   # no waiting unless a test asks
         patch = mock.patch.dict(os.environ, env, clear=True)
         patch.start()
         self.addCleanup(patch.stop)
@@ -90,6 +90,34 @@ class ServerCacheTest(unittest.TestCase):
         self.assertEqual(answer_cache.merge_tokens(first), answer_cache.merge_tokens(second))
         self.assertEqual(second[-1], {"data": "SPECIAL_END_TOKEN"})
         self.assertEqual({e.get("type") for e in second} - {None}, {"meta", "status", "step", "sources"})   # the progress, sources and status come back too
+
+    def test_a_played_back_answer_takes_about_as_long_as_the_settings_say(self):
+        text = "答" * 700
+        self.script, self.state["answer"] = good_script(text), text
+        self.ask()
+        slept: list[float] = []
+
+        async def fake_sleep(seconds):
+            slept.append(seconds)
+
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_FIRST_SECONDS": "3", "ANSWER_CACHE_TOTAL_SECONDS": "10"}), \
+                mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
+            header, events = self.ask()
+        self.assertEqual(header, "hit")
+        self.assertGreater(len(slept), 20)                                      # it waits between pieces, it does not arrive all at once
+        self.assertTrue(9.0 <= sum(slept) <= 10.3, sum(slept))                  # and is done after about ten seconds
+        self.assertEqual("".join(e["data"] for e in events if "data" in e and e["data"] != "SPECIAL_END_TOKEN"), text)
+
+    def test_with_the_waiting_off_nothing_sleeps(self):
+        self.ask()
+        slept: list[float] = []
+
+        async def fake_sleep(seconds):
+            slept.append(seconds)
+
+        with mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
+            self.ask()
+        self.assertEqual(sum(slept), 0)
 
     def test_the_text_still_arrives_in_pieces(self):
         self.ask()

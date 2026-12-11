@@ -22,6 +22,8 @@ told: ANSWER_CACHE=off turns it off. Nothing here may ever hurt a question: ever
     ANSWER_CACHE_TTL         seconds an answer is kept (default 86400)
     ANSWER_CACHE_VARIANTS    answers kept per question (default 3, at least 1)
     ANSWER_CACHE_VERSION     change it to make every stored answer unusable (for a change the key cannot see, such as the search code)
+    ANSWER_CACHE_FIRST_SECONDS / ANSWER_CACHE_TOTAL_SECONDS   the pace of a played-back answer: the first character within this many seconds
+                             (default 3) and all of it within about this many (default 10); 0 plays it back at once
     ANSWER_CACHE_DIR         folder of answers.sqlite (default: the live cache folder)
 """
 
@@ -44,7 +46,11 @@ log = logging.getLogger("rag.answer_cache")
 SCHEMA_VERSION = 1
 DEFAULT_TTL_SECONDS = 86400.0
 DEFAULT_VARIANTS = 3
-REPLAY_CHUNK_CHARS = 24
+DEFAULT_FIRST_SECONDS = 3.0
+DEFAULT_TOTAL_SECONDS = 10.0
+MIN_CHARS_PER_SECOND = 60.0      # a short answer is not stretched to fill the time
+MAX_CHARS_PER_SECOND = 800.0     # a very long one is not squeezed into it
+RESET_PAUSE_SECONDS = 0.5        # the pause where a rejected draft is cleared and the next one begins
 
 # Row states that say a page could not be read as asked. An answer built on them is a poorer one, and a bad moment of the network must not be
 # kept for a day. (fixed_data is not here: the contact lists built into the program are a normal part of an answer.)
@@ -72,6 +78,24 @@ def variants() -> int:
     except ValueError:
         return DEFAULT_VARIANTS
     return max(1, value)
+
+
+def _seconds(name: str, default: float) -> float:
+    try:
+        value = float(os.environ.get(name, "").strip() or default)
+    except ValueError:
+        return default
+    return value if value >= 0 else default
+
+
+def first_seconds() -> float:
+    """The first character of a played-back answer appears within this long. 0: no waiting at all."""
+    return _seconds("ANSWER_CACHE_FIRST_SECONDS", DEFAULT_FIRST_SECONDS)
+
+
+def total_seconds() -> float:
+    """A played-back answer is complete after about this long (never sooner than the first character). 0: no waiting at all."""
+    return max(_seconds("ANSWER_CACHE_TOTAL_SECONDS", DEFAULT_TOTAL_SECONDS), first_seconds())
 
 
 def cache_path() -> Path:
@@ -121,8 +145,8 @@ def merge_tokens(events: list[dict]) -> list[dict]:
     return out
 
 
-def replay_events(events: list[dict], chunk: int = REPLAY_CHUNK_CHARS):
-    """The stored events in their order, the answer text cut into short pieces again so that it still arrives as a stream."""
+def replay_events(events: list[dict], chunk: int = 24):
+    """The stored events in their order, the answer text cut into short pieces again. No waiting; see replay_schedule for the pace."""
     for ev in merge_tokens(events):
         if set(ev) == {"data"} and isinstance(ev["data"], str):
             text = ev["data"]
@@ -130,6 +154,59 @@ def replay_events(events: list[dict], chunk: int = REPLAY_CHUNK_CHARS):
                 yield {"data": text[i:i + chunk]}
         else:
             yield ev
+
+
+def replay_schedule(events: list[dict], first: float, total: float, rng=None) -> list[tuple[float, dict]]:
+    """(seconds to wait before it, event) for a played-back answer, so that it looks like a real one that was quick: the process rows and status lines
+    come first, spread over the first `first` seconds (the thinking, shortened); the first character of the answer is out by `first`; the whole is done
+    after about `total`. The answer in between is paced to fill the time: a few characters at a time with a little irregularity, between MIN and MAX
+    characters per second (a short answer is not stretched, a very long one is not squeezed). A rejected draft (`reset`) is followed by a short pause.
+    With `first` or `total` at 0 nothing waits."""
+    import random
+    rng = rng or random.Random()
+    merged = merge_tokens(events)
+    if first <= 0 or total <= 0:
+        return [(0.0, ev) for ev in replay_events(merged)]
+
+    plan: list[tuple[str, object]] = []                      # ("event", ev) or ("text", a few characters), in the order of the stream
+    for ev in merged:
+        if set(ev) == {"data"} and isinstance(ev["data"], str):
+            text, i = ev["data"], 0
+            while i < len(text):
+                n = rng.randint(3, 7)
+                plan.append(("text", text[i:i + n]))
+                i += n
+        else:
+            plan.append(("event", ev))
+    start = next((i for i, (kind, _) in enumerate(plan) if kind == "text"), len(plan))
+
+    out: list[tuple[float, dict]] = []
+    before = [ev for _, ev in plan[:start]]                  # what comes before the first character: the process of the answer
+    gap = max(0.0, first - 0.5) / len(before) if before else 0.0
+    out += [(gap, ev) for ev in before]
+    rest = plan[start:]
+    if not rest:
+        return out
+    pieces = [p for kind, p in rest if kind == "text"]
+    resets = sum(1 for kind, p in rest if kind == "event" and p.get("type") == "reset")
+    chars_after_first = sum(len(p) for p in pieces[1:])
+    window = max(0.0, total - first - resets * RESET_PAUSE_SECONDS)
+    rate = min(MAX_CHARS_PER_SECOND, max(MIN_CHARS_PER_SECOND, chars_after_first / window)) if chars_after_first and window > 0 else MAX_CHARS_PER_SECOND
+    weights = [rng.uniform(0.6, 1.4) * len(p) for p in pieces[1:]]
+    scale = (chars_after_first / rate) / sum(weights) if weights else 0.0
+    later = iter(weights)
+    elapsed = sum(d for d, _ in out)
+    seen_text = False
+    for kind, p in rest:
+        if kind == "text":
+            if not seen_text:
+                delay, seen_text = max(0.0, first - 0.05 - elapsed), True          # the first character: by `first`, not before the thinking is done
+            else:
+                delay = next(later) * scale
+            out.append((delay, {"data": p}))
+        else:
+            out.append((RESET_PAUSE_SECONDS if p.get("type") == "reset" else 0.1, p))
+    return out
 
 
 def storable(events: list[dict], answer: str | None, recent: bool) -> tuple[bool, str]:

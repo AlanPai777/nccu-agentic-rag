@@ -315,7 +315,6 @@ async def _pump(
 # ---- answer cache (rag/answer_cache.py) --------------------------------------------------------------------------------------------------
 # A question asked again is answered from the events recorded the first time, in about a second. Only here: the graph, the command line and
 # the evaluation do not know about it.
-_REPLAY_DELAY = 0.008        # seconds between two pieces of a played-back answer, so that it still arrives as a stream
 
 
 @dataclass
@@ -394,9 +393,12 @@ async def _restore_session(session_id: str | None, question: str, answer: str) -
 
 
 async def _replay(hit: answer_cache.Hit):
-    for ev in answer_cache.replay_events(hit.events):
+    """The recorded events at the pace of a real answer that was quick: the process within a few seconds, the first character by
+    ANSWER_CACHE_FIRST_SECONDS and everything done after about ANSWER_CACHE_TOTAL_SECONDS (rag/answer_cache.py replay_schedule)."""
+    for delay, ev in answer_cache.replay_schedule(hit.events, answer_cache.first_seconds(), answer_cache.total_seconds()):
+        if delay > 0:
+            await asyncio.sleep(delay)
         yield f"data: {json.dumps(ev)}\n\n"
-        await asyncio.sleep(_REPLAY_DELAY)
     yield f"data: {json.dumps({'data': 'SPECIAL_END_TOKEN'})}\n\n"
 
 
