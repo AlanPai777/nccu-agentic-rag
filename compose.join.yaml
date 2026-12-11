@@ -1,0 +1,22 @@
+# Joins the network of the course team's deployment (CourseLangChain-all) and nothing else: the model server stays what the other files choose.
+#
+#   docker compose -f compose.yaml -f compose.cloud.yaml -f compose.join.yaml up -d        or        make up CLOUD=1 JOIN=1
+#
+# compose.course.yaml does this too, but it also points the model at their ssh tunnel (nccu-llm.internal), so it cannot be used together with
+# CLOUD=1 (the hosted Ollama) or LOCAL_MODEL=1. Use this file when the model is chosen elsewhere and only the network is needed.
+#
+#   - The assistant joins the network of their compose project (default name nccu_default, the project is called "nccu"), where their gateway
+#     reaches it as http://nccu-assistant:8001. It stays on its own network too, so the indexer and the dev port keep working.
+#   - No port is opened on the host, and no model setting is touched.
+#   - Their network must exist: start their stack first. Another name: NCCU_NETWORK in .env.
+services:
+  assistant:
+    networks:
+      rag: {}
+      nccu:
+        aliases: [nccu-assistant]
+
+networks:
+  nccu:
+    name: ${NCCU_NETWORK:-nccu_default}
+    external: true
