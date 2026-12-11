@@ -52,7 +52,7 @@ class ServerCacheTest(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         env = {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}
-        env.update(ANSWER_CACHE_DIR=self._tmp.name, ANSWER_CACHE_VARIANTS="1", ANSWER_CACHE_FIRST_SECONDS="0", ANSWER_CACHE_TOTAL_SECONDS="0")   # no waiting unless a test asks
+        env.update(ANSWER_CACHE_DIR=self._tmp.name, ANSWER_CACHE_SEMANTIC="off", ANSWER_CACHE_VARIANTS="1", ANSWER_CACHE_FIRST_SECONDS="0", ANSWER_CACHE_TOTAL_SECONDS="0")   # no waiting unless a test asks
         patch = mock.patch.dict(os.environ, env, clear=True)
         patch.start()
         self.addCleanup(patch.stop)
@@ -118,6 +118,173 @@ class ServerCacheTest(unittest.TestCase):
         with mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
             self.ask()
         self.assertEqual(sum(slept), 0)
+
+    # ---- similar questions: the model is asked, here replaced by a function that records what it was asked -------------------------------
+
+    OTHER = "一學期最多可以修幾學分"
+
+    def judge(self, reply="1", delay=0.0):
+        """Patch the model call; returns the list of the calls it received."""
+        calls = []
+
+        def fake_chat(messages, max_tokens=None):
+            calls.append(messages)
+            if delay:
+                import time as _t
+                _t.sleep(delay)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+
+        p = mock.patch("rag.llm_client.simple_chat", fake_chat)
+        p.start()
+        self.addCleanup(p.stop)
+        return calls
+
+    def similar_on(self, **extra):
+        p = mock.patch.dict(os.environ, {"ANSWER_CACHE_SEMANTIC": "on", **extra})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_a_question_the_model_calls_the_same_is_answered_from_the_stored_one(self):
+        self.similar_on()
+        calls = self.judge("1")
+        h1, first = self.ask()
+        h2, second = self.ask(self.OTHER)
+        self.assertEqual((h1, h2), ("miss", "similar"))
+        self.assertEqual(self.runs, 1)                                             # the second was not answered for real
+        self.assertEqual(answer_cache.merge_tokens(first), answer_cache.merge_tokens(second))
+        self.assertEqual(len(calls), 1)
+        text = calls[0][-1]["content"]
+        self.assertIn(self.OTHER, text)                                            # the new question and the stored one were both shown to the model
+        self.assertIn(QUESTION, text)
+
+    def test_the_number_the_model_gives_picks_that_stored_question_out_of_several(self):
+        self.similar_on()
+        calls = self.judge("0")
+        for question, text in ((QUESTION, "答案甲"), ("如何辦理休學", "答案乙")):          # the newer one is listed first
+            self.script, self.state["answer"] = good_script(text), text
+            self.ask(question)
+        for reply, expected in (("1", "答案乙"), ("2", "答案甲")):
+            self.judge(reply)
+            header, events = self.ask("換個說法的新問題" + reply)
+            self.assertEqual(header, "similar")
+            self.assertEqual("".join(e["data"] for e in events if "data" in e and e["data"] != "SPECIAL_END_TOKEN"), expected)
+        listing = self.judge("0")
+        self.ask("又一個新問題")
+        self.assertTrue(listing[0][-1]["content"].index("如何辦理休學") < listing[0][-1]["content"].index(QUESTION))
+        del calls
+
+    def test_when_the_model_says_none_the_question_is_answered_for_real_and_kept_for_later(self):
+        self.similar_on()
+        self.judge("0")
+        self.assertEqual([self.ask()[0], self.ask(self.OTHER)[0]], ["miss", "miss"])
+        self.assertEqual(self.runs, 2)
+        self.assertEqual(answer_cache.stats()["with_text"], 2)                     # both are now candidates for a third wording
+
+    def test_a_reply_that_is_not_one_clean_number_in_range_is_not_a_match(self):
+        self.similar_on()
+        self.ask()
+        for reply in ("1 因為意思相同", "是第1個", "5", "-1", "", "一", "1,2"):
+            with self.subTest(reply=reply):
+                self.judge(reply)
+                header, _ = self.ask(self.OTHER + "？" * 0 + f"（{reply}）")
+                self.assertEqual(header, "miss")
+
+    def test_a_model_that_fails_or_is_too_slow_never_hurts_the_question(self):
+        self.similar_on(ANSWER_CACHE_SEMANTIC_TIMEOUT="0.05")
+        self.ask()
+        self.judge(RuntimeError("model down"))
+        self.assertEqual(self.ask(self.OTHER)[0], "miss")
+        self.judge("1", delay=0.6)
+        header, events = self.ask(self.OTHER + "呢")
+        self.assertEqual(header, "miss")                                            # too slow counts as not the same
+        self.assertEqual(events[-1], {"data": "SPECIAL_END_TOKEN"})
+
+    def test_with_nothing_stored_to_compare_with_the_model_is_not_called(self):
+        self.similar_on()
+        calls = self.judge("1")
+        self.assertEqual(self.ask()[0], "miss")
+        self.assertEqual(calls, [])
+
+    def test_with_the_setting_off_nothing_is_compared_and_no_question_text_is_kept(self):
+        calls = self.judge("1")                                                     # the default of this test class is off
+        self.ask()
+        self.assertEqual(self.ask(self.OTHER)[0], "miss")
+        self.assertEqual(calls, [])
+        self.assertEqual(answer_cache.stats()["with_text"], 0)
+
+    def test_only_questions_of_the_same_kind_are_compared(self):
+        self.similar_on()
+        calls = self.judge("1")
+        self.ask()                                                                   # live on
+        self.assertEqual(self.ask(self.OTHER, live="off")[0], "miss")               # another live switch: another kind
+        self.assertEqual(self.ask(self.OTHER + "？", subdomain="osa")[0], "miss")   # another site hint
+        self.assertEqual(calls, [])
+
+    def test_a_stored_question_with_fewer_answers_than_needed_is_not_offered(self):
+        self.similar_on(ANSWER_CACHE_VARIANTS="2")
+        calls = self.judge("1")
+        self.ask()                                                                   # one of two stored
+        self.assertEqual(self.ask(self.OTHER)[0], "miss")
+        self.assertEqual(calls, [])
+
+    def test_nocache_never_asks_the_model(self):
+        self.similar_on()
+        calls = self.judge("1")
+        self.ask()
+        self.assertEqual(self.ask(self.OTHER, nocache="1")[0], "bypass")
+        self.assertEqual(calls, [])
+
+    def test_a_follow_up_after_a_similar_answer_knows_the_new_question(self):
+        self.similar_on()
+        self.judge("1")
+        self.ask()
+        self.ask(self.OTHER, session_id="s9")
+        thread, values, as_node = self.graph.updates[-1]
+        self.assertEqual(thread, "s9")
+        self.assertEqual(values["query"], self.OTHER)
+        self.assertEqual(as_node, "self_eval_node")
+        self.assertEqual(self.ask("那暑修呢", session_id="s9")[0], "skip")
+
+    def test_the_time_the_model_took_is_taken_off_the_playback(self):
+        self.similar_on()
+        text = "答" * 700                                                             # a short answer is not stretched, so a long one is used
+        self.script, self.state["answer"] = good_script(text), text
+        self.ask()
+        hit = answer_cache.lookup(answer_cache.make_key(QUESTION, live=True, subdomain=None, context=self.server._cache_context())[0])
+        slept: list[float] = []
+
+        async def fake_sleep(seconds):
+            slept.append(seconds)
+
+        async def run(spent):
+            slept.clear()
+            with mock.patch.dict(os.environ, {"ANSWER_CACHE_FIRST_SECONDS": "3", "ANSWER_CACHE_TOTAL_SECONDS": "10"}), \
+                    mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
+                return [x async for x in self.server._replay(hit, spent)], sum(slept)
+
+        _, plain = asyncio.run(run(0.0))
+        _, shorter = asyncio.run(run(4.0))
+        self.assertTrue(9.0 <= plain <= 10.3, plain)
+        self.assertTrue(5.0 <= shorter <= 6.3, shorter)                              # ten seconds less the four already waited
+        _, floor = asyncio.run(run(50.0))
+        self.assertLess(floor, 1.5)                                                  # never negative, never stuck
+
+    def test_the_log_lines_of_a_similar_question_name_no_question(self):
+        import contextlib
+        import io
+        self.similar_on()
+        self.judge("1")
+        self.ask()
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            self.ask(self.OTHER)
+        out = buf.getvalue()
+        self.assertIn("[cache] judge", out)
+        self.assertIn("[cache] similar", out)
+        self.assertNotIn(self.OTHER, out)
+        self.assertNotIn(QUESTION, out)
 
     def test_the_text_still_arrives_in_pieces(self):
         self.ask()

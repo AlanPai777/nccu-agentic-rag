@@ -38,7 +38,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"answers: {s['answers']} ({s['valid']} still valid) for {s['questions']} question(s), played back {s['served']} time(s), {s['bytes']} bytes")
         if s["valid"]:
             print(f"age of the valid answers: {s['newest_min']} to {s['oldest_min']} minute(s)")
-        print(f"settings: on={answer_cache.enabled()} ttl={answer_cache.ttl_seconds():g}s variants={answer_cache.variants()}")
+        print(f"question text kept for {s['with_text']} of the valid answers (used to find similar questions)")
+        print(f"settings: on={answer_cache.enabled()} similar={answer_cache.semantic_enabled()} ttl={answer_cache.ttl_seconds():g}s variants={answer_cache.variants()}")
         return 0
     removed = answer_cache.clear(args.question)
     print(f"deleted {removed} answer(s)" + (" of that question" if args.question else ""))

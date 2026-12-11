@@ -15,7 +15,12 @@ Up to `ANSWER_CACHE_VARIANTS` answers (default 3) are kept for one question. Whi
 is added. Once all are stored they are played back in turn, so repeated questions do not look canned. Each answer lives `ANSWER_CACHE_TTL` seconds
 (default one day) from the time it was made; being played back does not extend it.
 
-The file holds the answers and a hash of each question, not the question text. It is a file on disk, so it is a store of what users asked and were
+Similar questions (ANSWER_CACHE_SEMANTIC, on by default): when no stored question is the same, the model is asked once, strictly, whether one of the
+stored questions of the same kind (same model, prompts, live switch and site hint) asks exactly the same thing in other words. If so, that question's
+answers are played back. Anything else, a slow or failed model call, a strange reply: the question is answered for real. For this the question text is
+stored next to its answers (with ANSWER_CACHE_SEMANTIC=off only a hash of it is).
+
+The file holds the answers and the question (or only its hash, see above). It is a file on disk, so it is a store of what users asked and were
 told: ANSWER_CACHE=off turns it off. Nothing here may ever hurt a question: every failure is logged and means "no cache".
 
     ANSWER_CACHE             unset, empty or "on": on (the default); any other value: off
@@ -24,6 +29,8 @@ told: ANSWER_CACHE=off turns it off. Nothing here may ever hurt a question: ever
     ANSWER_CACHE_VERSION     change it to make every stored answer unusable (for a change the key cannot see, such as the search code)
     ANSWER_CACHE_FIRST_SECONDS / ANSWER_CACHE_TOTAL_SECONDS   the pace of a played-back answer: the first character within this many seconds
                              (default 3) and all of it within about this many (default 10); 0 plays it back at once
+    ANSWER_CACHE_SEMANTIC    unset, empty or "on": ask the model about similar questions (the default); any other value: only the same question
+    ANSWER_CACHE_SEMANTIC_TIMEOUT   seconds the model may take for that (default 6); a slower call counts as "not the same"
     ANSWER_CACHE_DIR         folder of answers.sqlite (default: the live cache folder)
 """
 
@@ -46,6 +53,9 @@ log = logging.getLogger("rag.answer_cache")
 SCHEMA_VERSION = 1
 DEFAULT_TTL_SECONDS = 86400.0
 DEFAULT_VARIANTS = 3
+DEFAULT_SEMANTIC_TIMEOUT = 6.0
+MAX_CANDIDATES = 25                # stored questions put in front of the model at most (the most recent ones)
+MAX_QUESTION_CHARS = 300           # a longer question is not compared
 DEFAULT_FIRST_SECONDS = 3.0
 DEFAULT_TOTAL_SECONDS = 10.0
 MIN_CHARS_PER_SECOND = 60.0      # a short answer is not stretched to fill the time
@@ -98,6 +108,16 @@ def total_seconds() -> float:
     return max(_seconds("ANSWER_CACHE_TOTAL_SECONDS", DEFAULT_TOTAL_SECONDS), first_seconds())
 
 
+def semantic_enabled() -> bool:
+    """Whether a question that matches no stored one is compared with the stored ones by the model. Needs the cache itself to be on."""
+    return enabled() and os.environ.get("ANSWER_CACHE_SEMANTIC", "").strip().lower() in ("", "on")
+
+
+def semantic_timeout() -> float:
+    seconds = _seconds("ANSWER_CACHE_SEMANTIC_TIMEOUT", DEFAULT_SEMANTIC_TIMEOUT)
+    return seconds if seconds > 0 else DEFAULT_SEMANTIC_TIMEOUT
+
+
 def cache_path() -> Path:
     raw = os.environ.get("ANSWER_CACHE_DIR", "").strip()
     if raw:
@@ -118,6 +138,13 @@ def normalize_question(text: str | None) -> str:
 
 def question_hash(question: str | None) -> str:
     return hashlib.sha256(normalize_question(question).encode("utf-8")).hexdigest()
+
+
+def context_hash(*, live: bool, subdomain: str | None, context: dict) -> str:
+    """Everything of the key except the question: two questions can only be the same question when this is the same."""
+    payload = {"schema": SCHEMA_VERSION, "live": bool(live), "sub": (subdomain or "").strip().lower(),
+               "version": os.environ.get("ANSWER_CACHE_VERSION", "").strip(), **context}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
 def make_key(question: str | None, *, live: bool, subdomain: str | None, context: dict) -> tuple[str | None, str | None]:
@@ -248,7 +275,15 @@ def _connect(path: Path | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(target, timeout=10, isolation_level=None)        # autocommit: transactions are written out below
     conn.row_factory = sqlite3.Row
     conn.execute(_TABLE)
+    have = {r["name"] for r in conn.execute("PRAGMA table_info(answers)").fetchall()}
+    for column in ("qtext", "ctx"):                                      # files made before similar questions existed lack these two
+        if column not in have:
+            try:
+                conn.execute(f"ALTER TABLE answers ADD COLUMN {column} TEXT")
+            except sqlite3.OperationalError:                              # another process added it a moment ago
+                pass
     conn.execute("CREATE INDEX IF NOT EXISTS answers_key ON answers(key)")
+    conn.execute("CREATE INDEX IF NOT EXISTS answers_ctx ON answers(ctx)")
     return conn
 
 
@@ -283,7 +318,7 @@ def lookup(key: str, *, now: float | None = None, path: Path | None = None) -> H
 
 
 def store(key: str, qhash: str, events: list[dict], answer: str, *, replace_oldest: bool = False,
-          now: float | None = None, path: Path | None = None) -> str:
+          qtext: str | None = None, ctx: str | None = None, now: float | None = None, path: Path | None = None) -> str:
     """Keep one more answer for `key`. "stored", "full" (enough are kept already) or "error". With `replace_oldest` a full set makes room by dropping its
     oldest answer (a question asked with nocache=1 refreshes the cache)."""
     try:
@@ -299,13 +334,80 @@ def store(key: str, qhash: str, events: list[dict], answer: str, *, replace_olde
                     return "full"
                 for old in ids[:len(ids) - room + 1]:
                     conn.execute("DELETE FROM answers WHERE id = ?", (old,))
-            conn.execute("INSERT INTO answers (key, qhash, created_at, expires_at, served, events, answer) VALUES (?, ?, ?, ?, 0, ?, ?)",
-                         (key, qhash, now, now + ttl_seconds(), json.dumps(merge_tokens(events), ensure_ascii=False), answer))
+            conn.execute("INSERT INTO answers (key, qhash, created_at, expires_at, served, events, answer, qtext, ctx) VALUES (?, ?, ?, ?, 0, ?, ?, ?, ?)",
+                         (key, qhash, now, now + ttl_seconds(), json.dumps(merge_tokens(events), ensure_ascii=False), answer,
+                          qtext, ctx))
             conn.execute("COMMIT")
             return "stored"
     except Exception as e:  # noqa: BLE001
         log.warning("answer cache store failed: %s: %s", type(e).__name__, e)
         return "error"
+
+
+def candidates(ctx: str, *, exclude_key: str | None = None, now: float | None = None, path: Path | None = None) -> list[tuple[str, str]]:
+    """(key, question text) of the stored questions that could be the same as a new one: made under the same `ctx`, not expired, with the question text
+    kept, and with all `variants()` answers stored (only those would be played back). The most recently stored first, at most MAX_CANDIDATES."""
+    try:
+        now = time.time() if now is None else now
+        with closing(_connect(path)) as conn:
+            rows = conn.execute("SELECT key, qtext, created_at, id FROM answers WHERE ctx = ? AND expires_at > ? AND qtext IS NOT NULL AND qtext != '' "
+                                "ORDER BY created_at DESC, id DESC", (ctx, now)).fetchall()
+        per_key: dict[str, int] = {}
+        for r in rows:
+            per_key[r["key"]] = per_key.get(r["key"], 0) + 1
+        out, seen = [], set()
+        for r in rows:
+            if r["key"] in seen or r["key"] == exclude_key or per_key[r["key"]] < variants():
+                continue
+            seen.add(r["key"])
+            out.append((r["key"], r["qtext"]))
+            if len(out) >= MAX_CANDIDATES:
+                break
+        return out
+    except Exception as e:  # noqa: BLE001
+        log.warning("answer cache candidates failed: %s: %s", type(e).__name__, e)
+        return []
+
+
+# ---- asking the model whether a stored question is the same ---------------------------------------------------------------------------------
+
+JUDGE_SYSTEM = """你是政治大學教務問答系統的「重複問題判斷員」。使用者剛問了一個新問題，下面有幾個以前問過、已經有答案的問題。
+請判斷：其中有沒有一個，和新問題問的是「完全同一件事」，只是說法不同。
+
+算「同一件事」的情況（只有說法不同）：
+- 同義詞、換個說法、語氣不同、有沒有「請問」「想問」之類的客套話、簡稱和全名、錯字、標點不同、中英文夾雜不同。
+  例：「如何辦理休學」和「休學要怎麼辦」；「選課上限幾學分」和「一學期最多可以修幾學分」。
+
+只要下面任何一項不一樣，就「不是」同一件事，一律回 0：
+- 辦理的事項不同。例：辦理休學 ≠ 辦理復學 ≠ 辦理退學 ≠ 辦理轉學。
+- 單位或對象不同。例：出納組的電話 ≠ 註冊組的電話；教務處 ≠ 學務處。
+- 身分或學制不同。例：大學部 ≠ 碩士班 ≠ 博士班 ≠ 在職專班；本國生 ≠ 外籍生。
+- 問的資訊不同。例：選課「上限」≠ 選課「下限」；申請「表單」≠ 申請「流程」≠ 申請「期限」≠ 申請「費用」；電話 ≠ 地點 ≠ 信箱。
+- 數字、學期、學年、日期、時間範圍不同。
+- 其中一個問題比另一個多問了一件事，或只問了其中一部分。
+- 一個是一般性的問題，另一個指定了特定的系所、課程或情況。
+
+回答規則：只回一個阿拉伯數字，不要任何文字、標點或解釋。
+- 有一個問題問的是完全同一件事：回它的編號。
+- 沒有，或你不確定：回 0。
+拿不準時一定回 0：誤用別人的答案，比多花一點時間重新查詢嚴重得多。"""
+
+
+def judge_messages(question: str, options: list[str]) -> list[dict]:
+    """The messages for the model: the new question and the numbered stored questions."""
+    listing = "\n".join(f"{i}. {text}" for i, text in enumerate(options, 1))
+    user = f"新問題：{question}\n\n以前問過的問題：\n{listing}\n\n只回一個數字（0 表示沒有完全相同的問題）："
+    return [{"role": "system", "content": JUDGE_SYSTEM}, {"role": "user", "content": user}]
+
+
+def parse_choice(reply: str | None, n: int) -> int:
+    """The number the model chose, 1..n, or 0 for none: anything that is not exactly one whole number in range (an explanation, two numbers, a
+    number out of range, nothing) is 0."""
+    text = unicodedata.normalize("NFKC", reply or "").strip().strip("。.").strip()
+    if not re.fullmatch(r"\d{1,3}", text):
+        return 0
+    value = int(text)
+    return value if 1 <= value <= n else 0
 
 
 def clear(question: str | None = None, *, path: Path | None = None) -> int:
@@ -323,17 +425,18 @@ def stats(*, now: float | None = None, path: Path | None = None) -> dict:
     """Numbers only: the file, how many answers (and how many are still valid), for how many questions, how old, how often played back."""
     target = Path(path) if path else cache_path()
     out = {"path": str(target), "exists": target.exists(), "answers": 0, "valid": 0, "questions": 0, "oldest_min": None, "newest_min": None,
-           "served": 0, "bytes": 0}
+           "served": 0, "bytes": 0, "with_text": 0}
     if not out["exists"]:
         return out
     now = time.time() if now is None else now
     out["bytes"] = target.stat().st_size
     with closing(_connect(target)) as conn:
-        rows = conn.execute("SELECT key, created_at, expires_at, served FROM answers").fetchall()
+        rows = conn.execute("SELECT key, created_at, expires_at, served, qtext FROM answers").fetchall()
     out["answers"] = len(rows)
     live = [r for r in rows if r["expires_at"] > now]
     out["valid"] = len(live)
     out["questions"] = len({r["key"] for r in live})
+    out["with_text"] = sum(1 for r in live if r["qtext"])
     out["served"] = sum(r["served"] for r in live)
     if live:
         ages = [int((now - r["created_at"]) // 60) for r in live]

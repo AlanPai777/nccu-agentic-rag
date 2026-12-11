@@ -319,12 +319,15 @@ async def _pump(
 
 @dataclass
 class _CachePlan:
-    mode: str                                   # off, skip, bypass, hit or miss: also the value of the X-Answer-Cache response header
+    mode: str                                   # off, skip, bypass, hit, similar or miss: also the value of the X-Answer-Cache response header
     key: str | None = None
     qhash: str | None = None
     hit: answer_cache.Hit | None = None
     store: bool = False                         # keep the answer if it turns out complete (miss and bypass)
     replace: bool = False                       # bypass: a full set makes room by dropping its oldest answer
+    qtext: str | None = None                    # the question text, kept next to the answer only while similar questions are compared
+    ctx: str | None = None                      # the key without the question: which stored questions this one may be compared with
+    spent: float = 0.0                          # seconds the comparison took, taken off the pace of the playback (similar)
 
 
 _prompts_digest: str | None = None
@@ -359,6 +362,33 @@ def _cache_log(what: str, **fields) -> None:
     print("[cache] " + " ".join([what] + [f"{k}={v}" for k, v in fields.items()]), file=sys.stderr, flush=True)
 
 
+async def _judge_similar(question: str, options: list[str]) -> int:
+    """Ask the model which stored question, if any, is the same as this one in other words: its number from 1, or 0. A model that is slow, fails or
+    answers with anything but a number counts as 0. Runs the call in a thread so that the server keeps serving other questions meanwhile."""
+    from rag import llm_client
+    messages = answer_cache.judge_messages(question, options)
+    try:
+        reply = await asyncio.wait_for(asyncio.to_thread(llm_client.simple_chat, messages, 24), timeout=answer_cache.semantic_timeout())
+    except Exception as e:  # noqa: BLE001 -- includes the timeout
+        log.warning("similar question check not used: %s", type(e).__name__)
+        return 0
+    return answer_cache.parse_choice(reply, len(options))
+
+
+async def _similar_hit(question: str, key: str, ctx: str) -> tuple[answer_cache.Hit | None, float]:
+    """(a stored answer to a question that means the same, seconds spent asking). Nothing to ask about = no model call at all."""
+    options = await asyncio.to_thread(answer_cache.candidates, ctx, exclude_key=key)
+    if not options:
+        return None, 0.0
+    started = time.monotonic()
+    choice = await _judge_similar(question, [text for _, text in options])
+    spent = time.monotonic() - started
+    _cache_log("judge", candidates=len(options), choice=choice, seconds=f"{spent:.1f}")
+    if not choice:
+        return None, spent
+    return await asyncio.to_thread(answer_cache.lookup, options[choice - 1][0]), spent
+
+
 async def _cache_plan(question: str, subdomain: str | None, session_id: str | None, live: bool, nocache: str | None) -> _CachePlan:
     """What the cache does for this question. Never raises: a problem here means no cache, not a failed question."""
     if not answer_cache.enabled():
@@ -371,10 +401,20 @@ async def _cache_plan(question: str, subdomain: str | None, session_id: str | No
             values = (await _graph.aget_state(_thread_config(session_id))).values or {}
             if values.get("messages"):
                 return _CachePlan("skip")
+        similar = answer_cache.semantic_enabled()
+        ctx = answer_cache.context_hash(live=live, subdomain=subdomain, context=_cache_context())
+        text = question.strip() if similar and len(question.strip()) <= answer_cache.MAX_QUESTION_CHARS else None
         if (nocache or "").strip().lower() in ("1", "on", "true", "yes"):
-            return _CachePlan("bypass", key, qhash, store=True, replace=True)
+            return _CachePlan("bypass", key, qhash, store=True, replace=True, qtext=text, ctx=ctx)
         hit = await asyncio.to_thread(answer_cache.lookup, key)
-        return _CachePlan("hit", key, qhash, hit=hit) if hit else _CachePlan("miss", key, qhash, store=True)
+        if hit:
+            return _CachePlan("hit", key, qhash, hit=hit)
+        spent = 0.0
+        if text:                                           # no stored question is the same: is one the same in other words?
+            hit, spent = await _similar_hit(text, key, ctx)
+            if hit:
+                return _CachePlan("similar", key, qhash, hit=hit, spent=spent)
+        return _CachePlan("miss", key, qhash, store=True, qtext=text, ctx=ctx)
     except Exception as e:  # noqa: BLE001
         log.warning("answer cache not used: %s: %s", type(e).__name__, e)
         return _CachePlan("off")
@@ -392,10 +432,15 @@ async def _restore_session(session_id: str | None, question: str, answer: str) -
         log.warning("conversation not updated after a cached answer: %s: %s", type(e).__name__, e)
 
 
-async def _replay(hit: answer_cache.Hit):
+async def _replay(hit: answer_cache.Hit, spent: float = 0.0):
     """The recorded events at the pace of a real answer that was quick: the process within a few seconds, the first character by
-    ANSWER_CACHE_FIRST_SECONDS and everything done after about ANSWER_CACHE_TOTAL_SECONDS (rag/answer_cache.py replay_schedule)."""
-    for delay, ev in answer_cache.replay_schedule(hit.events, answer_cache.first_seconds(), answer_cache.total_seconds()):
+    ANSWER_CACHE_FIRST_SECONDS and everything done after about ANSWER_CACHE_TOTAL_SECONDS (rag/answer_cache.py replay_schedule). `spent` is what
+    the user already waited (the comparison with similar questions), taken off both so that the whole still takes about as long."""
+    first, total = answer_cache.first_seconds(), answer_cache.total_seconds()
+    if first > 0 and total > 0 and spent > 0:
+        first = max(0.5, first - spent)
+        total = max(first, total - spent)
+    for delay, ev in answer_cache.replay_schedule(hit.events, first, total):
         if delay > 0:
             await asyncio.sleep(delay)
         yield f"data: {json.dumps(ev)}\n\n"
@@ -411,7 +456,7 @@ async def _store_answer(plan: _CachePlan, config: dict, recorded: list[dict]) ->
         if not ok:
             _cache_log("skip", reason=reason)
             return
-        outcome = await asyncio.to_thread(answer_cache.store, plan.key, plan.qhash, recorded, values["answer"], replace_oldest=plan.replace)
+        outcome = await asyncio.to_thread(answer_cache.store, plan.key, plan.qhash, recorded, values["answer"], replace_oldest=plan.replace, qtext=plan.qtext, ctx=plan.ctx)
         _cache_log("store", outcome=outcome)
     except Exception as e:  # noqa: BLE001
         log.warning("answer not stored: %s: %s", type(e).__name__, e)
@@ -497,13 +542,13 @@ async def ask(question: str, session_id: str | None = None, subdomain: str | Non
     LangGraph thread_id; omit it for a one-off, memory-less question.
     `live=on|off`: whether this question confirms pages with nccu.edu.tw while it answers; omitted = LIVE_FETCH decides (unset: off).
     `nocache=1`: answer for real this time and refresh the answer cache with the result. The response header X-Answer-Cache says what the cache
-    did: hit (played back), miss, bypass (nocache), skip (a follow-up question) or off."""
+    did: hit (played back), similar (the answer of a question that means the same), miss, bypass (nocache), skip (a follow-up question) or off."""
     effective_live = _effective_live(live)
     plan = await _cache_plan(question, subdomain, session_id, effective_live, nocache)
     if plan.hit is not None:
-        _cache_log("hit", played=plan.hit.served, age_min=plan.hit.age_min)
+        _cache_log(plan.mode, played=plan.hit.served, age_min=plan.hit.age_min)
         await _restore_session(session_id, question, plan.hit.answer)
-        body = _replay(plan.hit)
+        body = _replay(plan.hit, plan.spent)
     else:
         if plan.mode != "off":
             _cache_log(plan.mode)

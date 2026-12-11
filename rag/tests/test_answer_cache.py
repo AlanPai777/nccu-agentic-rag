@@ -226,6 +226,112 @@ class PaceSettingsTest(unittest.TestCase):
             self.assertEqual((ac.first_seconds(), ac.total_seconds()), (8.0, 8.0))
 
 
+class SimilarTest(unittest.TestCase):
+    """The pure parts of comparing a new question with stored ones: the prompt, the strict reading of the reply, which stored questions are offered."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "answers.sqlite"
+        patch = mock.patch.dict(os.environ, {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.addCleanup(self._tmp.cleanup)
+        self.ctx = ac.context_hash(live=True, subdomain=None, context=CTX)
+
+    def put(self, question, times=3, ctx=None, qtext=True, now=None, **kw):
+        k, qh = ac.make_key(question, live=True, subdomain=None, context=CTX)
+        for _ in range(times):
+            ac.store(k, qh, STREAM, "答案", qtext=question if qtext else None, ctx=ctx or self.ctx, now=now, path=self.path, **kw)
+        return k
+
+    def cands(self, **kw):
+        return ac.candidates(self.ctx, path=self.path, **kw)
+
+    def test_only_one_clean_whole_number_in_range_counts(self):
+        self.assertEqual([ac.parse_choice(r, 3) for r in ("1", " 2 ", "3", "２", "3。", "2.")], [1, 2, 3, 2, 3, 2])
+        for bad in ("0", "4", "-1", "", None, "一", "1 2", "1,2", "第1題", "1 因為", "1.5", "答案是 1", "9999", "0001"[:0] + "x"):
+            with self.subTest(reply=bad):
+                self.assertEqual(ac.parse_choice(bad, 3), 0)
+
+    def test_the_prompt_shows_the_question_and_numbers_every_stored_one(self):
+        msgs = ac.judge_messages("休學怎麼辦", ["如何辦理休學", "選課上限"])
+        self.assertEqual([m["role"] for m in msgs], ["system", "user"])
+        self.assertIn("休學怎麼辦", msgs[1]["content"])
+        self.assertIn("1. 如何辦理休學", msgs[1]["content"])
+        self.assertIn("2. 選課上限", msgs[1]["content"])
+
+    def test_the_prompt_is_strict_and_names_the_pairs_that_must_not_be_mixed_up(self):
+        s = ac.JUDGE_SYSTEM
+        for must in ("休學", "復學", "出納組", "註冊組", "大學部", "碩士班", "上限", "下限", "不確定", "回 0", "只回一個"):
+            self.assertIn(must, s)
+
+    def test_the_context_hash_changes_with_everything_but_the_question(self):
+        base = ac.context_hash(live=True, subdomain=None, context=CTX)
+        self.assertEqual(base, ac.context_hash(live=True, subdomain="", context=CTX))
+        for other in (ac.context_hash(live=False, subdomain=None, context=CTX), ac.context_hash(live=True, subdomain="osa", context=CTX),
+                      ac.context_hash(live=True, subdomain=None, context={**CTX, "model": "m2"}),
+                      ac.context_hash(live=True, subdomain=None, context={**CTX, "prompts": "p2"})):
+            self.assertNotEqual(base, other)
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_VERSION": "2"}):
+            self.assertNotEqual(base, ac.context_hash(live=True, subdomain=None, context=CTX))
+
+    def test_stored_questions_of_the_same_kind_with_all_their_answers_are_offered_newest_first(self):
+        a = self.put("如何辦理休學", now=1000.0)
+        b = self.put("選課上限幾學分", now=2000.0)
+        self.assertEqual(self.cands(now=2100.0), [(b, "選課上限幾學分"), (a, "如何辦理休學")])
+
+    def test_what_must_not_be_offered_is_not(self):
+        self.put("滿的", now=1000.0)
+        self.put("不夠份數", times=2, now=1001.0)                               # fewer answers than a hit needs
+        self.put("別種", ctx="other", now=1002.0)                                # another kind
+        self.put("沒有問題文字", qtext=False, now=1003.0)                         # kept before similar questions, or with the setting off
+        gone = self.put("過期", now=1004.0)
+        mine = self.put("自己", now=1005.0)
+        out = dict(self.cands(exclude_key=mine, now=1000.0 + 86400 * 0.5))
+        self.assertEqual(set(out.values()), {"滿的", "過期"})
+        self.assertNotIn(mine, out)
+        self.assertEqual(self.cands(now=1000.0 + 86400 * 2), [])                # all expired
+        del gone
+
+    def test_at_most_the_newest_few_are_offered(self):
+        for i in range(ac.MAX_CANDIDATES + 7):
+            self.put(f"問題{i}", times=3, now=1000.0 + i)
+        out = self.cands(now=2000.0)
+        self.assertEqual(len(out), ac.MAX_CANDIDATES)
+        self.assertEqual(out[0][1], f"問題{ac.MAX_CANDIDATES + 6}")
+
+    def test_a_file_made_before_this_gets_the_new_columns_and_its_old_answers_are_not_offered(self):
+        import sqlite3
+        conn = sqlite3.connect(self.path)
+        conn.execute("CREATE TABLE answers (id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT NOT NULL, qhash TEXT NOT NULL, created_at REAL NOT NULL, "
+                     "expires_at REAL NOT NULL, served INTEGER NOT NULL DEFAULT 0, events TEXT NOT NULL, answer TEXT NOT NULL)")
+        conn.execute("INSERT INTO answers (key, qhash, created_at, expires_at, events, answer) VALUES ('k', 'h', 1, 9e12, '[]', 'old')")
+        conn.commit()
+        conn.close()
+        self.assertEqual(self.cands(), [])
+        self.assertEqual(ac.stats(path=self.path)["answers"], 1)                 # still there, still counted
+        self.put("新的")
+        self.assertEqual([q for _, q in self.cands()], ["新的"])
+
+    def test_stats_count_the_answers_that_carry_the_question_text(self):
+        self.put("有", times=2)
+        self.put("無", times=1, qtext=False)
+        self.assertEqual(ac.stats(path=self.path)["with_text"], 2)
+
+    def test_the_settings(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(ac.semantic_enabled())
+            self.assertEqual(ac.semantic_timeout(), 6.0)
+        for value, expected in (("on", True), ("", True), ("off", False), ("no", False), ("0", False)):
+            with self.subTest(value=value), mock.patch.dict(os.environ, {"ANSWER_CACHE_SEMANTIC": value}):
+                self.assertEqual(ac.semantic_enabled(), expected)
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE": "off"}):
+            self.assertFalse(ac.semantic_enabled())                                 # the cache itself off means nothing is compared either
+        for value, expected in (("2.5", 2.5), ("abc", 6.0), ("0", 6.0), ("-3", 6.0)):
+            with self.subTest(timeout=value), mock.patch.dict(os.environ, {"ANSWER_CACHE_SEMANTIC_TIMEOUT": value}):
+                self.assertEqual(ac.semantic_timeout(), expected)
+
+
 class FileTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()

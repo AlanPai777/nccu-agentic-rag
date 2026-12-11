@@ -231,7 +231,7 @@ class ComposeTest(unittest.TestCase):
 
     def test_the_answer_cache_settings_reach_the_container_and_nothing_in_the_example_env_is_switched_on(self):
         env = self.load("compose.yaml")["services"]["assistant"]["environment"]
-        for name in ("ANSWER_CACHE", "ANSWER_CACHE_TTL", "ANSWER_CACHE_VARIANTS", "ANSWER_CACHE_VERSION", "ANSWER_CACHE_FIRST_SECONDS", "ANSWER_CACHE_TOTAL_SECONDS"):
+        for name in ("ANSWER_CACHE", "ANSWER_CACHE_TTL", "ANSWER_CACHE_VARIANTS", "ANSWER_CACHE_VERSION", "ANSWER_CACHE_FIRST_SECONDS", "ANSWER_CACHE_TOTAL_SECONDS", "ANSWER_CACHE_SEMANTIC", "ANSWER_CACHE_SEMANTIC_TIMEOUT"):
             self.assertEqual(env[name], "${%s:-}" % name)            # empty means unset: the defaults of rag/answer_cache.py apply
         text = (ROOT / ".env.example").read_text(encoding="utf-8")
         active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
