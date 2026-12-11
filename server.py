@@ -14,17 +14,20 @@ has several nodes that call an LLM, and only synthesis_node's output is meant to
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import logging
 import os
 import re
+import sys
 import time
+from dataclasses import dataclass
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
-from langchain_core.messages import AIMessageChunk
+from langchain_core.messages import AIMessage, AIMessageChunk, HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langfuse import observe
 
@@ -32,8 +35,8 @@ from agentic_rag import build_graph, initial_state
 from rag.agentic.compaction import compact_previous_turn
 from rag.agentic.nodes.self_eval import _SELF_EVAL_MAX_TURN
 from rag.capabilities.recent import registry as recent_registry
-from rag.capabilities.recent.message import suggested_questions
-from rag import readiness
+from rag.capabilities.recent.message import has_recent_message, suggested_questions
+from rag import answer_cache, readiness
 from rag.live import config as live_config
 from rag.live.sources import build_sources
 
@@ -309,6 +312,109 @@ async def _pump(
         await queue.put(_STREAM_DONE)
 
 
+# ---- answer cache (rag/answer_cache.py) --------------------------------------------------------------------------------------------------
+# A question asked again is answered from the events recorded the first time, in about a second. Only here: the graph, the command line and
+# the evaluation do not know about it.
+_REPLAY_DELAY = 0.008        # seconds between two pieces of a played-back answer, so that it still arrives as a stream
+
+
+@dataclass
+class _CachePlan:
+    mode: str                                   # off, skip, bypass, hit or miss: also the value of the X-Answer-Cache response header
+    key: str | None = None
+    qhash: str | None = None
+    hit: answer_cache.Hit | None = None
+    store: bool = False                         # keep the answer if it turns out complete (miss and bypass)
+    replace: bool = False                       # bypass: a full set makes room by dropping its oldest answer
+
+
+_prompts_digest: str | None = None
+
+
+def _prompts_hash() -> str:
+    """One hash of every prompt that shapes an answer, so that changing any of them makes the stored answers unusable."""
+    global _prompts_digest
+    if _prompts_digest is None:
+        from rag import router
+        from rag.agentic.logic import answer_language, form_extraction, form_gate, office_detection, rewrite
+        from rag.agentic.nodes import loop, self_eval, synthesis
+        from rag.capabilities.recent import agent as recent_agent, message as recent_message
+        from rag.skills import office_lookup_skill as skill
+        texts = [synthesis._SYNTHESIS_PROMPT, loop._AGENT_SYSTEM, rewrite._REWRITE_PROMPT, rewrite._JUDGE_PROMPT, self_eval._SELF_EVAL_PROMPT,
+                 form_gate._GATE_PROMPT, form_extraction._FORM_JUDGE_PROMPT, office_detection._OFFICE_JUDGE_PROMPT, skill._CONTACT_EXTRACT_PROMPT,
+                 skill._UNIT_CONTACT_PROMPT, recent_agent.SYSTEM, recent_message.ANSWER_RULES, router._LLM_SYSTEM, answer_language.ANSWER_LANGUAGE_RULE]
+        _prompts_digest = hashlib.sha256("\x00".join(texts).encode("utf-8")).hexdigest()[:16]
+    return _prompts_digest
+
+
+def _cache_context() -> dict:
+    """What else, besides the question, decides which answer comes out."""
+    from rag.agentic.logic.answer_language import language_rule_on
+    from rag.agentic.nodes import loop
+    return {"model": loop.ACTIVE_MODEL, "protocol": loop.PROTOCOL, "prompts": _prompts_hash(), "lang": language_rule_on(loop.PROTOCOL),
+            "snapshot": live_config.SNAPSHOT_ASOF}
+
+
+def _cache_log(what: str, **fields) -> None:
+    """One line per question on stderr: what the cache did, numbers and words only, never the question."""
+    print("[cache] " + " ".join([what] + [f"{k}={v}" for k, v in fields.items()]), file=sys.stderr, flush=True)
+
+
+async def _cache_plan(question: str, subdomain: str | None, session_id: str | None, live: bool, nocache: str | None) -> _CachePlan:
+    """What the cache does for this question. Never raises: a problem here means no cache, not a failed question."""
+    if not answer_cache.enabled():
+        return _CachePlan("off")
+    try:
+        key, qhash = answer_cache.make_key(question, live=live, subdomain=subdomain, context=_cache_context())
+        if key is None:
+            return _CachePlan("off")
+        if session_id:                                     # only the first question of a conversation: a later one depends on what came before
+            values = (await _graph.aget_state(_thread_config(session_id))).values or {}
+            if values.get("messages"):
+                return _CachePlan("skip")
+        if (nocache or "").strip().lower() in ("1", "on", "true", "yes"):
+            return _CachePlan("bypass", key, qhash, store=True, replace=True)
+        hit = await asyncio.to_thread(answer_cache.lookup, key)
+        return _CachePlan("hit", key, qhash, hit=hit) if hit else _CachePlan("miss", key, qhash, store=True)
+    except Exception as e:  # noqa: BLE001
+        log.warning("answer cache not used: %s: %s", type(e).__name__, e)
+        return _CachePlan("off")
+
+
+async def _restore_session(session_id: str | None, question: str, answer: str) -> None:
+    """A played-back answer did not run the graph, so the conversation has no memory of it. Write the question and the answer into the thread as a
+    finished turn would have left them, so that a follow-up question understands what it follows."""
+    if not session_id:
+        return
+    try:
+        await _graph.aupdate_state(_thread_config(session_id), {"query": question, "answer": answer,
+                                   "messages": [HumanMessage(content=question), AIMessage(content=answer)]}, as_node="self_eval_node")
+    except Exception as e:  # noqa: BLE001
+        log.warning("conversation not updated after a cached answer: %s: %s", type(e).__name__, e)
+
+
+async def _replay(hit: answer_cache.Hit):
+    for ev in answer_cache.replay_events(hit.events):
+        yield f"data: {json.dumps(ev)}\n\n"
+        await asyncio.sleep(_REPLAY_DELAY)
+    yield f"data: {json.dumps({'data': 'SPECIAL_END_TOKEN'})}\n\n"
+
+
+async def _store_answer(plan: _CachePlan, config: dict, recorded: list[dict]) -> None:
+    """After a question was answered for real: keep the answer if it is a complete one."""
+    try:
+        values = (await _graph.aget_state(config)).values or {}
+        recent = values.get("query_type") == "recent" or has_recent_message(values.get("messages") or [])
+        ok, reason = answer_cache.storable(recorded, values.get("answer"), recent)
+        if not ok:
+            _cache_log("skip", reason=reason)
+            return
+        outcome = await asyncio.to_thread(answer_cache.store, plan.key, plan.qhash, recorded, values["answer"], replace_oldest=plan.replace)
+        _cache_log("store", outcome=outcome)
+    except Exception as e:  # noqa: BLE001
+        log.warning("answer not stored: %s: %s", type(e).__name__, e)
+
+
 def _error_event(exc: Exception) -> dict:
     """The event for a failure while answering. The front end treats a payload with `error` as an error report and shows that text under "technical
     details", so the field stays, but it holds only the exception's class name: the exception's own text can name a host, an address or a file path
@@ -318,13 +424,15 @@ def _error_event(exc: Exception) -> dict:
     return {"data": f"抱歉，系統發生錯誤，暫時無法處理您的要求。（{name}）", "error": f"{name}（詳細內容記錄在伺服器日誌）"}
 
 
-async def _generate(question: str, subdomain_hint: str | None, session_id: str | None, live: bool | None = None):
+async def _generate(question: str, subdomain_hint: str | None, session_id: str | None, live: bool | None = None, cache: _CachePlan | None = None):
     config = _thread_config(session_id)
     queue: asyncio.Queue = asyncio.Queue()
     pump = asyncio.create_task(_pump(question, subdomain_hint, session_id, config, queue, live))
     started = time.monotonic()
     pending_warnings = list(live_config.SLOW_WARN_SECONDS)       # each threshold fires once, and only while no answer text has appeared
     answering = False
+    recorded: list[dict] = []                    # the events of this run, kept for the answer cache
+    failed = False
 
     try:
         while True:
@@ -344,14 +452,19 @@ async def _generate(question: str, subdomain_hint: str | None, session_id: str |
             if item is _STREAM_DONE:
                 break
             if isinstance(item, Exception):
+                failed = True
                 yield f"data: {json.dumps(_error_event(item))}\n\n"
                 continue
+            if cache is not None and isinstance(item, dict):
+                recorded.append(item)
             yield f"data: {json.dumps(item)}\n\n"
     finally:
         # A closed SSE connection (tab closed mid-turn) should stop the
         # graph too, not keep burning turns nobody is listening to.
         pump.cancel()
 
+    if cache is not None and cache.store and not failed:        # reached only when the stream ran to its end, not when the browser left
+        await _store_answer(cache, config, recorded)
     yield f"data: {json.dumps({'data': 'SPECIAL_END_TOKEN'})}\n\n"
 
 
@@ -377,14 +490,26 @@ def ready():
 
 
 @app.get("/ask")
-async def ask(question: str, session_id: str | None = None, subdomain: str | None = None, live: str | None = None):
+async def ask(question: str, session_id: str | None = None, subdomain: str | None = None, live: str | None = None, nocache: str | None = None):
     """SSE chat endpoint. `session_id` ties multi-turn context to a
     LangGraph thread_id; omit it for a one-off, memory-less question.
-    `live=on|off`: whether this question confirms pages with nccu.edu.tw while it answers; omitted = LIVE_FETCH decides (unset: off)."""
+    `live=on|off`: whether this question confirms pages with nccu.edu.tw while it answers; omitted = LIVE_FETCH decides (unset: off).
+    `nocache=1`: answer for real this time and refresh the answer cache with the result. The response header X-Answer-Cache says what the cache
+    did: hit (played back), miss, bypass (nocache), skip (a follow-up question) or off."""
+    effective_live = _effective_live(live)
+    plan = await _cache_plan(question, subdomain, session_id, effective_live, nocache)
+    if plan.hit is not None:
+        _cache_log("hit", played=plan.hit.served, age_min=plan.hit.age_min)
+        await _restore_session(session_id, question, plan.hit.answer)
+        body = _replay(plan.hit)
+    else:
+        if plan.mode != "off":
+            _cache_log(plan.mode)
+        body = _generate(question, subdomain, session_id, effective_live, cache=plan if plan.store else None)
     return StreamingResponse(
-        _generate(question, subdomain, session_id, _effective_live(live)),
+        body,
         media_type="text/event-stream",
-        headers={"Cache-Control": "no-cache", "Connection": "keep-alive"},
+        headers={"Cache-Control": "no-cache", "Connection": "keep-alive", "X-Answer-Cache": plan.mode},
     )
 
 

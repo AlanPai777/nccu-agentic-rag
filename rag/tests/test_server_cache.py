@@ -1,0 +1,235 @@
+"""GET /ask with the answer cache: what is played back, what is kept, what is not, and that a follow-up still understands a cached answer. The graph is replaced
+by a script that puts events on the queue the way the real one does, so no model and no site is used."""
+import asyncio
+import json
+import os
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+from langchain_core.messages import AIMessage, HumanMessage
+
+os.environ.setdefault("LANGFUSE_TRACING_ENABLED", "false")
+
+from rag import answer_cache  # noqa: E402
+
+QUESTION = "選課上限幾學分"
+
+
+def good_script(text="答案：25 學分"):
+    return [{"type": "meta", "live": True, "live_available": True, "snapshot_date": "2026-08-19"},
+            {"type": "status", "text": "判斷問題類型：一般資訊"},
+            {"type": "step", "kind": "row", "state": "live_same", "title": "教務處"},
+            *[{"data": ch} for ch in text],
+            {"type": "sources", "live": True, "groups": [{"items": [{"state": "live_same"}]}]}]
+
+
+class FakeGraph:
+    """Keeps a state per thread, like the checkpointer. `run` is what the next real run would leave behind."""
+
+    def __init__(self):
+        self.threads: dict[str, dict] = {}
+        self.updates: list[tuple] = []
+
+    async def aget_state(self, config):
+        return SimpleNamespace(values=self.threads.get(config["configurable"]["thread_id"], {}))
+
+    async def aupdate_state(self, config, values, as_node=None):
+        self.updates.append((config["configurable"]["thread_id"], values, as_node))
+        self.threads[config["configurable"]["thread_id"]] = dict(values)
+
+
+class ServerCacheTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import server
+        from fastapi.testclient import TestClient
+        cls.server = server
+        cls.client = TestClient(server.app)
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}
+        env.update(ANSWER_CACHE_DIR=self._tmp.name, ANSWER_CACHE_VARIANTS="1")
+        patch = mock.patch.dict(os.environ, env, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.graph = FakeGraph()
+        self.runs = 0
+        self.script = good_script()
+        self.state = {"answer": "答案：25 學分", "query_type": "knowledge", "messages": [HumanMessage(content="頁面內容")]}
+        self.raises = None
+
+        async def fake_pump(question, subdomain_hint, session_id, config, queue, live=None):
+            self.runs += 1
+            for ev in self.script:
+                await queue.put(ev)
+            if self.raises:
+                await queue.put(self.raises)
+            self.graph.threads[config["configurable"]["thread_id"]] = dict(self.state, query=question)
+            await queue.put(self.server._STREAM_DONE)
+
+        for p in (mock.patch.object(self.server, "_graph", self.graph), mock.patch.object(self.server, "_pump", fake_pump),
+                  mock.patch.object(self.server, "_cache_context", lambda: {"model": "m", "protocol": "ollama", "prompts": "p", "lang": False, "snapshot": "s"})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def ask(self, question=QUESTION, **params):
+        with self.client.stream("GET", "/ask", params={"question": question, "live": "on", **params}) as r:
+            header = r.headers.get("x-answer-cache")
+            events = [json.loads(line[6:]) for line in r.iter_lines() if line.startswith("data: ")]
+        return header, events
+
+    def test_the_first_time_is_answered_for_real_and_the_second_is_played_back_the_same(self):
+        h1, first = self.ask()
+        h2, second = self.ask()
+        self.assertEqual((h1, h2), ("miss", "hit"))
+        self.assertEqual(self.runs, 1)                                            # the graph ran only once
+        self.assertEqual(answer_cache.merge_tokens(first), answer_cache.merge_tokens(second))
+        self.assertEqual(second[-1], {"data": "SPECIAL_END_TOKEN"})
+        self.assertEqual({e.get("type") for e in second} - {None}, {"meta", "status", "step", "sources"})   # the progress, sources and status come back too
+
+    def test_the_text_still_arrives_in_pieces(self):
+        self.ask()
+        _, second = self.ask()
+        pieces = [e for e in second if "data" in e and e["data"] != "SPECIAL_END_TOKEN"]
+        self.assertGreaterEqual(len(pieces), 1)
+        self.assertEqual("".join(e["data"] for e in pieces), "答案：25 學分")
+
+    def test_the_default_is_three_real_answers_before_the_fourth_comes_from_the_cache(self):
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_VARIANTS": "3"}):
+            headers = [self.ask()[0] for _ in range(5)]
+        self.assertEqual(headers, ["miss", "miss", "miss", "hit", "hit"])
+        self.assertEqual(self.runs, 3)
+
+    def test_a_different_wording_or_live_switch_is_a_different_question(self):
+        self.ask()
+        self.assertEqual(self.ask("選課上限幾學分？")[0], "hit")
+        self.assertEqual(self.ask("選課最多可以修幾學分")[0], "miss")
+        self.assertEqual(self.ask(live="off")[0], "miss")
+
+    def test_a_question_about_recent_news_is_never_kept(self):
+        self.state["query_type"] = "recent"
+        self.assertEqual([self.ask()[0], self.ask()[0]], ["miss", "miss"])
+        self.assertEqual(self.runs, 2)
+
+    def test_a_compound_question_that_holds_a_recent_list_is_never_kept(self):
+        from rag.capabilities.recent.message import HEADER
+        self.state["messages"] = [HumanMessage(content=HEADER + " 一則公告")]
+        self.assertEqual([self.ask()[0], self.ask()[0]], ["miss", "miss"])
+
+    def test_an_error_is_not_kept(self):
+        self.script = good_script()
+        self.raises = RuntimeError("boom")
+        with self.assertLogs("rag.server", level="ERROR"):
+            h, events = self.ask()
+        self.assertTrue(any("error" in e for e in events))
+        self.raises = None
+        self.assertEqual(self.ask()[0], "miss")
+
+    def test_an_empty_answer_is_not_kept(self):
+        self.state["answer"] = ""
+        self.ask()
+        self.assertEqual(self.ask()[0], "miss")
+
+    def test_an_answer_with_a_page_that_could_not_be_read_is_not_kept(self):
+        self.script = good_script() + [{"type": "step", "kind": "row", "state": "snapshot_fallback"}]
+        self.ask()
+        self.script = good_script()
+        self.assertEqual(self.ask()[0], "miss")                                  # nothing was stored by the poor run, so this one is real too
+
+    def test_a_follow_up_in_the_same_conversation_is_not_cached(self):
+        self.assertEqual(self.ask(session_id="s1")[0], "miss")
+        self.assertEqual(self.ask("那暑修呢", session_id="s1")[0], "skip")       # the thread already holds a turn
+        self.assertEqual(self.ask("那暑修呢", session_id="s1")[0], "skip")
+
+    def test_a_cached_answer_leaves_the_conversation_as_a_real_one_would_so_a_follow_up_understands(self):
+        self.ask(session_id="a")                                                  # stored
+        header, _ = self.ask(session_id="b")                                      # a new conversation gets it from the cache
+        self.assertEqual(header, "hit")
+        thread, values, as_node = self.graph.updates[-1]
+        self.assertEqual((thread, as_node), ("b", "self_eval_node"))
+        self.assertEqual(values["query"], QUESTION)
+        self.assertEqual(values["answer"], "答案：25 學分")
+        self.assertEqual([(type(m), m.content) for m in values["messages"]], [(HumanMessage, QUESTION), (AIMessage, "答案：25 學分")])
+        self.assertEqual(self.ask("那暑修呢", session_id="b")[0], "skip")
+
+    def test_a_question_without_a_conversation_touches_no_conversation(self):
+        self.ask()
+        self.ask()
+        self.assertEqual(self.graph.updates, [])
+
+    def test_nocache_answers_for_real_and_refreshes_what_is_kept(self):
+        self.ask()
+        self.script = good_script("新的答案")
+        self.state["answer"] = "新的答案"
+        header, events = self.ask(nocache="1")
+        self.assertEqual(header, "bypass")
+        self.assertEqual(self.runs, 2)
+        header, again = self.ask()
+        self.assertEqual(header, "hit")
+        self.assertIn("新的答案", "".join(e["data"] for e in again if "data" in e))        # the refreshed one replaced the old
+
+    def test_off_means_no_header_value_other_than_off_and_no_file(self):
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE": "off"}):
+            self.assertEqual([self.ask()[0], self.ask()[0]], ["off", "off"])
+        self.assertEqual(self.runs, 2)
+        self.assertFalse(answer_cache.cache_path().exists())
+
+    def test_a_cache_that_breaks_does_not_break_the_question(self):
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_DIR": "/proc/definitely/not/writable"}):
+            header, events = self.ask()
+        self.assertIn(header, ("miss", "off"))
+        self.assertIn({"data": "SPECIAL_END_TOKEN"}, events)
+        self.assertIn("答", "".join(e.get("data", "") for e in events))
+
+    def test_a_browser_that_leaves_before_the_end_stores_nothing(self):
+        async def leave_early():
+            plan = self.server._CachePlan("miss", *answer_cache.make_key(QUESTION, live=True, subdomain=None, context=self.server._cache_context()), store=True)
+            gen = self.server._generate(QUESTION, None, None, True, cache=plan)
+            async for chunk in gen:                                                # read until the answer text has begun, then walk away
+                if '"data"' in chunk:
+                    break
+            await gen.aclose()
+        asyncio.run(leave_early())
+        self.assertEqual(self.ask()[0], "miss")
+
+    def test_the_log_line_names_what_the_cache_did_and_never_the_question(self):
+        import io
+        import contextlib
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            self.ask()
+            self.ask()
+        out = buf.getvalue()
+        self.assertIn("[cache] miss", out)
+        self.assertIn("[cache] store outcome=stored", out)
+        self.assertIn("[cache] hit played=1", out)
+        self.assertNotIn(QUESTION, out)
+
+
+class RestoreIntoTheRealGraphTest(unittest.TestCase):
+    """The fake graph above cannot say whether LangGraph accepts the update, so this uses the real graph (no model is called: nothing is run)."""
+
+    def test_a_restored_turn_leaves_nothing_to_run_and_the_next_turn_can_compact_it(self):
+        from langgraph.checkpoint.memory import InMemorySaver
+        import server
+        from agentic_rag import build_graph
+        from rag.agentic.compaction import compact_previous_turn
+        graph = build_graph(checkpointer=InMemorySaver())
+        config = {"configurable": {"thread_id": "real"}}
+        with mock.patch.object(server, "_graph", graph):
+            asyncio.run(server._restore_session("real", QUESTION, "答案：25 學分"))
+        state = graph.get_state(config)
+        self.assertEqual(state.next, ())                                           # no step is waiting to run
+        self.assertEqual([(type(m), m.content) for m in state.values["messages"]], [(HumanMessage, QUESTION), (AIMessage, "答案：25 學分")])
+        compact_previous_turn(graph, config)                                       # what server.py does before the next question of this conversation
+        state = graph.get_state(config)
+        self.assertEqual([(type(m), m.content) for m in state.values["messages"]], [(HumanMessage, QUESTION), (AIMessage, "答案：25 學分")])
+        self.assertEqual(state.values["compacted_boundary"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

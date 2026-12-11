@@ -1,0 +1,290 @@
+"""rag/answer_cache.py: what counts as the same question, what is stored, how many answers are kept and played back in turn, when they expire, how they are
+cleared. A temporary folder is used for the file. Nothing here calls a model or a site."""
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from rag import answer_cache as ac
+
+CTX = {"model": "m1", "protocol": "ollama", "prompts": "p1", "lang": False, "snapshot": "2026-08-19"}
+STREAM = [{"type": "meta", "live": True}, {"type": "step", "kind": "row", "state": "live_same"}, {"data": "你"}, {"data": "好"},
+          {"type": "sources", "groups": [{"items": [{"state": "live_same"}]}]}]
+
+
+def key(question="選課上限幾學分", live=True, subdomain=None, **ctx):
+    return ac.make_key(question, live=live, subdomain=subdomain, context={**CTX, **ctx})[0]
+
+
+class NormalizeTest(unittest.TestCase):
+    def test_spacing_width_case_and_closing_punctuation_do_not_matter(self):
+        same = ["選課上限幾學分", "選課上限幾學分？", "選課上限幾學分?", "  選課上限幾學分  ", "選課上限幾學分！！", "選課上限幾學分。"]
+        self.assertEqual({ac.normalize_question(q) for q in same}, {"選課上限幾學分"})
+        self.assertEqual(ac.normalize_question("How  MANY credits?"), ac.normalize_question("how many credits"))
+        self.assertEqual(ac.normalize_question("ＡＢＣ　１２３"), "abc 123")
+
+    def test_a_different_wording_is_a_different_question(self):
+        self.assertNotEqual(key("選課上限幾學分"), key("選課最多可以修幾學分"))
+        self.assertNotEqual(key("如何辦理休學"), key("如何辦理復學"))               # one character apart, different answers
+
+    def test_a_question_that_is_nothing_but_punctuation_has_no_key(self):
+        self.assertEqual(ac.make_key("？？ ", live=True, subdomain=None, context=CTX), (None, None))
+        self.assertEqual(ac.make_key(None, live=True, subdomain=None, context=CTX), (None, None))
+
+
+class KeyTest(unittest.TestCase):
+    def test_everything_that_shapes_an_answer_is_part_of_the_key(self):
+        base = key()
+        for name, other in {
+            "live": key(live=False), "subdomain": key(subdomain="aca"), "model": key(model="m2"), "protocol": key(protocol="openai"),
+            "prompts": key(prompts="p2"), "language rule": key(lang=True), "snapshot": key(snapshot="2026-09-01"),
+        }.items():
+            with self.subTest(changed=name):
+                self.assertNotEqual(other, base)
+
+    def test_the_same_question_has_the_same_key_and_the_version_setting_changes_it(self):
+        self.assertEqual(key(), key("選課上限幾學分？"))
+        base = key()
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_VERSION": "2"}):
+            self.assertNotEqual(key(), base)
+
+    def test_the_site_hint_is_not_case_sensitive(self):
+        self.assertEqual(key(subdomain="ACA"), key(subdomain="aca"))
+
+
+class SettingsTest(unittest.TestCase):
+    def env(self, **kw):
+        base = {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}
+        base.update(kw)
+        return mock.patch.dict(os.environ, base, clear=True)
+
+    def test_on_by_default_and_only_on_or_nothing_means_on(self):
+        for value, expected in (("", True), ("on", True), ("ON", True), (" on ", True), ("off", False), ("0", False), ("false", False), ("no", False)):
+            with self.subTest(value=value), self.env(ANSWER_CACHE=value):
+                self.assertIs(ac.enabled(), expected)
+        with self.env():
+            self.assertTrue(ac.enabled())
+
+    def test_defaults_are_one_day_and_three_answers_and_bad_values_fall_back(self):
+        with self.env():
+            self.assertEqual((ac.ttl_seconds(), ac.variants()), (86400.0, 3))
+        with self.env(ANSWER_CACHE_TTL="3600", ANSWER_CACHE_VARIANTS="1"):
+            self.assertEqual((ac.ttl_seconds(), ac.variants()), (3600.0, 1))
+        for bad in ("abc", "0", "-5"):
+            with self.subTest(ttl=bad), self.env(ANSWER_CACHE_TTL=bad):
+                self.assertEqual(ac.ttl_seconds(), 86400.0)
+        with self.env(ANSWER_CACHE_VARIANTS="abc"):
+            self.assertEqual(ac.variants(), 3)
+        with self.env(ANSWER_CACHE_VARIANTS="0"):
+            self.assertEqual(ac.variants(), 1)
+
+    def test_the_file_is_in_the_given_folder_or_the_live_cache_folder(self):
+        with self.env(ANSWER_CACHE_DIR="/some/where"):
+            self.assertEqual(ac.cache_path(), Path("/some/where/answers.sqlite"))
+        with self.env(LIVE_CACHE_DIR=""):
+            from rag.live import config as live_config
+            self.assertEqual(ac.cache_path(), live_config.CACHE_DIR / "answers.sqlite")
+
+
+class StorableTest(unittest.TestCase):
+    def test_a_complete_answer_is_kept(self):
+        self.assertEqual(ac.storable(STREAM, "答案", recent=False), (True, "ok"))
+
+    def test_these_are_never_kept(self):
+        cases = {
+            "recent": (STREAM, "答案", True),
+            "error": (STREAM + [{"data": "抱歉", "error": "ReadTimeout"}], "答案", False),
+            "empty_answer": (STREAM, "  ", False),
+            "no_text": ([{"type": "meta"}], "答案", False),
+        }
+        for reason, (events, answer, recent) in cases.items():
+            with self.subTest(reason=reason):
+                self.assertEqual(ac.storable(events, answer, recent), (False, reason))
+
+    def test_an_answer_with_a_page_that_could_not_be_read_is_not_kept_wherever_the_state_shows(self):
+        for state in ("snapshot_fallback", "live_incomplete", "failed"):
+            row = [{"type": "step", "kind": "row", "state": state}, {"data": "x"}]
+            src = [{"data": "x"}, {"type": "sources", "groups": [{"items": [{"state": state}]}]}]
+            for events in (row, src):
+                with self.subTest(state=state, where=events[0].get("type") or "sources"):
+                    self.assertEqual(ac.storable(events, "答案", False), (False, "degraded"))
+
+    def test_a_snapshot_chosen_by_the_live_switch_and_the_fixed_contacts_are_normal(self):
+        events = [{"data": "x"}, {"type": "step", "kind": "row", "state": "snapshot"}, {"type": "step", "kind": "row", "state": "fixed_data"}]
+        self.assertEqual(ac.storable(events, "答案", False), (True, "ok"))
+
+
+class StreamTest(unittest.TestCase):
+    def test_neighbouring_text_is_joined_and_other_events_stay_where_they_were(self):
+        merged = ac.merge_tokens([{"type": "a"}, {"data": "你"}, {"data": "好"}, {"type": "reset"}, {"data": "再"}, {"data": "見"}])
+        self.assertEqual(merged, [{"type": "a"}, {"data": "你好"}, {"type": "reset"}, {"data": "再見"}])
+
+    def test_playback_cuts_the_text_into_pieces_and_keeps_the_order(self):
+        out = list(ac.replay_events([{"type": "meta"}, {"data": "x" * 50}, {"type": "sources"}], chunk=24))
+        self.assertEqual([e.get("type") for e in out], ["meta", None, None, None, "sources"])
+        self.assertEqual("".join(e["data"] for e in out if "data" in e), "x" * 50)
+        self.assertEqual([len(e["data"]) for e in out if "data" in e], [24, 24, 2])
+
+
+class FileTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "answers.sqlite"
+        patch = mock.patch.dict(os.environ, {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.addCleanup(self._tmp.cleanup)
+        self.k, self.qh = ac.make_key("選課上限幾學分", live=True, subdomain=None, context=CTX)
+
+    def put(self, text="答案", **kw):
+        return ac.store(self.k, self.qh, STREAM, text, path=self.path, **kw)
+
+    def get(self, **kw):
+        return ac.lookup(self.k, path=self.path, **kw)
+
+    def test_the_first_three_are_answered_for_real_and_the_fourth_is_played_back(self):
+        for n in range(3):
+            self.assertIsNone(self.get(), f"before answer {n + 1} is stored")
+            self.assertEqual(self.put(f"答案{n + 1}"), "stored")
+        self.assertIsNotNone(self.get())
+
+    def test_the_stored_answers_are_played_back_in_turn_and_come_back_as_stored(self):
+        for n in range(3):
+            self.put(f"答案{n + 1}")
+        seen = [self.get().answer for _ in range(6)]
+        self.assertEqual(sorted(seen[:3]), ["答案1", "答案2", "答案3"])          # all three before any is repeated
+        self.assertEqual(seen[:3], seen[3:])                                     # then the same order again
+        hit = self.get()
+        self.assertEqual(hit.events, ac.merge_tokens(STREAM))
+
+    def test_more_than_the_allowed_number_are_not_kept(self):
+        for _ in range(3):
+            self.put()
+        self.assertEqual(self.put(), "full")
+        self.assertEqual(ac.stats(path=self.path)["answers"], 3)
+
+    def test_one_answer_is_enough_when_the_setting_says_so(self):
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_VARIANTS": "1"}):
+            self.assertIsNone(self.get())
+            self.put("only")
+            self.assertEqual(self.get().answer, "only")
+            self.assertEqual(self.put(), "full")
+
+    def test_nocache_refreshes_by_dropping_the_oldest(self):
+        for n in range(3):
+            self.put(f"答案{n + 1}", now=1000 + n)
+        self.assertEqual(self.put("新", replace_oldest=True, now=2000), "stored")
+        answers = sorted(self.get(now=2001).answer for _ in range(3))
+        self.assertEqual(answers, ["新", "答案2", "答案3"])
+
+    def test_an_answer_is_kept_for_the_time_from_when_it_was_made_and_playing_it_back_does_not_extend_it(self):
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_TTL": "100", "ANSWER_CACHE_VARIANTS": "1"}):
+            self.put(now=1000)
+            self.assertIsNotNone(self.get(now=1050))
+            self.assertIsNotNone(self.get(now=1099))
+            self.assertIsNone(self.get(now=1100))                              # 100 s after it was made, however often it was asked in between
+
+    def test_an_expired_answer_leaves_room_for_a_new_one(self):
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_TTL": "100", "ANSWER_CACHE_VARIANTS": "1"}):
+            self.put("old", now=1000)
+            self.assertEqual(self.put("new", now=1200), "stored")
+            self.assertEqual(self.get(now=1201).answer, "new")
+
+    def test_age_in_minutes_is_reported(self):
+        for _ in range(3):
+            self.put(now=1000)
+        self.assertEqual(self.get(now=1000 + 37 * 60).age_min, 37)
+
+    def test_other_questions_and_other_settings_do_not_see_it(self):
+        for _ in range(3):
+            self.put()
+        other = ac.make_key("選課上限幾學分", live=False, subdomain=None, context=CTX)[0]
+        self.assertIsNone(ac.lookup(other, path=self.path))
+
+    def test_clear_one_question_or_everything(self):
+        k2, qh2 = ac.make_key("如何辦理休學", live=True, subdomain=None, context=CTX)
+        for _ in range(3):
+            self.put()
+            ac.store(k2, qh2, STREAM, "別題", path=self.path)
+        self.assertEqual(ac.clear("選課上限幾學分？", path=self.path), 3)         # the same question however it was written
+        self.assertIsNone(self.get())
+        self.assertEqual(ac.stats(path=self.path)["answers"], 3)
+        self.assertEqual(ac.clear(path=self.path), 3)
+        self.assertEqual(ac.stats(path=self.path)["answers"], 0)
+
+    def test_clearing_a_question_clears_it_for_every_live_switch_and_model(self):
+        for live in (True, False):
+            kk, qq = ac.make_key("選課上限幾學分", live=live, subdomain=None, context=CTX)
+            ac.store(kk, qq, STREAM, "x", path=self.path)
+        self.assertEqual(ac.clear("選課上限幾學分", path=self.path), 2)
+
+    def test_clear_and_stats_on_a_folder_with_no_file_do_nothing_and_create_nothing(self):
+        gone = Path(self._tmp.name) / "none" / "answers.sqlite"
+        self.assertEqual(ac.clear(path=gone), 0)
+        self.assertFalse(ac.stats(path=gone)["exists"])
+        self.assertFalse(gone.parent.exists())
+
+    def test_stats_are_numbers_only(self):
+        for _ in range(3):
+            self.put(now=1000)
+        self.get(now=1060)
+        s = ac.stats(path=self.path, now=1000 + 10 * 60)
+        self.assertEqual((s["answers"], s["valid"], s["questions"], s["served"], s["oldest_min"], s["newest_min"]), (3, 3, 1, 1, 10, 10))
+        self.assertTrue(all(isinstance(v, (int, str, bool, type(None))) for v in s.values()))
+
+    def test_the_file_holds_no_question_text(self):
+        for _ in range(3):
+            self.put()
+        raw = self.path.read_bytes()
+        self.assertNotIn("選課上限幾學分".encode("utf-8"), raw)
+
+    def test_a_broken_file_means_no_cache_not_an_error(self):
+        self.path.write_bytes(b"this is not a sqlite file at all" * 200)
+        self.assertIsNone(self.get())
+        self.assertEqual(self.put(), "error")
+
+
+class ScriptTest(unittest.TestCase):
+    """scripts/answer_cache.py, the command behind `make cache-clear` and `make cache-stats`."""
+
+    def setUp(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("answer_cache_script", Path(__file__).resolve().parent.parent.parent / "scripts" / "answer_cache.py")
+        self.script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.script)
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        patch = mock.patch.dict(os.environ, {"ANSWER_CACHE_DIR": self._tmp.name, "ANSWER_CACHE": "on"})
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.k, self.qh = ac.make_key("選課上限幾學分", live=True, subdomain=None, context=CTX)
+        for _ in range(3):
+            ac.store(self.k, self.qh, STREAM, "答案")
+
+    def run_script(self, *argv):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = self.script.main(list(argv))
+        return code, out.getvalue()
+
+    def test_stats_prints_numbers_and_the_settings(self):
+        code, out = self.run_script("stats")
+        self.assertEqual(code, 0)
+        self.assertIn("answers: 3 (3 still valid) for 1 question(s)", out)
+        self.assertIn("variants=3", out)
+        self.assertNotIn("選課", out)
+
+    def test_clear_one_question_then_everything(self):
+        self.assertIn("deleted 3 answer(s) of that question", self.run_script("clear", "--question", "選課上限幾學分？")[1])
+        self.assertEqual(ac.stats()["answers"], 0)
+        for _ in range(3):
+            ac.store(self.k, self.qh, STREAM, "答案")
+        self.assertIn("deleted 3 answer(s)", self.run_script("clear")[1])
+        self.assertEqual(ac.stats()["answers"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
