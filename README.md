@@ -98,6 +98,7 @@ LANGFUSE_TRACING_ENABLED=false python server.py   # 或啟動 API 伺服器（�
 | `make up CLOUD=1` 說 `OLLAMA_API_KEY ... is not set` | `.env` 沒有 `OLLAMA_API_KEY` 這一行 |
 | 助手一直重複同一個搜尋，很久沒有答案 | 本機 Ollama 的上下文太小被截斷，見 [docs/docker-operations.md](docs/docker-operations.md) 的「Ollama 的上下文長度」 |
 | 埠 8001 被占用 | 容器與 `python server.py` 不能同時開 |
+| 容器裡第一次查學校網站（快取是空的）要等一兩分鐘或出現 `ConnectTimeout`，但直接 `python server.py` 同樣的問題很快 | 網路路徑上有 VPN、PPPoE 或隧道，容器的網路 MTU（預設 1500）比路徑能通過的大。在 `.env` 寫 `NETWORK_MTU=1400`，再 `make down`、`make up`，見 [docs/docker-operations.md](docs/docker-operations.md) 的「出問題時」 |
 
 其他現象見 [docs/docker-operations.md](docs/docker-operations.md) 的「出問題時」。
 
