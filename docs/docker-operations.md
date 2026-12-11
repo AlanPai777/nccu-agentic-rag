@@ -58,6 +58,7 @@ compose 專案名是 `nccu-rag`，容器名是「專案名-服務-編號」，�
 | compose 自帶的 Ollama | `make up LOCAL_MODEL=1` | 還沒試過（要下載約 20 GB 的模型） |
 | 別台機器的 Ollama（SSH 隧道） | 見下 | 可用（用共用的 `gemma4:31b` 試過） |
 | 課程團隊的 Ollama | `make up COURSE=1` | 還沒試過，見「接進課程團隊的部署」 |
+| 雲端模型，並加入課程團隊的網路 | `make up CLOUD=1 JOIN=1` | 還沒試過，見「接進課程團隊的部署」 |
 | 只有 `/v1` 的伺服器（llama.cpp、vLLM） | `LLM_PROTOCOL=openai` | 用一台 `llama-server` 試過，見下面「只有 `/v1` 的伺服器」 |
 
 只有 OpenAI 相容介面（`/v1`）的伺服器，例如 llama.cpp 的 `llama-server`，用 `LLM_PROTOCOL=openai`（見下面「只有 `/v1` 的伺服器」）。Ollama 本身兩種介面都有。
@@ -226,7 +227,7 @@ cd <前端資料夾> && pnpm dev                       # 前端，埠 3000，瀏
 ```nginx
 location = /assistant-api/config {
     limit_except GET { deny all; }
-    set $assistant http://assistant:8001;            # 服務名稱；容器重建 IP 會變，所以要每次解析（需要 resolver 127.0.0.11）
+    set $assistant http://nccu-assistant:8001;       # 在課程團隊的網路裡的別名（`COURSE=1` 或 `JOIN=1`）；自己的 nginx 與助手在 nccu-rag 網路時用服務名稱 http://assistant:8001。容器重建 IP 會變，所以要每次解析（需要 resolver 127.0.0.11）
     rewrite ^ /config break;                         # 用變數寫 proxy_pass 時 nginx 不會自動改路徑，所以明寫
     proxy_pass $assistant;
     proxy_http_version 1.1;
@@ -235,7 +236,7 @@ location = /assistant-api/config {
 
 location = /assistant-api/ask {
     limit_except GET { deny all; }
-    set $assistant http://assistant:8001;
+    set $assistant http://nccu-assistant:8001;
     rewrite ^ /ask break;
     proxy_pass $assistant;
     proxy_http_version 1.1;
@@ -261,6 +262,8 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 
 **埠號的對應**：`11436` 是隧道的**遠端那一端**（真正的 Ollama），`11435` 是隧道容器對外的埠（在跑隧道的主機上是 `127.0.0.1:11435`，在容器網路裡是 `nccu-llm.internal:11435`）。`compose.course.yaml` 的預設指向後者，**不用改**。從隧道那端用 `/api/ps` 與 `/api/show` 只讀查過：`gemma4:31b`（30.7B、Q4_K_M）已載入、視窗 16384、能力有 `tools`、`thinking`、`vision`。
 
+**模型的兩種選擇**：`COURSE=1` 加入他們的網路**並且**用他們共用的 Ollama（隧道）；`COURSE=1` 與 `CLOUD=1` 都在決定模型伺服器，不能同時用。只想加入他們的網路、模型用雲端時，用 **`make up CLOUD=1 JOIN=1`**：`JOIN=1` 只加入網路、別名 `nccu-assistant`，不碰任何模型設定（`compose.join.yaml`）。下面的步驟兩種都適用，差別只在步驟 3 的指令與要不要金鑰（`CLOUD=1` 要在 `.env` 設 `OLLAMA_API_KEY`，建議為這個部署另建一把專用金鑰，作廢時不影響別處）。
+
 **先決條件**
 
 - 他們的那組在跑，而且 `.env` 的 `LLM_TUNNEL_TARGET` 有填、`nccu-llm-tunnel` 是 healthy（`docker ps`）。
@@ -273,7 +276,7 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 |---|---|---|
 | 1 | `make index`，或把已經建好的索引放到 `data/index/` | 索引不進映像，要先有 |
 | 2 | `.env` 需要時設 `OLLAMA_MODEL`、`NCCU_NETWORK` | 預設 `gemma4:31b`（他們 `.env.example` 的範例）與 `nccu_default` |
-| 3 | `make up COURSE=1` | 加入他們的網路，用 `http://nccu-llm.internal:11435`。**不要用容器名稱** `nccu-llm-tunnel`：Ollama 只聽 loopback 時，只放行 `localhost`、IP 與 `.internal`、`.local` 結尾的名稱，其他名稱回 403 |
+| 3 | `make up COURSE=1`（或雲端模型用 `make up CLOUD=1 JOIN=1`） | 加入他們的網路，用 `http://nccu-llm.internal:11435`（`JOIN=1` 時模型由 `CLOUD=1` 決定）。**不要用容器名稱** `nccu-llm-tunnel`：Ollama 只聽 loopback 時，只放行 `localhost`、IP 與 `.internal`、`.local` 結尾的名稱，其他名稱回 403 |
 | 4 | `make ready`，再從他們的 gateway 容器連一次：`docker exec <專案>-web wget -qO- http://nccu-assistant:8001/config` | 預期回 `{"live_available":...,"snapshot_date":...}`。我們的服務在他們網路裡的別名是 `nccu-assistant` |
 | 5 | 把 gateway 的 `/assistant-api/` 占位換成上一節的三個 `location`（兩個精確比對加一個 404），`set $assistant` 的位址用 `http://nccu-assistant:8001` | **他們的 CD 在 PR 合併後就會部署**，先確認步驟 4 通了再合併 |
 | 6 | 開網站的 `/assistant`，問「出納組電話幾號」 | 入口應該自動從「即將推出」變成可用，前端不用改 |

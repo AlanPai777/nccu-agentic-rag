@@ -3,6 +3,7 @@
 #   make index                 build the page index (once, about 20 minutes)
 #   make up                    start the assistant         (CLOUD=1: the hosted Ollama, key from OLLAMA_API_KEY in .env.  LOCAL_MODEL=1: also a local Ollama.
 #                                                           COURSE=1: join the course team's network and use their Ollama.  Not together with CLOUD=1.
+#                                                           JOIN=1: only join the course team's network (with CLOUD=1: hosted model, their network).
 #                                                           DEV=1: open 127.0.0.1:8001 for a front end on this host.  GPU=1: NVIDIA cards for Ollama)
 #   make quickstart            index, then up
 #   make ready                 show the container's health and what is missing (index, corpus)
@@ -11,7 +12,7 @@
 #   make cache-clear           empty the answer cache while it runs; make cache-clear Q="選課上限幾學分" empties one question
 
 COMPOSE  ?= docker compose
-FILES    := -f compose.yaml $(if $(CLOUD),-f compose.cloud.yaml) $(if $(COURSE),-f compose.course.yaml) $(if $(DEV),-f compose.dev.yaml) $(if $(GPU),-f compose.gpu.yaml)
+FILES    := -f compose.yaml $(if $(CLOUD),-f compose.cloud.yaml) $(if $(COURSE),-f compose.course.yaml) $(if $(JOIN),-f compose.join.yaml) $(if $(DEV),-f compose.dev.yaml) $(if $(GPU),-f compose.gpu.yaml)
 # The two choose a different model server, and the one named last would win without saying so.
 $(if $(and $(CLOUD),$(COURSE)),$(error CLOUD=1 and COURSE=1 both choose the model server, use one of them))
 PROFILES := $(if $(LOCAL_MODEL),--profile local-model)

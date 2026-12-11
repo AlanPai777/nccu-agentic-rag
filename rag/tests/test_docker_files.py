@@ -200,7 +200,7 @@ class ComposeTest(unittest.TestCase):
         env = self.load("compose.yaml")["services"]["assistant"]["environment"]
         for name in ("LLM_PROTOCOL", "OPENAI_BASE_URL", "OPENAI_MODEL", "LLM_EXTRA"):
             self.assertEqual(env[name], "${%s:-}" % name)       # empty means unset: the Ollama default stays
-        for name in ("compose.yaml", "compose.cloud.yaml", "compose.dev.yaml", "compose.gpu.yaml", "compose.hostnet.yaml", "compose.course.yaml"):
+        for name in ("compose.yaml", "compose.cloud.yaml", "compose.dev.yaml", "compose.gpu.yaml", "compose.hostnet.yaml", "compose.course.yaml", "compose.join.yaml"):
             for svc in (self.load(name).get("services") or {}).values():
                 self.assertNotIn("OPENAI_API_KEY", svc.get("environment") or {}, name)
 
@@ -283,6 +283,27 @@ class ComposeTest(unittest.TestCase):
         self.assertIn("$(if $(COURSE),-f compose.course.yaml)", mk)
         self.assertIn("$(and $(CLOUD),$(COURSE))", mk)
         self.assertIn("$(error", mk)
+
+    def test_the_join_file_only_joins_the_other_network(self):
+        """It must not choose a model server: that is what makes CLOUD=1 and COURSE=1 exclusive, and JOIN=1 is for the case where they are not wanted together."""
+        c = self.load("compose.join.yaml")
+        svc = c["services"]["assistant"]
+        self.assertEqual(list(c["services"]), ["assistant"])
+        self.assertEqual(svc["networks"]["nccu"]["aliases"], ["nccu-assistant"])
+        self.assertIn("rag", svc["networks"])
+        self.assertEqual(c["networks"]["nccu"], {"name": "${NCCU_NETWORK:-nccu_default}", "external": True})
+        self.assertEqual(set(svc), {"networks"})                  # no environment, no secrets, no ports: nothing about the model
+        # the same network settings as the course file, so that both together (COURSE=1 JOIN=1) say the same thing
+        course = self.load("compose.course.yaml")
+        self.assertEqual(svc["networks"], course["services"]["assistant"]["networks"])
+        self.assertEqual(c["networks"], course["networks"])
+
+    def test_make_up_join_adds_the_join_file_and_can_be_used_with_cloud(self):
+        mk = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("$(if $(JOIN),-f compose.join.yaml)", mk)
+        self.assertNotIn("$(and $(CLOUD),$(JOIN))", mk)           # the two are meant to be used together
+        self.assertIn("$(and $(CLOUD),$(COURSE))", mk)            # while CLOUD=1 with COURSE=1 is still refused
+        self.assertIn("JOIN=1", mk.split("COMPOSE  ?=")[0])       # the header of the Makefile tells about it
 
     def test_the_gpu_file_only_touches_ollama(self):
         self.assertEqual(list(self.load("compose.gpu.yaml")["services"]), ["ollama"])
