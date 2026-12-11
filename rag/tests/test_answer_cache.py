@@ -339,6 +339,64 @@ class SimilarTest(unittest.TestCase):
                 self.assertEqual(ac.semantic_timeout(), expected)
 
 
+class ConcurrencyTest(unittest.TestCase):
+    """Many people asking the same question at the same moment (threads released together by a barrier, so the overlap is real and not luck)."""
+    PEOPLE = 30
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "answers.sqlite"
+        patch = mock.patch.dict(os.environ, {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.addCleanup(self._tmp.cleanup)
+        self.k, self.qh = ac.make_key("選課上限幾學分", live=True, subdomain=None, context=CTX)
+
+    def run_all(self, work):
+        """Run `work(i)` in PEOPLE threads at once; the results in order. An exception in a thread fails the test."""
+        import threading
+        start, results, errors = threading.Barrier(self.PEOPLE), [None] * self.PEOPLE, []
+
+        def one(i):
+            try:
+                start.wait()
+                results[i] = work(i)
+            except Exception as e:  # noqa: BLE001
+                errors.append(e)
+
+        threads = [threading.Thread(target=one, args=(i,)) for i in range(self.PEOPLE)]
+        for th in threads:
+            th.start()
+        for th in threads:
+            th.join()
+        self.assertEqual(errors, [])
+        return results
+
+    def test_many_new_questions_at_once_never_keep_more_than_the_allowed_number(self):
+        import threading
+        asked = threading.Barrier(self.PEOPLE)
+
+        def work(i):
+            miss = ac.lookup(self.k, path=self.path) is None        # nobody has stored anything yet: every one of them answers for real
+            asked.wait()                                             # ...and they all finish at the same moment
+            return miss, ac.store(self.k, self.qh, STREAM, f"答案{i}", path=self.path)
+
+        results = self.run_all(work)
+        self.assertTrue(all(miss for miss, _ in results))
+        outcomes = [outcome for _, outcome in results]
+        self.assertEqual((outcomes.count("stored"), outcomes.count("full")), (3, self.PEOPLE - 3))
+        self.assertEqual(ac.stats(path=self.path)["answers"], 3)
+
+    def test_many_askers_of_a_complete_set_all_get_an_answer_and_share_it_evenly(self):
+        for n in range(3):
+            ac.store(self.k, self.qh, STREAM, f"答案{n}", path=self.path)
+        hits = self.run_all(lambda i: ac.lookup(self.k, path=self.path))
+        self.assertTrue(all(h is not None for h in hits))
+        counts = sorted(sum(1 for h in hits if h.answer == f"答案{n}") for n in range(3))
+        self.assertEqual(counts, [10, 10, 10])
+        self.assertEqual(ac.stats(path=self.path)["served"], self.PEOPLE)
+
+
 class FileTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
