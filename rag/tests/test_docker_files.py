@@ -220,12 +220,12 @@ class ComposeTest(unittest.TestCase):
         self.assertNotIn("ANSWER_LANGUAGE_RULE", active)
 
     def test_the_network_mtu_is_an_option_that_defaults_to_dockers_own_1500(self):
-        """Nothing changes unless NETWORK_MTU is set. A VPN or PPPoE path loses packets of 1500, so a container's request can wait for a minute or two."""
+        """The default is 1400, not Docker's 1500: a VPN or PPPoE path loses packets of 1500, so a container's request can wait for a minute or two."""
         net = self.load("compose.yaml")["networks"]["rag"]
-        self.assertEqual(net["driver_opts"], {"com.docker.network.driver.mtu": "${NETWORK_MTU:-1500}"})
+        self.assertEqual(net["driver_opts"], {"com.docker.network.driver.mtu": "${NETWORK_MTU:-1400}"})
         self.assertEqual(net["name"], "nccu-rag")                       # another compose project joins it by this name
         text = (ROOT / ".env.example").read_text(encoding="utf-8")
-        self.assertIn("# NETWORK_MTU=1400", text)
+        self.assertIn("# NETWORK_MTU=1300", text)
         active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
         self.assertNotIn("NETWORK_MTU", active)
 

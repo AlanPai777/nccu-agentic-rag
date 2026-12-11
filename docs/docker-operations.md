@@ -323,7 +323,7 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 |---|---|
 | `make up CLOUD=1` 說 `environment variable "OLLAMA_API_KEY" required by secret ... is not set` | `.env` 沒有 `OLLAMA_API_KEY` 這一行。不用雲端就不要加 `CLOUD=1` |
 | `make up` 說 `CLOUD=1 and COURSE=1 both choose the model server` | 兩個只能選一個 |
-| 在容器裡第一次查學校網站（快取是空的）很久都沒有結果、或日誌出現 `ConnectTimeout`，**但直接在主機上跑 `python server.py` 同樣的問題很快** | 容器的網路 MTU（最大封包，預設 1500）比路徑能通過的大，常見於 VPN、PPPoE 或隧道：大封包被丟掉，連線要等一兩分鐘才通或失敗。在 `.env` 寫 `NETWORK_MTU=1400`（越小越保險，只是稍慢），然後 `make down` 再 `make up`（網路要重建才會套用）。`compose.course.yaml` 加入的是課程團隊的網路，它的 MTU 要在他們那邊設 |
+| 在容器裡第一次查學校網站（快取是空的）很久都沒有結果、或日誌出現 `ConnectTimeout`，**但直接在主機上跑 `python server.py` 同樣的問題很快** | 容器的網路 MTU（最大封包）比路徑能通過的大，常見於 VPN、PPPoE 或隧道：大封包被丟掉，連線要等一兩分鐘才通或失敗。**預設已經是 1400**（Docker 自己的預設是 1500）；仍然卡就在 `.env` 寫 `NETWORK_MTU=1300`（越小越保險，只是稍慢），想回到 Docker 的預設寫 `NETWORK_MTU=1500`，然後 `make down` 再 `make up`（網路要重建才會套用）。`docker network inspect nccu-rag --format '{{index .Options "com.docker.network.driver.mtu"}}'` 看目前值。`compose.course.yaml` 加入的是課程團隊的網路，它的 MTU 要在他們那邊設。**直接在 WSL 跑**（`python server.py`）的程式用的是 WSL 自己的網卡，不受這個設定影響，要另外 `sudo ip link set dev eth0 mtu 1400`（暫時的，WSL 重啟就恢復） |
 | `/ready` 回 503，`index_file` 失敗 | 索引不存在：`make index`，或確認 `INDEX_FILE` 與 `DATA_DIR` |
 | `/ready` 回 503，`corpus_pages` 或 `corpus_contacts` 失敗 | 語料沒掛進去：`OUTPUT_DIR` 指向的資料夾要有 `<子網域>/extracted_texts.jsonl` 與 `office_contacts_index.jsonl` |
 | `/ready` 回 503，`index_not_sample` 失敗 | 這個索引是小樣本（用 `--limit` 或 `--subdomain` 建的）。重建完整的 |
