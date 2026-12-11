@@ -202,7 +202,7 @@ Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截
 1. 瀏覽器按 F12，開 **Network（網路）** 分頁，**再**問問題。
 2. 點名字像 `ask?question=…` 的那個請求，在 **Headers → Response Headers** 找 `x-answer-cache`：`hit` 是用到快取，`miss` 是這次真的去跑。
 3. 或看日誌（`make logs`），每題一行：`[cache] miss`、`[cache] store outcome=stored`、`[cache] hit played=1 age_min=37`、`[cache] judge candidates=5 choice=2 seconds=0.6`（比對相似的問題）、`[cache] similar played=1 age_min=37`（沒有提問內容）。
-4. 命中的答案不是一下子全出來：**第一個字 3 秒內出現，整體約 10 秒完成**（短答案較快），進度列也會在前幾秒內依序出現，看起來像一次很快的真實回答。時間可以用 `ANSWER_CACHE_FIRST_SECONDS` 與 `ANSWER_CACHE_TOTAL_SECONDS` 調整，設 0 就一次出完。
+4. 命中的答案不是一下子全出來：**第一個字約 3 秒出現，整體約 10 秒完成**（預設值，短答案較快），進度列也會在前幾秒內依序出現，看起來像一次很快的真實回答。這兩個時間是從請求到達伺服器起算：查快取、比對相似問題、伺服器忙碌而等待的時間都會先扣掉，所以很多人同時用時也大約是設定的時間（第一個字最快也在重播開始後 0.5 秒，讓進度列看得到）。時間可以用 `ANSWER_CACHE_FIRST_SECONDS` 與 `ANSWER_CACHE_TOTAL_SECONDS` 調整，設 0 就一次出完。
 
 測試時要用**新的對話**；同一個問題要問 **4 次**才會看到 `hit`（前 3 次是真的，各存成一份，第 4 次起輪流回這 3 份）。
 

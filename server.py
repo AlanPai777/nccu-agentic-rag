@@ -327,7 +327,6 @@ class _CachePlan:
     replace: bool = False                       # bypass: a full set makes room by dropping its oldest answer
     qtext: str | None = None                    # the question text, kept next to the answer only while similar questions are compared
     ctx: str | None = None                      # the key without the question: which stored questions this one may be compared with
-    spent: float = 0.0                          # seconds the comparison took, taken off the pace of the playback (similar)
 
 
 _prompts_digest: str | None = None
@@ -375,20 +374,20 @@ async def _judge_similar(question: str, options: list[str]) -> int:
     return answer_cache.parse_choice(reply, len(options))
 
 
-async def _similar_hit(question: str, key: str, ctx: str) -> tuple[answer_cache.Hit | None, str | None, float]:
-    """(a stored answer to a question that means the same, the key of that question, seconds spent asking). The key is given even without an answer: the
+async def _similar_hit(question: str, key: str, ctx: str) -> tuple[answer_cache.Hit | None, str | None]:
+    """(a stored answer to a question that means the same, the key of that question). The key is given even without an answer: the
     question has fewer answers than it needs, and the new wording's answer is added to it. Nothing to ask about = no model call at all."""
     options = await asyncio.to_thread(answer_cache.candidates, ctx, exclude_key=key)
     if not options:
-        return None, None, 0.0
+        return None, None
     started = time.monotonic()
     choice = await _judge_similar(question, [text for _, text in options])
     spent = time.monotonic() - started
     _cache_log("judge", candidates=len(options), choice=choice, seconds=f"{spent:.1f}")
     if not choice:
-        return None, None, spent
+        return None, None
     chosen = options[choice - 1][0]
-    return await asyncio.to_thread(answer_cache.lookup, chosen), chosen, spent
+    return await asyncio.to_thread(answer_cache.lookup, chosen), chosen
 
 
 async def _cache_plan(question: str, subdomain: str | None, session_id: str | None, live: bool, nocache: str | None) -> _CachePlan:
@@ -412,9 +411,9 @@ async def _cache_plan(question: str, subdomain: str | None, session_id: str | No
         if hit:
             return _CachePlan("hit", key, qhash, hit=hit)
         if text and await asyncio.to_thread(answer_cache.count, key) == 0:    # no stored question is the same: is one the same in other words?
-            hit, chosen, spent = await _similar_hit(text, key, ctx)
+            hit, chosen = await _similar_hit(text, key, ctx)
             if hit:
-                return _CachePlan("similar", key, qhash, hit=hit, spent=spent)
+                return _CachePlan("similar", key, qhash, hit=hit)
             if chosen:                                     # the same question as a stored one that has too few answers: answer for real, add to it
                 return _CachePlan("miss", chosen, qhash, store=True, qtext=text, ctx=ctx)
         return _CachePlan("miss", key, qhash, store=True, qtext=text, ctx=ctx)
@@ -435,14 +434,17 @@ async def _restore_session(session_id: str | None, question: str, answer: str) -
         log.warning("conversation not updated after a cached answer: %s: %s", type(e).__name__, e)
 
 
-async def _replay(hit: answer_cache.Hit, spent: float = 0.0):
+async def _replay(hit: answer_cache.Hit, started: float | None = None):
     """The recorded events at the pace of a real answer that was quick: the process within a few seconds, the first character by
-    ANSWER_CACHE_FIRST_SECONDS and everything done after about ANSWER_CACHE_TOTAL_SECONDS (rag/answer_cache.py replay_schedule). `spent` is what
-    the user already waited (the comparison with similar questions), taken off both so that the whole still takes about as long."""
+    ANSWER_CACHE_FIRST_SECONDS and everything done after about ANSWER_CACHE_TOTAL_SECONDS (rag/answer_cache.py replay_schedule). `started` is when the
+    request reached the server (time.monotonic()): what has passed since (looking in the cache, the comparison with similar questions, writing the
+    question into the conversation, waiting for a busy server) is taken off both, so the user waits about the set times however busy the server is.
+    The first character is never sooner than REPLAY_MIN_LEAD_SECONDS after the playback begins, so that the process rows can be seen."""
     first, total = answer_cache.first_seconds(), answer_cache.total_seconds()
-    if first > 0 and total > 0 and spent > 0:
-        first = max(0.5, first - spent)
-        total = max(first, total - spent)
+    elapsed = max(0.0, time.monotonic() - started) if started is not None else 0.0
+    if first > 0 and total > 0 and elapsed > 0:
+        first = max(answer_cache.REPLAY_MIN_LEAD_SECONDS, first - elapsed)
+        total = max(first, total - elapsed)
     for delay, ev in answer_cache.replay_schedule(hit.events, first, total):
         if delay > 0:
             await asyncio.sleep(delay)
@@ -546,12 +548,13 @@ async def ask(question: str, session_id: str | None = None, subdomain: str | Non
     `live=on|off`: whether this question confirms pages with nccu.edu.tw while it answers; omitted = LIVE_FETCH decides (unset: off).
     `nocache=1`: answer for real this time and refresh the answer cache with the result. The response header X-Answer-Cache says what the cache
     did: hit (played back), similar (the answer of a question that means the same), miss, bypass (nocache), skip (a follow-up question) or off."""
+    started = time.monotonic()
     effective_live = _effective_live(live)
     plan = await _cache_plan(question, subdomain, session_id, effective_live, nocache)
     if plan.hit is not None:
         _cache_log(plan.mode, played=plan.hit.served, age_min=plan.hit.age_min)
         await _restore_session(session_id, question, plan.hit.answer)
-        body = _replay(plan.hit, plan.spent)
+        body = _replay(plan.hit, started)
     else:
         if plan.mode != "off":
             _cache_log(plan.mode)

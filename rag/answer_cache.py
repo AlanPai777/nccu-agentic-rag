@@ -29,7 +29,7 @@ told: ANSWER_CACHE=off turns it off. Nothing here may ever hurt a question: ever
     ANSWER_CACHE_VARIANTS    answers kept per question (default 3, at least 1)
     ANSWER_CACHE_VERSION     change it to make every stored answer unusable (for a change the key cannot see, such as the search code)
     ANSWER_CACHE_FIRST_SECONDS / ANSWER_CACHE_TOTAL_SECONDS   the pace of a played-back answer: the first character within this many seconds
-                             (default 3) and all of it within about this many (default 10); 0 plays it back at once
+                             (default 3) and all of it within about this many (default 10), counted from the moment the request reached the server; 0 plays it back at once
     ANSWER_CACHE_SEMANTIC    unset, empty or "on": ask the model about similar questions (the default); any other value: only the same question
     ANSWER_CACHE_SEMANTIC_TIMEOUT   seconds the model may take for that (default 6); a slower call counts as "not the same"
     ANSWER_CACHE_DIR         folder of answers.sqlite (default: the live cache folder)
@@ -62,6 +62,7 @@ DEFAULT_TOTAL_SECONDS = 10.0
 MIN_CHARS_PER_SECOND = 60.0      # a short answer is not stretched to fill the time
 MAX_CHARS_PER_SECOND = 800.0     # a very long one is not squeezed into it
 RESET_PAUSE_SECONDS = 0.5        # the pause where a rejected draft is cleared and the next one begins
+REPLAY_MIN_LEAD_SECONDS = 0.5      # the first character is never sooner than this after the playback begins (the process rows need to be seen)
 
 # Row states that say a page could not be read as asked. An answer built on them is a poorer one, and a bad moment of the network must not be
 # kept for a day. (fixed_data is not here: the contact lists built into the program are a normal part of an answer.)
