@@ -7,6 +7,8 @@
 #   make quickstart            index, then up
 #   make ready                 show the container's health and what is missing (index, corpus)
 #   make logs / make down
+#   make cache-stats           how many answers the answer cache keeps (numbers only)
+#   make cache-clear           empty the answer cache while it runs; make cache-clear Q="選課上限幾學分" empties one question
 
 COMPOSE  ?= docker compose
 FILES    := -f compose.yaml $(if $(CLOUD),-f compose.cloud.yaml) $(if $(COURSE),-f compose.course.yaml) $(if $(DEV),-f compose.dev.yaml) $(if $(GPU),-f compose.gpu.yaml)
@@ -15,7 +17,7 @@ $(if $(and $(CLOUD),$(COURSE)),$(error CLOUD=1 and COURSE=1 both choose the mode
 PROFILES := $(if $(LOCAL_MODEL),--profile local-model)
 DATA_DIR ?= ./data
 
-.PHONY: help init build index up down logs ready quickstart
+.PHONY: help init build index up down logs ready quickstart cache-stats cache-clear
 
 help:
 	@sed -n '3,9p' Makefile
@@ -44,3 +46,9 @@ ready:
 	$(COMPOSE) $(FILES) exec assistant python -m rag.readiness
 
 quickstart: index up
+
+cache-stats:
+	$(COMPOSE) $(FILES) exec assistant python scripts/answer_cache.py stats
+
+cache-clear:
+	$(COMPOSE) $(FILES) exec assistant python scripts/answer_cache.py clear $(if $(Q),--question "$(Q)")

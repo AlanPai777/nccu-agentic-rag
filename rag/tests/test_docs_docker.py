@@ -22,7 +22,7 @@ def configured_names() -> str:
     return text(".env.example", "compose.yaml", "compose.cloud.yaml", "compose.course.yaml", "compose.dev.yaml", "compose.hostnet.yaml", "Makefile")
 
 
-VAR = re.compile(r"\b(OLLAMA_[A-Z_]+|OPENAI_[A-Z_]+|ANSWER_LANGUAGE_RULE|NETWORK_MTU|LLM_PROTOCOL|LLM_EXTRA|LIVE_[A-Z_]+|LLM_LOG|DATA_DIR|OUTPUT_DIR|INDEX_FILE|APP_UID|APP_GID|ASSISTANT_PORT|NCCU_NETWORK|NCCU_FTS_DB|"
+VAR = re.compile(r"\b(OLLAMA_[A-Z_]+|OPENAI_[A-Z_]+|ANSWER_LANGUAGE_RULE|ANSWER_CACHE[A-Z_]*|NETWORK_MTU|LLM_PROTOCOL|LLM_EXTRA|LIVE_[A-Z_]+|LLM_LOG|DATA_DIR|OUTPUT_DIR|INDEX_FILE|APP_UID|APP_GID|ASSISTANT_PORT|NCCU_NETWORK|NCCU_FTS_DB|"
                  r"ASSISTANT_FRONTEND_ORIGIN|LANGFUSE_TRACING_ENABLED)\b")
 
 
@@ -49,7 +49,7 @@ class DocsMatchTheRepositoryTest(unittest.TestCase):
 
     def test_every_make_target_the_docs_name_exists(self):
         mk = text("Makefile")
-        for target in sorted(set(re.findall(r"`make ([a-z]+)", text(*DOCS) + readme_setup()))):
+        for target in sorted(set(re.findall(r"`make ([a-z][a-z-]*)", text(*DOCS) + readme_setup()))):
             self.assertRegex(mk, rf"(?m)^{target}:", f"make {target} is in the docs and not in the Makefile")
 
 

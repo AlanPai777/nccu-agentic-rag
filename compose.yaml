@@ -31,6 +31,15 @@ services:
       LLM_EXTRA: ${LLM_EXTRA:-}
       # Language rule on the final answer (rag/agentic/logic/answer_language.py): on / any other value = on / off; empty = on for LLM_PROTOCOL=openai only
       ANSWER_LANGUAGE_RULE: ${ANSWER_LANGUAGE_RULE:-}
+      # The answer cache of server.py (rag/answer_cache.py): on unless ANSWER_CACHE is set to anything but on; a day; three answers per question
+      ANSWER_CACHE: ${ANSWER_CACHE:-}
+      ANSWER_CACHE_TTL: ${ANSWER_CACHE_TTL:-}
+      ANSWER_CACHE_VARIANTS: ${ANSWER_CACHE_VARIANTS:-}
+      ANSWER_CACHE_VERSION: ${ANSWER_CACHE_VERSION:-}
+      ANSWER_CACHE_SEMANTIC: ${ANSWER_CACHE_SEMANTIC:-}               # on by default: a question that means the same as a stored one is answered from it
+      ANSWER_CACHE_SEMANTIC_TIMEOUT: ${ANSWER_CACHE_SEMANTIC_TIMEOUT:-}
+      ANSWER_CACHE_FIRST_SECONDS: ${ANSWER_CACHE_FIRST_SECONDS:-}     # the pace of a played-back answer: first character by 3 s, done after about 10 s
+      ANSWER_CACHE_TOTAL_SECONDS: ${ANSWER_CACHE_TOTAL_SECONDS:-}
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings

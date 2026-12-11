@@ -229,6 +229,26 @@ class ComposeTest(unittest.TestCase):
         active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
         self.assertNotIn("NETWORK_MTU", active)
 
+    def test_the_answer_cache_settings_reach_the_container_and_nothing_in_the_example_env_is_switched_on(self):
+        env = self.load("compose.yaml")["services"]["assistant"]["environment"]
+        for name in ("ANSWER_CACHE", "ANSWER_CACHE_TTL", "ANSWER_CACHE_VARIANTS", "ANSWER_CACHE_VERSION", "ANSWER_CACHE_FIRST_SECONDS", "ANSWER_CACHE_TOTAL_SECONDS", "ANSWER_CACHE_SEMANTIC", "ANSWER_CACHE_SEMANTIC_TIMEOUT"):
+            self.assertEqual(env[name], "${%s:-}" % name)            # empty means unset: the defaults of rag/answer_cache.py apply
+        text = (ROOT / ".env.example").read_text(encoding="utf-8")
+        active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        for name in ("ANSWER_CACHE", "ANSWER_CACHE_TTL", "ANSWER_CACHE_VARIANTS", "ANSWER_CACHE_VERSION", "ANSWER_CACHE_FIRST_SECONDS", "ANSWER_CACHE_TOTAL_SECONDS"):
+            self.assertNotIn(name, active)
+            self.assertIn(f"# {name}=", text)
+
+    def test_make_can_empty_the_answer_cache_of_the_running_container(self):
+        mk = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("cache-clear:", mk)
+        self.assertIn("cache-stats:", mk)
+        self.assertIn("exec assistant python scripts/answer_cache.py clear", mk)          # a running container, so no restart is needed
+        self.assertIn(".PHONY:", mk)
+
+    def test_the_test_runner_keeps_the_answer_cache_off_so_that_no_test_is_served_an_old_answer(self):
+        self.assertIn("ANSWER_CACHE=off", (ROOT / "scripts" / "run_tests.sh").read_text(encoding="utf-8"))
+
     def test_the_ollama_of_compose_gets_a_context_window_that_holds_a_whole_question(self):
         """A single call can carry 15,000 tokens or more, and an Ollama with the usual window of 4096 cuts the start of the prompt without saying so."""
         env = self.load("compose.yaml")["services"]["ollama"]["environment"]
