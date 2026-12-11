@@ -287,29 +287,80 @@ class ServerCacheTest(unittest.TestCase):
         self.assertEqual(as_node, "self_eval_node")
         self.assertEqual(self.ask("那暑修呢", session_id="s9")[0], "skip")
 
-    def test_the_time_the_model_took_is_taken_off_the_playback(self):
-        self.similar_on()
-        text = "答" * 700                                                             # a short answer is not stretched, so a long one is used
-        self.script, self.state["answer"] = good_script(text), text
-        self.ask()
-        hit = answer_cache.lookup(answer_cache.make_key(QUESTION, live=True, subdomain=None, context=self.server._cache_context())[0])
+    def replayed(self, hit, elapsed, first="3", total="10"):
+        """Play `hit` back as if the request had reached the server `elapsed` seconds ago. Returns (all the seconds slept, the seconds slept before the first
+        character of the answer)."""
+        import time as _time
         slept: list[float] = []
+        first_char: list[float] = []
 
         async def fake_sleep(seconds):
             slept.append(seconds)
 
-        async def run(spent):
-            slept.clear()
-            with mock.patch.dict(os.environ, {"ANSWER_CACHE_FIRST_SECONDS": "3", "ANSWER_CACHE_TOTAL_SECONDS": "10"}), \
-                    mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
-                return [x async for x in self.server._replay(hit, spent)], sum(slept)
+        async def run():
+            async for chunk in self.server._replay(hit, _time.monotonic() - elapsed):
+                ev = json.loads(chunk[6:])
+                if "data" in ev and ev["data"] != "SPECIAL_END_TOKEN" and not first_char:
+                    first_char.append(sum(slept))
 
-        _, plain = asyncio.run(run(0.0))
-        _, shorter = asyncio.run(run(4.0))
-        self.assertTrue(9.0 <= plain <= 10.3, plain)
-        self.assertTrue(5.0 <= shorter <= 6.3, shorter)                              # ten seconds less the four already waited
-        _, floor = asyncio.run(run(50.0))
-        self.assertLess(floor, 1.5)                                                  # never negative, never stuck
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_FIRST_SECONDS": first, "ANSWER_CACHE_TOTAL_SECONDS": total}), \
+                mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
+            asyncio.run(run())
+        return sum(slept), first_char[0]
+
+    def stored_long_answer(self):
+        text = "答" * 700                                                             # a short answer is not stretched, so a long one is used
+        self.script, self.state["answer"] = good_script(text), text
+        self.ask()
+        return answer_cache.lookup(answer_cache.make_key(QUESTION, live=True, subdomain=None, context=self.server._cache_context())[0])
+
+    def test_the_time_since_the_request_began_is_taken_off_the_playback(self):
+        self.similar_on()
+        hit = self.stored_long_answer()
+        total, first = self.replayed(hit, 0.0)
+        self.assertTrue(9.0 <= total <= 10.3, total)                                 # nothing passed yet: the whole set time
+        self.assertTrue(2.5 <= first <= 3.05, first)
+        total, first = self.replayed(hit, 1.5)
+        self.assertTrue(7.9 <= total <= 8.8, total)                                  # a second and a half already waited: that much less to wait
+        self.assertTrue(1.0 <= first <= 1.55, first)                                 # first character still by 3 s counted from the request
+        total, first = self.replayed(hit, 4.0)
+        self.assertTrue(5.5 <= total <= 6.3, total)                                  # ten seconds less the four already waited
+        self.assertTrue(0.4 <= first <= 0.55, first)                                 # but never sooner than half a second after the playback begins
+        total, first = self.replayed(hit, 50.0)
+        self.assertLess(total, 1.5)                                                  # never negative, never stuck
+        self.assertTrue(0.4 <= first <= 0.55, first)
+
+    def test_with_the_waiting_set_to_zero_the_time_since_the_request_changes_nothing(self):
+        self.similar_on()
+        hit = self.stored_long_answer()
+        self.assertEqual(self.replayed(hit, 5.0, first="0", total="0")[0], 0)
+
+    def test_a_slow_start_of_the_request_is_taken_off_what_is_waited_during_the_playback(self):
+        import time as _time
+        self.stored_long_answer()
+
+        async def quick_restore(session_id, question, answer):
+            return None
+
+        async def slow_restore(session_id, question, answer):
+            _time.sleep(0.8)                                                        # the server is busy before the playback begins
+
+        def waited(restore):
+            slept: list[float] = []
+
+            async def fake_sleep(seconds):
+                slept.append(seconds)
+
+            with mock.patch.dict(os.environ, {"ANSWER_CACHE_FIRST_SECONDS": "2", "ANSWER_CACHE_TOTAL_SECONDS": "5"}), \
+                    mock.patch.object(self.server, "_restore_session", restore), mock.patch.object(self.server.asyncio, "sleep", fake_sleep):
+                header, _ = self.ask(session_id="s1")
+            self.assertEqual(header, "hit")
+            return sum(slept)
+
+        fast, slow = waited(quick_restore), waited(slow_restore)
+        self.assertTrue(4.5 <= fast <= 5.3, fast)
+        self.assertLess(fast - slow, 1.0)
+        self.assertGreater(fast - slow, 0.5)                                         # the 0.8 s spent before the playback began is not waited again
 
     def test_the_log_lines_of_a_similar_question_name_no_question(self):
         import contextlib
