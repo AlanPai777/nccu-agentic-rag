@@ -110,6 +110,56 @@ class StorableTest(unittest.TestCase):
                 with self.subTest(state=state, where=events[0].get("type") or "sources"):
                     self.assertEqual(ac.storable(events, "答案", False), (False, "degraded"))
 
+    def poor_events(self, *states):
+        rows = [{"type": "step", "kind": "row", "state": s} for s in states]
+        src = {"type": "sources", "groups": [{"items": [{"state": s} for s in states]}]}
+        return [{"data": "x"}] + rows + [src]
+
+    def test_by_default_the_snapshot_fallback_is_still_not_kept(self):
+        self.assertEqual(ac.storable(self.poor_events("live_same", "snapshot_fallback"), "答案", False), (False, "degraded"))
+        self.assertEqual(ac.storable(self.poor_events("snapshot_fallback"), "答案", False, allow_fallback=False), (False, "degraded"))
+
+    def test_with_the_fallback_allowed_a_page_read_from_the_snapshot_is_kept_wherever_the_state_shows(self):
+        for events in ([{"data": "x"}, {"type": "step", "kind": "row", "state": "snapshot_fallback"}],
+                       [{"data": "x"}, {"type": "sources", "groups": [{"items": [{"state": "snapshot_fallback"}]}]}],
+                       self.poor_events("live_same", "live_changed", "snapshot_fallback")):
+            self.assertEqual(ac.storable(events, "答案", False, allow_fallback=True), (True, "ok"))
+
+    def test_with_the_fallback_allowed_a_page_that_could_not_be_read_at_all_is_still_not_kept(self):
+        for bad in ("failed", "live_incomplete"):
+            for events in (self.poor_events(bad), self.poor_events("snapshot_fallback", bad), self.poor_events(bad, "snapshot_fallback")):
+                with self.subTest(state=bad):
+                    self.assertEqual(ac.storable(events, "答案", False, allow_fallback=True), (False, "degraded"))
+
+    def test_with_the_fallback_allowed_a_page_that_could_not_be_read_is_still_caught_when_only_the_sources_show_it(self):
+        for bad in ("failed", "live_incomplete"):
+            only_sources = [{"data": "x"}, {"type": "sources", "groups": [{"items": [{"state": "live_same"}, {"state": bad}]}]}]
+            only_row = [{"data": "x"}, {"type": "step", "kind": "row", "state": bad}]
+            for events in (only_sources, only_row):
+                with self.subTest(state=bad, where=events[1].get("type")):
+                    self.assertEqual(ac.storable(events, "答案", False, allow_fallback=True), (False, "degraded"))
+
+    def test_allowing_the_fallback_changes_nothing_else_that_is_never_kept(self):
+        self.assertEqual(ac.storable(STREAM, "答案", True, allow_fallback=True), (False, "recent"))
+        self.assertEqual(ac.storable(STREAM + [{"data": "抱", "error": "X"}], "答案", False, allow_fallback=True), (False, "error"))
+        self.assertEqual(ac.storable(STREAM, " ", False, allow_fallback=True), (False, "empty_answer"))
+
+    def test_the_fallback_is_allowed_only_when_the_setting_is_exactly_on(self):
+        for value, expected in (("", False), ("off", False), ("1", False), ("true", False), ("yes", False), ("on ", True), ("ON", True), ("on", True)):
+            with mock.patch.dict(os.environ, {"ANSWER_CACHE_ALLOW_FALLBACK": value}):
+                self.assertEqual(ac.allow_fallback(), expected, value)
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("ANSWER_CACHE_ALLOW_FALLBACK", None)
+            self.assertFalse(ac.allow_fallback())
+
+    def test_the_events_can_tell_whether_a_page_was_read_from_the_snapshot(self):
+        self.assertTrue(ac.uses_fallback(self.poor_events("live_same", "snapshot_fallback")))
+        self.assertTrue(ac.uses_fallback([{"type": "step", "kind": "row", "state": "snapshot_fallback"}]))
+        self.assertTrue(ac.uses_fallback([{"data": "x"}, {"type": "sources", "groups": [{"items": [{"state": "live_same"}, {"state": "snapshot_fallback"}]}]}]))
+        self.assertTrue(ac.uses_fallback([{"data": "x"}, {"type": "step", "kind": "row", "state": "snapshot_fallback"}]))
+        self.assertFalse(ac.uses_fallback(self.poor_events("live_same", "snapshot", "failed")))
+        self.assertFalse(ac.uses_fallback(STREAM))
+
     def test_a_snapshot_chosen_by_the_live_switch_and_the_fixed_contacts_are_normal(self):
         events = [{"data": "x"}, {"type": "step", "kind": "row", "state": "snapshot"}, {"type": "step", "kind": "row", "state": "fixed_data"}]
         self.assertEqual(ac.storable(events, "答案", False), (True, "ok"))

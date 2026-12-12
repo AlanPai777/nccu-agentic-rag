@@ -426,6 +426,52 @@ class ServerCacheTest(unittest.TestCase):
         self.script = good_script()
         self.assertEqual(self.ask()[0], "miss")                                  # nothing was stored by the poor run, so this one is real too
 
+    def run_with_poor_row(self, state, allow):
+        """One real run whose progress list holds a page of this state, then the same question again. Returns the second header and its events."""
+        self.script = good_script() + [{"type": "step", "kind": "row", "state": state, "title": "事務組駐警班 人員頁"}]
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_ALLOW_FALLBACK": "on"} if allow else {}):
+            self.ask()
+            return self.ask()
+
+    def test_with_the_fallback_allowed_a_page_read_from_the_snapshot_is_kept_and_played_back_saying_so(self):
+        header, events = self.run_with_poor_row("snapshot_fallback", allow=True)
+        self.assertEqual(header, "hit")
+        self.assertEqual(self.runs, 1)                                            # the second time came from the cache
+        rows = [e for e in events if e.get("type") == "step" and e.get("kind") == "row"]
+        self.assertIn("snapshot_fallback", [r.get("state") for r in rows])         # the played back progress list still says the page was read from the snapshot
+        self.assertEqual(events[-1], {"data": "SPECIAL_END_TOKEN"})
+
+    def test_without_the_setting_the_same_answer_is_not_kept(self):
+        header, _ = self.run_with_poor_row("snapshot_fallback", allow=False)
+        self.assertEqual(header, "miss")
+        self.assertEqual(self.runs, 2)
+
+    def test_with_the_fallback_allowed_a_page_that_could_not_be_read_at_all_is_still_not_kept(self):
+        for state in ("failed", "live_incomplete"):
+            with self.subTest(state=state):
+                self.runs = 0
+                answer_cache.clear()
+                header, _ = self.run_with_poor_row(state, allow=True)
+                self.assertEqual(header, "miss")
+                self.assertEqual(self.runs, 2)
+
+    def test_the_log_line_says_when_a_kept_answer_used_the_snapshot_and_never_names_the_question(self):
+        import io
+        import contextlib
+        buf = io.StringIO()
+        self.script = good_script() + [{"type": "step", "kind": "row", "state": "snapshot_fallback"}]
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_ALLOW_FALLBACK": "on"}), contextlib.redirect_stderr(buf):
+            self.ask()
+        self.assertIn("[cache] store outcome=stored fallback=yes", buf.getvalue())
+        self.assertNotIn(QUESTION, buf.getvalue())
+        buf2 = io.StringIO()
+        self.script = good_script()
+        answer_cache.clear()
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_ALLOW_FALLBACK": "on"}), contextlib.redirect_stderr(buf2):
+            self.ask()
+        self.assertIn("[cache] store outcome=stored", buf2.getvalue())
+        self.assertNotIn("fallback=", buf2.getvalue())
+
     def test_a_follow_up_in_the_same_conversation_is_not_cached(self):
         self.assertEqual(self.ask(session_id="s1")[0], "miss")
         self.assertEqual(self.ask("那暑修呢", session_id="s1")[0], "skip")       # the thread already holds a turn

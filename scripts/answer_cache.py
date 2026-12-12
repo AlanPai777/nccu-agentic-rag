@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
         if s["valid"]:
             print(f"age of the valid answers: {s['newest_min']} to {s['oldest_min']} minute(s)")
         print(f"question text kept for {s['with_text']} of the valid answers (used to find similar questions)")
-        print(f"settings: on={answer_cache.enabled()} similar={answer_cache.semantic_enabled()} ttl={answer_cache.ttl_seconds():g}s variants={answer_cache.variants()}")
+        print(f"settings: on={answer_cache.enabled()} similar={answer_cache.semantic_enabled()} ttl={answer_cache.ttl_seconds():g}s variants={answer_cache.variants()} keep_fallback={answer_cache.allow_fallback()}")
         for i, e in enumerate(answer_cache.sets(include_text=args.questions), 1):
             n = e["answers"]
             state = "complete" if e["complete"] else f"needs {e['needs']} more"

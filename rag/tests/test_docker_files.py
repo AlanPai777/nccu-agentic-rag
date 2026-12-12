@@ -239,6 +239,14 @@ class ComposeTest(unittest.TestCase):
             self.assertNotIn(name, active)
             self.assertIn(f"# {name}=", text)
 
+    def test_keeping_answers_that_fell_back_to_the_snapshot_reaches_the_container_and_is_off_in_the_example_env(self):
+        env = self.load("compose.yaml")["services"]["assistant"]["environment"]
+        self.assertEqual(env["ANSWER_CACHE_ALLOW_FALLBACK"], "${ANSWER_CACHE_ALLOW_FALLBACK:-}")        # empty means unset: not kept
+        text = (ROOT / ".env.example").read_text(encoding="utf-8")
+        active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
+        self.assertNotIn("ANSWER_CACHE_ALLOW_FALLBACK", active)
+        self.assertIn("# ANSWER_CACHE_ALLOW_FALLBACK=on", text)
+
     def test_the_limits_reach_the_container_and_none_is_switched_on_in_the_example_env(self):
         env = self.load("compose.yaml")["services"]["assistant"]["environment"]
         names = ("QUESTION_TIMEOUT_SECONDS", "MAX_RUNNING_QUESTIONS", "MAX_QUEUED_QUESTIONS", "QUEUE_WAIT_SECONDS")

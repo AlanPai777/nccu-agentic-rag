@@ -67,6 +67,11 @@ REPLAY_MIN_LEAD_SECONDS = 0.5      # the first character is never sooner than th
 # Row states that say a page could not be read as asked. An answer built on them is a poorer one, and a bad moment of the network must not be
 # kept for a day. (fixed_data is not here: the contact lists built into the program are a normal part of an answer.)
 DEGRADED_STATES = frozenset({"snapshot_fallback", "live_incomplete", "failed"})
+# The one of them that an operator may choose to keep (ANSWER_CACHE_ALLOW_FALLBACK=on): the live read of a page failed and the answer used the stored
+# snapshot of it, and says so (the row and the source keep their state, so a played back answer says it too). A page that fails every time (a PDF on a
+# host that never answers, a staff page that does not load) would otherwise keep its question from ever being warmed up. `failed` (nothing to read at all)
+# and `live_incomplete` stay out whatever is set.
+FALLBACK_STATE = "snapshot_fallback"
 _TRAILING = "?？!！。.,，、;；:： "
 
 
@@ -74,6 +79,23 @@ _TRAILING = "?？!！。.,，、;；:： "
 
 def enabled() -> bool:
     return os.environ.get("ANSWER_CACHE", "").strip().lower() in ("", "on")
+
+
+def allow_fallback() -> bool:
+    """Whether an answer that fell back to the snapshot of a page it could not read live may be kept. Off unless it is exactly `on`."""
+    return os.environ.get("ANSWER_CACHE_ALLOW_FALLBACK", "").strip().lower() == "on"
+
+
+def uses_fallback(events: list[dict]) -> bool:
+    """Whether the answer of these events says that a page was read from the snapshot because the live read failed."""
+    for ev in events:
+        if isinstance(ev, dict):
+            if ev.get("state") == FALLBACK_STATE:
+                return True
+            for group in ev.get("groups") or []:
+                if any(item.get("state") == FALLBACK_STATE for item in group.get("items") or []):
+                    return True
+    return False
 
 
 def ttl_seconds() -> float:
@@ -238,8 +260,10 @@ def replay_schedule(events: list[dict], first: float, total: float, rng=None) ->
     return out
 
 
-def storable(events: list[dict], answer: str | None, recent: bool) -> tuple[bool, str]:
-    """Whether this finished answer may be kept, and if not, why (a short word for the log)."""
+def storable(events: list[dict], answer: str | None, recent: bool, allow_fallback: bool = False) -> tuple[bool, str]:
+    """Whether this finished answer may be kept, and if not, why (a short word for the log). `allow_fallback`: keep an answer whose only poor page state
+    is snapshot_fallback (see FALLBACK_STATE)."""
+    blocking = DEGRADED_STATES - {FALLBACK_STATE} if allow_fallback else DEGRADED_STATES
     if recent:
         return False, "recent"
     if any(isinstance(ev, dict) and ev.get("error") for ev in events):
@@ -249,11 +273,11 @@ def storable(events: list[dict], answer: str | None, recent: bool) -> tuple[bool
     if not any(set(ev) == {"data"} and str(ev["data"]).strip() for ev in events):
         return False, "no_text"
     for ev in events:
-        if ev.get("state") in DEGRADED_STATES:
+        if ev.get("state") in blocking:
             return False, "degraded"
         for group in ev.get("groups") or []:                          # the sources event: groups of items, each with a state
             for item in group.get("items") or []:
-                if item.get("state") in DEGRADED_STATES:
+                if item.get("state") in blocking:
                     return False, "degraded"
     return True, "ok"
 

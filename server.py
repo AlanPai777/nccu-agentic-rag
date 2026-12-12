@@ -457,12 +457,12 @@ async def _store_answer(plan: _CachePlan, config: dict, recorded: list[dict]) ->
     try:
         values = (await _graph.aget_state(config)).values or {}
         recent = values.get("query_type") == "recent" or has_recent_message(values.get("messages") or [])
-        ok, reason = answer_cache.storable(recorded, values.get("answer"), recent)
+        ok, reason = answer_cache.storable(recorded, values.get("answer"), recent, allow_fallback=answer_cache.allow_fallback())
         if not ok:
             _cache_log("skip", reason=reason)
             return
         outcome = await asyncio.to_thread(answer_cache.store, plan.key, plan.qhash, recorded, values["answer"], replace_oldest=plan.replace, qtext=plan.qtext, ctx=plan.ctx)
-        _cache_log("store", outcome=outcome)
+        _cache_log("store", outcome=outcome, **({"fallback": "yes"} if answer_cache.uses_fallback(recorded) else {}))
     except Exception as e:  # noqa: BLE001
         log.warning("answer not stored: %s: %s", type(e).__name__, e)
 

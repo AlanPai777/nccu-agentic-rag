@@ -38,6 +38,7 @@ services:
       ANSWER_CACHE_VERSION: ${ANSWER_CACHE_VERSION:-}
       ANSWER_CACHE_SEMANTIC: ${ANSWER_CACHE_SEMANTIC:-}               # on by default: a question that means the same as a stored one is answered from it
       ANSWER_CACHE_SEMANTIC_TIMEOUT: ${ANSWER_CACHE_SEMANTIC_TIMEOUT:-}
+      ANSWER_CACHE_ALLOW_FALLBACK: ${ANSWER_CACHE_ALLOW_FALLBACK:-}   # on: also keep an answer that read a page from the snapshot because the live read failed (it says so); off by default
       ANSWER_CACHE_FIRST_SECONDS: ${ANSWER_CACHE_FIRST_SECONDS:-}     # the pace of a played-back answer: first character by 3 s, done after about 10 s
       ANSWER_CACHE_TOTAL_SECONDS: ${ANSWER_CACHE_TOTAL_SECONDS:-}
       QUESTION_TIMEOUT_SECONDS: ${QUESTION_TIMEOUT_SECONDS:-}         # the longest a question may take, from the start of the request; empty or 0: no limit (rag/limits.py)
