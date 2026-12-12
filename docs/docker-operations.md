@@ -227,7 +227,7 @@ demo 前一天或當天早上，把要 demo 的題目各問 3 次（要在 24 �
 
 ### 快速暖機（demo 前）
 
-目的：把要展示的題目各存 3 份，demo 時都是重播（第一個字約 2 秒、整題約 6 秒，不呼叫雲端、不排隊）。答案只留 1 天，所以在 demo 當天早上（或前一晚）做。26 題約 15 到 20 分鐘，約 940 次模型呼叫，開著「查現場」時也會對學校網站發請求。
+目的：把要展示的題目各存 3 份，demo 時都是重播（第一個字約 2 秒、整題約 6 秒，不呼叫雲端、不排隊）。答案只留 1 天，所以在 demo 當天早上（或前一晚）做。27 題約 15 到 20 分鐘，約 980 次模型呼叫，開著「查現場」時也會對學校網站發請求。
 
 在**主機上**做，直接打 gateway 的 `127.0.0.1:18090`，**不經公開代理**，所以不受「公開網址的請求上限」影響：
 
@@ -241,9 +241,9 @@ make limits CLOUD=1 JOIN=1 MAX=5 QUEUE=100 WAIT=3600 TIMEOUT=3600
 make cache-clear CLOUD=1 JOIN=1
 # 3. 每題送 3 次（同時 40 個，助手自己只讓 5 個真跑，其餘排隊）；全部完成才會回到提示字元，建議在 tmux 或 nohup 裡跑
 awk '{for(i=0;i<3;i++) print}' questions.txt | xargs -d '\n' -P 40 -I{} curl -s -G "http://127.0.0.1:18090/assistant-api/ask" --data-urlencode "question={}" --data-urlencode "live=on" -o /dev/null
-# 4. 驗證（不送任何請求）：每題要是 3 份（complete）
-make cache-list CLOUD=1 JOIN=1 | grep -c '(complete)'       # 要等於題數
-make cache-list CLOUD=1 JOIN=1 | grep 'needs'                # 還缺幾份的題（沒有輸出就是都好了）
+# 4. 驗證：每題再問 1 次（重播，不呼叫雲端），都要是 hit 或 similar（換個說法的題可能併進另一題，所以不要只數 complete 的組數）
+awk 1 questions.txt | xargs -d '\n' -P 30 -I{} sh -c 'printf "%s  %s\n" "$(curl -s -D - -o /dev/null -G "$0" --data-urlencode "question=$1" --data-urlencode live=on | tr -d "\r" | grep -i "^x-answer-cache" | tr -d " ")" "$1"' "http://127.0.0.1:18090/assistant-api/ask" {}
+make cache-list CLOUD=1 JOIN=1 | grep 'needs'                    # 還缺的組；沒有輸出就好了（只有 miss 的題才需要補）
 # 5. 還原（一定要做）：`make limits` 不能有 WARNING
 make limits CLOUD=1 JOIN=1 MAX=5 QUEUE=100 WAIT=300 TIMEOUT=1200
 ```
