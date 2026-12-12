@@ -36,7 +36,7 @@ from rag.agentic.compaction import compact_previous_turn
 from rag.agentic.nodes.self_eval import _SELF_EVAL_MAX_TURN
 from rag.capabilities.recent import registry as recent_registry
 from rag.capabilities.recent.message import has_recent_message, suggested_questions
-from rag import answer_cache, readiness
+from rag import answer_cache, limits, readiness
 from rag.live import config as live_config
 from rag.live.sources import build_sources
 
@@ -476,7 +476,18 @@ def _error_event(exc: Exception) -> dict:
     return {"data": f"抱歉，系統發生錯誤，暫時無法處理您的要求。（{name}）", "error": f"{name}（詳細內容記錄在伺服器日誌）"}
 
 
-async def _generate(question: str, subdomain_hint: str | None, session_id: str | None, live: bool | None = None, cache: _CachePlan | None = None):
+def _limit_log(what: str, **fields) -> None:
+    """One line on stderr when a limit acts: numbers and words only, never the question."""
+    print("[limit] " + " ".join([what] + [f"{k}={v}" for k, v in fields.items()]), file=sys.stderr, flush=True)
+
+
+def _timeout_event(seconds: float) -> dict:
+    """The event for a question that ran out of time. Same shape as an error event, so the front end shows it the way it shows any failure."""
+    return {"data": "這一題花的時間太久，已停止。請換個說法，或稍後再試。", "error": f"QuestionTimeout（超過 {int(seconds)} 秒）"}
+
+
+async def _generate(question: str, subdomain_hint: str | None, session_id: str | None, live: bool | None = None, cache: _CachePlan | None = None,
+                    request_started: float | None = None):
     config = _thread_config(session_id)
     queue: asyncio.Queue = asyncio.Queue()
     pump = asyncio.create_task(_pump(question, subdomain_hint, session_id, config, queue, live))
@@ -485,14 +496,26 @@ async def _generate(question: str, subdomain_hint: str | None, session_id: str |
     answering = False
     recorded: list[dict] = []                    # the events of this run, kept for the answer cache
     failed = False
+    limit = limits.question_timeout()            # 0.0: no limit
+    limit_from = request_started if request_started is not None else started
 
     try:
         while True:
+            wait = _HEARTBEAT_SEC
+            if limit:
+                left = limit - (time.monotonic() - limit_from)
+                if left <= 0:                    # checked on every pass, so a question that keeps sending events is held to it too
+                    failed = True
+                    _limit_log("timeout", seconds=int(limit))
+                    yield f"data: {json.dumps(_timeout_event(limit))}\n\n"
+                    break
+                wait = min(wait, left)           # wake up when the time is up, not up to a heartbeat later
             try:
-                item = await asyncio.wait_for(queue.get(), timeout=_HEARTBEAT_SEC)
+                item = await asyncio.wait_for(queue.get(), timeout=wait)
             except asyncio.TimeoutError:
                 item = None
-                yield ": keepalive\n\n"
+                if wait >= _HEARTBEAT_SEC:
+                    yield ": keepalive\n\n"
             if isinstance(item, dict) and "data" in item:
                 answering = True
             while pending_warnings and not answering and time.monotonic() - started >= pending_warnings[0]:
@@ -558,7 +581,7 @@ async def ask(question: str, session_id: str | None = None, subdomain: str | Non
     else:
         if plan.mode != "off":
             _cache_log(plan.mode)
-        body = _generate(question, subdomain, session_id, effective_live, cache=plan if plan.store else None)
+        body = _generate(question, subdomain, session_id, effective_live, cache=plan if plan.store else None, request_started=started)
     return StreamingResponse(
         body,
         media_type="text/event-stream",
