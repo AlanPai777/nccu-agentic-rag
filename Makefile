@@ -11,6 +11,7 @@
 #   make cache-stats           how many answers the answer cache keeps, and one line for each question: how many answers, complete or how many more are needed (numbers only)
 #   make cache-list            the same with the first 40 characters of each question (what users asked)
 #   make cache-clear           empty the answer cache while it runs; make cache-clear Q="選課上限幾學分" empties one question
+#   make limits                the limits in force (how many questions run at once, how long one may take); make limits MAX=50 TIMEOUT=600 changes them with no restart, CLEAR=1 removes the file
 
 COMPOSE  ?= docker compose
 FILES    := -f compose.yaml $(if $(CLOUD),-f compose.cloud.yaml) $(if $(COURSE),-f compose.course.yaml) $(if $(JOIN),-f compose.join.yaml) $(if $(DEV),-f compose.dev.yaml) $(if $(GPU),-f compose.gpu.yaml)
@@ -19,7 +20,7 @@ $(if $(and $(CLOUD),$(COURSE)),$(error CLOUD=1 and COURSE=1 both choose the mode
 PROFILES := $(if $(LOCAL_MODEL),--profile local-model)
 DATA_DIR ?= ./data
 
-.PHONY: help init build index up down logs ready quickstart cache-stats cache-list cache-clear
+.PHONY: help init build index up down logs ready quickstart cache-stats cache-list cache-clear limits
 
 help:
 	@sed -n '3,9p' Makefile
@@ -57,3 +58,7 @@ cache-list:
 
 cache-clear:
 	$(COMPOSE) $(FILES) exec assistant python scripts/answer_cache.py clear $(if $(Q),--question "$(Q)")
+
+# MAX = questions answered for real at once, QUEUE = how many may wait, WAIT = seconds one waits, TIMEOUT = seconds one question may take; none given shows the numbers in force, CLEAR=1 deletes the file
+limits:
+	$(COMPOSE) $(FILES) exec assistant python scripts/limits.py $(if $(CLEAR),clear,$(if $(or $(MAX),$(QUEUE),$(WAIT),$(TIMEOUT)),set $(if $(MAX),--max-running $(MAX)) $(if $(QUEUE),--max-queue $(QUEUE)) $(if $(WAIT),--queue-wait $(WAIT)) $(if $(TIMEOUT),--timeout $(TIMEOUT)),show))

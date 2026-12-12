@@ -239,13 +239,23 @@ class ComposeTest(unittest.TestCase):
             self.assertNotIn(name, active)
             self.assertIn(f"# {name}=", text)
 
-    def test_the_question_time_limit_reaches_the_container_and_is_not_switched_on_in_the_example_env(self):
+    def test_the_limits_reach_the_container_and_none_is_switched_on_in_the_example_env(self):
         env = self.load("compose.yaml")["services"]["assistant"]["environment"]
-        self.assertEqual(env["QUESTION_TIMEOUT_SECONDS"], "${QUESTION_TIMEOUT_SECONDS:-}")      # empty means unset: no limit
+        names = ("QUESTION_TIMEOUT_SECONDS", "MAX_RUNNING_QUESTIONS", "MAX_QUEUED_QUESTIONS", "QUEUE_WAIT_SECONDS")
         text = (ROOT / ".env.example").read_text(encoding="utf-8")
         active = [ln.split("=", 1)[0] for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#") and "=" in ln]
-        self.assertNotIn("QUESTION_TIMEOUT_SECONDS", active)
-        self.assertIn("# QUESTION_TIMEOUT_SECONDS=", text)
+        for name in names:
+            self.assertEqual(env[name], "${%s:-}" % name)                  # empty means unset: no limit, the defaults of rag/limits.py
+            self.assertNotIn(name, active)
+            self.assertIn(f"# {name}=", text)
+
+    def test_make_limits_shows_sets_and_clears_the_limits_of_the_running_container(self):
+        mk = (ROOT / "Makefile").read_text(encoding="utf-8")
+        self.assertIn("limits:", mk)
+        self.assertIn("scripts/limits.py", mk)
+        for flag, option in (("MAX", "--max-running"), ("QUEUE", "--max-queue"), ("WAIT", "--queue-wait"), ("TIMEOUT", "--timeout")):
+            self.assertIn(f"$(if $({flag}),{option} $({flag}))", mk)
+        self.assertIn("$(if $(CLEAR),clear,", mk)
 
     def test_make_can_empty_the_answer_cache_of_the_running_container(self):
         mk = (ROOT / "Makefile").read_text(encoding="utf-8")

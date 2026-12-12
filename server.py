@@ -486,61 +486,101 @@ def _timeout_event(seconds: float) -> dict:
     return {"data": "這一題花的時間太久，已停止。請換個說法，或稍後再試。", "error": f"QuestionTimeout（超過 {int(seconds)} 秒）"}
 
 
+def _busy_event() -> dict:
+    """The event for a question that found no place and no room to wait (rag/limits.py)."""
+    return {"data": "目前使用的人較多，請稍後再試。", "error": "QuestionBusy"}
+
+
 async def _generate(question: str, subdomain_hint: str | None, session_id: str | None, live: bool | None = None, cache: _CachePlan | None = None,
                     request_started: float | None = None):
     config = _thread_config(session_id)
     queue: asyncio.Queue = asyncio.Queue()
-    pump = asyncio.create_task(_pump(question, subdomain_hint, session_id, config, queue, live))
-    started = time.monotonic()
-    pending_warnings = list(live_config.SLOW_WARN_SECONDS)       # each threshold fires once, and only while no answer text has appeared
-    answering = False
-    recorded: list[dict] = []                    # the events of this run, kept for the answer cache
-    failed = False
     limit = limits.question_timeout()            # 0.0: no limit
-    limit_from = request_started if request_started is not None else started
+    limit_from = request_started if request_started is not None else time.monotonic()
 
+    # A place first (rag/limits.py): with no limit set it is given at once. While the question waits, the connection stays open with the usual keepalive.
+    task = asyncio.ensure_future(limits.admission.acquire(limit_from + limit if limit else None))
+    refused: Exception | None = None
+    slot = False
+    waited = 0.0
     try:
         while True:
-            wait = _HEARTBEAT_SEC
-            if limit:
-                left = limit - (time.monotonic() - limit_from)
-                if left <= 0:                    # checked on every pass, so a question that keeps sending events is held to it too
-                    failed = True
-                    _limit_log("timeout", seconds=int(limit))
-                    yield f"data: {json.dumps(_timeout_event(limit))}\n\n"
-                    break
-                wait = min(wait, left)           # wake up when the time is up, not up to a heartbeat later
-            try:
-                item = await asyncio.wait_for(queue.get(), timeout=wait)
-            except asyncio.TimeoutError:
-                item = None
-                if wait >= _HEARTBEAT_SEC:
-                    yield ": keepalive\n\n"
-            if isinstance(item, dict) and "data" in item:
-                answering = True
-            while pending_warnings and not answering and time.monotonic() - started >= pending_warnings[0]:
-                secs = pending_warnings.pop(0)
-                yield f"data: {json.dumps({'type': 'slow', 'seconds': secs, 'text': _slow_text(secs, live_config.live_enabled(live))})}\n\n"
-            if item is None:
-                continue
-
-            if item is _STREAM_DONE:
+            done, _ = await asyncio.wait({task}, timeout=_HEARTBEAT_SEC)
+            if done:
                 break
-            if isinstance(item, Exception):
-                failed = True
-                yield f"data: {json.dumps(_error_event(item))}\n\n"
-                continue
-            if cache is not None and isinstance(item, dict):
-                recorded.append(item)
-            yield f"data: {json.dumps(item)}\n\n"
+            yield ": keepalive\n\n"
+        waited = task.result()
+        slot = True
+    except (limits.Busy, limits.QuestionTimedOut) as e:
+        refused = e
     finally:
-        # A closed SSE connection (tab closed mid-turn) should stop the
-        # graph too, not keep burning turns nobody is listening to.
-        pump.cancel()
+        if not task.done():                      # the browser left while the question was waiting
+            task.cancel()
+        elif not slot and not task.cancelled() and task.exception() is None:     # a place was given at the moment the browser left
+            limits.admission.release()
+    if refused is not None:
+        if isinstance(refused, limits.Busy):
+            _limit_log("busy", reason=refused.reason, running=limits.admission.running, queued=len(limits.admission.waiters))
+            yield f"data: {json.dumps(_busy_event())}\n\n"
+        else:
+            _limit_log("timeout", seconds=int(limit), while_waiting="yes")
+            yield f"data: {json.dumps(_timeout_event(limit))}\n\n"
+        yield f"data: {json.dumps({'data': 'SPECIAL_END_TOKEN'})}\n\n"
+        return
+    try:
+        if waited >= 0.05:
+            _limit_log("queued", waited=round(waited, 1))
+        pump = asyncio.create_task(_pump(question, subdomain_hint, session_id, config, queue, live))
+        started = time.monotonic()
+        pending_warnings = list(live_config.SLOW_WARN_SECONDS)       # each threshold fires once, and only while no answer text has appeared
+        answering = False
+        recorded: list[dict] = []                # the events of this run, kept for the answer cache
+        failed = False
 
-    if cache is not None and cache.store and not failed:        # reached only when the stream ran to its end, not when the browser left
-        await _store_answer(cache, config, recorded)
-    yield f"data: {json.dumps({'data': 'SPECIAL_END_TOKEN'})}\n\n"
+        try:
+            while True:
+                wait = _HEARTBEAT_SEC
+                if limit:
+                    left = limit - (time.monotonic() - limit_from)
+                    if left <= 0:                # checked on every pass, so a question that keeps sending events is held to it too
+                        failed = True
+                        _limit_log("timeout", seconds=int(limit))
+                        yield f"data: {json.dumps(_timeout_event(limit))}\n\n"
+                        break
+                    wait = min(wait, left)       # wake up when the time is up, not up to a heartbeat later
+                try:
+                    item = await asyncio.wait_for(queue.get(), timeout=wait)
+                except asyncio.TimeoutError:
+                    item = None
+                    if wait >= _HEARTBEAT_SEC:
+                        yield ": keepalive\n\n"
+                if isinstance(item, dict) and "data" in item:
+                    answering = True
+                while pending_warnings and not answering and time.monotonic() - started >= pending_warnings[0]:
+                    secs = pending_warnings.pop(0)
+                    yield f"data: {json.dumps({'type': 'slow', 'seconds': secs, 'text': _slow_text(secs, live_config.live_enabled(live))})}\n\n"
+                if item is None:
+                    continue
+
+                if item is _STREAM_DONE:
+                    break
+                if isinstance(item, Exception):
+                    failed = True
+                    yield f"data: {json.dumps(_error_event(item))}\n\n"
+                    continue
+                if cache is not None and isinstance(item, dict):
+                    recorded.append(item)
+                yield f"data: {json.dumps(item)}\n\n"
+        finally:
+            # A closed SSE connection (tab closed mid-turn) should stop the
+            # graph too, not keep burning turns nobody is listening to.
+            pump.cancel()
+
+        if cache is not None and cache.store and not failed:    # reached only when the stream ran to its end, not when the browser left
+            await _store_answer(cache, config, recorded)
+        yield f"data: {json.dumps({'data': 'SPECIAL_END_TOKEN'})}\n\n"
+    finally:
+        limits.admission.release()               # the place goes back however the question ended
 
 
 @app.get("/config")

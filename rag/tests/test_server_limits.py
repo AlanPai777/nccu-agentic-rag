@@ -1,5 +1,6 @@
-"""The longest a question may take (QUESTION_TIMEOUT_SECONDS, rag/limits.py): off unless set, counted from the start of the request, never held against an
-answer that finished in time, nothing stored for a question that was stopped."""
+"""The limits of rag/limits.py inside server.py's /ask: the longest a question may take (off unless set, counted from the start of the request, never held
+against an answer that finished in time, nothing stored for a question that was stopped) and how many questions are answered for real at once (the rest
+wait in order, a browser that leaves gives its turn back, a played back answer never waits)."""
 import asyncio
 import io
 import json
@@ -8,6 +9,7 @@ import contextlib
 import tempfile
 import time
 import unittest
+from pathlib import Path
 from unittest import mock
 
 from langchain_core.messages import HumanMessage
@@ -34,7 +36,7 @@ class QuestionTimeoutSettingTest(unittest.TestCase):
         self.assertEqual(self.read(" 0.3 "), 0.3)
 
 
-class QuestionTimeoutTest(unittest.TestCase):
+class ServerLimitsBase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import server
@@ -45,13 +47,18 @@ class QuestionTimeoutTest(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
-        env = {k: v for k, v in os.environ.items() if not k.startswith(("ANSWER_CACHE", "QUESTION_TIMEOUT"))}
+        env = {k: v for k, v in os.environ.items() if not k.startswith(("ANSWER_CACHE", "QUESTION_TIMEOUT", "MAX_RUNNING", "MAX_QUEUED", "QUEUE_WAIT"))}
         env.update(ANSWER_CACHE_DIR=self._tmp.name, ANSWER_CACHE_SEMANTIC="off", ANSWER_CACHE_VARIANTS="1", ANSWER_CACHE_FIRST_SECONDS="0", ANSWER_CACHE_TOTAL_SECONDS="0")
         patch = mock.patch.dict(os.environ, env, clear=True)
         patch.start()
         self.addCleanup(patch.stop)
+        for p in (mock.patch.object(limits, "REFRESH_SECONDS", 0.0), mock.patch.object(limits, "POLL_SECONDS", 0.05)):
+            p.start()
+            self.addCleanup(p.stop)
+        limits.reset()
         self.graph = FakeGraph()
         self.runs = 0
+        self.inside = self.peak = 0              # how many runs are going at this moment, and the most there ever were
         self.cancelled = 0
         self.hang = False                        # True: the run does not end for 4 s, the way a stuck question would
         self.delay = 0.0                         # seconds a run takes before it ends on its own
@@ -60,6 +67,8 @@ class QuestionTimeoutTest(unittest.TestCase):
 
         async def fake_pump(question, subdomain_hint, session_id, config, queue, live=None):
             self.runs += 1
+            self.inside += 1
+            self.peak = max(self.peak, self.inside)
             try:
                 for ev in self.script:
                     await queue.put(ev)
@@ -72,6 +81,8 @@ class QuestionTimeoutTest(unittest.TestCase):
             except asyncio.CancelledError:
                 self.cancelled += 1
                 raise
+            finally:
+                self.inside -= 1
 
         for p in (mock.patch.object(self.server, "_graph", self.graph), mock.patch.object(self.server, "_pump", fake_pump),
                   mock.patch.object(self.server, "_cache_context", lambda: {"model": "m", "protocol": "ollama", "prompts": "p", "lang": False, "snapshot": "s"})):
@@ -87,6 +98,24 @@ class QuestionTimeoutTest(unittest.TestCase):
                 events = [json.loads(line[6:]) for line in r.iter_lines() if line.startswith("data: ")]
         return header, events, time.monotonic() - started, buf.getvalue()
 
+    def run_capped(self, coro):
+        async def capped():                      # a broken limit fails the test after 10 s instead of hanging it
+            return await asyncio.wait_for(coro, timeout=10)
+        return asyncio.run(capped())
+
+    def tearDown(self):
+        time.sleep(0.05)                         # a cancelled run finishes its clean up after the request returned
+        self.assertEqual(limits.admission.running, 0, "a place was never given back")
+        self.assertEqual(len(limits.admission.waiters), 0)
+
+    def plan(self, store=True):
+        return self.server._CachePlan("miss", *answer_cache.make_key(QUESTION, live=True, subdomain=None, context=self.server._cache_context()), store=store)
+
+    def gen(self, question=QUESTION, store=False):
+        return self.server._generate(question, None, None, True, cache=self.plan() if store else None)
+
+
+class QuestionTimeoutTest(ServerLimitsBase):
     def test_without_the_setting_a_question_that_finishes_is_answered_and_stored_as_before(self):
         header, events, _, log = self.ask()
         self.assertEqual(header, "miss")
@@ -193,6 +222,221 @@ class QuestionTimeoutTest(unittest.TestCase):
         _, _, _, log = self.ask("我的學號 412345678 要退選嗎？")
         self.assertIn("[limit] timeout", log)
         self.assertNotIn("412345678", log)
+
+
+def collect(agen):
+    async def run():
+        return [c async for c in agen]
+    return run()
+
+
+def events_of(chunks):
+    return [json.loads(c[6:]) for c in chunks if c.startswith("data: ")]
+
+
+class AdmissionInServerTest(ServerLimitsBase):
+    def setLimits(self, **values):
+        (Path(self._tmp.name) / "limits.json").write_text(json.dumps(values), encoding="utf-8")
+
+    def test_with_no_limit_set_a_crowd_runs_at_once_as_before(self):
+        self.delay = 0.3
+
+        async def go():
+            return await asyncio.gather(*(collect(self.gen()) for _ in range(12)))
+        results = self.run_capped(go())
+        self.assertEqual(self.peak, 12)
+        for chunks in results:
+            self.assertFalse([e for e in events_of(chunks) if e.get("error")])
+
+    def test_only_the_limited_number_run_at_once_and_the_others_get_their_answer_in_turn(self):
+        self.setLimits(max_running=2)
+        self.delay = 0.3
+        started = time.monotonic()
+
+        async def go():
+            return await asyncio.gather(*(collect(self.gen()) for _ in range(6)))
+        results = self.run_capped(go())
+        took = time.monotonic() - started
+        self.assertEqual(self.peak, 2)
+        self.assertEqual(self.runs, 6)
+        self.assertGreater(took, 0.85)                                               # three rounds of 0.3 s
+        for chunks in results:
+            ev = events_of(chunks)
+            self.assertFalse([e for e in ev if e.get("error")])
+            self.assertEqual(ev[-1], {"data": "SPECIAL_END_TOKEN"})
+            self.assertIn("答", "".join(e.get("data", "") for e in ev))
+
+    def test_the_connection_gets_a_keepalive_while_a_question_waits_for_its_turn(self):
+        self.setLimits(max_running=1)
+        self.delay = 0.6
+
+        async def go():
+            with mock.patch.object(self.server, "_HEARTBEAT_SEC", 0.1):
+                return await asyncio.gather(collect(self.gen()), collect(self.gen()))
+        first, second = self.run_capped(go())
+        self.assertIn(": keepalive\n\n", second[:4])                                    # it waited and the connection said so
+        self.assertEqual(events_of(second)[-1], {"data": "SPECIAL_END_TOKEN"})
+
+    def test_a_question_that_finds_the_queue_full_is_told_so_at_once_and_stores_nothing(self):
+        self.setLimits(max_running=1, max_queue=0)
+        self.delay = 0.5
+        buf = io.StringIO()
+
+        async def go():
+            holder = asyncio.ensure_future(collect(self.gen()))
+            await asyncio.sleep(0.1)
+            started = time.monotonic()
+            refused = await collect(self.gen("我的學號 412345678 要退選嗎？", store=True))
+            took = time.monotonic() - started
+            return refused, took, await holder
+        with contextlib.redirect_stderr(buf):
+            refused, took, held = self.run_capped(go())
+        ev = events_of(refused)
+        self.assertLess(took, 0.3)
+        self.assertEqual(ev[0]["error"], "QuestionBusy")
+        self.assertIn("人較多", ev[0]["data"])
+        self.assertEqual(ev[-1], {"data": "SPECIAL_END_TOKEN"})
+        self.assertEqual(self.runs, 1)                                                # the refused question never ran
+        self.assertIn("[limit] busy reason=queue_full", buf.getvalue())
+        self.assertNotIn("412345678", buf.getvalue())
+        self.assertFalse([e for e in events_of(held) if e.get("error")])              # the one that was running is not disturbed
+        self.assertEqual(answer_cache.stats(path=answer_cache.cache_path())["answers"], 0)   # nothing was stored for the refused question
+
+    def test_a_question_that_waits_longer_than_the_wait_is_told_the_assistant_is_busy(self):
+        self.setLimits(max_running=1, queue_wait_seconds=0.3)
+        self.hang = True
+
+        async def go():
+            holder = asyncio.ensure_future(collect(self.gen()))
+            await asyncio.sleep(0.1)
+            refused = await collect(self.gen())
+            holder.cancel()
+            await asyncio.gather(holder, return_exceptions=True)
+            return refused
+        refused = self.run_capped(go())
+        self.assertEqual(events_of(refused)[0]["error"], "QuestionBusy")
+
+    def test_the_time_of_the_whole_question_includes_the_wait_for_a_turn(self):
+        self.setLimits(max_running=1, queue_wait_seconds=30, question_timeout_seconds=0.4)
+        self.hang = True
+        buf = io.StringIO()
+
+        async def go():
+            await limits.admission.acquire()                                          # a place held by someone who has no time limit of their own
+            started = time.monotonic()
+            try:
+                late = await collect(self.gen())
+            finally:
+                limits.admission.release()
+            return late, time.monotonic() - started
+        with contextlib.redirect_stderr(buf):
+            late, took = self.run_capped(go())
+        self.assertLess(took, 1.5)
+        self.assertGreater(took, 0.3)
+        self.assertIn("QuestionTimeout", events_of(late)[0]["error"])
+        self.assertIn("while_waiting=yes", buf.getvalue())
+
+    def test_a_played_back_answer_never_waits_and_takes_no_place(self):
+        self.ask()                                                                    # stored: the next ask is played back
+        self.setLimits(max_running=1, max_queue=0)
+        self.hang = True
+
+        async def go():
+            holder = asyncio.ensure_future(collect(self.gen("一個沒存過的新問題")))
+            await asyncio.sleep(0.1)
+            started = time.monotonic()
+            response = await self.server.ask(QUESTION, None, None, "on", None)
+            chunks = [c async for c in response.body_iterator]
+            took = time.monotonic() - started
+            holder.cancel()
+            await asyncio.gather(holder, return_exceptions=True)
+            return response.headers["X-Answer-Cache"], chunks, took
+        header, chunks, took = self.run_capped(go())
+        self.assertEqual(header, "hit")
+        self.assertLess(took, 1.0)
+        self.assertFalse([e for e in events_of(chunks) if e.get("error")])
+
+    def test_a_browser_that_leaves_while_waiting_gives_up_its_turn_and_the_next_one_gets_it(self):
+        self.setLimits(max_running=1)
+        self.delay = 0.4
+
+        async def go():
+            holder = asyncio.ensure_future(collect(self.gen()))
+            await asyncio.sleep(0.05)
+            leaver = self.gen()
+            first = asyncio.ensure_future(leaver.__anext__())                         # it asks, and waits for its turn
+            await asyncio.sleep(0.1)
+            first.cancel()
+            await asyncio.gather(first, return_exceptions=True)
+            await leaver.aclose()
+            third = await collect(self.gen())
+            await holder
+            return third
+        third = self.run_capped(go())
+        self.assertFalse([e for e in events_of(third) if e.get("error")])
+        self.assertEqual(self.runs, 2)                                                # the one that left never ran
+
+    def test_a_place_granted_while_the_browser_is_busy_leaving_is_given_back(self):
+        self.setLimits(max_running=1)
+        self.delay = 0.3
+
+        async def go():
+            await limits.admission.acquire()                                          # someone else holds the only place
+            with mock.patch.object(self.server, "_HEARTBEAT_SEC", 0.05):
+                leaver = self.gen()
+                first = await leaver.__anext__()                                      # it waits, and the connection says so
+                self.assertEqual(first, ": keepalive\n\n")
+                limits.admission.release()                                            # the place is given to it ...
+                await asyncio.sleep(0.1)                                              # ... and it is ready before the browser has read the keepalive
+                await leaver.aclose()                                                 # the browser leaves now
+            return limits.admission.running
+        self.assertEqual(self.run_capped(go()), 0)
+        self.assertEqual(self.runs, 0)                                                # it never started
+
+    def test_a_place_is_given_back_when_the_question_fails_is_stopped_or_ends(self):
+        self.setLimits(max_running=1)
+        self.script = good_script()
+
+        async def go():
+            await collect(self.gen())                                                 # ends normally
+            self.state = {}                                                           # nothing to store: still ends
+            await collect(self.gen(store=True))
+            return limits.admission.running
+        self.assertEqual(self.run_capped(go()), 0)
+
+    def test_a_failed_run_gives_the_place_back(self):
+        self.setLimits(max_running=1)
+
+        async def boom(question, subdomain_hint, session_id, config, queue, live=None):
+            await queue.put(RuntimeError("model unreachable"))
+            await queue.put(self.server._STREAM_DONE)
+
+        async def go():
+            with mock.patch.object(self.server, "_pump", boom), self.assertLogs("rag.server", level="ERROR"):
+                chunks = await collect(self.gen())
+            return chunks, limits.admission.running
+        chunks, running = self.run_capped(go())
+        self.assertTrue([e for e in events_of(chunks) if e.get("error")])
+        self.assertEqual(running, 0)
+
+    def test_raising_the_limit_while_questions_wait_lets_them_in_without_a_restart(self):
+        self.setLimits(max_running=1)
+        self.hang = True
+
+        async def go():
+            tasks = [asyncio.ensure_future(collect(self.gen())) for _ in range(4)]
+            await asyncio.sleep(0.2)
+            before = self.inside
+            time.sleep(0.01)
+            self.setLimits(max_running=4)
+            await asyncio.sleep(0.4)
+            after = self.inside
+            for t in tasks:
+                t.cancel()
+            await asyncio.gather(*tasks, return_exceptions=True)
+            return before, after
+        before, after = self.run_capped(go())
+        self.assertEqual((before, after), (1, 4))
 
 
 if __name__ == "__main__":

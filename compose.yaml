@@ -41,6 +41,9 @@ services:
       ANSWER_CACHE_FIRST_SECONDS: ${ANSWER_CACHE_FIRST_SECONDS:-}     # the pace of a played-back answer: first character by 3 s, done after about 10 s
       ANSWER_CACHE_TOTAL_SECONDS: ${ANSWER_CACHE_TOTAL_SECONDS:-}
       QUESTION_TIMEOUT_SECONDS: ${QUESTION_TIMEOUT_SECONDS:-}         # the longest a question may take, from the start of the request; empty or 0: no limit (rag/limits.py)
+      MAX_RUNNING_QUESTIONS: ${MAX_RUNNING_QUESTIONS:-}               # questions answered for real at the same moment, the rest wait; empty or 0: no limit. data/cache/limits.json (make limits) beats these
+      MAX_QUEUED_QUESTIONS: ${MAX_QUEUED_QUESTIONS:-}                 # how many may wait (default 100); the next is told the assistant is busy
+      QUEUE_WAIT_SECONDS: ${QUEUE_WAIT_SECONDS:-}                     # the longest one waits for its turn (default 300)
       LIVE_FETCH: ${LIVE_FETCH:-}
       LIVE_BROWSER: ${LIVE_BROWSER:-}
       LIVE_LOG: ${LIVE_LOG:-}                  # info: print every page the live check fetches, with timings
