@@ -433,6 +433,34 @@ def clear(question: str | None = None, *, path: Path | None = None) -> int:
         return conn.execute("DELETE FROM answers WHERE qhash = ?", (question_hash(question),)).rowcount
 
 
+def sets(*, include_text: bool = False, now: float | None = None, path: Path | None = None) -> list[dict]:
+    """One entry per question (its set of answers), the most recently answered first: how many answers it has, how often they were played back, how old
+    the newest and the oldest are, and whether the set is complete (`variants()` answers: only then is it played back) or `needs` more. Numbers only,
+    unless `include_text`: then also `text`, the first wording of the question (cut to 40 characters, None when no text is kept) and `wordings`, how
+    many different wordings were answered into the set. The text is what a user asked, so it is shown only when asked for."""
+    target = Path(path) if path else cache_path()
+    if not target.exists():
+        return []
+    now = time.time() if now is None else now
+    with closing(_connect(target)) as conn:
+        rows = conn.execute("SELECT key, created_at, served, qtext FROM answers WHERE expires_at > ? ORDER BY created_at ASC, id ASC", (now,)).fetchall()
+    grouped: dict[str, list] = {}
+    for r in rows:
+        grouped.setdefault(r["key"], []).append(r)
+    need = variants()
+    out = []
+    for group in grouped.values():
+        n = len(group)
+        entry = {"answers": n, "served": sum(r["served"] for r in group), "newest_min": int((now - max(r["created_at"] for r in group)) // 60),
+                 "oldest_min": int((now - min(r["created_at"] for r in group)) // 60), "complete": n >= need, "needs": max(0, need - n)}
+        if include_text:
+            wordings = list(dict.fromkeys(r["qtext"] for r in group if r["qtext"]))
+            entry["text"] = wordings[0][:40] if wordings else None
+            entry["wordings"] = len(wordings)
+        out.append(entry)
+    return sorted(out, key=lambda e: e["newest_min"])
+
+
 def stats(*, now: float | None = None, path: Path | None = None) -> dict:
     """Numbers only: the file, how many answers (and how many are still valid), for how many questions, how old, how often played back."""
     target = Path(path) if path else cache_path()
