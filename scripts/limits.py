@@ -4,7 +4,8 @@ scripts/limits.py
 Look at or change the limits of rag/limits.py while the server runs: the server reads the file again within a couple of seconds, so a number set here
 counts at once and nothing needs a restart (a restart would cut the answers being written and lose every conversation, which live in memory).
 
-    python scripts/limits.py show                      the numbers in force now, where each comes from (file, environment, default) and the file
+    python scripts/limits.py show                      the numbers in force now, where each comes from (file, environment, default) and the file;
+                                                       a warning when the time limit is under 60 s (usually a test value that was not put back)
     python scripts/limits.py set --max-running 50      how many questions are answered for real at once; the others wait their turn (0: no limit)
                                 --max-queue 100        how many may wait (0: nobody waits, the next one is told the assistant is busy)
                                 --queue-wait 300       the longest one waits for its turn, in seconds
@@ -28,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 
 from rag import limits  # noqa: E402
 
+SHORT_TIMEOUT_SECONDS = 60       # a new question takes 10 to 110 s: a time limit under this stops almost every one of them, which a test value left behind does
 FLAGS = {"max_running": "--max-running", "max_queue": "--max-queue", "queue_wait_seconds": "--queue-wait", "question_timeout_seconds": "--timeout"}
 
 
@@ -39,6 +41,10 @@ def _show() -> int:
             ("queue_wait_seconds", f"{s.queue_wait:g}", ""), ("question_timeout_seconds", f"{s.question_timeout:g}", "0 = no limit"))
     for key, value, note in rows:
         print(f"{key:26s} {value!s:>8}   from {s.sources[key]}" + (f"   ({note})" if note else ""))
+    if 0 < s.question_timeout < SHORT_TIMEOUT_SECONDS:
+        print(f"WARNING: question_timeout_seconds is {s.question_timeout:g}, under {SHORT_TIMEOUT_SECONDS} s. A question that is not in the answer cache usually takes "
+              f"longer than that, so it is stopped and nothing is stored (a warm-up would store nothing). Is this a value left over from a test? "
+              f"Back to the usual: make limits TIMEOUT=600")
     return 0
 
 

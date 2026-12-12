@@ -400,6 +400,31 @@ class ScriptTest(LimitsTestCase):
             self.assertIn("nothing was changed", err)
             self.assertEqual(self.file.read_text(encoding="utf-8"), before, bad)
 
+    def test_a_time_limit_under_a_minute_is_warned_about_where_the_numbers_are_shown(self):
+        for seconds in ("5", "30", "59.9"):
+            self.write({"question_timeout_seconds": float(seconds)})
+            code, out, _ = self.run_script("show")
+            self.assertEqual(code, 0)
+            self.assertIn("WARNING: question_timeout_seconds", out, seconds)
+            self.assertIn("make limits TIMEOUT=600", out)
+
+    def test_setting_a_short_time_limit_shows_the_warning_straight_away(self):
+        _, out, _ = self.run_script("set", "--timeout", "5")
+        self.assertIn("WARNING: question_timeout_seconds is 5", out)
+
+    def test_no_warning_for_a_usual_time_or_for_no_limit_at_all(self):
+        for value in (60, 600, 0):
+            self.write({"question_timeout_seconds": value})
+            _, out, _ = self.run_script("show")
+            self.assertNotIn("WARNING", out, value)
+        self.file.unlink()
+        self.assertNotIn("WARNING", self.run_script("show")[1])
+
+    def test_the_warning_also_covers_a_short_time_that_comes_from_the_environment(self):
+        with mock.patch.dict(os.environ, {"QUESTION_TIMEOUT_SECONDS": "10"}):
+            _, out, _ = self.run_script("show")
+        self.assertIn("WARNING", out)
+
     def test_set_without_a_number_says_so(self):
         code, _, err = self.run_script("set")
         self.assertEqual(code, 2)
