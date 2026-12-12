@@ -182,7 +182,8 @@ Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截
 | 官網查證時間 | 重播時是**當時**的時間（「12/10 15:12」這種格式帶日期），不會改成現在 |
 | 模型連不上時 | 精確命中照常重播（不需要模型）。相似題判斷失敗只是當作沒命中；真的去跑時主模型也連不上，就顯示錯誤，**不會用快取裡最接近的答案頂替**（沒有確認是同一題，等於用可能錯的答案當確定的答案）。demo 前用同一個說法把題目各問 3 次，現場模型出問題時仍能答 |
 | 看有沒有用到 | 瀏覽器開發者工具 Network 頁，`/ask` 的回應標頭 `X-Answer-Cache`：`hit`（重播）、`similar`（說法不同但被判斷為同一題）、`miss`、`bypass`、`skip`、`off`；日誌每題一行 `[cache] ...`（沒有提問內容） |
-| 清掉 | `make cache-clear`（全部）、`make cache-clear Q="選課上限幾學分"`（一題）、`make cache-stats`（看數量）；**伺服器不用重啟**。單次略過並更新：`/ask?...&nocache=1` |
+| 看每一題存了幾份 | `make cache-stats`：總數，加上**每個問題一行**（幾份、是否已滿，沒滿會寫還差幾份、被回放幾次、最新一份多久前），不含問題內容。`make cache-list`：同樣，另外顯示每題的前 40 個字（使用者問了什麼，要看才顯示）。暖機時用它確認每題都滿 3 份 |
+| 清掉 | `make cache-clear`（全部）、`make cache-clear Q="選課上限幾學分"`（一題）；**伺服器不用重啟**。單次略過並更新：`/ask?...&nocache=1` |
 | 關掉 | `.env` 寫 `ANSWER_CACHE=off`。**開發抓取或搜尋的程式時請關掉**，否則會看到舊答案（比對依據看不到這些程式的改動；也可以把 `ANSWER_CACHE_VERSION` 改個數字讓舊答案全部作廢） |
 | 隱私 | 檔案 `answers.sqlite` 放在 `data/cache/`，存答案與**問題原文**（比對相似的問題要用）。問題原文只在這個檔案裡，不進日誌、不送到別處，只在比對時交給你設定的模型。`ANSWER_CACHE_SEMANTIC=off` 時只存問題的雜湊，不存原文（但答案本身與進度列仍會透露問了什麼）。**不想留紀錄的部署請設 `ANSWER_CACHE=off`** |
 
@@ -197,6 +198,20 @@ Ollama 預設的視窗很小（多數機器上是 4096），超過就**悄悄截
 | `ANSWER_CACHE_SEMANTIC_TIMEOUT` | 6 | 比對相似問題最多等幾秒，超過當作不同題 |
 | `ANSWER_CACHE_FIRST_SECONDS` / `ANSWER_CACHE_TOTAL_SECONDS` | 3 / 10 | 重播時第一個字幾秒內出現、整體約幾秒；0 就一次出完 |
 | `ANSWER_CACHE_VERSION` | （空） | 改個數字，舊答案全部作廢 |
+
+**什麼會讓暖機的答案全部失效**：比對依據是一組條件算出來的鑰匙，其中任何一項變了，舊答案就「找不到」，要重新暖機（故意的：免得把舊提示詞、舊模型、舊資料產生的答案當成新答案）：
+
+| 變了就整組失效 | 例子 |
+|---|---|
+| 任何一個提示詞（**所有提示詞合算成一個值**，差一個字、一個空白就不同，連沒用到那個提示詞的題目也失效） | 改 `rag/agentic/nodes/synthesis.py` 的 `_SYNTHESIS_PROMPT`，或路由、聯絡人、最近公告、自評等其他提示詞 |
+| 模型或協定 | `.env` 的 `OLLAMA_MODEL`、`LLM_PROTOCOL` |
+| 語言規則開關 | `ANSWER_LANGUAGE_RULE` |
+| 快照日期 | 重新爬取後 `rag/live/config.py` 的 `SNAPSHOT_ASOF` 更新 |
+| 手動作廢 | `ANSWER_CACHE_VERSION` 改個數字 |
+
+失效是「找不到」，**不是被清掉**：舊答案還在檔案裡、仍算進 `make cache-stats` 的總數，直到 1 天過期，所以改完請順手 `make cache-clear` 再重新暖機（每題同一說法 3 次、新對話、「查現場」開著）。
+
+反過來，改**搜尋或抓取的程式**不會改變鑰匙，舊答案會繼續被回放，要自己 `make cache-clear` 或改 `ANSWER_CACHE_VERSION`。只改顯示、文件、測試、重播節奏、前端或 gateway 不影響暖機。**demo 前不要更新**；非更新不可時，先看這次提交有沒有動到上面那些東西：`git diff --name-only <現在>..origin/main | grep -E '^rag/(agentic/(nodes|logic)/|router\.py|skills/|capabilities/recent/(agent|message)|live/config\.py)'`（有列出檔案不一定動到提示詞，沒列出一定沒動到那些檔案；模型與開關看 `.env`）。
 
 **怎麼看有沒有命中**：
 

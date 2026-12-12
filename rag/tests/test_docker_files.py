@@ -243,6 +243,9 @@ class ComposeTest(unittest.TestCase):
         mk = (ROOT / "Makefile").read_text(encoding="utf-8")
         self.assertIn("cache-clear:", mk)
         self.assertIn("cache-stats:", mk)
+        self.assertIn("cache-list:", mk)
+        self.assertIn("exec assistant python scripts/answer_cache.py stats --questions", mk)     # the list with the question text is a separate, deliberate command
+        self.assertRegex(mk, r"\.PHONY:.*\bcache-list\b")
         self.assertIn("exec assistant python scripts/answer_cache.py clear", mk)          # a running container, so no restart is needed
         self.assertIn(".PHONY:", mk)
 

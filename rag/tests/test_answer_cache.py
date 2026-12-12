@@ -339,6 +339,70 @@ class SimilarTest(unittest.TestCase):
                 self.assertEqual(ac.semantic_timeout(), expected)
 
 
+class SetsTest(unittest.TestCase):
+    """ac.sets(): one line of numbers for each question, and the question text only when asked for."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self._tmp.name) / "answers.sqlite"
+        patch = mock.patch.dict(os.environ, {k: v for k, v in os.environ.items() if not k.startswith("ANSWER_CACHE")}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+        self.addCleanup(self._tmp.cleanup)
+
+    def put(self, question, times, now, qtext="same", text_of=None):
+        """`times` answers for `question`; the text kept is the question itself unless `qtext` says otherwise (None keeps no text)."""
+        k, qh = ac.make_key(question, live=True, subdomain=None, context=CTX)
+        for _ in range(times):
+            ac.store(k, qh, STREAM, "答案", qtext=question if qtext == "same" else qtext, now=now, path=self.path)
+        return k
+
+    def test_one_entry_per_question_newest_first_with_the_numbers_a_warm_up_needs(self):
+        a = self.put("如何辦理休學", 3, now=1000.0)
+        self.put("選課上限幾學分", 1, now=1500.0)
+        self.put("出納組電話幾號", 2, now=1200.0)
+        ac.lookup(a, now=1300.0, path=self.path)
+        ac.lookup(a, now=1300.0, path=self.path)
+        out = ac.sets(now=2000.0, path=self.path)
+        self.assertEqual([(e["answers"], e["served"], e["complete"], e["needs"]) for e in out], [(1, 0, False, 2), (2, 0, False, 1), (3, 2, True, 0)])
+        self.assertEqual([(e["newest_min"], e["oldest_min"]) for e in out], [(8, 8), (13, 13), (16, 16)])        # newest answered first
+
+    def test_numbers_only_unless_the_text_is_asked_for(self):
+        self.put("如何辦理休學", 3, now=1000.0)
+        (entry,) = ac.sets(now=1100.0, path=self.path)
+        self.assertNotIn("text", entry)
+        self.assertNotIn("wordings", entry)
+        self.assertTrue(all(isinstance(v, (int, bool)) for v in entry.values()))             # nothing that could hold what a user asked
+
+    def test_the_text_is_the_first_wording_cut_to_forty_characters_and_counts_the_other_wordings(self):
+        k = self.put("如何辦理休學", 2, now=1000.0)
+        ac.store(k, ac.question_hash("我想辦理休學，我要如何辦理?"), STREAM, "答案", qtext="我想辦理休學，我要如何辦理?", now=1100.0, path=self.path)
+        self.put("長" * 100, 1, now=1200.0)
+        out = ac.sets(include_text=True, now=2000.0, path=self.path)
+        by_len = {e["answers"]: e for e in out}
+        self.assertEqual((by_len[3]["text"], by_len[3]["wordings"]), ("如何辦理休學", 2))              # the set that another wording joined
+        self.assertEqual((by_len[1]["text"], by_len[1]["wordings"]), ("長" * 40, 1))
+
+    def test_a_set_that_keeps_no_text_shows_none(self):
+        self.put("如何辦理休學", 1, now=1000.0, qtext=None)
+        (entry,) = ac.sets(include_text=True, now=1100.0, path=self.path)
+        self.assertEqual((entry["text"], entry["wordings"]), (None, 0))
+
+    def test_expired_answers_are_not_counted_and_no_file_gives_nothing(self):
+        self.put("如何辦理休學", 3, now=1000.0)
+        self.assertEqual(ac.sets(now=1000.0 + 86400 + 1, path=self.path), [])
+        self.assertEqual(ac.sets(path=Path(self._tmp.name) / "nothing.sqlite"), [])
+        self.assertFalse((Path(self._tmp.name) / "nothing.sqlite").exists())                  # looking creates no file
+
+    def test_how_many_more_are_needed_follows_the_setting(self):
+        self.put("如何辦理休學", 2, now=1000.0)
+        with mock.patch.dict(os.environ, {"ANSWER_CACHE_VARIANTS": "2"}):
+            (entry,) = ac.sets(now=1100.0, path=self.path)
+        self.assertEqual((entry["complete"], entry["needs"]), (True, 0))
+        (entry,) = ac.sets(now=1100.0, path=self.path)
+        self.assertEqual((entry["complete"], entry["needs"]), (False, 1))
+
+
 class ConcurrencyTest(unittest.TestCase):
     """Many people asking the same question at the same moment (threads released together by a barrier, so the overlap is real and not luck)."""
     PEOPLE = 30
@@ -546,6 +610,26 @@ class ScriptTest(unittest.TestCase):
         self.assertIn("answers: 3 (3 still valid) for 1 question(s)", out)
         self.assertIn("variants=3", out)
         self.assertNotIn("選課", out)
+
+    def test_stats_prints_one_line_for_each_question_and_still_no_question_text(self):
+        k2, qh2 = ac.make_key("如何辦理休學", live=True, subdomain=None, context=CTX)
+        ac.store(k2, qh2, STREAM, "答案", qtext="如何辦理休學")
+        code, out = self.run_script("stats")
+        self.assertEqual(code, 0)
+        self.assertIn("(complete), played 0x, newest 0 min ago", out)
+        self.assertIn("1 answer (needs 2 more)", out)
+        self.assertEqual(out.count("\nset "), 2)
+        self.assertNotIn("選課", out)
+        self.assertNotIn("休學", out)
+
+    def test_stats_with_questions_shows_the_first_forty_characters_of_each(self):
+        k2, qh2 = ac.make_key("如何辦理休學，" + "很長的問題" * 20, live=True, subdomain=None, context=CTX)
+        ac.store(k2, qh2, STREAM, "答案", qtext="如何辦理休學，" + "很長的問題" * 20)
+        code, out = self.run_script("stats", "--questions")
+        self.assertEqual(code, 0)
+        self.assertIn("| 如何辦理休學，很長的問題很長的問題", out)
+        self.assertNotIn("很長的問題" * 8, out)                                                    # cut at forty characters
+        self.assertIn("(no text kept)", out)                                                      # the three answers stored here carry no question text
 
     def test_clear_one_question_then_everything(self):
         self.assertIn("deleted 3 answer(s) of that question", self.run_script("clear", "--question", "選課上限幾學分？")[1])
