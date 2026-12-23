@@ -22,7 +22,7 @@ IP addresses, keys or .env contents.
 
 - **[Live demo](https://docs.nccu-helper.duckdns.org/)** — ask a question about NCCU academic affairs; answers come with their sources.
 - **[Project page](https://alanpai777.github.io/projects/agentic-rag/)** — the project write-up, including the report.
-<!-- Slides: add a bullet here with the link to the online slides when it is ready, e.g. "- **[Slides](URL)** — the presentation (shared, editable online)." -->
+- **[Slides](https://docs.google.com/presentation/d/1BwWfEG6q1g9AGe-KNDFb0F6iq-y5mond/edit?usp=sharing)** — the presentation (shared, editable online).
 
 ## About this project
 
