@@ -1,10 +1,44 @@
-# NCCU Academic Affairs RAG Assistant
+# An Agentic Question-Answering System for Cross-Office Administrative Procedure Integration
+
+*NCCU Academic Affairs RAG Assistant*
 
 A bilingual (Chinese/English) Q&A system for **National Chengchi University (NCCU)** academic affairs. Students and staff ask natural-language questions about course registration, graduation requirements, leave-of-absence procedures, tuition, dormitories, and more — the system returns grounded answers with cited sources, pulled from 150+ crawled NCCU subdomains.
 
+<!--
+DEMO VIDEO (to be added by the author, last step). Do not put a made-up link here.
+  1. On github.com, open README.md and click the pencil (Edit).
+  2. Drag the mp4 file into the editor and wait until GitHub inserts its own URL
+     (it looks like https://github.com/user-attachments/assets/...).
+  3. Keep that URL on a line of its own, with an empty line before and after it, right here.
+  4. Click Preview and check that a player appears, then commit.
+  5. Delete this comment.
+Notes: GitHub limits the upload size (about 10 MB on a free account, not verified; follow the message GitHub shows).
+If the file is too large, shrink it to 720p and 30-60 seconds. Push local changes first, then edit on github.com,
+otherwise the next local push is rejected and needs a git pull. Make sure the recording shows no host names,
+IP addresses, keys or .env contents.
+-->
+
+## Try it
+
+- **[Live demo](https://docs.nccu-helper.duckdns.org/)** — ask a question about NCCU academic affairs; answers come with their sources.
+- **[Project page](https://alanpai777.github.io/projects/agentic-rag/)** — the project write-up, including the report.
+<!-- Slides: add a bullet here with the link to the online slides when it is ready, e.g. "- **[Slides](URL)** — the presentation (shared, editable online)." -->
+
+## About this project
+
+This repository is part of the **大地遊戲 - 整合處室系統** project of the [NCCU-AI-SYSTEM](https://github.com/NCCU-AI-SYSTEM) organization. I was responsible for the Agentic RAG component and built an Agentic-RAG-specific UI on top of the team's shared frontend.
+
+### Related repositories
+
+- [CourseLangChain-all](https://github.com/NCCU-AI-SYSTEM/CourseLangChain-all) — the team project: the deployment that brings the assistants and the shared frontend together.
+- [CourseLangChain-frontend](https://github.com/NCCU-AI-SYSTEM/CourseLangChain-frontend) — the shared frontend, with the page for this assistant ("政大 AI 助手").
+- [NCCU-Crawler](https://github.com/AlanPai777/NCCU-Crawler) — the crawler that produced the corpus this assistant searches.
+
+## How it works
+
 **Topics covered**: course registration (credit limits, add/drop deadlines, cross-school enrollment) · academic records & graduation requirements · leave of absence, reinstatement, and withdrawal procedures · tuition & fee refund policies · student affairs (scholarships, dormitories, clubs, counseling) · library services · international/exchange student services · general affairs & campus regulations.
 
-Two implementations live in this repo:
+Two implementations live in this repo. The Agentic RAG is the one in use; the Classic RAG is kept for reference.
 
 | | Agentic RAG | Classic RAG |
 |---|---|---|
@@ -140,7 +174,7 @@ Questions such as 今天有什麼公告 or 昨天有什麼活動 are answered fr
 | Turn live checking on, or look at the live UI without any network | [docs/setup.md](docs/setup.md#path-1c--live-mode-checking-pages-against-nccuedutw) |
 | Update or expand the crawled corpus | [docs/setup.md](docs/setup.md#path-2--refresh-or-expand-the-corpus) |
 | See what is not done yet and the known limitations | [docs/architecture.md](docs/architecture.md#future-work) |
-| Run the classic (embedding-based) system | [docs/setup.md](docs/setup.md#classic-rags-services-only-if-running-ragclassic_ragpy), README table above |
+| Run the classic (embedding-based) system | [docs/setup.md](docs/setup.md#classic-rags-services-only-if-running-ragclassic_ragpy), README table in "How it works" |
 
 ## License
 
