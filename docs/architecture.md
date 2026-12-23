@@ -3,7 +3,8 @@
 Current-state reference for the agentic RAG pipeline — what exists today
 and how it fits together. For setup/running instructions see
 [setup.md](setup.md); for the classic (embedding-based) system, see the
-[README](../README.md)'s Classic RAG section.
+[README](../README.md)'s "How it works" section (the comparison table) and
+[setup.md](setup.md#classic-rags-services-only-if-running-ragclassic_ragpy).
 
 This is a distilled view of what the system does today. The working notes behind each design decision,
 with the alternatives that were considered, are the author's own planning documents and are not part of this repository.
