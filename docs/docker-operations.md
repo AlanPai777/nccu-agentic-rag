@@ -59,7 +59,7 @@ compose 專案名是 `nccu-rag`，容器名是「專案名-服務-編號」，�
 | 別台機器的 Ollama（SSH 隧道） | 見下 | 可用（用共用的 `gemma4:31b` 試過） |
 | 課程團隊的 Ollama | `make up COURSE=1` | 還沒試過，見「接進課程團隊的部署」 |
 | 雲端模型，並加入課程團隊的網路 | `make up CLOUD=1 JOIN=1` | 還沒試過，見「接進課程團隊的部署」 |
-| 只有 `/v1` 的伺服器（llama.cpp、vLLM） | `LLM_PROTOCOL=openai` | 用一台 `llama-server` 試過，見下面「只有 `/v1` 的伺服器」 |
+| 只有 `/v1` 的伺服器（llama.cpp、vLLM） | `LLM_PROTOCOL=openai` | 可用，見下面「只有 `/v1` 的伺服器」 |
 
 只有 OpenAI 相容介面（`/v1`）的伺服器，例如 llama.cpp 的 `llama-server`，用 `LLM_PROTOCOL=openai`（見下面「只有 `/v1` 的伺服器」）。Ollama 本身兩種介面都有。
 
@@ -133,6 +133,15 @@ OPENAI_MODEL=<伺服器上的模型名稱>
 LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'
 ```
 
+伺服器在別台機器、同一個網路連得到時，把位址換成那台的主機名稱與埠。例如用 llama.cpp 的 `llama-server`（啟動時加 `--jinja`，`--port 18080`）跑 `qwen3.8-flash-next`：
+
+```
+LLM_PROTOCOL=openai
+OPENAI_BASE_URL=http://<llama-server 所在的主機>:18080/v1
+OPENAI_MODEL=qwen3.8-flash-next
+LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'
+```
+
 | 變數 | 說明 |
 |---|---|
 | `LLM_PROTOCOL` | `openai` 時，**程式裡每一次模型呼叫**（主迴圈、最終答案、近期迴圈，以及查詢重寫、路由、自評、辦公室與聯絡人解析）都送去這台伺服器，`OLLAMA_*` 不再使用。不設或留空就是 Ollama，行為和以前一樣。打錯字會拒絕啟動 |
@@ -140,12 +149,19 @@ LLM_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'
 | `LLM_EXTRA` | 每個請求多帶的欄位，JSON 物件。`.env` 裡要用**單引號**包住；不是合法的 JSON 物件就拒絕啟動。不要把金鑰放在這裡 |
 | `OPENAI_API_KEY` | 選用，本機伺服器不看。沒設就送占位字串 `none`。不用 Docker 時也可用 `OPENAI_API_KEY_FILE=<檔案>` |
 
-- **回答語言**：有些模型（例如 Qwen）會用簡體中文回答。最終答案的提示詞最後面會附一條規則：依原始問題的語言回答，中文（含簡體字提問）用繁體中文（臺灣用語），英文用英文。**只有 `LLM_PROTOCOL=openai` 預設開**，Ollama（gemma）預設關，提示詞和以前逐字相同。`ANSWER_LANGUAGE_RULE=on` 讓兩種協定都開，`off`（或任何其他值）讓兩種都關。只涵蓋最終答案，搜尋關鍵字與聯絡人姓名沒有處理。
+- **回答語言**：有些模型（例如 Qwen）會用簡體中文回答。最終答案的提示詞最後面會附一條規則：依原始問題的語言回答，中文（含簡體字提問）用繁體中文（臺灣用語），英文用英文。**只有 `LLM_PROTOCOL=openai` 預設開**，Ollama（gemma）預設關，提示詞和以前逐字相同。`ANSWER_LANGUAGE_RULE=on` 讓兩種協定都開，`off`（或任何其他值）讓兩種都關。這是一條提示詞規則，模型偶爾還是會漏出簡體字。只涵蓋最終答案，搜尋關鍵字與聯絡人姓名沒有處理。
 - **拒絕啟動的樣子**：容器日誌開頭會有 `NOT READY: model_settings: ...` 與要改哪個變數；`make ready` 也看得到，`/ready` 對外只顯示 `model_settings` 失敗。
 - **Docker 還不能用需要金鑰的伺服器**：compose 沒有把 `OPENAI_API_KEY` 交給容器（環境變數會被 `docker compose config` 與 `docker inspect` 顯示出來，要像 Ollama 那樣用 secret 檔案，尚未做）。本機的 `llama-server` 不需要金鑰，不受影響。
 - **容器連得到那台伺服器才行**：`127.0.0.1` 在容器裡是容器自己。測試用 `compose.hostnet.yaml`（見上一節），正式環境要用容器網路裡看得到的位址。
 - **伺服器要支援工具呼叫**：`llama-server` 要加 `--jinja`。上下文長度是伺服器啟動時決定的（`--ctx-size`），見下一節的說明。
-- **只用一台 `llama-server`（`qwen3.8-flash-next`）試過**，其他伺服器（vLLM 等）沒試過。輸出上限用 `max_tokens`（直接呼叫）與 `max_completion_tokens`（LangChain 的 `ChatOpenAI`），這台 llama-server 兩種都遵守。
+- **已用 `llama-server`（模型 `qwen3.8-flash-next`）跑過**，vLLM 等其他伺服器沒試過。輸出上限用 `max_tokens`（直接呼叫）與 `max_completion_tokens`（LangChain 的 `ChatOpenAI`），`llama-server` 兩種都遵守。
+- **改 `.env` 之後要重建容器才生效**：容器的環境變數是建立時定下來的，只改 `.env` 或只重開不重建，容器還是舊的設定。用 `make up`（與原本相同的旗標）重建，再用 `make ready` 確認。
+- **主機名稱不能是空的**：用 shell 變數寫 `.env` 時，變數沒設會得到 `http://:18080/v1`，症狀是 `APIConnectionError`。寫完用 `grep -c -E '^OPENAI_BASE_URL=http://[^:/]+:[0-9]+/v1$' .env` 確認有一行符合。
+- **主機連得到，不代表容器連得到**：容器有自己的網路。用一個只開 TCP 連線、不送請求的測試（旗標與 `make up` 相同）：`docker compose -f compose.yaml exec -T assistant python -c "import socket; socket.create_connection(('<主機>', 18080), 5); print('ok')"`。
+- **這種伺服器通常沒有金鑰**：同一個網路裡連得到的人都能用，也會佔用它的 slot。用之前先問伺服器的管理者。連線沒有加密。
+- **同時處理題數**：依伺服器的 slot 數設，例如 4 個 slot 設 3（`make limits MAX=3`，旗標與 `make up` 相同），留一個給別人。
+- **切換與切回**：用這種伺服器時，`make up` 不帶 `CLOUD=1`（金鑰不必交給容器）。切回雲端：把上面四行在 `.env` 註解掉（`#` 開頭），再 `make up CLOUD=1`。**不先註解就切，四行還在，助手會繼續用這台伺服器。**
+- **換模型後答案快取要重新暖機**：快取的鍵含模型與協定，換了之後舊答案不會被用到（沒有被刪，換回來時，沒過期的還能用）。
 
 ### Ollama 的上下文長度
 
@@ -481,5 +497,5 @@ location /assistant-api/ { return 404; }             # 其餘一律不轉發（/
 - 沒有自動回滾，也沒有自動更新。
 - 一題要跑多久、同時能處理幾題，預設都**沒有上限**，要限制見「限制單題的時間與同時處理的題數」。
 - 一題裡每一次模型呼叫的輸入**沒有上限**（代理保留讀過的所有頁面全文、迴圈沒有輪數上限）。視窗小的模型會被截斷。
-- 只有 `/v1` 的伺服器要設 `LLM_PROTOCOL=openai`（見「模型連線方式」），目前只用一台 `llama-server` 試過；需要金鑰的 OpenAI 相容服務在 Docker 裡還不能用。
+- 只有 `/v1` 的伺服器要設 `LLM_PROTOCOL=openai`（見「模型連線方式」），可以使用，回答的好壞由使用者依自己的需求判斷；需要金鑰的 OpenAI 相容服務在 Docker 裡還不能用。
 - 聯絡人的答案可能每次列出不同的人：頁面上有幾位，模型挑其中幾位，每次不一定一樣。
